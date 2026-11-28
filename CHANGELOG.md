@@ -47,9 +47,13 @@
   `SENIOR` 重複定義兩次 → 兩處都用 `isSenior()`。防止日後改支部名時兩邊唔同。
 - **`App` 切支部時記住載入過嘅規則**（`rulesBySection`）：之前切返已下載嘅支部會即刻變「載入中」再閃一下。
 
+- **「規定」分頁尾加「已佩戴徽章清單」**（`src/WornList.jsx`）：按佩戴位置（上身／衣袖／肩／頸）
+  逐項列出而家有戴嘅章同規則入面嘅位置文字。清單由畫面開關即場計，冇第二份資料，
+  所以撳完任何開關即刻一致；同「列印」掣一齊用，就係一張可以交嘅記錄紙。
+
 ### 開發體驗
 - `npm run test:watch`；`.nvmrc` + `engines.node >= 20`（實際開發用 Node 22）。
-- 新增測試：`tests/app_prefs.test.mjs`（安全儲存、壞值、私隱模式）、`tests/render.test.mjs` 加「列印掣」「skip link」。
+- 新增測試：`tests/app_prefs.test.mjs`（安全儲存、壞值、私隱模式）、`tests/wornlist.test.mjs`（清單同步／位置分組／成年成員制服）、`tests/render.test.mjs` 加「列印掣」「skip link」。
 
 ### Added
 - **準入白名單**（SG1–SG19，ADR-0026）：`public/store_gate_v1.0.js` 由真理倉模板原封不動抄入；APP STORE 撳入正常使用、圖書館靜默放行、直打網址見「需經由 SCOUT APP STORE 開啟」提示卡（只出 1 粒掣）、已加主畫面照入；唔用 `iframe-only`、唔加後端簽票。

@@ -1296,7 +1296,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                   </button>
                   <span className="printrow__hint">{t('rules.printHint')}</span>
                 </div>
-                <RulesTab section={section} rules={RULES} variant={outfit.variant} />
+                <RulesTab section={section} rules={RULES} variant={outfit.variant} outfit={outfit} badges={badges} picks={artPicks} />
               </>
             )}
             {tab === 'sources' && <SourcesTab />}

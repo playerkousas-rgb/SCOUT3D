@@ -943,6 +943,49 @@ a {
   top: 8px;
 }
 
+/* 已佩戴徽章清單（列印用） */
+.wornlist {
+  margin: 18px 0 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+}
+
+.wornlist__meta {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.wornlist__group {
+  margin: 0 0 10px;
+}
+
+.wornlist__head {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wornlist__items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.wornlist__items li {
+  margin: 2px 0;
+}
+
+.wornlist__where {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.wornlist__note {
+  font-size: 12px;
+}
+
 .printrow {
   display: flex;
   align-items: center;

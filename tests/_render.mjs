@@ -36,6 +36,7 @@ export * from ${JSON.stringify(path.join(ROOT, 'src/ui/controls.jsx'))};
 export { default as ErrorBoundary } from ${JSON.stringify(path.join(ROOT, 'src/ui/ErrorBoundary.jsx'))};
 export { AppBody, BadgesTab, InfoCard, CUB_BADGES, DEFAULT_OUTFITS, DEFAULT_PICKS, DEFAULT_BADGE_STATES, badgeDefaultsFor } from ${JSON.stringify(path.join(ROOT, 'src/App.jsx'))};
 export { LangProvider, useLang, LANG_KEY } from ${JSON.stringify(path.join(ROOT, 'src/i18n.jsx'))};
+export { WornList, wornGroups, badgeLine, uniformIdFor } from ${JSON.stringify(path.join(ROOT, 'src/WornList.jsx'))};
 export { SECTIONS, DISTRICTS, PATROLS, SECTION_NAMES, SECTION_IDS, DEFAULT_SECTION, loadRules, loadAllRules, rulesFor, badgeById } from ${JSON.stringify(path.join(ROOT, 'src/data/rules.js'))};
 `,
   );

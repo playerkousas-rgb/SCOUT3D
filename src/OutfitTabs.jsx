@@ -10,6 +10,7 @@ import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { leaderNeckwear } from './lib/picks.js';
 import { NECKER_THIRD } from './lib/necker.js';
 import { Segmented, Swatches, Switch, Sources } from './ui/controls.jsx';
+import { WornList, uniformIdFor } from './WornList.jsx';
 
 /* ---------- 服裝分頁 ---------- */
 /** 旅巾顏色：素色＋花邊／斜紋（2／3 色）、左右唔同顏色、每格都可以自選顏色（用戶指示） */
@@ -502,7 +503,7 @@ function SourcesTab() {
 }
 
 /* ---------- 規定分頁：服裝、徽章嘅規定以列點顯示（src/rulesGuide.js + 規則資料） ---------- */
-function RulesTab({ section, rules: RULES, variant }) {
+function RulesTab({ section, rules: RULES, variant, badges, picks, outfit }) {
   const { lang, t } = useLang();
   const variants = RULES.variants ?? [];
   const current = variantOf(RULES, variant)?.id ?? 'land';
@@ -575,6 +576,13 @@ function RulesTab({ section, rules: RULES, variant }) {
             ))}
           </ul>
         </section>
+      )}
+      {/* 列印用嘅「已佩戴清單」：內容由畫面開關即場計，冇第二份資料 */}
+      {badges && picks && (
+        <>
+          <WornList rules={RULES} badges={badges} picks={picks} uid={uniformIdFor(section, outfit)} level={section === 'leader' ? picks.level : null} />
+          <p className="muted wornlist__note">{t('worn.note')}</p>
+        </>
       )}
     </div>
   );
