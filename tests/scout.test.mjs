@@ -28,7 +28,7 @@ test('呢版只有制服頁徽章（手冊 P.30：會員章、香港章、地域
   // v23：隊長／副隊長／團隊長章、服務年星（手冊 P.129–132；綱要 P.12）
   // v24：專科徽章（group: 'proficiency'）另外喺 v24.test.mjs 測
   assert.deepEqual(scout.badges.filter((b) => b.group && b.group !== 'proficiency').map((b) => b.id), [
-    'modelScout', 'leaderBar', 'serviceStar', 'serviceStarCub', 'serviceStarGrasshopper',
+    'progressAward', 'modelScout', 'leaderBar', 'serviceStar', 'serviceStarCub', 'serviceStarGrasshopper',
     // v23b：綱要 P.12 附圖嘅右袋蓋、和平使者章同右袖一行
     'emblemBauhinia', 'ventureLink', 'scoutLink', 'peace', 'earthTribe', 'plasticTide', 'natureChampions', 'goSolar',
     'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen',

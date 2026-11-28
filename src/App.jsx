@@ -10,6 +10,7 @@ import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, r
 import { NECKER_THIRD } from './lib/necker.js';
 import { leaderUniform, isDress, layout, scoutVariant, ventureVariant, roverVariant, leaderVariant, SCOUT_VARIANTS, COLOURS, isSenior, ventureLegwear, leaderLegwear } from './three/body.js';
 import { APP_VERSION } from './version.js';
+import { isProgressAward } from './lib/progressAwards.js';
 
 const Scene = lazy(() => import('./three/Scene.jsx'));
 
@@ -752,7 +753,8 @@ function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks
   const list = rules.badges.filter((b) => applies(b) && !b.group);
   const awards = rules.badges.filter((b) => applies(b) && b.group === 'awards');
   // v21：其他獎章及徽章（樂行童軍非基本章；成年成員獎章領袖標誌、公教章、飛行章等）
-  const extras = rules.badges.filter((b) => applies(b) && b.group === 'extra');
+  const progressAwards = rules.badges.filter((b) => applies(b) && isProgressAward(b));
+  const extras = rules.badges.filter((b) => applies(b) && b.group === 'extra' && !isProgressAward(b));
   // v23：幼童軍活動徽章（綱要 P.25–67）：數目多，用細格仔揀
   const activity = rules.badges.filter((b) => applies(b) && b.group === 'activity');
   // v24：童軍專科徽章（綱要 P.45–147）：四組細格仔 + 專章帶
@@ -762,6 +764,12 @@ function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks
     <div className="tabbody">
       {rules.levels && <LevelRankPicker rules={rules} picks={picks} setPicks={setPicks} />}
       <ul className="badgelist">{list.map(row)}</ul>
+      {progressAwards.length > 0 && (
+        <section aria-labelledby="progress-awards-heading">
+          <h3 id="progress-awards-heading" className="h3">{t('badges.progressAwards')}</h3>
+          <ul className="badgelist">{progressAwards.map(row)}</ul>
+        </section>
+      )}
       {extras.length > 0 && (
         <details className="awards extras" open={extras.some((b) => badges[b.id] && badges[b.id] !== 'none')}>
           <summary className="h3">{t('badges.extra')}</summary>

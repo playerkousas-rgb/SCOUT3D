@@ -997,6 +997,152 @@
       "sweater": false
     },
     {
+      "id": "progressAward",
+      "required": false,
+      "side": "right",
+      "group": "extra",
+      "zh": {
+        "name": "進度性獎章",
+        "place": "穿著者右胸袋中央（綱要 P.12–14 附圖）。",
+        "quote": "進度性獎章包括「童軍探索獎章」、「童軍標準獎章」、「童軍高級獎章」及「總領袖獎章」。",
+        "conditions": "考獲後只揀目前佩戴的一級；考驗程序及頒發安排見綱要 P.19–20。"
+      },
+      "en": {
+        "name": "Progress Award",
+        "place": "Centre of the wearer's right chest pocket (Training Scheme pp.12–14 figures).",
+        "quote": "Progress awards include the Scout Pathfinder Award, Scout Standard Award, Scout Advanced Award and Chief Scout’s Award.",
+        "conditions": "Select the stage currently worn after earning it; assessment and issue arrangements: Training Scheme pp.19–20."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 4,
+        "hCm": 4,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "torso",
+        "pocket": "centre",
+        "side": "right",
+        "measured": true
+      },
+      "sources": [
+        {
+          "ref": "STS",
+          "page": "12–14, 17, 19–20, 25, 28, 33, 39"
+        }
+      ],
+      "status": "pending",
+      "choices": [
+        {
+          "id": "none",
+          "zh": {
+            "name": "未考獲"
+          },
+          "en": {
+            "name": "Not yet earned"
+          }
+        },
+        {
+          "id": "pathfinder",
+          "zh": {
+            "name": "童軍探索獎章"
+          },
+          "en": {
+            "name": "Scout Pathfinder Award"
+          },
+          "art": {
+            "file": "/badges/extra/scout_progress_pathfinder.png",
+            "ref": "STS",
+            "page": "25",
+            "example": false,
+            "px": [
+              128,
+              127
+            ]
+          }
+        },
+        {
+          "id": "standard",
+          "zh": {
+            "name": "童軍標準獎章"
+          },
+          "en": {
+            "name": "Scout Standard Award"
+          },
+          "art": {
+            "file": "/badges/extra/scout_progress_standard.png",
+            "ref": "STS",
+            "page": "28",
+            "example": false,
+            "px": [
+              128,
+              126
+            ]
+          }
+        },
+        {
+          "id": "advanced",
+          "zh": {
+            "name": "童軍高級獎章"
+          },
+          "en": {
+            "name": "Scout Advanced Award"
+          },
+          "art": {
+            "file": "/badges/extra/scout_progress_advanced.png",
+            "ref": "STS",
+            "page": "33",
+            "example": false,
+            "px": [
+              128,
+              126
+            ]
+          }
+        },
+        {
+          "id": "chief",
+          "zh": {
+            "name": "總領袖獎章"
+          },
+          "en": {
+            "name": "Chief Scout’s Award"
+          },
+          "art": {
+            "file": "/badges/extra/scout_progress_chief.png",
+            "ref": "STS",
+            "page": "39",
+            "example": false,
+            "px": [
+              128,
+              128
+            ]
+          }
+        }
+      ],
+      "default": "none",
+      "art": {
+        "file": "/badges/extra/scout_progress_pathfinder.png",
+        "ref": "STS",
+        "page": "25",
+        "example": false,
+        "px": [
+          128,
+          127
+        ]
+      },
+      "modelNote": {
+        "zh": "圖案直接取自 2026 年 6 月版綱要 P.25、28、33、39；位置跟 P.12–14 附圖。尺寸未列，模型用 4 × 4 cm，待核對。",
+        "en": "Official artwork extracted from the June 2026 Training Scheme pp.25, 28, 33, 39; placement per pp.12–14. Dimensions unspecified; model uses 4 × 4 cm, pending review."
+      },
+      "sweater": false,
+      "pendingReason": {
+        "zh": "新補資料尚待領袖核對；綱要未列尺寸，模型暫用 4 × 4 cm。",
+        "en": "New entry awaiting leader review; no dimensions specified, model uses 4 × 4 cm."
+      }
+    },
+    {
       "id": "modelScout",
       "required": false,
       "side": "right",
