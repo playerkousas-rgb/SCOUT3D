@@ -51,6 +51,10 @@
   逐項列出而家有戴嘅章同規則入面嘅位置文字。清單由畫面開關即場計，冇第二份資料，
   所以撳完任何開關即刻一致；同「列印」掣一齊用，就係一張可以交嘅記錄紙。
 
+### 文件
+- **[docs/my-figure-plan.md](docs/my-figure-plan.md)**：「見到自己」嘅方案評估（膚色／髮型、身高體型、相片取色、
+  自動辨識、AR 試身、真人模型）——逐項列出工作量、風險，同**點解自動辨識／AR 建議唔做**（5 MB 額度、人臉屬生物特徵資料、卡通人疊真人反而怪）。
+
 ### 開發體驗
 - `npm run test:watch`；`.nvmrc` + `engines.node >= 20`（實際開發用 Node 22）。
 - 新增測試：`tests/app_prefs.test.mjs`（安全儲存、壞值、私隱模式）、`tests/wornlist.test.mjs`（清單同步／位置分組／成年成員制服）、`tests/render.test.mjs` 加「列印掣」「skip link」。
