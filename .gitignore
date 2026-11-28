@@ -53,3 +53,6 @@ Thumbs.db
 
 # ---- Arena 工作區（截圖、參考圖）----
 .arena/
+
+# 原型出圖（tools/ 本機用，唔部署）
+tools/out/

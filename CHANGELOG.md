@@ -62,6 +62,11 @@
   `tests/webp_art.test.mjs`（4 個）；舊測試嘅圖尺寸讀取統一改經 `tests/_image_size.mjs`（PNG + WebP）。
 
 ### 文件
+- **[docs/my-figure-plan.md](docs/my-figure-plan.md) §10：真人曲面 + 立體帽原型出圖** ——
+  用純 three.js 幾何砌咗三個版本（現時方塊／只換立體帽／真人比例曲面）出 PNG 對比，
+  原型碼喺 `tools/proto_*.mjs`（本機用，唔部署）。老實結論：係「卡通真人」唔會似相片；
+  帽由「0.8 cm 平板」改成 6 段放樣帽冠（側 7.5°、前傾 3°）＋1.2 cm 黑膠邊＋帽章。
+  成本重估 3 週（帽同 UV 要重做）。
 - **[docs/my-figure-plan.md](docs/my-figure-plan.md)**：「見到自己」嘅方案評估（膚色／髮型、身高體型、相片取色、
   自動辨識、AR 試身、真人模型）——逐項列出工作量、風險，同**點解自動辨識／AR 建議唔做**（5 MB 額度、人臉屬生物特徵資料、卡通人疊真人反而怪）。
 
