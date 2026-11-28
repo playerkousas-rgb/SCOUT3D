@@ -50,7 +50,7 @@ for (const gender of ['boy', 'girl']) {
     near(bottom(f), flap + 3, '上層喺袋蓋上方 3 cm');
     near(bottom(c), flap + 3, '上層喺袋蓋上方 3 cm');
     assert.ok(f.x > c.x, '宗教章／公教章喺左（內側），紀念章喺右（外側）');
-    assert.equal(f.art, '/badges/extra/catholic3.png');
+    assert.equal(f.art, '/badges/extra/catholic3.webp');
     const ra = by(v, 'roverAward');
     near(ra.x, -B.pocket.x, '樂行童軍獎章喺右胸袋中央（綱要 P.12 ⑨）');
     assert.ok(ra.y < flap - B.pocket.flap, '喺袋蓋下面嘅袋身');
@@ -67,7 +67,7 @@ for (const gender of ['boy', 'girl']) {
     const wings = by(v, 'wings');
     const hk = by(v, 'hongKong');
     near(bottom(star), flap, '服務年星緊貼袋蓋');
-    assert.equal(star.art, '/badges/extra/service_star_rover_7.png');
+    assert.equal(star.art, '/badges/extra/service_star_rover_7.webp');
     near(bottom(wings), flap + 2, '飛行章喺袋蓋上方 2 cm（上面有香港章）');
     assert.ok(bottom(hk) >= top(wings) + 0.4 - 1e-9, '香港章喺飛行章上面');
     for (const p of [star, wings, hk]) near(p.x, B.pocket.x, `${p.id} 置中`);
@@ -106,7 +106,7 @@ for (const gender of ['boy', 'girl']) {
     assert.ok(Math.abs(ay.u) < 0.01, '青年獎勵計劃置中（兩邊章闊度差 0.01 cm）');
     assert.ok(fa.v - fa.h / 2 >= air.v + air.h / 2 + 1 - 1e-9 && fa.u < ls.u, '第二行：急救（前）拯溺（後）');
     assert.ok(ci.v - ci.h / 2 >= ls.v + ls.h / 2 + 1 - 1e-9);
-    assert.equal(ay.art, '/badges/extra/hkayp_gold.png');
+    assert.equal(ay.art, '/badges/extra/hkayp_gold.webp');
     const face = sleeveFace(gender, 'rover');
     near(atas.v + atas.h / 2, face.cuffSeam - 0.3, 'ATAS 喺袖口縫線上方');
     assert.ok(ci.v + ci.h / 2 < atas.v - atas.h / 2);
@@ -131,7 +131,7 @@ for (const gender of ['boy', 'girl']) {
     const alone = by(show(leader, outfit, { ...LEADER_BASE, leaderEmblem: 'scoutAward' }), 'leaderEmblem');
     near(bottom(alone), flap + 3, '袋蓋上方 3 cm');
     near(alone.x, -B.pocket.x, '置中');
-    assert.equal(alone.art, '/badges/extra/leader_scoutAward.png');
+    assert.equal(alone.art, '/badges/extra/leader_scoutAward.webp');
     const st = { ...LEADER_BASE, leaderEmblem: 'bp', catholic: true, peace: true };
     const v = show(leader, outfit, st);
     const e = by(v, 'leaderEmblem');

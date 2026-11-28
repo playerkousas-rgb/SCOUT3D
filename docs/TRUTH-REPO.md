@@ -22,6 +22,7 @@
 | [docs/50-app-store-whitelist-and-shutdown.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/50-app-store-whitelist-and-shutdown.md) | SG1–SG19 準入白名單閘門 | `public/store_gate_v1.0.js`（原封不動由模板抄入）、`docs/whitelist.md` |
 
 > 本 repo 自己加嘅檢查用 `P` 前綴（唔佔用外部模板嘅 S／A／W／V／G／L 編號）：
+> **P2** = 徽章圖一律無損 WebP（原始 PNG 留喺 `assets/art/`，`public/badges/` 唔准有 PNG）、引用唔可以指向 `.png`。
 > **P1** = 私隱模式安全儲存（localStorage 只經 `src/lib/safeStorage.js`）＋ 列印隱藏 3D 舞台＋偏好 key 前綴。
 | [docs/51-whitelist-rollout-list.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/51-whitelist-rollout-list.md) | 邊個 app 落咗閘 | `docs/whitelist.md` |
 

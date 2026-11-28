@@ -643,7 +643,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/world_membership.png",
+        "file": "/badges/world_membership.webp",
         "ref": "UH",
         "page": "92",
         "example": false
@@ -700,7 +700,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/hong_kong_badge.png",
+        "file": "/badges/hong_kong_badge.webp",
         "ref": "UH",
         "page": "93",
         "example": false
@@ -754,7 +754,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_troop.png",
+        "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -813,7 +813,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_region.png",
+        "file": "/badges/handbook_example_region.webp",
         "ref": "UH",
         "page": "168",
         "example": true
@@ -871,7 +871,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_district.png",
+        "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -927,7 +927,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/patrols/badger.png",
+        "file": "/badges/patrols/badger.webp",
         "ref": "STS",
         "page": "200",
         "example": true
@@ -985,7 +985,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/meritorious_base_blue.png",
+        "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
         "example": false
@@ -1053,7 +1053,7 @@
             "name": "Scout Pathfinder Award"
           },
           "art": {
-            "file": "/badges/extra/scout_progress_pathfinder.png",
+            "file": "/badges/extra/scout_progress_pathfinder.webp",
             "ref": "STS",
             "page": "25",
             "example": false,
@@ -1072,7 +1072,7 @@
             "name": "Scout Standard Award"
           },
           "art": {
-            "file": "/badges/extra/scout_progress_standard.png",
+            "file": "/badges/extra/scout_progress_standard.webp",
             "ref": "STS",
             "page": "28",
             "example": false,
@@ -1091,7 +1091,7 @@
             "name": "Scout Advanced Award"
           },
           "art": {
-            "file": "/badges/extra/scout_progress_advanced.png",
+            "file": "/badges/extra/scout_progress_advanced.webp",
             "ref": "STS",
             "page": "33",
             "example": false,
@@ -1110,7 +1110,7 @@
             "name": "Chief Scout’s Award"
           },
           "art": {
-            "file": "/badges/extra/scout_progress_chief.png",
+            "file": "/badges/extra/scout_progress_chief.webp",
             "ref": "STS",
             "page": "39",
             "example": false,
@@ -1123,7 +1123,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/scout_progress_pathfinder.png",
+        "file": "/badges/extra/scout_progress_pathfinder.webp",
         "ref": "STS",
         "page": "25",
         "example": false,
@@ -1200,7 +1200,7 @@
             "name": "Model Scout Lanyard"
           },
           "art": {
-            "file": "/badges/awards/lanyard_model_scout.png",
+            "file": "/badges/awards/lanyard_model_scout.webp",
             "ref": "UH",
             "page": "158",
             "example": false,
@@ -1213,7 +1213,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/lanyard_model_scout.png",
+        "file": "/badges/awards/lanyard_model_scout.webp",
         "ref": "UH",
         "page": "158",
         "example": false,
@@ -1291,7 +1291,7 @@
             "name": "Assistant Patrol Leader"
           },
           "art": {
-            "file": "/badges/extra/leader_bar_assistant.png",
+            "file": "/badges/extra/leader_bar_assistant.webp",
             "ref": "UH",
             "page": "132",
             "example": false,
@@ -1310,7 +1310,7 @@
             "name": "Patrol Leader"
           },
           "art": {
-            "file": "/badges/extra/leader_bar_patrol.png",
+            "file": "/badges/extra/leader_bar_patrol.webp",
             "ref": "UH",
             "page": "132",
             "example": false,
@@ -1329,7 +1329,7 @@
             "name": "Troop Leader"
           },
           "art": {
-            "file": "/badges/extra/leader_bar_senior.png",
+            "file": "/badges/extra/leader_bar_senior.webp",
             "ref": "UH",
             "page": "132",
             "example": false,
@@ -1342,7 +1342,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/leader_bar_assistant.png",
+        "file": "/badges/extra/leader_bar_assistant.webp",
         "ref": "UH",
         "page": "132",
         "example": false,
@@ -1422,7 +1422,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_1.png",
+            "file": "/badges/extra/service_star_scout_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1441,7 +1441,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_2.png",
+            "file": "/badges/extra/service_star_scout_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1460,7 +1460,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_3.png",
+            "file": "/badges/extra/service_star_scout_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1479,7 +1479,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_4.png",
+            "file": "/badges/extra/service_star_scout_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1498,7 +1498,7 @@
             "name": "5 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_5.png",
+            "file": "/badges/extra/service_star_scout_5.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1510,7 +1510,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_scout_1.png",
+        "file": "/badges/extra/service_star_scout_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -1586,7 +1586,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_1.png",
+            "file": "/badges/extra/service_star_cub_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1605,7 +1605,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_2.png",
+            "file": "/badges/extra/service_star_cub_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1624,7 +1624,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_3.png",
+            "file": "/badges/extra/service_star_cub_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1643,7 +1643,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_4.png",
+            "file": "/badges/extra/service_star_cub_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1655,7 +1655,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_cub_1.png",
+        "file": "/badges/extra/service_star_cub_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -1727,7 +1727,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_1.png",
+            "file": "/badges/extra/service_star_grasshopper_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1746,7 +1746,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_2.png",
+            "file": "/badges/extra/service_star_grasshopper_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1765,7 +1765,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_3.png",
+            "file": "/badges/extra/service_star_grasshopper_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1777,7 +1777,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_grasshopper_1.png",
+        "file": "/badges/extra/service_star_grasshopper_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -1834,7 +1834,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/emblem_bauhinia.png",
+        "file": "/badges/extra/emblem_bauhinia.webp",
         "ref": "UH",
         "page": "134",
         "example": false,
@@ -1894,7 +1894,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/venture_link.png",
+        "file": "/badges/extra/venture_link.webp",
         "ref": "UH",
         "page": "143",
         "example": false,
@@ -1954,7 +1954,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/scout_link.png",
+        "file": "/badges/cub/scout_link.webp",
         "ref": "CTS",
         "page": "70",
         "example": false,
@@ -2012,7 +2012,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/peace.png",
+        "file": "/badges/extra/peace.webp",
         "ref": "UH",
         "page": "155",
         "example": false,
@@ -2073,7 +2073,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/earth_tribe.png",
+        "file": "/badges/extra/earth_tribe.webp",
         "ref": "STS",
         "page": "167",
         "example": false,
@@ -2133,7 +2133,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/plastic_tide.png",
+        "file": "/badges/extra/plastic_tide.webp",
         "ref": "STS",
         "page": "167",
         "example": false,
@@ -2193,7 +2193,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/nature_champions.png",
+        "file": "/badges/extra/nature_champions.webp",
         "ref": "STS",
         "page": "169",
         "example": false,
@@ -2253,7 +2253,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/go_solar.png",
+        "file": "/badges/extra/go_solar.webp",
         "ref": "STS",
         "page": "170",
         "example": false,
@@ -2313,7 +2313,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_scam.png",
+        "file": "/badges/extra/citizen_scam.webp",
         "ref": "STS",
         "page": "186",
         "example": false,
@@ -2373,7 +2373,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_child.png",
+        "file": "/badges/extra/citizen_child.webp",
         "ref": "STS",
         "page": "188",
         "example": false,
@@ -2433,7 +2433,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_drug.png",
+        "file": "/badges/extra/citizen_drug.webp",
         "ref": "STS",
         "page": "189",
         "example": false,
@@ -2493,7 +2493,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_emergency.png",
+        "file": "/badges/extra/citizen_emergency.webp",
         "ref": "STS",
         "page": "190",
         "example": false,
@@ -2553,7 +2553,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_green.png",
+        "file": "/badges/extra/citizen_green.webp",
         "ref": "STS",
         "page": "191",
         "example": false,
@@ -2615,7 +2615,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_angler.png",
+        "file": "/badges/scout_prof/interest_angler.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2677,7 +2677,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_archery.png",
+        "file": "/badges/scout_prof/interest_archery.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2739,7 +2739,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_artist.png",
+        "file": "/badges/scout_prof/interest_artist.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2801,7 +2801,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_athlete.png",
+        "file": "/badges/scout_prof/interest_athlete.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2863,7 +2863,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_birdwatcher.png",
+        "file": "/badges/scout_prof/interest_birdwatcher.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2925,7 +2925,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_boulderer.png",
+        "file": "/badges/scout_prof/interest_boulderer.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -2987,7 +2987,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_camp_cook.png",
+        "file": "/badges/scout_prof/interest_camp_cook.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3049,7 +3049,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_campfire_host.png",
+        "file": "/badges/scout_prof/interest_campfire_host.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3111,7 +3111,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_canoeist.png",
+        "file": "/badges/scout_prof/interest_canoeist.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3173,7 +3173,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_collector.png",
+        "file": "/badges/scout_prof/interest_collector.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3235,7 +3235,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_computer.png",
+        "file": "/badges/scout_prof/interest_computer.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3297,7 +3297,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_cyclist.png",
+        "file": "/badges/scout_prof/interest_cyclist.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3359,7 +3359,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_dragon_boatman.png",
+        "file": "/badges/scout_prof/interest_dragon_boatman.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3421,7 +3421,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_footdrill.png",
+        "file": "/badges/scout_prof/interest_footdrill.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3483,7 +3483,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_geologist.png",
+        "file": "/badges/scout_prof/interest_geologist.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3545,7 +3545,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_horseman.png",
+        "file": "/badges/scout_prof/interest_horseman.webp",
         "ref": "STS",
         "page": "45",
         "example": false,
@@ -3607,7 +3607,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_kite_flyer.png",
+        "file": "/badges/scout_prof/interest_kite_flyer.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3669,7 +3669,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_librarian.png",
+        "file": "/badges/scout_prof/interest_librarian.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3731,7 +3731,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_meteorologist.png",
+        "file": "/badges/scout_prof/interest_meteorologist.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3793,7 +3793,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_model_maker.png",
+        "file": "/badges/scout_prof/interest_model_maker.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3855,7 +3855,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_musician.png",
+        "file": "/badges/scout_prof/interest_musician.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3917,7 +3917,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_naturalist.png",
+        "file": "/badges/scout_prof/interest_naturalist.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -3979,7 +3979,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_park_orienteer.png",
+        "file": "/badges/scout_prof/interest_park_orienteer.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4041,7 +4041,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_petkeeper.png",
+        "file": "/badges/scout_prof/interest_petkeeper.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4103,7 +4103,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_photographer.png",
+        "file": "/badges/scout_prof/interest_photographer.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4165,7 +4165,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_rowing_boatman.png",
+        "file": "/badges/scout_prof/interest_rowing_boatman.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4227,7 +4227,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_sailor.png",
+        "file": "/badges/scout_prof/interest_sailor.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4289,7 +4289,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_smallholder.png",
+        "file": "/badges/scout_prof/interest_smallholder.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4351,7 +4351,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_stand_up_paddleboarder.png",
+        "file": "/badges/scout_prof/interest_stand_up_paddleboarder.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4413,7 +4413,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_stand_up_paddling_polo.png",
+        "file": "/badges/scout_prof/interest_stand_up_paddling_polo.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4475,7 +4475,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_swimmer.png",
+        "file": "/badges/scout_prof/interest_swimmer.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4537,7 +4537,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_tourism.png",
+        "file": "/badges/scout_prof/interest_tourism.webp",
         "ref": "STS",
         "page": "46",
         "example": false,
@@ -4599,7 +4599,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/interest_windsurfer.png",
+        "file": "/badges/scout_prof/interest_windsurfer.webp",
         "ref": "STS",
         "page": "47",
         "example": false,
@@ -4661,7 +4661,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_3d_printing_technician.png",
+        "file": "/badges/scout_prof/pursuit_3d_printing_technician.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -4723,7 +4723,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_abseiler.png",
+        "file": "/badges/scout_prof/pursuit_abseiler.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -4785,7 +4785,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_archery.png",
+        "file": "/badges/scout_prof/pursuit_archery.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -4847,7 +4847,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_astronomer.png",
+        "file": "/badges/scout_prof/pursuit_astronomer.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -4909,7 +4909,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_aviation_navigator.png",
+        "file": "/badges/scout_prof/pursuit_aviation_navigator.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -4971,7 +4971,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_backwoods_cook.png",
+        "file": "/badges/scout_prof/pursuit_backwoods_cook.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5033,7 +5033,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_camper.png",
+        "file": "/badges/scout_prof/pursuit_camper.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5095,7 +5095,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_canoeist.png",
+        "file": "/badges/scout_prof/pursuit_canoeist.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5157,7 +5157,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_canoe_polo.png",
+        "file": "/badges/scout_prof/pursuit_canoe_polo.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5219,7 +5219,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_climber.png",
+        "file": "/badges/scout_prof/pursuit_climber.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5281,7 +5281,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_communicator.png",
+        "file": "/badges/scout_prof/pursuit_communicator.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5343,7 +5343,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_cook.png",
+        "file": "/badges/scout_prof/pursuit_cook.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5405,7 +5405,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_craftsman.png",
+        "file": "/badges/scout_prof/pursuit_craftsman.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5467,7 +5467,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_data_analyst.png",
+        "file": "/badges/scout_prof/pursuit_data_analyst.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5529,7 +5529,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_electronics.png",
+        "file": "/badges/scout_prof/pursuit_electronics.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5591,7 +5591,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_explorer.png",
+        "file": "/badges/scout_prof/pursuit_explorer.webp",
         "ref": "STS",
         "page": "84",
         "example": false,
@@ -5653,7 +5653,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_flight_simulator.png",
+        "file": "/badges/scout_prof/pursuit_flight_simulator.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -5715,7 +5715,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_footdrill.png",
+        "file": "/badges/scout_prof/pursuit_footdrill.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -5777,7 +5777,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_map_maker.png",
+        "file": "/badges/scout_prof/pursuit_map_maker.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -5839,7 +5839,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_map_reader.png",
+        "file": "/badges/scout_prof/pursuit_map_reader.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -5901,7 +5901,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_marksman.png",
+        "file": "/badges/scout_prof/pursuit_marksman.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -5963,7 +5963,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_master_at_arms.png",
+        "file": "/badges/scout_prof/pursuit_master_at_arms.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6025,7 +6025,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_mechanic.png",
+        "file": "/badges/scout_prof/pursuit_mechanic.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6087,7 +6087,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_meteorologist.png",
+        "file": "/badges/scout_prof/pursuit_meteorologist.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6149,7 +6149,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_multimedia_designer.png",
+        "file": "/badges/scout_prof/pursuit_multimedia_designer.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6211,7 +6211,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_navigator.png",
+        "file": "/badges/scout_prof/pursuit_navigator.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6273,7 +6273,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_observer.png",
+        "file": "/badges/scout_prof/pursuit_observer.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6335,7 +6335,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_orienteer.png",
+        "file": "/badges/scout_prof/pursuit_orienteer.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6397,7 +6397,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_pioneer.png",
+        "file": "/badges/scout_prof/pursuit_pioneer.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6459,7 +6459,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_programmer.png",
+        "file": "/badges/scout_prof/pursuit_programmer.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6521,7 +6521,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_sailor.png",
+        "file": "/badges/scout_prof/pursuit_sailor.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6583,7 +6583,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_skin_diver.png",
+        "file": "/badges/scout_prof/pursuit_skin_diver.webp",
         "ref": "STS",
         "page": "85",
         "example": false,
@@ -6645,7 +6645,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_skipper.png",
+        "file": "/badges/scout_prof/pursuit_skipper.webp",
         "ref": "STS",
         "page": "86",
         "example": false,
@@ -6707,7 +6707,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_sportsman.png",
+        "file": "/badges/scout_prof/pursuit_sportsman.webp",
         "ref": "STS",
         "page": "86",
         "example": false,
@@ -6769,7 +6769,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/pursuit_tree_carer.png",
+        "file": "/badges/scout_prof/pursuit_tree_carer.webp",
         "ref": "STS",
         "page": "86",
         "example": false,
@@ -6831,7 +6831,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_animal_carer.png",
+        "file": "/badges/scout_prof/service_animal_carer.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -6893,7 +6893,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_civics.png",
+        "file": "/badges/scout_prof/service_civics.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -6955,7 +6955,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_cybersecurity_analyst.png",
+        "file": "/badges/scout_prof/service_cybersecurity_analyst.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7017,7 +7017,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_diversity_inclusion_ambassador.png",
+        "file": "/badges/scout_prof/service_diversity_inclusion_ambassador.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7079,7 +7079,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_fireman.png",
+        "file": "/badges/scout_prof/service_fireman.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7141,7 +7141,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_first_aider.png",
+        "file": "/badges/scout_prof/service_first_aider.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7203,7 +7203,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_guide.png",
+        "file": "/badges/scout_prof/service_guide.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7265,7 +7265,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_interpreter.png",
+        "file": "/badges/scout_prof/service_interpreter.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7327,7 +7327,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_jobman.png",
+        "file": "/badges/scout_prof/service_jobman.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7389,7 +7389,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_lifesaver.png",
+        "file": "/badges/scout_prof/service_lifesaver.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7451,7 +7451,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_mental_health_ambassador.png",
+        "file": "/badges/scout_prof/service_mental_health_ambassador.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7513,7 +7513,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_nutritionist.png",
+        "file": "/badges/scout_prof/service_nutritionist.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7575,7 +7575,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_pilot.png",
+        "file": "/badges/scout_prof/service_pilot.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7637,7 +7637,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_public_health_ambassador.png",
+        "file": "/badges/scout_prof/service_public_health_ambassador.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7699,7 +7699,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_quartermaster.png",
+        "file": "/badges/scout_prof/service_quartermaster.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7761,7 +7761,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_secretary.png",
+        "file": "/badges/scout_prof/service_secretary.webp",
         "ref": "STS",
         "page": "124",
         "example": false,
@@ -7823,7 +7823,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/service_world_friendship_ambassador.png",
+        "file": "/badges/scout_prof/service_world_friendship_ambassador.webp",
         "ref": "STS",
         "page": "125",
         "example": false,
@@ -7885,7 +7885,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_angler.png",
+        "file": "/badges/scout_prof/instructor_angler.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -7947,7 +7947,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_boulderer.png",
+        "file": "/badges/scout_prof/instructor_boulderer.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8009,7 +8009,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_campfire_host.png",
+        "file": "/badges/scout_prof/instructor_campfire_host.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8071,7 +8071,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_cyclist.png",
+        "file": "/badges/scout_prof/instructor_cyclist.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8133,7 +8133,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_model_maker.png",
+        "file": "/badges/scout_prof/instructor_model_maker.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8195,7 +8195,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_photographer.png",
+        "file": "/badges/scout_prof/instructor_photographer.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8257,7 +8257,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_sailor.png",
+        "file": "/badges/scout_prof/instructor_sailor.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8319,7 +8319,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_swimmer.png",
+        "file": "/badges/scout_prof/instructor_swimmer.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8381,7 +8381,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_astronomer.png",
+        "file": "/badges/scout_prof/instructor_astronomer.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8443,7 +8443,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_backwoods_cook.png",
+        "file": "/badges/scout_prof/instructor_backwoods_cook.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8505,7 +8505,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_camper.png",
+        "file": "/badges/scout_prof/instructor_camper.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8567,7 +8567,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_communicator.png",
+        "file": "/badges/scout_prof/instructor_communicator.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8629,7 +8629,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_cook.png",
+        "file": "/badges/scout_prof/instructor_cook.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8691,7 +8691,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_craftsman.png",
+        "file": "/badges/scout_prof/instructor_craftsman.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8753,7 +8753,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_flight_simulator.png",
+        "file": "/badges/scout_prof/instructor_flight_simulator.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8815,7 +8815,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_map_maker.png",
+        "file": "/badges/scout_prof/instructor_map_maker.webp",
         "ref": "STS",
         "page": "146",
         "example": false,
@@ -8877,7 +8877,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_map_reader.png",
+        "file": "/badges/scout_prof/instructor_map_reader.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -8939,7 +8939,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_mechanic.png",
+        "file": "/badges/scout_prof/instructor_mechanic.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9001,7 +9001,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_meteorologist.png",
+        "file": "/badges/scout_prof/instructor_meteorologist.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9063,7 +9063,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_multimedia_designer.png",
+        "file": "/badges/scout_prof/instructor_multimedia_designer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9125,7 +9125,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_observer.png",
+        "file": "/badges/scout_prof/instructor_observer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9187,7 +9187,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_orienteer.png",
+        "file": "/badges/scout_prof/instructor_orienteer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9249,7 +9249,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_pioneer.png",
+        "file": "/badges/scout_prof/instructor_pioneer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9311,7 +9311,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_programmer.png",
+        "file": "/badges/scout_prof/instructor_programmer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9373,7 +9373,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_tree_carer.png",
+        "file": "/badges/scout_prof/instructor_tree_carer.webp",
         "ref": "STS",
         "page": "147",
         "example": false,
@@ -9435,7 +9435,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/scout_prof/instructor_lifesaver.png",
+        "file": "/badges/scout_prof/instructor_lifesaver.webp",
         "ref": "STS",
         "page": "147",
         "example": false,

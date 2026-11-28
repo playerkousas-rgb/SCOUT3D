@@ -7,7 +7,7 @@ const SHAPES = new Set(['circle', 'square', 'rect']);
 const PARTS = new Set(['torso', 'sleeve', 'shoulder', 'neck']); // shoulder = 套喺肩帶上；neck = 掛頸（卓越服務勳章）
 // rank = 成年成員職級肩章（跟所揀職級）；metalRank = 晚禮服金屬職級肩章（跟職級 + 夏季／冬季）；nameTag = 布質名牌（用戶輸入姓名）
 const DYNAMIC = new Set(['district', 'region', 'meritorious', 'patrol', 'rank', 'metalRank', 'nameTag', 'troop']);
-const ART_FILE = /^\/badges\/((districts|patrols|leader|awards|ribbons|extra|cub|scout_prof)\/)?[\w-]+\.png$/;
+const ART_FILE = /^\/badges\/((districts|patrols|leader|awards|ribbons|extra|cub|scout_prof)\/)?[\w-]+\.(webp|png)$/;
 /** 勳條圖：官方相下面嗰條（或者用戶提供），要有來源、頁碼同 px 尺寸 */
 const ribbonOkWith = (sources) => (r) => !!r && ART_FILE.test(r.file || '') && !!sources[r.ref] && !!r.page && r.px?.[0] > 0 && r.px?.[1] > 0;
 const POCKET = new Set(['centre', 'aboveFlap', 'flap', 'bottom']); // flap = 袋蓋中央（布質名牌、感謝章）；bottom = 袋身底上面 gapCm（v23 隊長章）

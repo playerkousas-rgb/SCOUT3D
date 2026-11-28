@@ -1,5 +1,6 @@
 // 一般場合勳條模式（手冊 P.190、P.194–195）同掛頸勳章掛低啲 — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { imageSize } from './_image_size.mjs';
 import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -18,10 +19,7 @@ const badge = (id) => rules.badges.find((b) => b.id === id);
 const outfit = (u, extra = {}) => ({ gender: 'boy', uniform: `u${u}`, invested: true, ...extra });
 const shown = (u, state, extra) => visible(placeFor(rules, outfit(u, extra)), state, { invested: true, level: 'group' });
 const general = { occasion: 'general' };
-const pngSize = (file) => {
-  const buf = readFileSync(new URL(`../public${file}`, import.meta.url));
-  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
-};
+const pngSize = (file) => imageSize(readFileSync(new URL(`../public${file}`, import.meta.url)));
 const awardBadges = rules.badges.filter((b) => b.anchor.rack || b.anchor.part === 'neck');
 
 test('規則資料仍然通過驗證（勳條圖要有來源、頁碼、px）', () => {
@@ -142,7 +140,7 @@ test('P.195 例子四：銅獅勳章（掛頸）都有勳條，喺最上面一�
   assert.equal(lion.row, 0);
   assert.equal(cross.row, 0);
   assert.ok(lion.x > cross.x, '銅獅（6）喺內側，功績榮譽十字章（9）喺外側');
-  assert.equal(lion.art, '/badges/ribbons/neckMedal_bronzeLion.png');
+  assert.equal(lion.art, '/badges/ribbons/neckMedal_bronzeLion.webp');
   // 長期服務只戴最高年資（一個選項）
   assert.equal(v.filter((p) => p.id === 'longService').length, 1);
 });
@@ -212,7 +210,7 @@ test('民政及青年事務局局長嘉許（P.198）：銀＝青年義務領袖
   const { B } = layout('boy', 'leader');
   for (const u of [1, 3, 4, 5, 6]) {
     const p = shown(u, { shaCommendation: 'youth' }).find((x) => x.id === 'shaCommendation');
-    assert.equal(p.art, '/badges/awards/shaYouth.png');
+    assert.equal(p.art, '/badges/awards/shaYouth.webp');
     assert.ok(p.x > 0, '佩戴者左胸袋');
     assert.ok(p.x < B.pocket.x, '袋蓋右方 = 近中線');
     assert.ok(p.x - p.w / 2 >= B.pocket.x - B.pocket.w / 2 - 0.01, '仲喺袋蓋入面');
@@ -223,7 +221,7 @@ test('民政及青年事務局局長嘉許（P.198）：銀＝青年義務領袖
   // 冇勳條：一般場合照戴原本個章
   const g = shown(3, { shaCommendation: 'adult' }, general).find((x) => x.id === 'shaCommendation');
   assert.equal(g.kind, undefined);
-  assert.equal(g.art, '/badges/awards/shaAdult.png');
+  assert.equal(g.art, '/badges/awards/shaAdult.webp');
   assert.equal(b.ribbon, undefined);
 });
 

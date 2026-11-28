@@ -113,12 +113,27 @@ src/data/            規則資料（JSON + 驗證）—— 同 3D 模型分開
 src/three/           3D 公仔、徽章貼花、相機
 src/lib/             截圖 + 水印 codec
 public/icons/        9 個圖標（docs/33）
+public/badges/       徽章圖案（**無損 WebP**；要改圖見下）
+assets/art/          徽章原始 PNG（唔部署，改圖／重做用）
 docs/                文件（見 docs/README.md）
 scripts/             檢查同工具
 tests/               node --test（npm test；會先跑 scripts/test_preflight.mjs）
 tools/               本機用工具（水印解碼器，唔部署）
 .github/workflows/   CI
 ```
+
+## 改徽章圖／加新圖
+
+`public/badges/` **只可以有 `.webp`**（無損）；原始 PNG 放 `assets/art/` 同一個相對路徑。
+`guard.mjs` P2 會擋 PNG 回流、缺原始檔、同 `.png` 引用（[ADR-0029](docs/adr/0029-webp-badge-art.md)）。
+
+```bash
+python3 -m venv .venv-webp && .venv-webp/bin/pip install pillow
+.venv-webp/bin/python scripts/convert_webp_v1.0.py --report   # 先睇會轉幾多
+.venv-webp/bin/python scripts/convert_webp_v1.0.py           # 真正轉換（png → webp）
+```
+新圖流程：把 PNG 放 `assets/art/<同一路徑>.png` → 跑上面腳本（會生成 `public/badges/...webp`）
+→ 規則 JSON 寫 `.webp` → `npm test`。
 
 ## 驗收（交付前）
 

@@ -33,7 +33,7 @@ test('肩章有選項：未考獲（冇章）＋深資童軍肩章（手冊 P.14
   const b = badge('epaulette');
   assert.deepEqual(b.choices.map((c) => c.id), ['none', 'venture']);
   assert.equal(b.choices[0].art, null);
-  assert.equal(b.choices[1].art.file, '/badges/venture_epaulette.png');
+  assert.equal(b.choices[1].art.file, '/badges/venture_epaulette.webp');
   assert.equal(b.choices[1].art.page, '145');
   assert.ok(pub(b.choices[1].art.file));
   assert.equal(b.default, 'venture');
@@ -135,7 +135,7 @@ test('深資童軍三款制服：顏色跟手冊 P.36–41；徽章一樣（手�
   const sea = garmentsFor(venture, 'sea');
   assert.match(sea.find((g) => g.id === 'hat').zh.rule, /領袖白頂帽/);
   assert.match(sea.find((g) => g.id === 'shirt').zh.rule, /白色/);
-  assert.ok(pub('/badges/venture_sea_cap_badge.png'));
+  assert.ok(pub('/badges/venture_sea_cap_badge.webp'));
   for (const v of venture.variants) assert.ok(v.garments.every((g) => g.sources.some((s) => s.ref === 'UH')));
 });
 

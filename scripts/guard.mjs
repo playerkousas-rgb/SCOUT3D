@@ -15,7 +15,7 @@
  *     V1 檔名+內文雙版號 / V4 部署拷貝同步 / V6 contract fileVersion /
  *     F16 PLAYBOOK 規則 ID 同步 / as-built 案例留存 + docs/19 案例隔離 / docs/23 設計資源索引 /
  *     A16 Actions pin SHA（workflow + templates/github 範本）/
- *     P1 私隱模式安全儲存（localStorage 只經 safeStorage.js）＋ 列印隱藏 3D
+ *     P2 徽章圖一律 WebP（原始 PNG 留喺 assets/art，唔部署）\n *     P1 私隱模式安全儲存（localStorage 只經 safeStorage.js）＋ 列印隱藏 3D
  *     G11 圖標實際檔案（icons/ 或 public/icons/ 9 檔＋-vN 後綴＋PNG IHDR＋ICO＋≤260KB＋<head> sizes/type＋manifest 512）。
  */
 
@@ -886,11 +886,66 @@ export function checkSafeStorage() {
   else ok('P1：列印隱藏 3D＋localStorage key 有前綴');
 }
 
+/**
+ * P2：徽章圖案一律 WebP（v29）。
+ *  · `public/badges/` 唔可以再有 PNG（佢會被 Vite 原封不動抄入 dist，食 5 MB 額度）
+ *  · 每個 `.webp` 都要有對應嘅原始 PNG 喺 `assets/art/`（唔部署），否則第時改圖冇得重做
+ *  · 規則 JSON／程式碼唔可以再引用 `.png`
+ */
+export function checkWebpArt() {
+  const dir = path.join(ROOT, 'public', 'badges');
+  const src = path.join(ROOT, 'assets', 'art');
+  if (!existsSync(dir)) {
+    err('P2：搵唔到 public/badges');
+    return;
+  }
+  const pngs = [];
+  const webps = [];
+  const walk = (d) => {
+    for (const n of readdirSync(d)) {
+      const p = path.join(d, n);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (n.endsWith('.png')) pngs.push(rel(p));
+      else if (n.endsWith('.webp')) webps.push(rel(p));
+    }
+  };
+  walk(dir);
+  if (pngs.length) {
+    err(`P2：public/badges 有 ${pngs.length} 個 PNG（會被抄入 dist 食額度）— 轉做法見 scripts/convert_webp_v1.0.py；例：${pngs.slice(0, 3).join('、')}`);
+  }
+
+  // 原始檔要留（assets/art，唔部署）
+  const missingSrc = webps
+    .map((p) => path.join(src, path.relative(dir, path.join(ROOT, p))))
+    .filter((p) => !existsSync(p.replace(/\.webp$/, '.png')));
+  if (missingSrc.length) {
+    err(`P2：${missingSrc.length} 個 webp 喺 assets/art 冇原始 PNG（唔可以重做）— 例：${missingSrc.slice(0, 3).map((p) => rel(p)).join('、')}`);
+  }
+
+  // 引用唔可以再係 .png
+  const badRefs = [];
+  const scanRefs = (dir2) => {
+    for (const n of readdirSync(dir2)) {
+      const p = path.join(dir2, n);
+      if (statSync(p).isDirectory()) { scanRefs(p); continue; }
+      if (!/\.[jt]sx?$/.test(n) && !n.endsWith('.json')) continue;
+      const text = readFileSync(p, 'utf8');
+      for (const m of text.matchAll(/["'](\/badges\/[^"']+\.png)["']/g)) badRefs.push(`${rel(p)} → ${m[1]}`);
+    }
+  };
+  scanRefs(path.join(ROOT, 'src'));
+  if (badRefs.length) err(`P2：仲有 ${badRefs.length} 個引用指向 .png — ${badRefs.slice(0, 3).join('；')}`);
+
+  if (!pngs.length && !missingSrc.length && !badRefs.length) {
+    ok(`P2：${webps.length} 個徽章圖全部 WebP、原始 PNG 留喺 assets/art、引用全部指向 .webp`);
+  }
+}
+
 /* ---------- 執行 ---------- */
 if (ASSETS_ONLY) {
   checkHygiene(); checkDist();
 } else {
-  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkSecrets();
+  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkWebpArt(); checkSecrets();
   checkBundleLeak(); checkEnvLeakPattern(); checkEnvIgnore();
   checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
 }

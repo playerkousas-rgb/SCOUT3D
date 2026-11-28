@@ -1,5 +1,6 @@
 // 領袖勳章及獎勵細則覆核（手冊 P.177–195、第 24/2025 號通告）同銅狼圖片測試 — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { imageSize } from './_image_size.mjs';
 import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -29,7 +30,7 @@ test('銅狼勳章：用用戶提供嘅圖片（150 × 200 比例、冇示意圖
   assert.equal(wolf.art.px[0] / wolf.art.px[1], 0.75, '同獅／龍一樣 3 : 4');
   // PNG 闊高 = px
   const buf = readFileSync(new URL(`../public${wolf.art.file}`, import.meta.url));
-  assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], wolf.art.px);
+  assert.deepEqual(imageSize(buf), wolf.art.px);
   assert.match(rules.sources.WOSM.edition.zh, /用戶提供/);
   assert.doesNotMatch(JSON.stringify(rules.sources.WOSM), /示意|drawn/);
   assert.ok(app.includes("art.user ? 'info.artUser'"));

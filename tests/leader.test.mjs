@@ -49,10 +49,10 @@ test('每個職級都有一個肩章同帽章，圖案檔存在（手冊 P.103�
     assert.ok(pub(row.cap.file), row.cap.file);
     assert.equal(rankCap(leader, r.id).file, row.cap.file);
   }
-  assert.equal(rankRowOf(ep, 'sectionLeader').cap.file, '/badges/leader/cap_green.png', '團長綠色帽章');
-  assert.equal(rankRowOf(ep, 'assistantSectionLeader').cap.file, '/badges/leader/cap_red.png', '副團長紅色帽章');
-  assert.equal(rankRowOf(ep, 'groupScoutLeader').cap.file, '/badges/leader/cap_blue.png', '旅長藍色帽章');
-  assert.equal(resolveArt(ep, { rank: 'sectionLeader' }, null, null).file, '/badges/leader/epaulette_sl.png');
+  assert.equal(rankRowOf(ep, 'sectionLeader').cap.file, '/badges/leader/cap_green.webp', '團長綠色帽章');
+  assert.equal(rankRowOf(ep, 'assistantSectionLeader').cap.file, '/badges/leader/cap_red.webp', '副團長紅色帽章');
+  assert.equal(rankRowOf(ep, 'groupScoutLeader').cap.file, '/badges/leader/cap_blue.webp', '旅長藍色帽章');
+  assert.equal(resolveArt(ep, { rank: 'sectionLeader' }, null, null).file, '/badges/leader/epaulette_sl.webp');
 });
 
 test('右袖跟層級：旅 = 旅章 + 地域／區並排；區 = 香港肩章 + 地域／區；地域 = 香港肩章 + 地域章置中；總部 = 香港肩章 + 總會總部章置中', () => {

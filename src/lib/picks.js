@@ -21,9 +21,9 @@ export function meritYearOk(year, now = new Date()) {
  * digits = 原本「2016」等年份數字喺圖入面嘅框（0–1，左、上、右、下）；text = 原本字色。
  */
 export const MERIT_ART = {
-  red: { file: '/badges/meritorious_base_red.png', digits: [0.0885, 0.2922, 0.3312, 0.7032], text: '#ffca93' },
-  purple: { file: '/badges/meritorious_base_purple.png', digits: [0.0816, 0.2911, 0.3285, 0.7136], text: '#f6cdaf' },
-  blue: { file: '/badges/meritorious_base_blue.png', digits: [0.0816, 0.3009, 0.3326, 0.7315], text: '#d4d793' },
+  red: { file: '/badges/meritorious_base_red.webp', digits: [0.0885, 0.2922, 0.3312, 0.7032], text: '#ffca93' },
+  purple: { file: '/badges/meritorious_base_purple.webp', digits: [0.0816, 0.2911, 0.3285, 0.7136], text: '#f6cdaf' },
+  blue: { file: '/badges/meritorious_base_blue.webp', digits: [0.0816, 0.3009, 0.3326, 0.7315], text: '#d4d793' },
 };
 
 /** 搵區：回傳 { district, region }；搵唔到 = null */

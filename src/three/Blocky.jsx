@@ -20,15 +20,15 @@ import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
 import { useDetailed, useSmooth, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
 
-const CAP_BADGE = '/badges/cub_cap_badge.png';
-const SCOUT_CAP_BADGE = '/badges/scout_cap_badge.png';
-const SEA_TALLY = '/badges/sea_scout_cap_tally.png';
-const VENTURE_SEA_CAP_BADGE = '/badges/venture_sea_cap_badge.png';
-const SEA_LEADER_CAP_BADGE = '/badges/leader/sea_leader_cap_badge.png'; // 海童軍領袖帽章（手冊 P.105）
-const HK_BADGE = '/badges/hong_kong_badge.png'; // 會巾領巾尖嘅香港章（手冊 P.108）
-const GILWELL_TARTAN = '/badges/leader/gilwell_tartan.png'; // 基維爾領巾尖格仔布（手冊 P.109）
-const MESS_CAP_BADGE = '/badges/leader/mess_cap_badge.png'; // 晚禮服黑色硬帽銀色帽章（手冊 P.208）
-const LAPEL_FLEUR = '/badges/leader/lapel_fleur.png'; // 晚禮服翻領銀色童軍徽（手冊 P.208–211 金屬肩章入面嘅銀色童軍徽）
+const CAP_BADGE = '/badges/cub_cap_badge.webp';
+const SCOUT_CAP_BADGE = '/badges/scout_cap_badge.webp';
+const SEA_TALLY = '/badges/sea_scout_cap_tally.webp';
+const VENTURE_SEA_CAP_BADGE = '/badges/venture_sea_cap_badge.webp';
+const SEA_LEADER_CAP_BADGE = '/badges/leader/sea_leader_cap_badge.webp'; // 海童軍領袖帽章（手冊 P.105）
+const HK_BADGE = '/badges/hong_kong_badge.webp'; // 會巾領巾尖嘅香港章（手冊 P.108）
+const GILWELL_TARTAN = '/badges/leader/gilwell_tartan.webp'; // 基維爾領巾尖格仔布（手冊 P.109）
+const MESS_CAP_BADGE = '/badges/leader/mess_cap_badge.webp'; // 晚禮服黑色硬帽銀色帽章（手冊 P.208）
+const LAPEL_FLEUR = '/badges/leader/lapel_fleur.webp'; // 晚禮服翻領銀色童軍徽（手冊 P.208–211 金屬肩章入面嘅銀色童軍徽）
 const LONG_SKIRT_BOTTOM = 13; // 晚禮服黑色長裙腳離地（手冊 P.62 附圖：去到腳眼上面）
 
 export const BASE_H = 0.045; // 底座高度（米）

@@ -51,6 +51,16 @@
   逐項列出而家有戴嘅章同規則入面嘅位置文字。清單由畫面開關即場計，冇第二份資料，
   所以撳完任何開關即刻一致；同「列印」掣一齊用，就係一張可以交嘅記錄紙。
 
+### Changed（體積：徽章圖改無損 WebP）
+- **549 個徽章 PNG → 無損 WebP**：`public/badges/` 2.55 MB → **1.57 MB**（-1.01 MB），
+  `dist` 4.98 MB → **3.99 MB**，`guard` S7「只剩 20 KB 餘裕」警告消失，餘裕約 **1 MB**。
+  逐像素驗證：549 個全部同原 PNG **完全一樣**（RGB + alpha 零差異）。
+- **原始 PNG 搬去 `assets/art/`**（唔部署，留 git 做來源）；新圖加入時跑 `scripts/convert_webp_v1.0.py`。
+- 唔採用有損 WebP：q92 平均色差 1.0 級但最差個案 14.6 級、>8 級像素佔 73% —— 徽章係細金線，
+  有損等於改圖（[ADR-0029](docs/adr/0029-webp-badge-art.md)）。
+- 防反彈：`guard.mjs` **P2**（public 唔准有 PNG／每個 webp 要有原始 PNG／引用唔可以係 .png）＋
+  `tests/webp_art.test.mjs`（4 個）；舊測試嘅圖尺寸讀取統一改經 `tests/_image_size.mjs`（PNG + WebP）。
+
 ### 文件
 - **[docs/my-figure-plan.md](docs/my-figure-plan.md)**：「見到自己」嘅方案評估（膚色／髮型、身高體型、相片取色、
   自動辨識、AR 試身、真人模型）——逐項列出工作量、風險，同**點解自動辨識／AR 建議唔做**（5 MB 額度、人臉屬生物特徵資料、卡通人疊真人反而怪）。

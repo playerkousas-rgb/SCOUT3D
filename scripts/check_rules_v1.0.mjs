@@ -9,7 +9,13 @@ import { validateRules } from '../src/data/validate.js';
 export const VERSION = 'v1.0';
 const SECTIONS = ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader'];
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
-const pub = (file) => existsSync(new URL(`../public${file}`, import.meta.url));
+/** 圖片可能係 .webp（主用）或 .png（舊版／後備）；兩個都查 */
+const pub = (file) => {
+  const p = fileURLToPath(new URL(`../public${file}`, import.meta.url));
+  if (existsSync(p)) return true;
+  const alt = p.replace(/\.(webp|png)$/, (m) => (m === '.webp' ? '.png' : '.webp'));
+  return existsSync(alt);
+};
 
 let failed = 0;
 for (const id of SECTIONS) {
@@ -34,7 +40,7 @@ for (const id of SECTIONS) {
 }
 
 // 帽章／帽帶圖案（手冊 P.102）：海童軍帽帶、童軍帽章、深資海童軍帽章
-for (const f of ['/badges/sea_scout_cap_tally.png', '/badges/scout_cap_badge.png', '/badges/venture_sea_cap_badge.png']) {
+for (const f of ['/badges/sea_scout_cap_tally.webp', '/badges/scout_cap_badge.webp', '/badges/venture_sea_cap_badge.webp']) {
   if (!pub(f)) {
     failed += 1;
     console.error(`✗ 帽章圖案 ${f} 唔存在`);
@@ -73,20 +79,20 @@ if (bad.length || pt.patrols.length !== 32) {
 // 以前已經有 4 個孤兒（改名／換圖之後留低）靜靜跟住出貨，佔用 5MB 額度。
 // 例外：帽章等由 code 直接引用嘅圖（CAP_ART），唔喺 JSON 入面。
 export const CAP_ART = [
-  '/badges/sea_scout_cap_tally.png',
-  '/badges/scout_cap_badge.png',
-  '/badges/venture_sea_cap_badge.png',
-  '/badges/cub_cap_badge.png',
-  '/badges/leader/sea_leader_cap_badge.png',
-  '/badges/leader/mess_cap_badge.png',
-  '/badges/leader/lapel_fleur.png',
-  '/badges/leader/gilwell_tartan.png',
+  '/badges/sea_scout_cap_tally.webp',
+  '/badges/scout_cap_badge.webp',
+  '/badges/venture_sea_cap_badge.webp',
+  '/badges/cub_cap_badge.webp',
+  '/badges/leader/sea_leader_cap_badge.webp',
+  '/badges/leader/mess_cap_badge.webp',
+  '/badges/leader/lapel_fleur.webp',
+  '/badges/leader/gilwell_tartan.webp',
 ];
 /** 動態繪製嘅底圖（meritCanvas／troopTape／nameTag 用，唔會逐個 JSON 引用） */
 export const RUNTIME_ART = [
-  '/badges/meritorious_base_red.png',
-  '/badges/meritorious_base_purple.png',
-  '/badges/meritorious_base_blue.png',
+  '/badges/meritorious_base_red.webp',
+  '/badges/meritorious_base_purple.webp',
+  '/badges/meritorious_base_blue.webp',
 ];
 
 export function referencedArt() {

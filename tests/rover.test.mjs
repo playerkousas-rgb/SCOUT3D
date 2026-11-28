@@ -46,8 +46,8 @@ test('肩章有選項：未考獲（冇章）＋樂行童軍肩章（手冊 P.14
   const b = badge('epaulette');
   assert.deepEqual(b.choices.map((c) => c.id), ['none', 'rover']);
   assert.equal(b.choices[0].art, null);
-  assert.equal(b.choices[1].art.file, '/badges/rover_epaulette.png');
-  assert.equal(b.art.file, '/badges/rover_epaulette.png');
+  assert.equal(b.choices[1].art.file, '/badges/rover_epaulette.webp');
+  assert.equal(b.art.file, '/badges/rover_epaulette.webp');
   assert.equal(b.choices[1].art.page, '145');
   assert.ok(pub(b.choices[1].art.file));
   assert.equal(b.default, 'rover');
@@ -84,7 +84,7 @@ for (const gender of ['boy', 'girl']) {
     for (const p of eps) {
       assert.equal(p.facing, 'up');
       assert.equal(p.choice, 'rover');
-      assert.equal(p.art, '/badges/rover_epaulette.png');
+      assert.equal(p.art, '/badges/rover_epaulette.webp');
       assert.ok(Math.abs(p.y - (L.top + S.t)) < 1e-9, '喺肩帶面');
       assert.ok(Math.abs(p.x) + p.w / 2 <= S.outer + 1e-9, '唔可以出咗膊頭');
       assert.ok(Math.abs(p.x) - p.w / 2 >= S.inner - 1e-9, '唔可以入咗衣領');

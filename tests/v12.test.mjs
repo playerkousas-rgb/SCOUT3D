@@ -38,11 +38,11 @@ test('旅條：旅號輸入清理（攞第一組數字、1–9999、超範圍唔
 });
 
 test('resolveArt：陣列 art 都要跟返自己嘅 example 旗標（手冊示例圖唔可以當官方原圖）', () => {
-  const arr = { art: [{ file: '/badges/a.png', example: false }, { file: '/badges/b.png', example: false }] };
+  const arr = { art: [{ file: '/badges/a.webp', example: false }, { file: '/badges/b.webp', example: false }] };
   assert.equal(resolveArt(arr, {}).example, false);
-  const ex = { art: [{ file: '/badges/x.png', example: true }] };
+  const ex = { art: [{ file: '/badges/x.webp', example: true }] };
   assert.equal(resolveArt(ex, {}).example, true, '單張示例圖要標 example');
-  const exArr = { art: [{ file: '/badges/y.png', example: true }, { file: '/badges/z.png', example: false }] };
+  const exArr = { art: [{ file: '/badges/y.webp', example: true }, { file: '/badges/z.webp', example: false }] };
   assert.equal(resolveArt(exArr, {}).example, true, '陣列第一張係示例就要標 example');
 });
 

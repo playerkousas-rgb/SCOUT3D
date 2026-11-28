@@ -129,7 +129,7 @@ test('幼童軍活動徽章：少過一行就由前面格位排起；三級章�
   assert.equal(v.length, 2);
   const m = one(v, 'actMusic');
   assert.equal(m.choice, 'silver');
-  assert.ok(m.art.endsWith('act_music_silver.png'));
+  assert.ok(m.art.endsWith('act_music_silver.webp'));
   assert.ok(v.every((p) => p.u < 0), '左袖前面（u −）兩格');
 });
 

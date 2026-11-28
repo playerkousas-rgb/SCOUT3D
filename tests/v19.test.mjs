@@ -1,5 +1,6 @@
 // v19：嘉許笛繩穿過職級肩章下面（用戶相片 image-11）；110 周年、童心抗疫、同行未來（用戶提供官方參考圖） — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { imageSize } from './_image_size.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -11,10 +12,7 @@ const rules = JSON.parse(text('src/data/leader_rules_v1.0.json'));
 const badge = (id) => rules.badges.find((b) => b.id === id);
 const outfit = (u, extra = {}) => ({ gender: 'boy', uniform: `u${u}`, invested: true, ...extra });
 const shown = (u, state, extra) => visible(placeFor(rules, outfit(u, extra)), state, { invested: true, level: 'group' });
-const pngSize = (file) => {
-  const buf = readFileSync(new URL(`../public${file}`, import.meta.url));
-  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
-};
+const pngSize = (file) => imageSize(readFileSync(new URL(`../public${file}`, import.meta.url)));
 
 /* ---------- 笛繩路線 ---------- */
 
@@ -91,7 +89,7 @@ test('110 周年紀念章：銀（第 20 位）／銅（第 30 位）只戴一�
   assert.equal(b.default, 'none');
   const v = shown(3, { anniv110: 'silver' }).filter((p) => p.id === 'anniv110');
   assert.equal(v.length, 1);
-  assert.equal(v[0].art, '/badges/awards/anniv110Silver.png');
+  assert.equal(v[0].art, '/badges/awards/anniv110Silver.webp');
   assert.ok(rules.sources.ACR);
 });
 
@@ -134,7 +132,7 @@ test('一般場合：新獎章都變勳條，110 銅排喺長期服務前面', (
   const v = shown(3, { anniv110: 'bronze', healthGuard: true, walkTogether: true, longService: 'one' }, { occasion: 'general' }).filter((p) => p.kind === 'ribbon');
   assert.equal(v.length, 4);
   const arts = v.map((p) => p.art).sort();
-  assert.deepEqual(arts, ['/badges/ribbons/anniv110_bronze.png', '/badges/ribbons/healthGuard.png', '/badges/ribbons/longService_one.png', '/badges/ribbons/walkTogether.png']);
+  assert.deepEqual(arts, ['/badges/ribbons/anniv110_bronze.webp', '/badges/ribbons/healthGuard.webp', '/badges/ribbons/longService_one.webp', '/badges/ribbons/walkTogether.webp']);
   const b = v.find((p) => p.id === 'anniv110');
   const ls = v.find((p) => p.id === 'longService');
   // 上面一行 = n % 3 個最高等級（童心抗疫 21）；下面一行由內至外：同行未來 22 → 110 銅 30 → 長期服務 31

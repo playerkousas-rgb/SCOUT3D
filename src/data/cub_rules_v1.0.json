@@ -311,7 +311,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/world_membership.png",
+        "file": "/badges/world_membership.webp",
         "ref": "UH",
         "page": "92",
         "example": false
@@ -368,7 +368,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/hong_kong_badge.png",
+        "file": "/badges/hong_kong_badge.webp",
         "ref": "UH",
         "page": "93",
         "example": false
@@ -422,7 +422,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_troop.png",
+        "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -481,7 +481,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_region.png",
+        "file": "/badges/handbook_example_region.webp",
         "ref": "UH",
         "page": "168",
         "example": true
@@ -539,7 +539,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_district.png",
+        "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -594,7 +594,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/meritorious_base_blue.png",
+        "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
         "example": false
@@ -666,7 +666,7 @@
             "name": "Cub Scout Discovery Award"
           },
           "art": {
-            "file": "/badges/cub/progress_experience.png",
+            "file": "/badges/cub/progress_experience.webp",
             "ref": "CTS",
             "page": "14",
             "example": false,
@@ -685,7 +685,7 @@
             "name": "Cub Scout Adventure Award"
           },
           "art": {
-            "file": "/badges/cub/progress_adventure.png",
+            "file": "/badges/cub/progress_adventure.webp",
             "ref": "CTS",
             "page": "16",
             "example": false,
@@ -704,7 +704,7 @@
             "name": "Cub Scout Advanced Adventure Award"
           },
           "art": {
-            "file": "/badges/cub/progress_advanced.png",
+            "file": "/badges/cub/progress_advanced.webp",
             "ref": "CTS",
             "page": "18",
             "example": false,
@@ -723,7 +723,7 @@
             "name": "Golden Bauhinia Award"
           },
           "art": {
-            "file": "/badges/cub/progress_bauhinia.png",
+            "file": "/badges/cub/progress_bauhinia.webp",
             "ref": "CTS",
             "page": "20",
             "example": false,
@@ -736,7 +736,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/progress_experience.png",
+        "file": "/badges/cub/progress_experience.webp",
         "ref": "CTS",
         "page": "14",
         "example": false,
@@ -813,7 +813,7 @@
             "name": "Junior (bronze edge)"
           },
           "art": {
-            "file": "/badges/cub/core_skills_bronze.png",
+            "file": "/badges/cub/core_skills_bronze.webp",
             "ref": "CTS",
             "page": "16",
             "example": false,
@@ -832,7 +832,7 @@
             "name": "Intermediate (silver edge)"
           },
           "art": {
-            "file": "/badges/cub/core_skills_silver.png",
+            "file": "/badges/cub/core_skills_silver.webp",
             "ref": "CTS",
             "page": "18",
             "example": false,
@@ -851,7 +851,7 @@
             "name": "Senior (gold edge)"
           },
           "art": {
-            "file": "/badges/cub/core_skills_gold.png",
+            "file": "/badges/cub/core_skills_gold.webp",
             "ref": "CTS",
             "page": "20",
             "example": false,
@@ -864,7 +864,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/core_skills_bronze.png",
+        "file": "/badges/cub/core_skills_bronze.webp",
         "ref": "CTS",
         "page": "16",
         "example": false,
@@ -943,7 +943,7 @@
             "name": "Junior (bronze edge)"
           },
           "art": {
-            "file": "/badges/cub/core_caring_bronze.png",
+            "file": "/badges/cub/core_caring_bronze.webp",
             "ref": "CTS",
             "page": "16",
             "example": false,
@@ -962,7 +962,7 @@
             "name": "Intermediate (silver edge)"
           },
           "art": {
-            "file": "/badges/cub/core_caring_silver.png",
+            "file": "/badges/cub/core_caring_silver.webp",
             "ref": "CTS",
             "page": "18",
             "example": false,
@@ -981,7 +981,7 @@
             "name": "Senior (gold edge)"
           },
           "art": {
-            "file": "/badges/cub/core_caring_gold.png",
+            "file": "/badges/cub/core_caring_gold.webp",
             "ref": "CTS",
             "page": "21",
             "example": false,
@@ -994,7 +994,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/core_caring_bronze.png",
+        "file": "/badges/cub/core_caring_bronze.webp",
         "ref": "CTS",
         "page": "16",
         "example": false,
@@ -1073,7 +1073,7 @@
             "name": "Junior (bronze edge)"
           },
           "art": {
-            "file": "/badges/cub/core_community_bronze.png",
+            "file": "/badges/cub/core_community_bronze.webp",
             "ref": "CTS",
             "page": "17",
             "example": false,
@@ -1092,7 +1092,7 @@
             "name": "Intermediate (silver edge)"
           },
           "art": {
-            "file": "/badges/cub/core_community_silver.png",
+            "file": "/badges/cub/core_community_silver.webp",
             "ref": "CTS",
             "page": "19",
             "example": false,
@@ -1111,7 +1111,7 @@
             "name": "Senior (gold edge)"
           },
           "art": {
-            "file": "/badges/cub/core_community_gold.png",
+            "file": "/badges/cub/core_community_gold.webp",
             "ref": "CTS",
             "page": "21",
             "example": false,
@@ -1124,7 +1124,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/core_community_bronze.png",
+        "file": "/badges/cub/core_community_bronze.webp",
         "ref": "CTS",
         "page": "17",
         "example": false,
@@ -1201,7 +1201,7 @@
             "name": "Junior (bronze edge)"
           },
           "art": {
-            "file": "/badges/cub/core_family_bronze.png",
+            "file": "/badges/cub/core_family_bronze.webp",
             "ref": "CTS",
             "page": "17",
             "example": false,
@@ -1220,7 +1220,7 @@
             "name": "Intermediate (silver edge)"
           },
           "art": {
-            "file": "/badges/cub/core_family_silver.png",
+            "file": "/badges/cub/core_family_silver.webp",
             "ref": "CTS",
             "page": "19",
             "example": false,
@@ -1239,7 +1239,7 @@
             "name": "Senior (gold edge)"
           },
           "art": {
-            "file": "/badges/cub/core_family_gold.png",
+            "file": "/badges/cub/core_family_gold.webp",
             "ref": "CTS",
             "page": "22",
             "example": false,
@@ -1252,7 +1252,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/core_family_bronze.png",
+        "file": "/badges/cub/core_family_bronze.webp",
         "ref": "CTS",
         "page": "17",
         "example": false,
@@ -1312,7 +1312,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/scout_link.png",
+        "file": "/badges/cub/scout_link.webp",
         "ref": "CTS",
         "page": "70",
         "example": false,
@@ -1394,7 +1394,7 @@
             "name": "Cub Scout Religious Badge"
           },
           "art": {
-            "file": "/badges/cub/cub_religious.png",
+            "file": "/badges/cub/cub_religious.webp",
             "ref": "CTS",
             "page": "68",
             "example": false,
@@ -1413,7 +1413,7 @@
             "name": "Catholic Badge stage 1"
           },
           "art": {
-            "file": "/badges/extra/catholic1.png",
+            "file": "/badges/extra/catholic1.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1432,7 +1432,7 @@
             "name": "Catholic Badge stage 2"
           },
           "art": {
-            "file": "/badges/extra/catholic2.png",
+            "file": "/badges/extra/catholic2.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1451,7 +1451,7 @@
             "name": "Catholic Badge stage 3"
           },
           "art": {
-            "file": "/badges/extra/catholic3.png",
+            "file": "/badges/extra/catholic3.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1470,7 +1470,7 @@
             "name": "Catholic Badge stage 4"
           },
           "art": {
-            "file": "/badges/extra/catholic4.png",
+            "file": "/badges/extra/catholic4.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1483,7 +1483,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/cub_religious.png",
+        "file": "/badges/cub/cub_religious.webp",
         "ref": "CTS",
         "page": "68",
         "example": false,
@@ -1543,7 +1543,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_commemorative.png",
+        "file": "/badges/handbook_example_commemorative.webp",
         "ref": "UH",
         "page": "25",
         "example": true,
@@ -1601,7 +1601,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/peace.png",
+        "file": "/badges/extra/peace.webp",
         "ref": "UH",
         "page": "155",
         "example": false,
@@ -1681,7 +1681,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_1.png",
+            "file": "/badges/extra/service_star_cub_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1700,7 +1700,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_2.png",
+            "file": "/badges/extra/service_star_cub_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1719,7 +1719,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_3.png",
+            "file": "/badges/extra/service_star_cub_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1738,7 +1738,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_4.png",
+            "file": "/badges/extra/service_star_cub_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1750,7 +1750,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_cub_1.png",
+        "file": "/badges/extra/service_star_cub_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -1826,7 +1826,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_1.png",
+            "file": "/badges/extra/service_star_grasshopper_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1845,7 +1845,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_2.png",
+            "file": "/badges/extra/service_star_grasshopper_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1864,7 +1864,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_3.png",
+            "file": "/badges/extra/service_star_grasshopper_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1876,7 +1876,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_grasshopper_1.png",
+        "file": "/badges/extra/service_star_grasshopper_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -1955,7 +1955,7 @@
             "name": "Second"
           },
           "art": {
-            "file": "/badges/extra/leader_bar_assistant.png",
+            "file": "/badges/extra/leader_bar_assistant.webp",
             "ref": "UH",
             "page": "132",
             "example": false,
@@ -1974,7 +1974,7 @@
             "name": "Sixer"
           },
           "art": {
-            "file": "/badges/extra/leader_bar_patrol.png",
+            "file": "/badges/extra/leader_bar_patrol.webp",
             "ref": "UH",
             "page": "132",
             "example": false,
@@ -1987,7 +1987,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/leader_bar_assistant.png",
+        "file": "/badges/extra/leader_bar_assistant.webp",
         "ref": "UH",
         "page": "132",
         "example": false,
@@ -2048,7 +2048,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/earth_tribe.png",
+        "file": "/badges/extra/earth_tribe.webp",
         "ref": "CTS",
         "page": "52",
         "example": false,
@@ -2108,7 +2108,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/plastic_tide.png",
+        "file": "/badges/extra/plastic_tide.webp",
         "ref": "CTS",
         "page": "52",
         "example": false,
@@ -2168,7 +2168,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/nature_champions.png",
+        "file": "/badges/extra/nature_champions.webp",
         "ref": "CTS",
         "page": "52",
         "example": false,
@@ -2228,7 +2228,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/go_solar.png",
+        "file": "/badges/extra/go_solar.webp",
         "ref": "CTS",
         "page": "52",
         "example": false,
@@ -2288,7 +2288,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_scam.png",
+        "file": "/badges/extra/citizen_scam.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2348,7 +2348,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_drug.png",
+        "file": "/badges/extra/citizen_drug.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2408,7 +2408,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_child.png",
+        "file": "/badges/extra/citizen_child.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2468,7 +2468,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_emergency.png",
+        "file": "/badges/extra/citizen_emergency.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2528,7 +2528,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_green.png",
+        "file": "/badges/extra/citizen_green.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2588,7 +2588,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/citizen_eme.png",
+        "file": "/badges/cub/citizen_eme.webp",
         "ref": "CTS",
         "page": "35",
         "example": false,
@@ -2648,7 +2648,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/citizen_nsa.png",
+        "file": "/badges/cub/citizen_nsa.webp",
         "ref": "CTS",
         "page": "37",
         "example": false,
@@ -2708,7 +2708,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_camper.png",
+        "file": "/badges/cub/act_camper.webp",
         "ref": "CTS",
         "page": "27",
         "example": false,
@@ -2765,7 +2765,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_explorer.png",
+        "file": "/badges/cub/act_explorer.webp",
         "ref": "CTS",
         "page": "28",
         "example": false,
@@ -2822,7 +2822,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_animal.png",
+        "file": "/badges/cub/act_animal.webp",
         "ref": "CTS",
         "page": "29",
         "example": false,
@@ -2879,7 +2879,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_inclusion.png",
+        "file": "/badges/cub/act_inclusion.webp",
         "ref": "CTS",
         "page": "30",
         "example": false,
@@ -2936,7 +2936,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_firstAid.png",
+        "file": "/badges/cub/act_firstAid.webp",
         "ref": "CTS",
         "page": "31",
         "example": false,
@@ -2993,7 +2993,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_homeHelp.png",
+        "file": "/badges/cub/act_homeHelp.webp",
         "ref": "CTS",
         "page": "32",
         "example": false,
@@ -3050,7 +3050,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_roadSafety.png",
+        "file": "/badges/cub/act_roadSafety.webp",
         "ref": "CTS",
         "page": "33",
         "example": false,
@@ -3107,7 +3107,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_waterSafety.png",
+        "file": "/badges/cub/act_waterSafety.webp",
         "ref": "CTS",
         "page": "34",
         "example": false,
@@ -3164,7 +3164,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_hkHistory.png",
+        "file": "/badges/cub/act_hkHistory.webp",
         "ref": "CTS",
         "page": "36",
         "example": false,
@@ -3221,7 +3221,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_art.png",
+        "file": "/badges/cub/act_art.webp",
         "ref": "CTS",
         "page": "38",
         "example": false,
@@ -3278,7 +3278,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_handicraft.png",
+        "file": "/badges/cub/act_handicraft.webp",
         "ref": "CTS",
         "page": "39",
         "example": false,
@@ -3335,7 +3335,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_entertainer.png",
+        "file": "/badges/cub/act_entertainer.webp",
         "ref": "CTS",
         "page": "40",
         "example": false,
@@ -3392,7 +3392,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_it.png",
+        "file": "/badges/cub/act_it.webp",
         "ref": "CTS",
         "page": "41",
         "example": false,
@@ -3449,7 +3449,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_language.png",
+        "file": "/badges/cub/act_language.webp",
         "ref": "CTS",
         "page": "42",
         "example": false,
@@ -3506,7 +3506,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_media.png",
+        "file": "/badges/cub/act_media.webp",
         "ref": "CTS",
         "page": "43",
         "example": false,
@@ -3581,7 +3581,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_music_bronze.png",
+            "file": "/badges/cub/act_music_bronze.webp",
             "ref": "CTS",
             "page": "44",
             "example": false,
@@ -3600,7 +3600,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_music_silver.png",
+            "file": "/badges/cub/act_music_silver.webp",
             "ref": "CTS",
             "page": "44",
             "example": false,
@@ -3619,7 +3619,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_music_gold.png",
+            "file": "/badges/cub/act_music_gold.webp",
             "ref": "CTS",
             "page": "44",
             "example": false,
@@ -3632,7 +3632,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_music_bronze.png",
+        "file": "/badges/cub/act_music_bronze.webp",
         "ref": "CTS",
         "page": "44",
         "example": false,
@@ -3689,7 +3689,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_photography.png",
+        "file": "/badges/cub/act_photography.webp",
         "ref": "CTS",
         "page": "46",
         "example": false,
@@ -3746,7 +3746,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_writer.png",
+        "file": "/badges/cub/act_writer.webp",
         "ref": "CTS",
         "page": "47",
         "example": false,
@@ -3803,7 +3803,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_astronomy.png",
+        "file": "/badges/cub/act_astronomy.webp",
         "ref": "CTS",
         "page": "48",
         "example": false,
@@ -3860,7 +3860,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_gardener.png",
+        "file": "/badges/cub/act_gardener.webp",
         "ref": "CTS",
         "page": "49",
         "example": false,
@@ -3917,7 +3917,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_science.png",
+        "file": "/badges/cub/act_science.webp",
         "ref": "CTS",
         "page": "50",
         "example": false,
@@ -3974,7 +3974,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_weather.png",
+        "file": "/badges/cub/act_weather.webp",
         "ref": "CTS",
         "page": "51",
         "example": false,
@@ -4049,7 +4049,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_archery_bronze.png",
+            "file": "/badges/cub/act_archery_bronze.webp",
             "ref": "CTS",
             "page": "53",
             "example": false,
@@ -4068,7 +4068,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_archery_silver.png",
+            "file": "/badges/cub/act_archery_silver.webp",
             "ref": "CTS",
             "page": "53",
             "example": false,
@@ -4087,7 +4087,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_archery_gold.png",
+            "file": "/badges/cub/act_archery_gold.webp",
             "ref": "CTS",
             "page": "53",
             "example": false,
@@ -4100,7 +4100,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_archery_bronze.png",
+        "file": "/badges/cub/act_archery_bronze.webp",
         "ref": "CTS",
         "page": "53",
         "example": false,
@@ -4175,7 +4175,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_athletics_bronze.png",
+            "file": "/badges/cub/act_athletics_bronze.webp",
             "ref": "CTS",
             "page": "54",
             "example": false,
@@ -4194,7 +4194,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_athletics_silver.png",
+            "file": "/badges/cub/act_athletics_silver.webp",
             "ref": "CTS",
             "page": "54",
             "example": false,
@@ -4213,7 +4213,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_athletics_gold.png",
+            "file": "/badges/cub/act_athletics_gold.webp",
             "ref": "CTS",
             "page": "54",
             "example": false,
@@ -4226,7 +4226,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_athletics_bronze.png",
+        "file": "/badges/cub/act_athletics_bronze.webp",
         "ref": "CTS",
         "page": "54",
         "example": false,
@@ -4283,7 +4283,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_reader.png",
+        "file": "/badges/cub/act_reader.webp",
         "ref": "CTS",
         "page": "55",
         "example": false,
@@ -4358,7 +4358,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_canoe_bronze.png",
+            "file": "/badges/cub/act_canoe_bronze.webp",
             "ref": "CTS",
             "page": "56",
             "example": false,
@@ -4377,7 +4377,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_canoe_silver.png",
+            "file": "/badges/cub/act_canoe_silver.webp",
             "ref": "CTS",
             "page": "56",
             "example": false,
@@ -4396,7 +4396,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_canoe_gold.png",
+            "file": "/badges/cub/act_canoe_gold.webp",
             "ref": "CTS",
             "page": "56",
             "example": false,
@@ -4409,7 +4409,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_canoe_bronze.png",
+        "file": "/badges/cub/act_canoe_bronze.webp",
         "ref": "CTS",
         "page": "56",
         "example": false,
@@ -4466,7 +4466,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_collector.png",
+        "file": "/badges/cub/act_collector.webp",
         "ref": "CTS",
         "page": "57",
         "example": false,
@@ -4523,7 +4523,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_cook.png",
+        "file": "/badges/cub/act_cook.webp",
         "ref": "CTS",
         "page": "58",
         "example": false,
@@ -4580,7 +4580,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_cyclist.png",
+        "file": "/badges/cub/act_cyclist.webp",
         "ref": "CTS",
         "page": "59",
         "example": false,
@@ -4655,7 +4655,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_orienteering_bronze.png",
+            "file": "/badges/cub/act_orienteering_bronze.webp",
             "ref": "CTS",
             "page": "60",
             "example": false,
@@ -4674,7 +4674,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_orienteering_silver.png",
+            "file": "/badges/cub/act_orienteering_silver.webp",
             "ref": "CTS",
             "page": "60",
             "example": false,
@@ -4693,7 +4693,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_orienteering_gold.png",
+            "file": "/badges/cub/act_orienteering_gold.webp",
             "ref": "CTS",
             "page": "60",
             "example": false,
@@ -4706,7 +4706,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_orienteering_bronze.png",
+        "file": "/badges/cub/act_orienteering_bronze.webp",
         "ref": "CTS",
         "page": "60",
         "example": false,
@@ -4763,7 +4763,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_pets.png",
+        "file": "/badges/cub/act_pets.webp",
         "ref": "CTS",
         "page": "61",
         "example": false,
@@ -4838,7 +4838,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_fitness_bronze.png",
+            "file": "/badges/cub/act_fitness_bronze.webp",
             "ref": "CTS",
             "page": "62",
             "example": false,
@@ -4857,7 +4857,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_fitness_silver.png",
+            "file": "/badges/cub/act_fitness_silver.webp",
             "ref": "CTS",
             "page": "62",
             "example": false,
@@ -4876,7 +4876,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_fitness_gold.png",
+            "file": "/badges/cub/act_fitness_gold.webp",
             "ref": "CTS",
             "page": "62",
             "example": false,
@@ -4889,7 +4889,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_fitness_bronze.png",
+        "file": "/badges/cub/act_fitness_bronze.webp",
         "ref": "CTS",
         "page": "62",
         "example": false,
@@ -4946,7 +4946,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_windsurf.png",
+        "file": "/badges/cub/act_windsurf.webp",
         "ref": "CTS",
         "page": "63",
         "example": false,
@@ -5003,7 +5003,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_sailor.png",
+        "file": "/badges/cub/act_sailor.webp",
         "ref": "CTS",
         "page": "64",
         "example": false,
@@ -5060,7 +5060,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_sports.png",
+        "file": "/badges/cub/act_sports.webp",
         "ref": "CTS",
         "page": "65",
         "example": false,
@@ -5135,7 +5135,7 @@
             "name": "Junior"
           },
           "art": {
-            "file": "/badges/cub/act_swimmer_bronze.png",
+            "file": "/badges/cub/act_swimmer_bronze.webp",
             "ref": "CTS",
             "page": "66",
             "example": false,
@@ -5154,7 +5154,7 @@
             "name": "Intermediate"
           },
           "art": {
-            "file": "/badges/cub/act_swimmer_silver.png",
+            "file": "/badges/cub/act_swimmer_silver.webp",
             "ref": "CTS",
             "page": "66",
             "example": false,
@@ -5173,7 +5173,7 @@
             "name": "Senior"
           },
           "art": {
-            "file": "/badges/cub/act_swimmer_gold.png",
+            "file": "/badges/cub/act_swimmer_gold.webp",
             "ref": "CTS",
             "page": "66",
             "example": false,
@@ -5186,7 +5186,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/cub/act_swimmer_bronze.png",
+        "file": "/badges/cub/act_swimmer_bronze.webp",
         "ref": "CTS",
         "page": "66",
         "example": false,
@@ -5243,7 +5243,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/cub/act_worldFriendship.png",
+        "file": "/badges/cub/act_worldFriendship.webp",
         "ref": "CTS",
         "page": "67",
         "example": false,
