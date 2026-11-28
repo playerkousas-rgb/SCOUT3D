@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from './i18n.jsx';
 import { APP_VERSION } from './version.js';
-import { SECTIONS, DISTRICTS, PATROLS, badgeById } from './data/rules.js';
+import { SECTIONS, SECTION_NAMES, DISTRICTS, PATROLS, badgeById } from './data/rules.js';
 import { resolveArt, findDistrict, findPatrol, ranksFor, fixRank, troopNumber } from './lib/picks.js';
 import { sashActive, visible, placeFor, sleevePose } from './three/badgeLayout.js';
 import { Segmented, Switch } from './ui/controls.jsx';
@@ -29,15 +29,17 @@ async function deflateToBase64Url(json) {
   return { code: ANIM_CODE_PREFIX_COMPRESSED + toBase64Url(new Uint8Array(buf)), compressed: true };
 }
 
-function sectionZhOf(section, outfit) {
+/** 動畫碼用嘅中文支部名（規則 JSON 係單一真理；唔喺度重寫一份） */
+function sectionZhOf(section, outfit, rules) {
   const v = outfit?.variant || 'land';
-  if (section === 'scout') return v === 'sea' ? '海童軍' : v === 'air' ? '空童軍' : '童軍（陸上）';
-  if (section === 'venture') return v === 'sea' ? '深資海童軍' : v === 'air' ? '深資空童軍' : '深資童軍';
-  if (section === 'rover') return v === 'sea' ? '樂行海童軍' : v === 'air' ? '樂行空童軍' : '樂行童軍';
-  if (section === 'leader') return v === 'sea' ? '海童軍領袖' : v === 'air' ? '空童軍領袖' : '成年領袖';
-  if (section === 'cub') return '幼童軍';
-  if (section === 'grasshopper') return '小童軍';
-  return SECTIONS[section]?.section?.zh || section;
+  const base = rules?.section?.zh ?? SECTION_NAMES[section]?.zh ?? section;
+  const sea = v === 'sea';
+  const air = v === 'air';
+  if (section === 'grasshopper' || section === 'cub') return base;
+  if (section === 'leader') return sea ? '海童軍領袖' : air ? '空童軍領袖' : '成年領袖';
+  if (sea) return base.replace(/童軍$/, '海童軍');
+  if (air) return base.replace(/童軍$/, '空童軍');
+  return section === 'scout' ? '童軍（陸上）' : base;
 }
 
 function uniformVariantOf(section, outfit) {
@@ -165,7 +167,7 @@ function animationPayload({ section, rules: rulesIn, look, outfit, badges, picks
     section,
     rigSection: (section === 'scout' && outfit.variant === 'sea') ? 'sea_scout' : (section === 'scout' && outfit.variant === 'air') ? 'air_scout' : section,
     variant: outfit.variant || 'land',
-    sectionZh: sectionZhOf(section, outfit),
+    sectionZh: sectionZhOf(section, outfit, rules),
     gender: outfit.gender === 'girl' ? 'F' : 'M',
     look,
     hat: !!outfit.hat && outfit.hat !== 'none',

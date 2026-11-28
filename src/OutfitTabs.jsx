@@ -6,13 +6,10 @@ import { guideFor } from './rulesGuide.js';
 import { SECTIONS, loadRules } from './data/rules.js';
 import { garmentsFor, variantOf } from './data/validate.js';
 import { NECKER, WOGGLE, PLAIN } from './palette.js';
-import { leaderUniform, isDress } from './three/body.js';
+import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { leaderNeckwear } from './lib/picks.js';
 import { NECKER_THIRD } from './lib/necker.js';
 import { Segmented, Swatches, Switch, Sources } from './ui/controls.jsx';
-
-/** 深資／樂行（同 App.jsx 保持一致） */
-const SENIOR = new Set(['venture', 'rover']);
 
 /* ---------- 服裝分頁 ---------- */
 /** 旅巾顏色：素色＋花邊／斜紋（2／3 色）、左右唔同顏色、每格都可以自選顏色（用戶指示） */
@@ -248,7 +245,7 @@ function ScoutOutfitTab({ section = 'scout', outfit, setOutfit, rules: rulesIn }
   const R = rulesIn ?? SECTIONS[section];
   const variants = R.variants ?? [];
   const v = variantOf(R, outfit.variant)?.id ?? 'land';
-  const venture = SENIOR.has(section);
+  const venture = isSenior(section);
   const hatKey = HAT_KEY[section][v];
   const tie = venture && outfit.neckwear === 'tie';
   return (
@@ -482,7 +479,7 @@ function SourcesTab() {
       live = false;
     };
   }, [docs]);
-  if (!docs) return <p className="muted">{lang === 'en' ? 'Loading sources…' : '載入文件清單中…'}</p>;
+  if (!docs) return <p className="muted">{t('rules.loadingSources')}</p>;
   return (
     <div className="tabbody">
       <h3 className="h3">{t('src.title')}</h3>

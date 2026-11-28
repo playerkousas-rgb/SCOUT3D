@@ -60,11 +60,18 @@ export function createLimiter({
     return globalFails;
   };
   return {
-    locked: (ip) => (current(ip)?.n ?? 0) >= max,
+    locked: (ip) => {
+      global(); // 順手清走過期 IP：唔係嘅話只有打錯 PIN 先會清，正常使用時 Map 只會長大
+      return (current(ip)?.n ?? 0) >= max;
+    },
     globalLocked: () => global() >= globalMax,
     record(ip, ok) {
       if (ok) {
         fails.delete(ip);
+        // 打啱 PIN = 本人。全局預算係擋盲試，唔應該連累本人（例如同事之前盲試到鎖死 10 分鐘）。
+        // 只有知道 PIN 嘅人先清得到，所以唔會變成攻擊手段；清咗亦唔會漏咗「試錯快照」執法。
+        globalFails = 0;
+        globalFirst = 0;
         return { left: max };
       }
       const f = current(ip) ?? { n: 0, first: now() };

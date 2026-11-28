@@ -265,6 +265,29 @@ test('限流：全局預算擋「不停換 IP」嘅亂試，過期自動清零',
   assert.equal(L2.globalLocked(), false);
 });
 
+test('打啱 PIN 會即刻解鎖全局預算（同事盲試鎖死之後本人仍然入得返）', () => {
+  let t = 1000;
+  const L = createLimiter({ now: () => t });
+  for (let k = 0; k < GLOBAL_MAX_FAILS; k++) L.record(`x-${k}`, false);
+  assert.equal(L.globalLocked(), true);
+  L.record('me', true);
+  assert.equal(L.globalLocked(), false, '本人打啱之後唔應該再被全局鎖住');
+  // 之後再錯照樣計返（唔會變成永久解鎖）
+  L.record('bad', false);
+  assert.equal(L.globalLocked(), false);
+  for (let k = 0; k < GLOBAL_MAX_FAILS; k++) L.record(`y-${k}`, false);
+  assert.equal(L.globalLocked(), true);
+});
+
+test('locked() 亦會清走過期 IP（唔止靠打錯 PIN 才清）', () => {
+  let t = 0;
+  const L = createLimiter({ now: () => t });
+  L.record('a', false);
+  t = 15 * 60 * 1000 + 1;
+  assert.equal(L.locked('a'), false);
+  assert.equal(L.record('a', false).left, 4, '過期之後重新計 5 次');
+});
+
 test('clientKey：取 x-forwarded-for 第一段，冇就退返 socket', () => {
   const { EventEmitter: EE } = { EventEmitter };
   const mk = (headers, socket) => Object.assign(new EE(), { headers, socket });

@@ -6,7 +6,7 @@
   "type": "module",
   "description": "SCOUT3D — 小童軍服裝 3D 預覽：可旋轉 3D 公仔示範香港童軍總會小童軍服裝穿著及徽章位置（非官方）",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "dev": "node scripts/sync_index_v1.0.mjs && vite --host 0.0.0.0 --port 5173",
@@ -22,7 +22,8 @@
     "lint": "eslint src api scripts tests",
     "format": "prettier --write \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
-    "lint:fix": "eslint src api scripts tests --fix"
+    "lint:fix": "eslint src api scripts tests --fix",
+    "test:watch": "node --test --watch"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

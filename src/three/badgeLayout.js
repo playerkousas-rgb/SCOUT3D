@@ -122,7 +122,7 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
     if (a.slot) {
       // v21 佩戴位置「行」（slot）：同一行嘅章並排、上下幾層按顯示咗邊幾個先排（arrangeSlots）；呢度先計「自己一個」嘅位置
       const def = rules.slots?.[a.slot];
-      if (!def) throw new Error(`徽章 ${b.id} 嘅 slot ${a.slot} 未登記`);
+      if (!def) throw new Error(`徽章 ${b.id} 嘅佩戴行（slot）${a.slot} 未登記`);
       let geo;
       if (def.part === 'torso') {
         const P = B.pocket;

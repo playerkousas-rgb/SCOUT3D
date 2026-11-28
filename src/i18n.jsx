@@ -2,6 +2,7 @@
 // 一次一種語言；預設中文；唔用 navigator.language；缺譯 fall back 中文。
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { APP_VERSION } from './version.js';
+import { safeGet, safeSet } from './lib/safeStorage.js';
 
 export const LANG_KEY = 'scout3d.lang';
 
@@ -269,6 +270,13 @@ const STRINGS = {
     'shot.caption.grasshopper': '小童軍服裝預覽',
     'shot.caption.cub': '幼童軍制服預覽',
     'shot.caption.scout': '童軍制服預覽',
+    'a11y.skip': '跳到設定分頁',
+    'rules.loading': '載入徽章規則中…',
+    'rules.loadFailed': '載入唔到徽章規則資料。',
+    'rules.retry': '重試',
+    'rules.loadingSources': '載入文件清單中…',
+    'rules.print': '列印',
+    'rules.printHint': '列印只會出「規定」分頁嘅文字（3D 畫面唔會印）',
     'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': '載入緊 3D 模型…',
     'nowebgl': '呢部裝置或者瀏覽器開唔到「WebGL」，3D 模型顯示唔到。下面嘅文字資料照樣可以睇。',
@@ -642,6 +650,13 @@ const STRINGS = {
     'shot.caption.grasshopper': 'Grasshopper dress preview',
     'shot.caption.cub': 'Cub Scout uniform preview',
     'shot.caption.scout': 'Scout uniform preview',
+    'a11y.skip': 'Skip to the settings panel',
+    'rules.loading': 'Loading badge rules…',
+    'rules.loadFailed': 'Could not load the badge rules.',
+    'rules.retry': 'Try again',
+    'rules.loadingSources': 'Loading the list of source documents…',
+    'rules.print': 'Print',
+    'rules.printHint': 'Only the text on the “Rules” tab is printed (the 3D view is not).',
     'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': 'Loading the 3D model…',
     'nowebgl': 'WebGL is not available on this device or browser, so the 3D model cannot be shown. The text information below still works.',
@@ -755,20 +770,11 @@ const STRINGS = {
 };
 
 function readLang() {
-  try {
-    const v = window.localStorage.getItem(LANG_KEY);
-    return v === 'en' ? 'en' : 'zh';
-  } catch {
-    return 'zh';
-  }
+  return safeGet(LANG_KEY) === 'en' ? 'en' : 'zh';
 }
 
 function saveLang(lang) {
-  try {
-    window.localStorage.setItem(LANG_KEY, lang);
-  } catch {
-    /* 私隱模式：唔記得都照用 */
-  }
+  safeSet(LANG_KEY, lang);
 }
 
 /** 揀語言版本；英文缺就 fall back 中文 */

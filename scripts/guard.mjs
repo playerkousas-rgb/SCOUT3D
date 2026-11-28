@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * guard.mjs — 自動防呆檢查（S12 / F14 / F16 / A1 / W1 / W6 / V6）
+ * guard.mjs — 自動防呆檢查（S12 / P1 / F14 / F16 / A1 / W1 / W6 / V6）
  *
  * 設計目標：本機同 CI 跑**同一條命令**，零 dependency（S1）。
  *   node scripts/guard.mjs            # 全部檢查
@@ -15,6 +15,7 @@
  *     V1 檔名+內文雙版號 / V4 部署拷貝同步 / V6 contract fileVersion /
  *     F16 PLAYBOOK 規則 ID 同步 / as-built 案例留存 + docs/19 案例隔離 / docs/23 設計資源索引 /
  *     A16 Actions pin SHA（workflow + templates/github 範本）/
+ *     P1 私隱模式安全儲存（localStorage 只經 safeStorage.js）＋ 列印隱藏 3D
  *     G11 圖標實際檔案（icons/ 或 public/icons/ 9 檔＋-vN 後綴＋PNG IHDR＋ICO＋≤260KB＋<head> sizes/type＋manifest 512）。
  */
 
@@ -812,11 +813,84 @@ function checkIcons() {
   }
 }
 
+/**
+ * P1：私隱模式下唔可以白畫面。
+ *  1. localStorage 只可以經 src/lib/safeStorage.js 讀寫（其他地方一 throw 就成個 app 死）。
+ *  2. @media print 一定要隱藏 3D 舞台同掣（唔係就會印埋 canvas、右欄被切）。
+ *  3. 每個 localStorage key 都要有前綴 scout3d.，方便用戶自己清。
+ */
+export function checkSafeStorage() {
+  const libPath = path.join(ROOT, 'src', 'lib', 'safeStorage.js');
+  if (!existsSync(libPath)) {
+    err('P1：搵唔到 src/lib/safeStorage.js — localStorage 要有一個已處理 throw 嘅入口');
+    return;
+  }
+  const offenders = [];
+  const walkSrc = (dir) => {
+    let names = [];
+    try { names = readdirSync(dir); } catch { return; }
+    for (const name of names) {
+      const p = path.join(dir, name);
+      let st;
+      try { st = statSync(p); } catch { continue; }
+      if (st.isDirectory()) { walkSrc(p); continue; }
+      if (!/\.[jt]sx?$/.test(name)) continue;
+      if (p === libPath) continue;
+      const text = readFileSync(p, 'utf8');
+      // 跳過註解行先數（註解講「localStorage」係正常嘅）
+      const code = text
+        .replace(/\/\*[\s\S]*?\*\//g, ' ')
+        .split('\n')
+        .filter((l) => !l.trim().startsWith('//'))
+        .join('\n');
+      if (/localStorage\s*\./.test(code)) offenders.push(rel(p));
+    }
+  };
+  walkSrc(path.join(ROOT, 'src'));
+  if (offenders.length) {
+    err(`P1：${offenders.join('、')} 直接讀寫 localStorage — 要用 src/lib/safeStorage.js 嘅 safeGet／safeSet（私隱模式會 throw）`);
+  } else {
+    ok('P1：localStorage 只經 safeStorage.js（私隱模式安全）');
+  }
+
+  // 2. 列印唔可以印 3D
+  const cssPath = path.join(ROOT, 'src', 'styles.css');
+  if (!existsSync(cssPath)) {
+    err('P1：搵唔到 src/styles.css');
+    return;
+  }
+  const css = readFileSync(cssPath, 'utf8');
+  const printBlocks = [...css.matchAll(/@media\s+print\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
+  if (!printBlocks.length) {
+    err('P1：src/styles.css 冇 @media print — 列印會印埋 3D 畫面');
+  } else {
+    const all = printBlocks.join('\n');
+    if (!/\.stage/.test(all)) err('P1：@media print 冇隱藏 .stage（列印會印埋 3D 舞台）');
+    // 3. 列印時 .main 唔可以留兩欄 grid（右欄會被切）
+    if (!/\.main\s*\{[^}]*display\s*:\s*block/.test(all)) {
+      err('P1：@media print 要將 .main 改做 display: block（唔係兩欄 grid 會切斷右欄）');
+    }
+  }
+
+  // 3. key 前綴
+  const badKeys = [];
+  for (const f of ['src/App.jsx', 'src/i18n.jsx']) {
+    const p = path.join(ROOT, f);
+    if (!existsSync(p)) continue;
+    const text = readFileSync(p, 'utf8');
+    for (const m of text.matchAll(/const\s+\w*_?KEY\s*=\s*'([^']+)'/g)) {
+      if (!m[1].startsWith('scout3d.')) badKeys.push(`${f}：${m[1]}`);
+    }
+  }
+  if (badKeys.length) err(`P1：localStorage key 要全部用 scout3d. 前綴（${badKeys.join('、')}）`);
+  else ok('P1：列印隱藏 3D＋localStorage key 有前綴');
+}
+
 /* ---------- 執行 ---------- */
 if (ASSETS_ONLY) {
   checkHygiene(); checkDist();
 } else {
-  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSecrets();
+  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkSecrets();
   checkBundleLeak(); checkEnvLeakPattern(); checkEnvIgnore();
   checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
 }

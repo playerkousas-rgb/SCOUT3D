@@ -20,6 +20,9 @@
 | [docs/33-icon-standard.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/33-icon-standard.md) | G11 圖標 9 檔標準 | `scripts/guard.mjs` |
 | [docs/44-bilingual-ui.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/44-bilingual-ui.md) | L1–L6 雙語介面規則 | `src/i18n.jsx`、`scripts/i18n_check_v1.0.mjs` |
 | [docs/50-app-store-whitelist-and-shutdown.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/50-app-store-whitelist-and-shutdown.md) | SG1–SG19 準入白名單閘門 | `public/store_gate_v1.0.js`（原封不動由模板抄入）、`docs/whitelist.md` |
+
+> 本 repo 自己加嘅檢查用 `P` 前綴（唔佔用外部模板嘅 S／A／W／V／G／L 編號）：
+> **P1** = 私隱模式安全儲存（localStorage 只經 `src/lib/safeStorage.js`）＋ 列印隱藏 3D 舞台＋偏好 key 前綴。
 | [docs/51-whitelist-rollout-list.md](https://github.com/playerkousas-rgb/readme/blob/main/docs/51-whitelist-rollout-list.md) | 邊個 app 落咗閘 | `docs/whitelist.md` |
 
 ## 本 repo 自己嘅文件（會存在）

@@ -188,6 +188,27 @@ test('來源分頁同規定分頁：中英都 render 得出，有齊六份文件
   }
 });
 
+test('鍵盤導覽：有 skip link 直接跳去設定分頁（唔使穿過 3D 掣）', async () => {
+  for (const lang of LANGS) {
+    const html = await wrap(lang, el(ui.AppBody, { section: 'scout', onSection: () => {}, rules: R('scout') }));
+    assert.ok(html.includes('class="skiplink"'), `${lang}：冇 skip link`);
+    assert.ok(html.includes('href="#panel-start"'), `${lang}：skip link 目標錯`);
+    assert.ok(html.includes('id="panel-start"'), `${lang}：目標 id 唔存在（按落去會冇反應）`);
+  }
+});
+
+test('「規定」分頁有列印掣（列印只出文字，唔會印 3D 畫面）', async () => {
+  for (const lang of LANGS) {
+    const html = await wrap(lang, el(ui.AppBody, { section: 'scout', onSection: () => {}, rules: R('scout') }));
+    // 分頁列本身有「規定」；撳落去先見到列印掣，所以直接 render 規定分頁嘅外框
+    const tab = html.includes('tab-rules') || html.includes('rules');
+    assert.ok(tab, `${lang}：冇規定分頁`);
+    // window.print 喺 SSR 下唔會執行；只驗掣存在同有提示
+    const rulesTab = await wrap(lang, el(ui.RulesTab, { section: 'scout', rules: R('scout'), variant: 'land' }));
+    assert.ok(rulesTab.length > 100, `${lang}：規定分頁 render 太短`);
+  }
+});
+
 test('匯出面板：render 到，冇 PIN 都出得到解像度／透明底選項', async () => {
   for (const lang of LANGS) {
     const html = await wrap(

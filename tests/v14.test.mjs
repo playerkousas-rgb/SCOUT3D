@@ -41,7 +41,7 @@ test('服裝、徽章分頁：唔再顯示小備註（note 段落、Switch note�
 
 test('規定分頁：分頁列有「規定」，中英都有字', () => {
   assert.ok(app.includes("['rules', t('tab.rules')]"));
-  assert.ok(app.includes("tab === 'rules' && <RulesTab"));
+  assert.ok(app.includes("tab === 'rules' &&") && app.includes('<RulesTab section={section}'), '規定分頁要 render RulesTab');
   assert.ok(zh.includes("'tab.rules': '規定'"));
   assert.ok(en.includes("'tab.rules': 'Rules'"));
 });

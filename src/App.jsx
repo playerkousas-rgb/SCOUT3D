@@ -4,10 +4,11 @@ import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
 import { shownReason, ribbonsOn, profOverflow, sashActive } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
-import { leaderUniform, isDress } from './three/body.js';
+import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
 import { isProgressAward } from './lib/progressAwards.js';
 import ErrorBoundary from './ui/ErrorBoundary.jsx';
+import { safeGet, safeSet } from './lib/safeStorage.js';
 import ExportPanel from './ExportPanel.jsx';
 import { Segmented, Switch, Sources } from './ui/controls.jsx';
 import { OutfitTab, CubOutfitTab, ScoutOutfitTab, LeaderOutfitTab, SourcesTab, RulesTab } from './OutfitTabs.jsx';
@@ -95,10 +96,18 @@ const LEADER_OUTFIT = {
 
 // 匯出俾測試用（第 7 項：真 render 測試要同 app 完全一樣嘅初始狀態）
 export const DEFAULT_OUTFITS = { grasshopper: DEFAULT_OUTFIT, cub: CUB_OUTFIT, scout: SCOUT_OUTFIT, venture: VENTURE_OUTFIT, rover: ROVER_OUTFIT, leader: LEADER_OUTFIT };
-/** 深資／樂行童軍：肩帶、肩章、長褲／半截裙、領帶 */
-const SENIOR = new Set(['venture', 'rover']);
 /** 各支部共用嘅設定（轉支部時保留） */
 const SHARED_OUTFIT_KEYS = ['gender', 'finish', 'invested'];
+
+/** 記住上次睇緊邊個支部（唔使每次都由小童軍開始）；私隱模式唔記得都照用 */
+const SECTION_KEY = 'scout3d.section';
+function readSection() {
+  const v = safeGet(SECTION_KEY);
+  return SECTION_IDS.includes(v) ? v : DEFAULT_SECTION;
+}
+function saveSection(v) {
+  safeSet(SECTION_KEY, v);
+}
 
 /** v25 外觀（精緻／簡約）：記喺瀏覽器；私隱模式唔記得都照用 */
 const LOOK_KEY = 'scout3d.look';
@@ -106,19 +115,11 @@ const LOOK_KEY = 'scout3d.look';
 const LOOK_ORDER = ['smooth', 'detailed', 'simple'];
 const LOOK_LABEL = { smooth: 'view.lookSmooth', detailed: 'view.lookDetailed', simple: 'view.lookSimple' };
 function readLook() {
-  try {
-    const v = window.localStorage.getItem(LOOK_KEY);
-    return LOOK_ORDER.includes(v) ? v : LOOK_ORDER[0];
-  } catch {
-    return LOOK_ORDER[0];
-  }
+  const v = safeGet(LOOK_KEY);
+  return LOOK_ORDER.includes(v) ? v : LOOK_ORDER[0];
 }
 function saveLook(v) {
-  try {
-    window.localStorage.setItem(LOOK_KEY, v);
-  } catch {
-    /* 唔記得都照用 */
-  }
+  safeSet(LOOK_KEY, v);
 }
 
 // 幼童軍預設：基本徽章全開（手冊 P.26：世界童軍會員章、香港章、地域章、區章、旅章）
@@ -192,6 +193,40 @@ export const DEFAULT_BADGE_STATES = { grasshopper: DEFAULT_BADGES };
 // 用戶自選：所屬區（決定區章、地域章圖案）、優異旅團章年份、童軍小隊；成年成員：單位層級、職級
 // 布質名牌姓名（nameZh／nameEn）只喺瀏覽器入面用，唔會上載
 export const DEFAULT_PICKS = { districtId: '', regionId: '', troopNo: '', meritYear: new Date().getFullYear(), patrolId: '', level: 'group', rank: 'sectionLeader', nameZh: '', nameEn: '' };
+
+/** 記住嘅「自選資料」（區、旅號、小隊、名牌…）——只喺本機，唔會上載 */
+const PICKS_KEY = 'scout3d.picks';
+/**
+ * 讀返上次填嘅資料。逐個欄位驗型別，壞值／舊版資料一律當冇（唔好令一個爛咗嘅
+ * localStorage 值令成個 app 起唔到）；數量上限由 cleanName／troopNumber 本身再擋一次。
+ */
+function readPicks() {
+  try {
+    const raw = safeGet(PICKS_KEY);
+    if (!raw) return DEFAULT_PICKS;
+    const v = JSON.parse(raw);
+    if (!v || typeof v !== 'object') return DEFAULT_PICKS;
+    const str = (x, n = 80) => (typeof x === 'string' ? x.slice(0, n) : '');
+    const year = Number(v.meritYear);
+    return {
+      ...DEFAULT_PICKS,
+      districtId: str(v.districtId, 40),
+      regionId: str(v.regionId, 40),
+      troopNo: str(v.troopNo, 4),
+      patrolId: str(v.patrolId, 40),
+      level: ['group', 'district', 'region', 'hq'].includes(v.level) ? v.level : DEFAULT_PICKS.level,
+      rank: str(v.rank, 40) || DEFAULT_PICKS.rank,
+      nameZh: str(v.nameZh, 8),
+      nameEn: str(v.nameEn, 20),
+      meritYear: Number.isFinite(year) && year > 1900 && year < 2200 ? year : DEFAULT_PICKS.meritYear,
+    };
+  } catch {
+    return DEFAULT_PICKS;
+  }
+}
+function savePicks(p) {
+  safeSet(PICKS_KEY, JSON.stringify(p));
+}
 
 /** 成年成員：單位層級（只喺 leader 用，其他支部唔篩） */
 const levelOf = (section, picks) => (section === 'leader' ? picks.level : null);
@@ -931,18 +966,12 @@ function RulesLoading({ failed, section, onRetry, onSection }) {
       </header>
       <div className="loadingcard" role="status" aria-live="polite">
         <p>
-          {failed
-            ? lang === 'en'
-              ? 'Could not load the badge rules.'
-              : '載入唔到徽章規則資料。'
-            : lang === 'en'
-              ? 'Loading badge rules…'
-              : '載入徽章規則中…'}
+          {failed ? t('rules.loadFailed') : t('rules.loading')}
           {name ? ` ${lang === 'en' ? name.en : name.zh}` : ''}
         </p>
         {failed && onRetry && (
           <button type="button" className="btn btn--ghost" onClick={onRetry}>
-            {lang === 'en' ? 'Try again' : '重試'}
+            {t('rules.retry')}
           </button>
         )}
       </div>
@@ -957,12 +986,17 @@ export default function App() {
   // `want` = 用戶揀咗（可能未載入）；`section` = 而家真正顯示嘅支部。
   // 分開嘅原因：切去未下載嘅支部時，如果用 want 去畫切換掣，「載入中」畫面嘅切換掣
   // 就會全部熄咗（睇落似壞）；用 section 畫就保持上一格亮住，載入完先跳。
-  const [want, setWant] = useState(DEFAULT_SECTION);
-  const [section, setSection] = useState(DEFAULT_SECTION);
+  const [want, setWantState] = useState(readSection);
+  const [section, setSection] = useState(want);
   const [rulesBySection, setRulesBySection] = useState(() => {
-    const first = SECTIONS[DEFAULT_SECTION];
-    return first ? { [DEFAULT_SECTION]: first } : {};
+    const first = SECTIONS[want];
+    return first ? { [want]: first } : {};
   });
+  /** 撳支部掣：即刻記住（下次開返同一個支部），再等規則載入 */
+  const setWant = useCallback((id) => {
+    saveSection(id);
+    setWantState(id);
+  }, []);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -995,7 +1029,16 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   const [outfits, setOutfits] = useState(DEFAULT_OUTFITS);
   // 該支部嘅預設徽章狀態：第一次去就計（用已載入嘅規則 JSON），之後由 state 管
   const [badgeStates, setBadgeStates] = useState(() => ({ ...DEFAULT_BADGE_STATES, [section]: badgeDefaultsFor(section, RULES) }));
-  const [picks, setPicks] = useState(DEFAULT_PICKS);
+  const [picks, setPicksState] = useState(readPicks);
+  // 用 ref 追住最新值：唔喺 setState updater 內做 side effect（StrictMode 會跑兩次）
+  const picksRef = useRef(picks);
+  picksRef.current = picks;
+  const setPicks = useCallback((next) => {
+    const v = typeof next === 'function' ? next(picksRef.current) : next;
+    picksRef.current = v;
+    savePicks(v);
+    setPicksState(v);
+  }, []);
   const [selected, setSelected] = useState(null);
   useEffect(() => {
     // 切去未去過嘅支部：補返佢嘅預設值（render 時已經用 derive 值頂住，所以唔會閃）
@@ -1006,7 +1049,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   // 童軍支部嘅款式（海童軍／空童軍）用自己嘅副標題、截圖說明同檔名
   // 成年成員禮服／晚禮服只有一款，海／空童軍領袖都一樣（手冊 P.57–62，用戶確認）
   const dressOn = section === 'leader' && isDress(leaderUniform(outfit.gender, outfit.uniform));
-  const variantTag = (section === 'scout' || SENIOR.has(section) || section === 'leader') && !dressOn && outfit.variant && outfit.variant !== 'land' ? `${section}_${outfit.variant}` : section;
+  const variantTag = (section === 'scout' || isSenior(section) || section === 'leader') && !dressOn && outfit.variant && outfit.variant !== 'land' ? `${section}_${outfit.variant}` : section;
   // 第一次切去某個支部時，effect 未跑之前先用同一條函數計出嚟（唔會 render 出 undefined）
   const badges = badgeStates[section] ?? badgeDefaultsFor(section, RULES);
   // 圖案要知嘅外觀設定：晚禮服季節（金屬職級肩章白／黑）、人物（女裝硬帽編號 M 改 F）
@@ -1093,6 +1136,10 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
 
   return (
     <div className="app">
+      {/* 鍵盤／讀屏用家：一撳就跳過整個 3D 舞台（唔使逐個 3D 掣 tab 過去） */}
+      <a className="skiplink" href="#panel-start">
+        {t('a11y.skip')}
+      </a>
       <header className="top">
         <div className="brand">
           <img src="/icons/favicon-32.png" width="28" height="28" alt="" className="brand__icon" />
@@ -1186,7 +1233,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           )}
         </section>
 
-        <aside className="panel">
+        <aside className="panel" id="panel-start" tabIndex={-1}>
           {selected && (
             <InfoCard
               key={`${section}-${selected}`}
@@ -1236,12 +1283,22 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 <CubOutfitTab outfit={outfit} setOutfit={setOutfit} />
               ) : section === 'leader' ? (
                 <LeaderOutfitTab outfit={outfit} setOutfit={setOutfit} picks={picks} rules={RULES} />
-              ) : section === 'scout' || SENIOR.has(section) ? (
+              ) : section === 'scout' || isSenior(section) ? (
                 <ScoutOutfitTab key={section} section={section} outfit={outfit} setOutfit={setOutfit} rules={RULES} />
               ) : (
                 <OutfitTab outfit={outfit} setOutfit={setOutfit} />
               ))}
-            {tab === 'rules' && <RulesTab section={section} rules={RULES} variant={outfit.variant} />}
+            {tab === 'rules' && (
+              <>
+                <div className="printrow">
+                  <button type="button" className="btn btn--ghost" onClick={() => window.print()}>
+                    {t('rules.print')}
+                  </button>
+                  <span className="printrow__hint">{t('rules.printHint')}</span>
+                </div>
+                <RulesTab section={section} rules={RULES} variant={outfit.variant} />
+              </>
+            )}
             {tab === 'sources' && <SourcesTab />}
           </div>
         </aside>
