@@ -75,10 +75,15 @@ test('地域總監：地域層級第一個職級，肩章同助理香港總監�
   }
 });
 
-test('全部徽章已核對：冇待核對狀態', () => {
+test('原有徽章保留已核對狀態；新補童軍進度章明確待核對', () => {
   for (const f of ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader']) {
     const r = read(`src/data/${f}_rules_v1.0.json`);
-    for (const b of r.badges) assert.equal(b.status, 'verified', `${f}.${b.id}`);
+    for (const b of r.badges) {
+      if (f === 'scout' && b.id === 'progressAward') {
+        assert.equal(b.status, 'pending');
+        assert.ok(b.pendingReason.zh && b.pendingReason.en);
+      } else assert.equal(b.status, 'verified', `${f}.${b.id}`);
+    }
   }
 });
 
