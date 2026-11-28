@@ -15,7 +15,10 @@ const wrap = async (lang, node) => render(await h(ui.LangProvider, null, node), 
 
 test('清單只列「有戴」嘅章：同 badges 開關一致', async () => {
   const rules = R('scout');
-  const on = rules.badges.filter((b) => !b.group).slice(0, 2).map((b) => b.id);
+  const on = rules.badges
+    .filter((b) => !b.group)
+    .slice(0, 2)
+    .map((b) => b.id);
   const badges = Object.fromEntries(on.map((id) => [id, 'yes']));
   for (const lang of LANGS) {
     const html = await wrap(lang, await h(ui.WornList, { rules, badges, picks: { level: null } }));
@@ -64,6 +67,16 @@ test('成年成員：清單跟制服（u1／u2 只列該套制服戴得嘅章）
 });
 
 test('「規定」分頁真係有清單（唔止元件自己 render 得到）', async () => {
-  const html = await wrap('zh', await h(ui.RulesTab, { section: 'cub', rules: R('cub'), variant: 'land', outfit: { gender: 'boy', uniform: 'u1' }, badges: { membership: 'yes' }, picks: { level: null } }));
+  const html = await wrap(
+    'zh',
+    await h(ui.RulesTab, {
+      section: 'cub',
+      rules: R('cub'),
+      variant: 'land',
+      outfit: { gender: 'boy', uniform: 'u1' },
+      badges: { membership: 'yes' },
+      picks: { level: null },
+    }),
+  );
   assert.ok(html.includes('wornlist'), '規定分頁冇出清單');
 });

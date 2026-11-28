@@ -70,7 +70,10 @@ export function WornList({ rules, badges, picks, uid = null, level = null }) {
   return (
     <section className="wornlist" aria-labelledby="wornlist-h">
       <h3 id="wornlist-h" className="h3">
-        {t('worn.title')} <span className="muted">{t('worn.count')} {total}</span>
+        {t('worn.title')}{' '}
+        <span className="muted">
+          {t('worn.count')} {total}
+        </span>
       </h3>
       <p className="wornlist__meta">
         {bi(lang, rules.section.zh, rules.section.en)}
@@ -79,7 +82,9 @@ export function WornList({ rules, badges, picks, uid = null, level = null }) {
       </p>
       {groups.map((g) => (
         <div key={g.key} className="wornlist__group">
-          <h4 className="wornlist__head">{t(`worn.part.${g.part}`) === `worn.part.${g.part}` ? t('worn.part.other') : t(`worn.part.${g.part}`)}</h4>
+          <h4 className="wornlist__head">
+            {t(`worn.part.${g.part}`) === `worn.part.${g.part}` ? t('worn.part.other') : t(`worn.part.${g.part}`)}
+          </h4>
           <ul className="wornlist__items">
             {g.items.map((it) => (
               <li key={it.id}>
