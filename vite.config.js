@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { handlePin } from './api/_pin.js';
+import { previewGatePass } from './scripts/preview_gate_pass.mjs';
 
 /**
  * 本機 dev／preview 都有 /api/export-pin（同 Vercel function 同一段 code）。
@@ -18,7 +19,8 @@ function exportPinApi(mode) {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), exportPinApi(mode)],
+  // previewGatePass：本機 dev／preview 加同分頁通行證，唔改白名單邏輯、唔落 dist（ADR-0030）
+  plugins: [previewGatePass(), react(), exportPinApi(mode)],
   server: { host: '0.0.0.0', port: 5173, allowedHosts: true },
   preview: { host: '0.0.0.0', port: 4173, allowedHosts: true },
   build: {

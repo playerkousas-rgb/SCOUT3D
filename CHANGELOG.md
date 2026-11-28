@@ -4,6 +4,20 @@
 
 ## [Unreleased]
 
+### Added（2026-11-28 預覽唔再俾白名單卡冚住）
+- **本機 dev／preview 自動注入「同分頁通行證」**（`scripts/preview_gate_pass.mjs`，只喺 `apply: 'serve'` 生效）：
+  以前開 `localhost:5173` 或者沙盒預覽網址，只會見到白名單卡，要自己喺 console 打
+  `sessionStorage.setItem('scout3d.store_pass','1')` 兼每次新分頁再打一次。而家一開就係 3D 畫面，
+  review 唔使再開 console（手機／內嵌預覽開唔到 console 都用得到）。
+  決定同取捨：[ADR-0030](docs/adr/0030-preview-gate-pass.md)。
+- **`guard.mjs` P3**：① 預覽通行證碼／標記出現喺 `shell/`、`public/`、`src/`、`index.html`、`dist/index.html` → FAIL；
+  ② `shell/index_v1.0.html` 嘅白名單設定被改鬆（`mode: 'open'`、`allowedOrigins`、寫死 `e2b.app` 等）→ FAIL。
+  即係「為咗睇畫面而削弱出貨閘門」呢條路正式封咗（已做 4 種變異測試確認會響）。
+- `tests/preview_gate_pass.test.mjs`（6 個測試）：插入位置、冪等、單行唔截斷 HTML、非 HTML 原樣返還、出貨檔乾淨。
+
+> 白名單本身冇改：`entry-gate`、`portalIds: ['appstore']`、`silentPortalIds: ['library']`、`allowStandalone: true` 照舊；
+> `public/store_gate_v1.0.js` 仍然同真理倉模板一字不差（SHA-256 由測試鎖住）。預覽通行證只係行閘門自己嘅 session-pass 路徑。
+
 ### Changed（2026-11-28 防呆加固，唔影響現有畫面）
 - **規則資料逐個支部接需載入**（ADR-0027）：入口 chunk **858 kB → 201 kB**（gzip 197 → 63 kB），
   `src/data/rules.js` 改成 `loadRules(id)` + `import()`；`App` 分「外層載入／內層畫面」，

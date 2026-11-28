@@ -941,11 +941,67 @@ export function checkWebpArt() {
   }
 }
 
+/* ---------- 12f. 預覽通行證唔准入 production（P3／ADR-0030） ---------- */
+/**
+ * 本機 dev／preview 為咗唔俾白名單卡冚住 3D 畫面，會喺 HTML **serve 階段**插一段
+ * `sessionStorage.setItem('scout3d.store_pass','1')`（scripts/preview_gate_pass.mjs）。
+ * 三個約定，全部係「唔可以為咗方便睇畫面而削弱出貨閘門」：
+ *   1. 通行證碼只准出現喺 scripts/（Vite plugin），唔准落 shell/、index.html、public/、src/
+ *   2. dist/index.html 同 public/ 都唔准出現 `scout3d-preview-pass` 標記
+ *   3. 閘門設定維持 SG19 標準（mode 仲係 entry-gate、冇加 allowedOrigins／冇開 open）
+ */
+export function checkPreviewGatePass() {
+  const MARK = 'scout3d-preview-pass';
+  const PASS_CODE = /sessionStorage\.setItem\(\s*['"`]scout3d\.store_pass['"`]/;
+  const allowedFile = path.join(ROOT, 'scripts', 'preview_gate_pass.mjs');
+  const scanDirs = ['shell', 'public', 'src'].map((d) => path.join(ROOT, d));
+  const offenders = [];
+  const walkDir = (d) => {
+    if (!existsSync(d)) return;
+    for (const n of readdirSync(d)) {
+      const p = path.join(d, n);
+      if (statSync(p).isDirectory()) { walkDir(p); continue; }
+      if (!/\.(html|js|jsx|mjs|json|css)$/.test(n)) continue;
+      if (p === allowedFile) continue;
+      const txt = readFileSync(p, 'utf8');
+      // preview_gate_pass.mjs 本身係合法來源；其他檔想寫通行證都當洩漏
+      if (txt.includes(MARK) || PASS_CODE.test(txt)) offenders.push(rel(p));
+    }
+  };
+  scanDirs.forEach(walkDir);
+  const rootIndex = path.join(ROOT, 'index.html');
+  if (existsSync(rootIndex)) {
+    const txt = readFileSync(rootIndex, 'utf8');
+    if (txt.includes(MARK) || PASS_CODE.test(txt)) offenders.push('index.html');
+  }
+  const distIndex = path.join(ROOT, 'dist', 'index.html');
+  if (existsSync(distIndex)) {
+    const txt = readFileSync(distIndex, 'utf8');
+    if (txt.includes(MARK) || PASS_CODE.test(txt)) offenders.push('dist/index.html（build 產物有預覽通行證！）');
+  }
+  if (offenders.length) {
+    err(`P3：預覽通行證漏咗入出貨檔 — ${offenders.slice(0, 4).join('、')}（只准經 scripts/preview_gate_pass.mjs 喺 serve 階段注入，見 ADR-0030）`);
+    return;
+  }
+
+  // 閘門設定唔准為咗預覽而改鬆
+  const shellPath = path.join(ROOT, 'shell', 'index_v1.0.html');
+  if (!existsSync(shellPath)) { warn('P3：搵唔到 shell/index_v1.0.html（跳過閘門設定檢查）'); return; }
+  const shell = readFileSync(shellPath, 'utf8');
+  const problems = [];
+  if (!/mode:\s*'entry-gate'/.test(shell)) problems.push('mode 唔係 entry-gate');
+  if (/mode:\s*'open'/.test(shell)) problems.push('有人開咗 open');
+  if (/allowedOrigins\s*:/.test(shell)) problems.push('加咗 allowedOrigins（等於自己開後門）');
+  if (/e2b\.app|ngrok|localhost:4173/.test(shell)) problems.push('寫死咗預覽網址');
+  if (problems.length) err(`P3：白名單設定被改鬆 — ${problems.join('、')}；預覽要用 scripts/preview_gate_pass.mjs，唔好改 shell 設定`);
+  else ok('P3：預覽通行證只喺 serve 階段注入，shell 閘門設定維持 entry-gate（冇 allowedOrigins／open／寫死預覽網址）');
+}
+
 /* ---------- 執行 ---------- */
 if (ASSETS_ONLY) {
   checkHygiene(); checkDist();
 } else {
-  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkWebpArt(); checkSecrets();
+  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkWebpArt(); checkPreviewGatePass(); checkSecrets();
   checkBundleLeak(); checkEnvLeakPattern(); checkEnvIgnore();
   checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
 }

@@ -77,7 +77,7 @@
 | 主站讚好／收藏 | 頂欄 ❤️ 掣（SG18），用 `ScoutStoreGate.getAppStoreUrl('scout3d')` 開新分頁返 App 詳情卡；唔直連主站資料庫 |
 | 技術邊界 | 前端閘門只擋一般直入，識改 `Referer` 嘅人仍可繞過；`/api/export-pin` 仍然公開可打，但只驗 4 位 PIN、唔寫資料、唔使外部額度。唔做帳號／後端簽票（SG12） |
 
-本機 `npm run dev` 直接開 `localhost:5173` 也會見到提示卡（正常）。要睇 3D 畫面：喺瀏覽器 console 執行 `sessionStorage.setItem('scout3d.store_pass', '1')` 再重整（只喺該分頁有效，唔會deploy）。
+**本機同預覽唔會俾白名單卡冚住**：`npm run dev`（`localhost:5173`）同 `npm run preview`（任何 host，包括沙盒預覽網址）都由 `scripts/preview_gate_pass.mjs` 喺 serve 階段自動寫一張同分頁通行證（`sessionStorage`），所以一開就係 3D 畫面；出貨 `dist`／Vercel 冇呢段碼（[ADR-0030](docs/adr/0030-preview-gate-pass.md)，`guard.mjs` P3 會擋回流）。想睇白名單卡本身：開 DevTools 清 `sessionStorage` 再重整。
 
 詳細交接、核實同實測紀錄：[docs/whitelist.md](docs/whitelist.md) · 決定原因：[ADR-0026](docs/adr/0026-store-gate-entry-whitelist.md)。
 

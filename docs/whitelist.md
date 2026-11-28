@@ -29,7 +29,9 @@ SCOUT3D 喺真理倉 `docs/51` 屬 **C 組**（有 `/api`），但 `/api` 只驗
 
 ## 本機開發
 
-`npm run dev` 直接開 `http://localhost:5173/` 會見到白名單卡（閘門對所有非白名單 origin 一視同仁）。要睇 3D 畫面：喺該分頁 console 執行 `sessionStorage.setItem('scout3d.store_pass', '1')` 再重整；呢個係閘門自己嘅同分頁通行證（同由入口入過之後重整一樣），只喺本機該分頁有效，唔係改 production 設定。
+`npm run dev`（`http://localhost:5173/`）同 `npm run preview` 預設**唔會**見到白名單卡：`scripts/preview_gate_pass.mjs`（`apply: 'serve'`）喺 serve HTML 時插入一段 `sessionStorage.setItem('scout3d.store_pass','1')`，即係行閘門自己嘅同分頁通行證（同由入口入過之後一樣）。呢段只喺 serve 出現，`dist`／Vercel 一個字都冇；`guard.mjs` P3 會擋通行證漏入出貨檔，亦會擋「為咗睇畫面而改鬆 `shell/index_v1.0.html` 嘅 `mode`／`allowedOrigins`」。詳細取捨見 [adr/0030-preview-gate-pass.md](adr/0030-preview-gate-pass.md)。
+
+想睇返白名單卡本身：開 DevTools 執行 `sessionStorage.removeItem('scout3d.store_pass')` 再重整。
 
 ## 驗收（本機模擬同真機分開，唔混）
 
