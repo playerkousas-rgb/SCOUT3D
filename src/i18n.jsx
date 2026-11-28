@@ -1,6 +1,7 @@
 // SCOUT3D 雙語（docs/44）— v1.0 · © SCOUT SYSTEM
 // 一次一種語言；預設中文；唔用 navigator.language；缺譯 fall back 中文。
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { APP_VERSION } from './version.js';
 
 export const LANG_KEY = 'scout3d.lang';
 
@@ -65,6 +66,7 @@ const STRINGS = {
     'pick.year': '獲獎年份',
     'pick.yearCycle': '顏色每 3 年輪一次：1999 紅、2000 紫、2001 藍，如此類推。為期一年。',
     'pick.yearBad': '請輸入 1999 年至明年之間嘅年份。',
+    'pick.troopBad': '旅號請輸入 1 至 9999 嘅數字（唔會自動改你嘅號碼）。',
     'pick.artWeb': '圖案：香港童軍總會網頁「地域及區」',
     'pick.artMerit': '圖案：手冊 P.159（只換年份）',
     'outfit.investedNoteCub': '未宣誓可穿全套制服（唔使扣衣領鈕）；世界童軍會員章、制服帽、旅巾要宣誓後先戴（手冊 P.26）。',
@@ -267,7 +269,7 @@ const STRINGS = {
     'shot.caption.grasshopper': '小童軍服裝預覽',
     'shot.caption.cub': '幼童軍制服預覽',
     'shot.caption.scout': '童軍制服預覽',
-    'footer.copy': '© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D v1.0',
+    'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': '載入緊 3D 模型…',
     'nowebgl': '呢部裝置或者瀏覽器開唔到「WebGL」，3D 模型顯示唔到。下面嘅文字資料照樣可以睇。',
     'shot.caption.leader': '領袖制服預覽',
@@ -437,6 +439,7 @@ const STRINGS = {
     'pick.year': 'Year awarded',
     'pick.yearCycle': 'The colour cycles every 3 years: 1999 red, 2000 purple, 2001 blue, and so on. Worn for one year.',
     'pick.yearBad': 'Enter a year from 1999 to next year.',
+    'pick.troopBad': 'Enter a troop number from 1 to 9999 (your number is never silently changed).',
     'pick.artWeb': 'Artwork: SAHK “Regions and Districts” page',
     'pick.artMerit': 'Artwork: Handbook p.159 (year changed only)',
     'outfit.investedNoteCub': 'Uninvested members may wear the full uniform (top button undone); the World Membership Badge, uniform cap and neckerchief come after investiture (Handbook p.26).',
@@ -639,7 +642,7 @@ const STRINGS = {
     'shot.caption.grasshopper': 'Grasshopper dress preview',
     'shot.caption.cub': 'Cub Scout uniform preview',
     'shot.caption.scout': 'Scout uniform preview',
-    'footer.copy': '© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D v1.0',
+    'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': 'Loading the 3D model…',
     'nowebgl': 'WebGL is not available on this device or browser, so the 3D model cannot be shown. The text information below still works.',
     'shot.caption.leader': 'Leader uniform preview',
@@ -790,7 +793,7 @@ export function LangProvider({ children }) {
     const el = document.documentElement;
     el.setAttribute('data-lang', lang);
     el.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant-HK');
-    document.title = `${STRINGS[lang]['app.title'] ?? STRINGS.zh['app.title']} v1.0`;
+    document.title = `${STRINGS[lang]['app.title'] ?? STRINGS.zh['app.title']} ${APP_VERSION}`;
   }, [lang]);
 
   const toggle = useCallback(() => {

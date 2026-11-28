@@ -1,0 +1,9 @@
+# 開 issue 之前先睇文件：好多「規則唔對」其實係文件已記錄嘅決定
+blank_issues_enabled: false
+contact_links:
+  - name: 開發流程／檢查清單
+    url: https://github.com/playerkousas-rgb/SCOUT3D/blob/main/CONTRIBUTING.md
+    about: 改之前要跑咩、PR 要有咩
+  - name: 資料來源同「已知差異」
+    url: https://github.com/playerkousas-rgb/SCOUT3D/blob/main/docs/TRUTH-REPO.md
+    about: 手冊／綱要頁數對照表

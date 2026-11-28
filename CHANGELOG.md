@@ -4,6 +4,31 @@
 
 ## [Unreleased]
 
+### Changed（2026-11-28 防呆加固，唔影響現有畫面）
+- **規則資料逐個支部接需載入**（ADR-0027）：入口 chunk **858 kB → 201 kB**（gzip 197 → 63 kB），
+  `src/data/rules.js` 改成 `loadRules(id)` + `import()`；`App` 分「外層載入／內層畫面」，
+  切支部時有「載入中」而**唔會**用半份資料畫。新增 `guard.mjs` S12（三條約定防入口再肥返）。
+- **`App.jsx` 2,096 行拆開**：`src/OutfitTabs.jsx`（服裝／來源／規定分頁）、`src/ExportPanel.jsx`（匯出）、
+  `src/ui/controls.jsx`（Segmented／Swatches／Switch／Sources）。行為冇改，只係搬位。
+- **測試改成真 render**：`tests/render.test.mjs` 用 esbuild + `react-dom/server` 真 render 六個支部、
+  兩種語言、詳情卡、匯出面板，捉漏翻譯／`undefined`／`aria-labelledby` 斷鏈（以前用正則搵原文捉唔到）。
+- **工具鏈**：新增 `eslint.config.mjs`（react-hooks、jsx-a11y、`react/jsx-no-undef`、`react/jsx-key`）、
+  `.prettierrc.json`、`.editorconfig`、`npm run lint`；CI 加 ESLint step（Prettier 只做新改檔案嘅約定，
+  因為有測試會 match 原文空白）。修正 ESLint 捉到嘅 5 個真問題（漏 prop、未用 import、regex escape）。
+- **GitHub 流程**：新增 `.github/ISSUE_TEMPLATE/{bug,idea}.yml` + `CODEOWNERS`（資料／擺位／匯出／閘門自動 tag 負責人）。
+
+### Fixed（同一次加固發現嘅細節）
+- **切去未下載嘅支部時，切換掣會全部熄**：外層 `App` 而家分開「用戶想要嘅支部（want）」同
+  「畫面顯示緊嘅支部（section）」——載入期間舊支部照亮、掣加 `aria-busy` + 淡色，載入完先跳；
+  失敗亦唔會卡死，切換掣照用。
+- **「載入中」係未樣式化嘅字**：加 `.loadingcard`（同錯誤邊界同一套觀感）同 `role="status" aria-live="polite"`；
+  守門畫面補返語言切換掣（同主畫面同一條 `t('app.title')`）。
+- 新增 `public/robots.txt`（原本 404）。
+
+### 待人手實測（本機冇瀏覽器，靜態檢查代替唔到）
+- [ ] 慢 3G 下切支部：「載入徽章規則中…」嘅觀感同秒數（[ADR-0027](docs/adr/0027-lazy-rule-chunks.md)）
+- [ ] 離線 PWA 第一次切去未下載過嘅支部：要見「載入唔到徽章規則資料。」+ 重試掣，唔好白畫面；上線後重試要成功
+
 ### Added
 - **準入白名單**（SG1–SG19，ADR-0026）：`public/store_gate_v1.0.js` 由真理倉模板原封不動抄入；APP STORE 撳入正常使用、圖書館靜默放行、直打網址見「需經由 SCOUT APP STORE 開啟」提示卡（只出 1 粒掣）、已加主畫面照入；唔用 `iframe-only`、唔加後端簽票。
 - **SG18 讚好／收藏掣**：頂欄 ❤️ 一鍵開新分頁返 `https://scoutappstore.vercel.app/?app=scout3d`，網址由 `ScoutStoreGate.getAppStoreUrl()` 計，唔直連主站 Supabase；中英同步，列印隱藏，未載入閘門就唔出死連。交接六題同本機／真機驗收寫喺 [docs/whitelist.md](docs/whitelist.md)；測試加到 243 個（`tests/whitelist.test.mjs`）。

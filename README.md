@@ -14,9 +14,12 @@
 
 | 我想… | 去 |
 |---|---|
-| 即刻跑 | `npm install --include=dev && npm run dev` → <http://localhost:5173> |
+| 即刻跑 | `npm ci --include=dev && npm run dev` → <http://localhost:5173>（**只此一個安裝指令**：three／react 係 dependencies，但鎖檔要 `--include=dev` 才齊） |
+| 跑測試 | `npm test`（= `node --test`；`pretest` 會先驗依賴裝齊，唔齊會直接叫你跑上面嗰句） |
+| Lint | `npm run lint`（ESLint：react-hooks／jsx-a11y／漏 import／漏 key）；改完邊個檔就 `npx prettier --write <該檔>` |
 | 出正式版 | `npm run build`（先驗規則資料，再 `vite build` 去 `dist/`） |
 | 改徽章位置／規則 | `src/data/<支部>_rules_v1.0.json`（例：[`rover_rules_v1.0.json`](src/data/rover_rules_v1.0.json)）+ [docs/01-rules-review.md](docs/01-rules-review.md) |
+| 加新支部 | 三個地方：JSON、【[`src/data/rulesMeta.js`](src/data/rulesMeta.js) 清單＋名字】、【[`src/data/rules.js`](src/data/rules.js) 嘅 `LOADERS`】；規則 JSON **唔可以**靜態 import（[ADR-0027](docs/adr/0027-lazy-rule-chunks.md)，`guard.mjs` S12 會擋） |
 | 知規矩 | [AGENTS.md](AGENTS.md) · [SCOPE.md](SCOPE.md) · [GLOSSARY.md](GLOSSARY.md) |
 | 白名單點入 | [docs/whitelist.md](docs/whitelist.md)（由 APP STORE 入；直打網址會見提示卡） |
 | 一頁紙速查 | [docs/quickcard.md](docs/quickcard.md) |
@@ -25,6 +28,7 @@
 | 出事 | [docs/quickcard.md §出事](docs/quickcard.md#出事) |
 | 改版紀錄 | [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 文件目錄 | [docs/README.md](docs/README.md) |
+| 見到 `docs/13-…` 但本 repo 冇？ | [docs/TRUTH-REPO.md](docs/TRUTH-REPO.md)（真理倉文件索引＋連結） |
 
 ## 有乜做到（v1.0）
 
@@ -111,7 +115,7 @@ src/lib/             截圖 + 水印 codec
 public/icons/        9 個圖標（docs/33）
 docs/                文件（見 docs/README.md）
 scripts/             檢查同工具
-tests/               node --test
+tests/               node --test（npm test；會先跑 scripts/test_preflight.mjs）
 tools/               本機用工具（水印解碼器，唔部署）
 .github/workflows/   CI
 ```

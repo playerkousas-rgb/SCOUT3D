@@ -1,10 +1,11 @@
 // v22：深資童軍非基本章（2026 年 8 月版綱要 + 手冊 P.170 附圖）＋ 模範童軍肩帶（手冊 P.158）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
 import { validateRules } from '../src/data/validate.js';
-import { placeAll, placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
+import { placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
 import { layout, strapLayout, lanyardPoints, lanyardBackPoints, LANYARD_COLOURS } from '../src/three/body.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -231,7 +232,7 @@ test('Blocky：右肩肩帶、扭紋、穗；童軍用 virtual 肩帶', () => {
 });
 
 test('說明：其他獎章說明分支部；規定分頁有深資童軍同模範童軍肩帶', () => {
-  const app = text('src/App.jsx');
+  const app = uiSource();
   assert.match(app, /venture: 'badges\.extraNoteVenture', scout: 'badges\.extraNoteScout'/);
   const guide = text('src/rulesGuide.js');
   for (const k of ['badges.extraNoteVenture', 'badges.extraNoteScout', 'badge.why.needsStage', 'badge.why.replaced_commendation']) assert.ok(guide.includes(`'${k}'`), k);

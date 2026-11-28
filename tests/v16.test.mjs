@@ -1,5 +1,6 @@
 // 領袖勳章及獎勵細則覆核（手冊 P.177–195、第 24/2025 號通告）同銅狼圖片測試 — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -10,7 +11,7 @@ const rules = JSON.parse(text('src/data/leader_rules_v1.0.json'));
 const i18n = text('src/i18n.jsx');
 const zh = i18n.slice(i18n.indexOf('  zh: {'), i18n.indexOf('  en: {'));
 const en = i18n.slice(i18n.indexOf('  en: {'));
-const app = text('src/App.jsx');
+const app = uiSource();
 const badge = (id) => rules.badges.find((b) => b.id === id);
 const outfit = (u, extra = {}) => ({ gender: 'boy', uniform: `u${u}`, invested: true, ...extra });
 const shown = (u, state, extra) => visible(placeFor(rules, outfit(u, extra)), state, { invested: true, level: 'group' });

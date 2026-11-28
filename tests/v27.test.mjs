@@ -1,5 +1,6 @@
 // v27：流線細節（立體頭髮、手指、耳仔、鼻）＋手機版面（ADR-0025）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
@@ -105,7 +106,7 @@ test('手機：3D 區上下掃可以捲頁；打橫時面板喺右邊；觸控�
   assert.match(css, /\.stage \.scene canvas \{\s*touch-action: pan-y !important;/);
   assert.match(css, /@media \(min-width: 600px\) and \(max-width: 1023px\) and \(max-height: 560px\) and \(orientation: landscape\)/);
   assert.match(css, /@media \(pointer: coarse\)/);
-  const app = src('src/App.jsx');
+  const app = uiSource();
   assert.match(app, /className="hint hint--touch">\{t\('hint\.touch'\)\}/);
   const i18n = src('src/i18n.jsx');
   assert.equal((i18n.match(/'hint\.touch'/g) || []).length, 2);

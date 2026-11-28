@@ -1,16 +1,16 @@
 // SCOUT3D 主介面 — v1.0 · © SCOUT SYSTEM
 import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { guideFor } from './rulesGuide.js';
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
-import { SECTIONS, SECTION_IDS, DISTRICTS, PATROLS, RULE_ERRORS, badgeById, sourceLines } from './data/rules.js';
-import { garmentsFor, variantOf } from './data/validate.js';
-import { NECKER, WOGGLE, PLAIN } from './palette.js';
-import { shownReason, ribbonsOn, profOverflow, sashActive, placeFor, visible, sleevePose } from './three/badgeLayout.js';
-import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, leaderNeckwear, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
-import { NECKER_THIRD } from './lib/necker.js';
-import { leaderUniform, isDress, layout, scoutVariant, ventureVariant, roverVariant, leaderVariant, SCOUT_VARIANTS, COLOURS, isSenior, ventureLegwear, leaderLegwear } from './three/body.js';
+import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
+import { shownReason, ribbonsOn, profOverflow, sashActive } from './three/badgeLayout.js';
+import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
+import { leaderUniform, isDress } from './three/body.js';
 import { APP_VERSION } from './version.js';
 import { isProgressAward } from './lib/progressAwards.js';
+import ErrorBoundary from './ui/ErrorBoundary.jsx';
+import ExportPanel from './ExportPanel.jsx';
+import { Segmented, Switch, Sources } from './ui/controls.jsx';
+import { OutfitTab, CubOutfitTab, ScoutOutfitTab, LeaderOutfitTab, SourcesTab, RulesTab } from './OutfitTabs.jsx';
 
 const Scene = lazy(() => import('./three/Scene.jsx'));
 
@@ -93,7 +93,8 @@ const LEADER_OUTFIT = {
   woggle: '#1f4e9c',
 };
 
-const DEFAULT_OUTFITS = { grasshopper: DEFAULT_OUTFIT, cub: CUB_OUTFIT, scout: SCOUT_OUTFIT, venture: VENTURE_OUTFIT, rover: ROVER_OUTFIT, leader: LEADER_OUTFIT };
+// 匯出俾測試用（第 7 項：真 render 測試要同 app 完全一樣嘅初始狀態）
+export const DEFAULT_OUTFITS = { grasshopper: DEFAULT_OUTFIT, cub: CUB_OUTFIT, scout: SCOUT_OUTFIT, venture: VENTURE_OUTFIT, rover: ROVER_OUTFIT, leader: LEADER_OUTFIT };
 /** 深資／樂行童軍：肩帶、肩章、長褲／半截裙、領帶 */
 const SENIOR = new Set(['venture', 'rover']);
 /** 各支部共用嘅設定（轉支部時保留） */
@@ -121,7 +122,7 @@ function saveLook(v) {
 }
 
 // 幼童軍預設：基本徽章全開（手冊 P.26：世界童軍會員章、香港章、地域章、區章、旅章）
-const CUB_BADGES = {
+export const CUB_BADGES = {
   membership: true,
   hongKong: true,
   troop: true,
@@ -129,30 +130,6 @@ const CUB_BADGES = {
   district: true,
   meritorious: false,
 };
-
-// 童軍預設：制服頁列明嘅基本徽章全開（手冊 P.30：世界童軍會員章、香港章、地域章、區章、旅章、小隊章）
-// v22：模範童軍肩帶（有選項）用規則 JSON 嘅 default（冇）
-const SCOUT_BADGES = { ...CUB_BADGES, patrol: true, ...Object.fromEntries(SECTIONS.scout.badges.filter((b) => b.choices).map((b) => [b.id, b.default])) };
-
-// 深資童軍預設：基本徽章全開（手冊 P.36）；深資童軍肩章（有選項）用規則 JSON 嘅 default
-// v22：非基本章（有選項嘅）用規則 JSON 嘅 default（冇／未考獲）；開關式（段章、金帶、急救章……）預設熄
-const VENTURE_BADGES = { ...CUB_BADGES, ...Object.fromEntries(SECTIONS.venture.badges.filter((b) => b.choices).map((b) => [b.id, b.default])) };
-// 樂行童軍預設：基本徽章全開（手冊 P.42）；樂行童軍肩章（有選項）用規則 JSON 嘅 default
-// v21：非基本章（有選項嘅）用規則 JSON 嘅 default（冇／未考獲）；開關式嘅預設熄
-const ROVER_BADGES = { ...CUB_BADGES, ...Object.fromEntries(SECTIONS.rover.badges.filter((b) => b.choices).map((b) => [b.id, b.default])) };
-
-// 成年成員預設：必備章全開（手冊 P.92–95、P.103–106）；香港肩章／旅章、總會總部章／地域章／區章跟單位層級自動揀
-// 「R」字樣別針（退休）、優異旅團章係可選
-// 禮服／晚禮服（v11）：金屬職級肩章必備；布質名牌、喪禮黑布、感謝章係開關；勳章、嘉許笛繩用規則 JSON 嘅 default（冇）
-const LEADER_BADGES = {
-  membership: true, hongKong: true, hkTitle: true, troop: true, ahq: true, region: true, district: true, epaulette: true, retiredPin: false, meritorious: false,
-  metalEpaulette: true, nameTag: false, mourningBand: false, thanksBadge: false,
-  ...Object.fromEntries(SECTIONS.leader.badges.filter((b) => b.choices).map((b) => [b.id, b.default])),
-};
-
-// 用戶自選：所屬區（決定區章、地域章圖案）、優異旅團章年份、童軍小隊；成年成員：單位層級、職級
-// 布質名牌姓名（nameZh／nameEn）只喺瀏覽器入面用，唔會上載
-const DEFAULT_PICKS = { districtId: '', regionId: '', troopNo: '', meritYear: new Date().getFullYear(), patrolId: '', level: 'group', rank: 'sectionLeader', nameZh: '', nameEn: '' };
 
 // 預設：必須佩戴嘅章 + 旅章、區章（同手冊 P.25 附圖一樣）
 const DEFAULT_BADGES = {
@@ -164,11 +141,58 @@ const DEFAULT_BADGES = {
   meritorious: false,
   commemorative: false,
 };
+
 // 「其他獎章及徽章」說明（每個支部跟唔同文件）
 const EXTRA_NOTE = { cub: 'badges.extraNoteCub', leader: 'badges.extraNoteLeader', rover: 'badges.extraNoteRover', venture: 'badges.extraNoteVenture', scout: 'badges.extraNoteScout' };
-// v23：幼童軍非基本章（有選項嘅）用規則 JSON 嘅 default（冇）；開關式（活動徽章、先修章……）預設熄
-const CUB_DEFAULTS = { ...CUB_BADGES, ...Object.fromEntries(SECTIONS.cub.badges.filter((b) => b.choices).map((b) => [b.id, b.default])) };
-const DEFAULT_BADGE_STATES = { grasshopper: DEFAULT_BADGES, cub: CUB_DEFAULTS, scout: SCOUT_BADGES, venture: VENTURE_BADGES, rover: ROVER_BADGES, leader: LEADER_BADGES };
+
+/** 有選項嘅章 → 用規則 JSON 嘅 default（第 13 項：規則接需載入，所以呢個要等 rules 到咗先算） */
+const choiceDefaultsOf = (rules) =>
+  Object.fromEntries((rules?.badges ?? []).filter((b) => 'choices' in b).map((b) => [b.id, b.default]));
+
+/**
+ * 成年成員預設：必備章全開（手冊 P.92–95、P.103–106）；香港肩章／旅章、總會總部章／地域章／區章跟單位層級自動揀；
+ * 「R」字樣別針（退休）、優異旅團章係可選；禮服／晚禮服（v11）金屬職級肩章必備，
+ * 布質名牌、喪禮黑布、感謝章係開關；勳章、嘉許笛繩用規則 JSON 嘅 default（冇）。
+ */
+const LEADER_BASE = {
+  membership: true, hongKong: true, hkTitle: true, troop: true, ahq: true, region: true, district: true, epaulette: true, retiredPin: false, meritorious: false,
+  metalEpaulette: true, nameTag: false, mourningBand: false, thanksBadge: false,
+};
+
+/**
+ * 一個支部嘅預設徽章狀態（該支部第一次載入之後計一次，之後由 state 管）。
+ * v21–v24：有選項嘅章一律用規則 JSON 嘅 default（冇／未考獲；開關式預設熄）。
+ * @param {string} section
+ * @param {object} rules 該支部已載入嘅規則
+ */
+export function badgeDefaultsFor(section, rules) {
+  const choiceDefaults = choiceDefaultsOf(rules);
+  switch (section) {
+    case 'cub':
+      return { ...CUB_BADGES, ...choiceDefaults };
+    case 'scout':
+      // 童軍：制服頁列明嘅基本徽章全開（手冊 P.30：世界童軍會員章、香港章、地域章、區章、旅章、小隊章）
+      return { ...CUB_BADGES, patrol: true, ...choiceDefaults };
+    case 'venture':
+      // 深資童軍：基本徽章全開（手冊 P.36）；深資童軍肩章（有選項）用規則 JSON default
+      return { ...CUB_BADGES, ...choiceDefaults };
+    case 'rover':
+      // 樂行童軍：基本徽章全開（手冊 P.42）；樂行童軍肩章（有選項）用規則 JSON default
+      return { ...CUB_BADGES, ...choiceDefaults };
+    case 'leader':
+      return { ...LEADER_BASE, ...choiceDefaults };
+    default:
+      return DEFAULT_BADGES;
+  }
+}
+
+/** 未有任何支部載入之前嘅初始狀態：預設支部（小童軍）嘅固定預設，唔需要讀 JSON */
+export const DEFAULT_BADGE_STATES = { grasshopper: DEFAULT_BADGES };
+
+// 用戶自選：所屬區（決定區章、地域章圖案）、優異旅團章年份、童軍小隊；成年成員：單位層級、職級
+// 布質名牌姓名（nameZh／nameEn）只喺瀏覽器入面用，唔會上載
+export const DEFAULT_PICKS = { districtId: '', regionId: '', troopNo: '', meritYear: new Date().getFullYear(), patrolId: '', level: 'group', rank: 'sectionLeader', nameZh: '', nameEn: '' };
+
 /** 成年成員：單位層級（只喺 leader 用，其他支部唔篩） */
 const levelOf = (section, picks) => (section === 'leader' ? picks.level : null);
 
@@ -182,88 +206,11 @@ function hasWebGL() {
 }
 
 /* ---------- 小元件 ---------- */
-function Segmented({ label, value, options, onChange }) {
-  return (
-    <div className="field">
-      <span className="field__label" id={`lbl-${label}`}>
-        {label}
-      </span>
-      <div className="seg" role="radiogroup" aria-labelledby={`lbl-${label}`}>
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={value === o.value}
-            className={`seg__btn${value === o.value ? ' is-on' : ''}`}
-            disabled={!!o.disabled}
-            onClick={() => onChange(o.value)}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const HEX = /^#[0-9a-f]{6}$/i;
-
-function Swatches({ label, value, options, onChange }) {
-  const { lang, t } = useLang();
-  // 最後一格：用色盤自選顏色（用戶指示）
-  const custom = !!value && !options.some((o) => o.id === value);
-  return (
-    <div className="field">
-      <span className="field__label">{label}</span>
-      <div className="swatches">
-        {options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            className={`swatch${value === o.id ? ' is-on' : ''}`}
-            style={{ background: o.id }}
-            aria-label={bi(lang, o.zh, o.en)}
-            aria-pressed={value === o.id}
-            title={bi(lang, o.zh, o.en)}
-            onClick={() => onChange(o.id)}
-          />
-        ))}
-        <label className={`swatch swatch--custom${custom ? ' is-on' : ''}`} title={t('swatch.custom')} style={custom ? { background: value } : undefined}>
-          <input type="color" value={HEX.test(value ?? '') ? value : '#888888'} onChange={(e) => onChange(e.target.value)} aria-label={`${label}${lang === 'en' ? ': ' : '：'}${t('swatch.custom')}`} />
-        </label>
-      </div>
-    </div>
-  );
-}
-
-function Switch({ label, checked, onChange, disabled }) {
-  return (
-    <div className={`switchrow${disabled ? ' is-disabled' : ''}`}>
-      <label className="switch">
-        <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
-        <span className="switch__track" aria-hidden="true" />
-        <span className="switch__label">{label}</span>
-      </label>
-    </div>
-  );
-}
-
-function Sources({ rules, list }) {
-  const { lang, t } = useLang();
-  return (
-    <ul className="srclist">
-      {sourceLines(rules, lang, list).map((s) => (
-        <li key={`${s.ref}-${s.page}`}>
-          {s.name}
-          {lang === 'en' ? ', ' : '，'}
-          {t('info.page')} {s.page}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
+/**
+ * 單選掣。`label` 係畀人睇嘅文字，**唔可以**攞嚟砌 id：
+ * aria-labelledby 係以空格分隔嘅 id 清單，英文標籤（"Hat (optional)"）會拆成幾個唔存在嘅 id；
+ * 同一個標籤喺唔同支部又會撞重複 id。所以用 useId() 產生穩定、唯一、同語言無關嘅 id。
+ */
 /* ---------- 徽章圖案 ---------- */
 function ArtLine({ rules, art }) {
   const { lang, t } = useLang();
@@ -394,7 +341,12 @@ function TroopPicker({ picks, setPicks, id }) {
         placeholder="22"
         onChange={(e) => setPicks((p) => ({ ...p, troopNo: e.target.value }))}
       />
-      {no && <p className="muted">{`${no}${ordinalSuffix(no)} HONG KONG GROUP · SCOUT ASSOCIATION OF HK`}</p>}
+      {no ? (
+        <p className="muted">{`${no}${ordinalSuffix(no)} HONG KONG GROUP · SCOUT ASSOCIATION OF HK`}</p>
+      ) : picks.troopNo ? (
+        // 以前超範圍（例如 12345）會靜靜截成 1234；而家講清楚，唔替用家改數
+        <p className="note note--warn">{t('pick.troopBad')}</p>
+      ) : null}
     </div>
   );
 }
@@ -464,9 +416,10 @@ function YearPicker({ picks, setPicks, id }) {
 }
 
 /* ---------- 徽章資料卡 ---------- */
-function InfoCard({ rules, id, outfit, badges, picks, unavailable, onClose, onFocus }) {
+export function InfoCard({ rules, id, outfit, badges, picks, unavailable, onClose, onFocus }) {
   const { lang, t } = useLang();
   const b = badgeById(rules, id);
+  if (!b) return null; // 過期 id：唔好炸，靜靜收埋張卡（守護規則見 data/rules.js）
   const arts = Array.isArray(b.art) ? b.art : [b.art];
   const now = b.dynamic ? resolveArt(b, picks, DISTRICTS, PATROLS) : null;
   const reason = shownReason(rules, outfit, badges, id, { unavailable, level: levelOf(rules.section.id, picks) });
@@ -630,7 +583,7 @@ function RankLine({ rules, row, picks }) {
 }
 
 /** 徽章清單一行 */
-function BadgeRow({ b, rules, section, outfit, badges, set, picks, setPicks, unavailable, selected, onPick }) {
+function BadgeRow({ b, rules, section, outfit, badges, set, picks, setPicks, selected, onPick }) {
   const { lang, t } = useLang();
   const disabled = b.needsInvestiture && !outfit.invested;
   const example = b.dynamic ? resolveArt(b, picks, DISTRICTS, PATROLS)?.example : (Array.isArray(b.art) ? b.art[0] : b.art).example;
@@ -742,7 +695,7 @@ function NamePicker({ picks, setPicks }) {
   );
 }
 
-function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks, setPicks, unavailable, selected, onPick }) {
+export function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks, setPicks, selected, onPick }) {
   const { t } = useLang();
   const set = (k, v) => setBadges((b) => ({ ...b, [k]: v }));
   // 成年成員：只列呢套制服戴嘅章（手冊 P.57、P.60：禮服／晚禮服只戴指定嘅章）；勳章及獎勵另外一組（編號 1–6 都戴得，用戶 2026-11-15）
@@ -759,7 +712,7 @@ function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks
   const activity = rules.badges.filter((b) => applies(b) && b.group === 'activity');
   // v24：童軍專科徽章（綱要 P.45–147）：四組細格仔 + 專章帶
   const prof = rules.badges.filter((b) => applies(b) && b.group === 'proficiency');
-  const row = (b) => <BadgeRow key={b.id} b={b} rules={rules} section={section} outfit={outfit} badges={badges} set={set} picks={picks} setPicks={setPicks} unavailable={unavailable} selected={selected} onPick={onPick} />;
+  const row = (b) => <BadgeRow key={b.id} b={b} rules={rules} section={section} outfit={outfit} badges={badges} set={set} picks={picks} setPicks={setPicks} selected={selected} onPick={onPick} />;
   return (
     <div className="tabbody">
       {rules.levels && <LevelRankPicker rules={rules} picks={picks} setPicks={setPicks} />}
@@ -948,893 +901,114 @@ const HeightBar = forwardRef(function HeightBar({ scene }, ref) {
   );
 });
 
-const PNG_SCALES = [0, 2, 4];
-
-const ANIM_CODE_PREFIX_COMPRESSED = 'S3D1_';
-const ANIM_CODE_PREFIX_PLAIN = 'S3D_';
-
-function toBase64Url(bytes) {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
-}
-
-async function deflateToBase64Url(json) {
-  const bytes = new TextEncoder().encode(json);
-  if (typeof CompressionStream === 'undefined') return { code: ANIM_CODE_PREFIX_PLAIN + toBase64Url(bytes), compressed: false };
-  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
-  const buf = await new Response(stream).arrayBuffer();
-  return { code: ANIM_CODE_PREFIX_COMPRESSED + toBase64Url(new Uint8Array(buf)), compressed: true };
-}
-
-function sectionZhOf(section, outfit) {
-  const v = outfit?.variant || 'land';
-  if (section === 'scout') return v === 'sea' ? '海童軍' : v === 'air' ? '空童軍' : '童軍（陸上）';
-  if (section === 'venture') return v === 'sea' ? '深資海童軍' : v === 'air' ? '深資空童軍' : '深資童軍';
-  if (section === 'rover') return v === 'sea' ? '樂行海童軍' : v === 'air' ? '樂行空童軍' : '樂行童軍';
-  if (section === 'leader') return v === 'sea' ? '海童軍領袖' : v === 'air' ? '空童軍領袖' : '成年領袖';
-  if (section === 'cub') return '幼童軍';
-  if (section === 'grasshopper') return '小童軍';
-  return SECTIONS[section]?.section?.zh || section;
-}
-
-function uniformVariantOf(section, outfit) {
-  const leader = section === 'leader';
-  const senior = isSenior(section);
-  const scout = section === 'scout';
-  const cubLike = section === 'cub' || scout || senior;
-  const U = scout
-    ? scoutVariant(outfit.variant)
-    : leader
-    ? leaderVariant(['u1', 'u2'].includes(outfit.uniform) ? 'land' : outfit.variant)
-    : section === 'rover'
-    ? roverVariant(outfit.variant)
-    : senior
-    ? ventureVariant(outfit.variant)
-    : SCOUT_VARIANTS.land;
-  const gender = outfit.gender === 'girl' ? 'girl' : 'boy';
-  const VL = leader ? leaderLegwear(gender, outfit.uniform) : senior ? ventureLegwear(gender, outfit.ventureLegwear) : null;
-  const dress = leader ? VL?.dress : null;
-  const longPants = leader ? !VL?.shorts && !VL?.skirt : senior ? !VL?.skirt : false;
-  let hatColor = null;
-  if (U.beret) hatColor = U.beret;
-  else if (U.hat === 'sea' || U.hat === 'seaLeader') hatColor = COLOURS.seaCapTop;
-  else if (outfit.hatColour) hatColor = outfit.hatColour;
-  const shoe = cubLike ? COLOURS.shoeBlack : (COLOURS.shoe ?? '#f4f4f4');
-  const belt = cubLike ? COLOURS.belt : null;
-  const buckle = cubLike ? COLOURS.buckle : null;
-  const sock = leader ? (VL?.sock ?? COLOURS.blackSock) : (U.sock ?? (cubLike ? COLOURS.cubSock : (outfit.sockColour ?? '#ffffff')));
-  const shirt = !cubLike ? (outfit.topColour ?? '#ffffff') : (dress === 'mess' ? COLOURS.messShirt : U.shirt);
-  const leg = !cubLike ? (outfit.legColour ?? '#8d8e90') : (dress === 'mess' ? COLOURS.messBlack : U.leg);
-  return { shirt, leg, sock, shoe, belt, buckle, hat: U.hat, hatColor, longPants, woggle: U.woggle };
-}
-
-function badgeNameZh(p, badgeDef, picks) {
-  if (!badgeDef) return p.id;
-  if (p.id === 'troop' && badgeDef.dynamic === 'troop') {
-    const no = troopNumber(picks?.troopNo);
-    return no ? `香港第 ${no} 旅旅號` : (badgeDef.zh?.name || p.id);
-  }
-  if (p.id === 'district') {
-    const hit = picks?.districtId ? findDistrict(DISTRICTS, picks.districtId) : null;
-    if (hit?.district?.zh) return `${hit.district.zh}章`;
-    return badgeDef.zh?.name || p.id;
-  }
-  if (p.id === 'region') {
-    if (picks?.level === 'region' && picks?.regionId) {
-      const region = (DISTRICTS?.regions || []).find((r) => r.id === picks.regionId);
-      if (region?.zh) return `${region.zh}章`;
-    }
-    const hit = picks?.districtId ? findDistrict(DISTRICTS, picks.districtId) : null;
-    if (hit?.region?.zh) return `${hit.region.zh}章`;
-    return badgeDef.zh?.name || p.id;
-  }
-  if (p.id === 'patrol') {
-    const patrol = picks?.patrolId ? findPatrol(PATROLS, picks.patrolId) : null;
-    if (patrol?.zh) return `${patrol.zh}小隊章`;
-    return badgeDef.zh?.name || p.id;
-  }
-  if (p.id === 'meritorious' && picks?.meritYear) return `${picks.meritYear}年優異旅團獎章`;
-  return badgeDef.zh?.name || badgeDef.en?.name || p.id;
-}
-
-function animationPayload({ section, look, outfit, badges, picks }) {
-  const rules = SECTIONS[section];
-  const variant = uniformVariantOf(section, outfit);
-  const gender = outfit.gender === 'girl' ? 'girl' : 'boy';
-  const bodySection = section;
-  const L = layout(gender, bodySection);
-  const all = placeFor(rules, outfit);
-  const sashOn = sashActive(rules, outfit, badges);
-  const leader = section === 'leader';
-  const unavailable = rules.badges.filter((b) => b.dynamic && !resolveArt(b, picks, DISTRICTS, PATROLS)).map((b) => b.id);
-  const shown = visible(all, badges, {
-    invested: outfit.invested !== false,
-    school: !!outfit.school,
-    unavailable,
-    sash: sashOn,
-    level: leader ? (picks.level ?? 'group') : null,
-  });
-
-  const artPicks = section === 'leader' ? { ...picks, season: outfit.season, gender: outfit.gender } : picks;
-  const districtHit = picks?.districtId ? findDistrict(DISTRICTS, picks.districtId) : null;
-  const patrolHit = picks?.patrolId ? findPatrol(PATROLS, picks.patrolId) : null;
-  const rankLabel = leader ? (ranksFor(rules, picks?.level ?? 'group').find((r) => r.id === (fixRank(rules, picks?.level ?? 'group', picks?.rank)))?.zh?.name || '') : '';
-
-  const badgeOut = shown.map((p) => {
-    const badgeDef = badgeById(rules, p.id) || rules.badges.find((b) => b.id === p.id);
-    const artRes = badgeDef?.dynamic ? resolveArt(badgeDef, artPicks, DISTRICTS, PATROLS) : null;
-    const artFile = artRes?.file || artRes?.base || p.art || '';
-    const art = (artFile && !artFile.startsWith('dyn:'))
-      ? (artFile.startsWith('/badges/') ? artFile.slice('/badges/'.length) : artFile.replace(/^\/+/, ''))
-      : '';
-    const item = {
-      key: p.key,
-      id: p.id,
-      zh: badgeNameZh(p, badgeDef, artPicks),
-      mount: p.mount,
-      onSash: !!p.onSash,
-      facing: p.facing || 'front',
-      shape: p.shape || 'rect',
-      w: p.w,
-      h: p.h,
-      art,
-    };
-    if (badgeDef?.dynamic === 'troop') item.dyn = { kind: 'troopTape', no: Number(troopNumber(picks?.troopNo)) || 1 };
-    else if (badgeDef?.dynamic === 'merit' || badgeDef?.dynamic === 'meritorious') item.dyn = { kind: 'merit', year: picks?.meritYear || null };
-    else if (badgeDef?.dynamic === 'nameTag') item.dyn = { kind: 'nameTag', zh: picks?.nameZh || '', en: picks?.nameEn || '' };
-    if (p.mount === 'torso') {
-      item.x = p.x;
-      item.y = p.y;
-      item.z = p.z;
-      item.rotZ = Array.isArray(p.rot) ? p.rot[2] : 0;
-    } else if (p.mount === 'l' || p.mount === 'r') {
-      const sp = sleevePose(p.mount, L.B.sleeve.w, L.top - L.shoulderY, p, 0.12);
-      item.armLocalPos = sp.position;
-      item.armArtRight = sp.artRight;
-    }
-    return item;
-  });
-
-  return {
-    v: 1,
-    app: 'SCOUT3D',
-    section,
-    rigSection: (section === 'scout' && outfit.variant === 'sea') ? 'sea_scout' : (section === 'scout' && outfit.variant === 'air') ? 'air_scout' : section,
-    variant: outfit.variant || 'land',
-    sectionZh: sectionZhOf(section, outfit),
-    gender: outfit.gender === 'girl' ? 'F' : 'M',
-    look,
-    hat: !!outfit.hat && outfit.hat !== 'none',
-    sash: !!sashOn,
-    colors: {
-      shirt: variant.shirt,
-      leg: variant.leg,
-      sock: variant.sock,
-      shoe: variant.shoe,
-      belt: variant.belt || null,
-      buckle: variant.buckle || null,
-      hatColor: variant.hatColor || outfit.hatColour || null,
-      longPants: !!variant.longPants,
-      neckerMain: outfit.neckerMain,
-      neckerBorder: outfit.neckerBorder || outfit.neckerMain,
-      woggle: outfit.woggle || variant.woggle || '#7a4b2a',
-    },
-    unit: {
-      regionZh: districtHit?.region?.zh || ((picks?.level === 'region' && (DISTRICTS?.regions || []).find((r) => r.id === picks.regionId)?.zh) || ''),
-      districtZh: districtHit?.district?.zh || '',
-      troopNo: picks?.troopNo ? String(picks.troopNo) : '',
-      patrolZh: patrolHit?.zh || '',
-      meritYear: picks?.meritYear || null,
-      rankZh: rankLabel,
-    },
-    badgeNamesZh: badgeOut.map((b) => b.zh),
-    badges: badgeOut,
-  };
-}
-
-/** 匯出：PNG 所有人用得；GLB／STL 要密碼（伺服器環境變數 EXPORT_PIN，經 /api/export-pin 驗） */
-function ExportPanel({ scene, variantTag, onClose, toast, section, look, outfit, badges, picks }) {
-  const { t } = useLang();
-  const [scale, setScale] = useState(2);
-  const [transparent, setTransparent] = useState(false);
-  const [pin, setPin] = useState('');
-  const [unlocked, setUnlocked] = useState(false);
-  const [locked, setLocked] = useState(false);
-  const [checking, setChecking] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [PIN, setPinEnabled] = useState(false); // 伺服器有冇設定密碼
-  useEffect(() => {
-    let live = true;
-    import('./lib/export3d.js')
-      .then(({ pinStatus }) => pinStatus())
-      .then((on) => live && setPinEnabled(on));
-    return () => {
-      live = false;
-    };
-  }, []);
-  const run = async (fn) => {
-    setBusy(true);
-    try {
-      await fn();
-      toast(t('export.done'));
-    } catch {
-      toast(t('export.fail'));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const png = () =>
-    run(async () => {
-      const c = scene.current?.renderImage({ scale, transparent });
-      if (!c) throw new Error('no canvas');
-      const { captureScreenshot, downloadBlob, stamp } = await import('./lib/screenshot.js');
-      const blob = await captureScreenshot(c, t(`shot.caption.${variantTag}`));
-      downloadBlob(blob, `scout3d_${variantTag}_${scale || 'screen'}x_${APP_VERSION}_${stamp()}${transparent ? '_transparent' : ''}.png`);
-    });
-  const model = (kind) =>
-    run(async () => {
-      const obj = scene.current?.figure();
-      if (!obj || !unlocked) throw new Error('locked');
-      const [{ exportGlb, exportStl }, { downloadBlob, stamp }] = await Promise.all([import('./lib/export3d.js'), import('./lib/screenshot.js')]);
-      const blob = kind === 'glb' ? await exportGlb(obj) : await exportStl(obj);
-      downloadBlob(blob, `scout3d_${variantTag}_${APP_VERSION}_${stamp()}.${kind}`);
-    });
-  const unlock = async (e) => {
-    e.preventDefault();
-    if (locked || !PIN || checking) return;
-    setChecking(true);
-    try {
-      const { verifyPin } = await import('./lib/export3d.js');
-      const r = await verifyPin(pin);
-      setPin('');
-      if (r.ok) setUnlocked(true);
-      else if (r.locked) setLocked(true);
-      else toast(t(r.error ? 'export.netFail' : 'export.wrongPin'));
-    } finally {
-      setChecking(false);
-    }
-  };
-  const copyAnimCode = async () => {
-    setBusy(true);
-    try {
-      const payload = animationPayload({ section, look, outfit, badges, picks });
-      const json = JSON.stringify(payload);
-      const { code } = await deflateToBase64Url(json);
-      await navigator.clipboard.writeText(code);
-      toast(t('export.animCodeDone'));
-    } catch {
-      toast(t('export.fail'));
-    } finally {
-      setBusy(false);
-    }
-  };
+/** 規則載入中／載入失敗：一句話 + 重試；支部切換掣照出，唔會「卡死喺一個支部」。 */
+function RulesLoading({ failed, section, onRetry, onSection }) {
+  const { lang, t } = useLang();
+  const name = SECTION_NAMES[section] ?? null;
   return (
-    <section className="exportpanel" aria-label={t('export.title')}>
-      <header className="exportpanel__head">
-        <strong>{t('export.title')}</strong>
-        <button type="button" className="iconbtn" onClick={onClose} aria-label={t('info.close')} title={t('info.close')}>
-          ×
-        </button>
-      </header>
-      <Segmented
-        label={t('export.scale')}
-        value={scale}
-        onChange={setScale}
-        options={PNG_SCALES.map((k) => ({ value: k, label: k ? `${k}×` : t('export.scaleScreen') }))}
-      />
-      <Switch label={t('export.transparent')} checked={transparent} onChange={setTransparent} />
-      <button type="button" className="btn" onClick={png} disabled={busy}>
-        {t('export.png')}
-      </button>
-      <button type="button" className="btn btn--ghost" onClick={copyAnimCode} disabled={busy}>
-        {t('export.animCode')}
-      </button>
-      {PIN && (
-        <div className="exportpanel__3d">
-          <span className="field__label">{t('export.model')}</span>
-          {unlocked ? (
-            <>
-              <button type="button" className="btn btn--ghost" onClick={() => model('glb')} disabled={busy}>
-                {t('export.glb')}
-              </button>
-              <button type="button" className="btn btn--ghost" onClick={() => model('stl')} disabled={busy}>
-                {t('export.stl')}
-              </button>
-              <p className="muted">{t('export.modelNote')}</p>
-            </>
-          ) : (
-            <form className="exportpanel__pin" onSubmit={unlock}>
-              <input
-                className="select"
-                type="password"
-                inputMode="numeric"
-                autoComplete="off"
-                maxLength={4}
-                value={pin}
-                disabled={locked}
-                placeholder="••••"
-                aria-label={t('export.pin')}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-              />
-              <button type="submit" className="btn btn--ghost" disabled={locked || checking || pin.length !== 4}>
-                {t('export.unlock')}
-              </button>
-              {locked && <p className="muted">{t('export.lockedOut')}</p>}
-            </form>
-          )}
+    <div className="app">
+      <header className="top">
+        <div className="brand">
+          <img src="/icons/favicon-32.png" width="28" height="28" alt="" className="brand__icon" />
+          <div>
+            <h1 className="brand__title">{t('app.title')}</h1>
+          </div>
         </div>
-      )}
-    </section>
-  );
-}
-
-/* ---------- 服裝分頁 ---------- */
-/** 旅巾顏色：素色＋花邊／斜紋（2／3 色）、左右唔同顏色、每格都可以自選顏色（用戶指示） */
-function NeckerColours({ outfit, setOutfit }) {
-  const { t } = useLang();
-  const set = (k, v) => setOutfit((o) => ({ ...o, [k]: v }));
-  const stripe = outfit.neckerPattern === 'stripe';
-  const n = outfit.neckerStripes === 2 ? 2 : 3;
-  const split = !!outfit.neckerSplit;
-  const side = (right) => {
-    const key = (b) => (right ? `neckerR${b}` : `necker${b}`);
-    const val = (b) => outfit[key(b)] ?? outfit[`necker${b}`] ?? (b === 'Third' ? NECKER_THIRD : undefined);
-    const pre = split ? t(right ? 'outfit.neckerRightPre' : 'outfit.neckerLeftPre') : '';
-    const parts = stripe
-      ? ['Main', 'Border', 'Third'].slice(0, n).map((b, i) => [b, t('outfit.neckerStripeN').replace('{n}', String(i + 1))])
-      : [
-          ['Main', t('outfit.neckerMain')],
-          ['Border', t('outfit.neckerBorder')],
-        ];
-    return parts.map(([b, lbl]) => (
-      <Swatches key={key(b)} label={t('outfit.neckerPart').replace('{a}', t('outfit.necker')).replace('{b}', `${pre}${lbl}`)} value={val(b)} options={NECKER} onChange={(v) => set(key(b), v)} />
-    ));
-  };
-  return (
-    <>
-      <Segmented
-        label={t('outfit.neckerPattern')}
-        value={stripe ? 'stripe' : 'plain'}
-        onChange={(v) => set('neckerPattern', v)}
-        options={[
-          { value: 'plain', label: t('outfit.neckerPlain') },
-          { value: 'stripe', label: t('outfit.neckerStripe') },
-        ]}
-      />
-      {stripe && (
-        <Segmented
-          label={t('outfit.neckerStripes')}
-          value={n}
-          onChange={(v) => set('neckerStripes', v)}
-          options={[
-            { value: 2, label: t('outfit.stripes2') },
-            { value: 3, label: t('outfit.stripes3') },
-          ]}
-        />
-      )}
-      <Switch
-        label={t('outfit.neckerSplit')}
-        checked={split}
-        onChange={(x) =>
-          setOutfit((o) => ({
-            ...o,
-            neckerSplit: x,
-            // 第一次開：右邊預設主色、花邊對調，一開就見到分別
-            ...(x && !o.neckerRMain ? { neckerRMain: o.neckerBorder, neckerRBorder: o.neckerMain, neckerRThird: o.neckerThird ?? NECKER_THIRD } : {}),
-          }))
-        }
-      />
-      {side(false)}
-      {split && side(true)}
-    </>
-  );
-}
-
-function OutfitTab({ outfit, setOutfit }) {
-  const { t } = useLang();
-  const set = (k, v) => setOutfit((o) => ({ ...o, [k]: v }));
-  // 學校運動上衣唔係橙色活動服：開學校運動上衣就轉做單色有領；揀返橙色活動服就閂咗佢
-  const setTop = (v) => setOutfit((o) => ({ ...o, top: v, school: v === 'orange' ? false : o.school }));
-  const setSchool = (v) => setOutfit((o) => ({ ...o, school: v, top: v && o.top === 'orange' ? 'polo' : o.top }));
-  return (
-    <div className="tabbody">
-      <Segmented
-        label={t('outfit.figure')}
-        value={outfit.gender}
-        onChange={(v) => set('gender', v)}
-        options={[
-          { value: 'boy', label: t('outfit.boy') },
-          { value: 'girl', label: t('outfit.girl') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.finish')}
-        value={outfit.finish}
-        onChange={(v) => set('finish', v)}
-        options={[
-          { value: 'painted', label: t('outfit.painted') },
-          { value: 'unpainted', label: t('outfit.unpainted') },
-        ]}
-      />
-      <Switch
-        label={t('outfit.invested')}
-        checked={outfit.invested}
-        onChange={(v) => set('invested', v)}
-      />
-      <Segmented
-        label={t('outfit.top')}
-        value={outfit.top}
-        onChange={setTop}
-        options={[
-          { value: 'orange', label: t('outfit.orange') },
-          { value: 'polo', label: t('outfit.polo') },
-          { value: 'tee', label: t('outfit.tee') },
-        ]}
-      />
-      {outfit.top !== 'orange' && (
-        <Swatches label={t('outfit.topColour')} value={outfit.topColour} options={PLAIN} onChange={(v) => set('topColour', v)} />
-      )}
-      <Segmented
-        label={t('outfit.sleeves')}
-        value={outfit.sleeves}
-        onChange={(v) => set('sleeves', v)}
-        options={[
-          { value: 'short', label: t('outfit.short') },
-          { value: 'long', label: t('outfit.long') },
-        ]}
-      />
-      <Switch
-        label={t('outfit.school')}
-        checked={outfit.school}
-        onChange={setSchool}
-      />
-      {outfit.school && (
-        <Segmented
-          label={t('outfit.schoolLayout')}
-          value={outfit.schoolLayout}
-          onChange={(v) => set('schoolLayout', v)}
-          options={[
-            { value: 'uh', label: t('outfit.schoolUHShort') },
-            { value: 'gsg', label: t('outfit.schoolGSGShort') },
-          ]}
-        />
-      )}
-      <Segmented
-        label={t('outfit.legs')}
-        value={outfit.legwear}
-        onChange={(v) => set('legwear', v)}
-        options={[
-          { value: 'shorts', label: t('outfit.shorts') },
-          { value: 'trousers', label: t('outfit.trousers') },
-        ]}
-      />
-      <Swatches label={t('outfit.legColour')} value={outfit.legColour} options={PLAIN} onChange={(v) => set('legColour', v)} />
-      <Segmented
-        label={t('outfit.socks')}
-        value={outfit.socks}
-        onChange={(v) => set('socks', v)}
-        options={[
-          { value: 'short', label: t('outfit.shortSocks') },
-          { value: 'long', label: t('outfit.longSocks') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.hat')}
-        value={outfit.hat}
-        onChange={(v) => set('hat', v)}
-        options={[
-          { value: 'none', label: t('outfit.noHat') },
-          { value: 'bucket', label: t('outfit.bucket') },
-          { value: 'cap', label: t('outfit.cap') },
-        ]}
-      />
-      {outfit.hat !== 'none' && (
-        <Swatches label={t('outfit.hatColour')} value={outfit.hatColour} options={PLAIN} onChange={(v) => set('hatColour', v)} />
-      )}
-      <Switch label={t('outfit.vest')} checked={outfit.vest} onChange={(v) => set('vest', v)} />
-      {outfit.vest && <Swatches label={t('outfit.vestColour')} value={outfit.vestColour} options={PLAIN} onChange={(v) => set('vestColour', v)} />}
-      {outfit.invested && (
-        <>
-          <NeckerColours outfit={outfit} setOutfit={setOutfit} />
-          <Swatches label={t('outfit.woggle')} value={outfit.woggle} options={WOGGLE} onChange={(v) => set('woggle', v)} />
-        </>
-      )}
-    </div>
-  );
-}
-
-/** 幼童軍：制服固定（手冊 P.28–29），只揀人物、帽、旅巾顏色 */
-function CubOutfitTab({ outfit, setOutfit }) {
-  const { t } = useLang();
-  const set = (k, v) => setOutfit((o) => ({ ...o, [k]: v }));
-  return (
-    <div className="tabbody">
-      <Segmented
-        label={t('outfit.figure')}
-        value={outfit.gender}
-        onChange={(v) => set('gender', v)}
-        options={[
-          { value: 'boy', label: t('outfit.boy') },
-          { value: 'girl', label: t('outfit.girl') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.finish')}
-        value={outfit.finish}
-        onChange={(v) => set('finish', v)}
-        options={[
-          { value: 'painted', label: t('outfit.painted') },
-          { value: 'unpainted', label: t('outfit.unpainted') },
-        ]}
-      />
-      <Switch
-        label={t('outfit.invested')}
-        checked={outfit.invested}
-        onChange={(v) => set('invested', v)}
-      />
-      <Switch
-        label={t(outfit.gender === 'girl' ? 'outfit.cubHatGirl' : 'outfit.cubHatBoy')}
-        checked={outfit.hat}
-        disabled={!outfit.invested}
-        onChange={(v) => set('hat', v)}
-      />
-      <Switch label={t('outfit.sweater')} checked={!!outfit.sweater} onChange={(v) => set('sweater', v)} />
-      {outfit.invested && (
-        <>
-          <NeckerColours outfit={outfit} setOutfit={setOutfit} />
-          <Swatches label={t('outfit.woggle')} value={outfit.woggle} options={WOGGLE} onChange={(v) => set('woggle', v)} />
-        </>
-      )}
-    </div>
-  );
-}
-
-/** 童軍：揀款式（童軍／海童軍／空童軍，手冊 P.30–35），制服跟款式固定；只揀人物、帽、旅巾顏色；巾圈固定係皮巾圈 */
-const HAT_KEY = {
-  scout: { land: 'scoutHat', sea: 'seaHat', air: 'airHat' },
-  venture: { land: 'ventureHat', sea: 'ventureSeaHat', air: 'ventureAirHat' },
-  rover: { land: 'roverHat', sea: 'roverSeaHat', air: 'roverAirHat' },
-};
-/** 童軍同深資童軍共用（深資童軍：手冊 P.36–41；女團員可揀半截裙／長褲，綱要 P.15） */
-function ScoutOutfitTab({ section = 'scout', outfit, setOutfit }) {
-  const { lang, t } = useLang();
-  const set = (k, v) => setOutfit((o) => ({ ...o, [k]: v }));
-  const R = SECTIONS[section];
-  const variants = R.variants ?? [];
-  const v = variantOf(R, outfit.variant)?.id ?? 'land';
-  const venture = SENIOR.has(section);
-  const hatKey = HAT_KEY[section][v];
-  const tie = venture && outfit.neckwear === 'tie';
-  return (
-    <div className="tabbody">
-      <Segmented
-        label={t('outfit.scoutVariant')}
-        value={v}
-        onChange={(x) => set('variant', x)}
-        options={variants.map((x) => ({ value: x.id, label: pick(lang, x, 'name') }))}
-      />
-      <Segmented
-        label={t('outfit.figure')}
-        value={outfit.gender}
-        onChange={(v) => set('gender', v)}
-        options={[
-          { value: 'boy', label: t('outfit.boy') },
-          { value: 'girl', label: t('outfit.girl') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.finish')}
-        value={outfit.finish}
-        onChange={(v) => set('finish', v)}
-        options={[
-          { value: 'painted', label: t('outfit.painted') },
-          { value: 'unpainted', label: t('outfit.unpainted') },
-        ]}
-      />
-      <Switch
-        label={t('outfit.invested')}
-        checked={outfit.invested}
-        onChange={(v) => set('invested', v)}
-      />
-      <Switch label={t(`outfit.${hatKey}`)} checked={outfit.hat} disabled={!outfit.invested} onChange={(x) => set('hat', x)} />
-      <Switch
-        label={t('outfit.sweater')}
-        checked={!!outfit.sweater}
-        onChange={(x) => set('sweater', x)}
-      />
-      {venture && outfit.gender === 'girl' && (
-        <>
-          <Segmented
-            label={t('outfit.ventureLegwear')}
-            value={outfit.ventureLegwear === 'trousers' ? 'trousers' : 'skirt'}
-            onChange={(x) => set('ventureLegwear', x)}
-            options={[
-              { value: 'skirt', label: t('outfit.skirt') },
-              { value: 'trousers', label: t('outfit.trousers') },
-            ]}
-          />
-        </>
-      )}
-      {outfit.invested && venture && (
-        <>
-          <Segmented
-            label={t('outfit.neckwear')}
-            value={tie ? 'tie' : 'necker'}
-            onChange={(x) => set('neckwear', x)}
-            options={[
-              { value: 'necker', label: t('outfit.neckwearNecker') },
-              { value: 'tie', label: t('outfit.neckwearTie') },
-            ]}
-          />
-        </>
-      )}
-      {outfit.invested && !tie && (
-        <>
-          <NeckerColours outfit={outfit} setOutfit={setOutfit} />
-        </>
-      )}
-    </div>
-  );
-}
-
-/* ---------- 成年成員服裝分頁 ---------- */
-/** 成年成員（手冊 P.52–81、P.97–117）：款式、人物、制服編號、帽、領巾／巾圈／木章 */
-function LeaderOutfitTab({ outfit, setOutfit, picks }) {
-  const { lang, t } = useLang();
-  const set = (k, v) => setOutfit((o) => ({ ...o, [k]: v }));
-  const R = SECTIONS.leader;
-  const picked = variantOf(R, outfit.variant)?.id ?? 'land';
-  const girl = outfit.gender === 'girl';
-  const uid = leaderUniform(outfit.gender, outfit.uniform);
-  const dress = isDress(uid); // 禮服／晚禮服：童軍只有一款，海／空童軍領袖都一樣（手冊 P.57–62，用戶確認）
-  const evening = uid === 'u2';
-  const v = dress ? 'land' : picked;
-  const skirt = girl && (uid === 'u1' || uid === 'u3' || uid === 'u4');
-  const tie = uid === 'u4' || uid === 'u1';
-  const LN = leaderNeckwear(R, { ...outfit, uniform: uid }, picks);
-  const instructor = picks.rank === 'instructor';
-  const hardHatOk = v === 'land' && skirt && !instructor; // 硬帽：女、陸上、編號 1／3／4、唔係教練員（手冊 P.58、P.100）
-  const hatKey = evening ? 'leaderMessHat' : v === 'sea' ? 'leaderSeaHat' : v === 'air' ? 'leaderAirHat' : hardHatOk && outfit.hatStyle !== 'beret' ? 'leaderHardHat' : 'leaderHat';
-  return (
-    <div className="tabbody">
-      <Segmented
-        label={t('outfit.scoutVariant')}
-        value={v}
-        onChange={(x) => set('variant', x)}
-        options={R.variants.map((x) => ({ value: x.id, label: pick(lang, x, 'name') }))}
-      />
-      <Segmented
-        label={t('outfit.figure')}
-        value={outfit.gender}
-        onChange={(x) => set('gender', x)}
-        options={[
-          { value: 'boy', label: t('outfit.man') },
-          { value: 'girl', label: t('outfit.woman') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.finish')}
-        value={outfit.finish}
-        onChange={(x) => set('finish', x)}
-        options={[
-          { value: 'painted', label: t('outfit.painted') },
-          { value: 'unpainted', label: t('outfit.unpainted') },
-        ]}
-      />
-      <Segmented
-        label={t('outfit.uniformNo')}
-        value={uid}
-        onChange={(x) => set('uniform', x)}
-        options={R.uniforms.filter((x) => x.genders.includes(girl ? 'girl' : 'boy')).map((x) => ({ value: x.id, label: pick(lang, x, 'name') }))}
-      />
-      {evening && (
-        <Segmented
-          label={t('outfit.season')}
-          value={outfit.season === 'summer' ? 'summer' : 'winter'}
-          onChange={(x) => set('season', x)}
-          options={[
-            { value: 'summer', label: t('outfit.summer') },
-            { value: 'winter', label: t('outfit.winter') },
-          ]}
-        />
-      )}
-      <Switch
-        label={t(`outfit.${hatKey}`)}
-        checked={outfit.hat}
-        onChange={(x) => set('hat', x)}
-      />
-      {hardHatOk && (
-        <Segmented
-          label={t('outfit.leaderHatStyle')}
-          value={outfit.hatStyle === 'beret' ? 'beret' : 'hardHat'}
-          onChange={(x) => set('hatStyle', x)}
-          options={[
-            { value: 'hardHat', label: t('outfit.hardHat') },
-            { value: 'beret', label: t('outfit.beret') },
-          ]}
-        />
-      )}
-      {v === 'land' && !dress && (!hardHatOk || outfit.hatStyle === 'beret') && (
-        <Switch label={t('outfit.ventureLeader')} checked={!!outfit.ventureLeader} onChange={(x) => set('ventureLeader', x)} />
-      )}
-      {!dress && <Switch label={t('outfit.sweater')} checked={!!outfit.sweater} onChange={(x) => set('sweater', x)} />}
-      <Segmented
-        label={t('outfit.training')}
-        value={LN.training}
-        onChange={(x) => set('training', x)}
-        options={[
-          { value: 'none', label: t('outfit.trainingNone') },
-          { value: 'basic', label: t('outfit.trainingBasic') },
-          { value: 'woodBadge', label: t('outfit.trainingWood') },
-        ]}
-      />
-      {!evening && !tie && (
-        <>
-          <Segmented
-            label={t('outfit.leaderNecker')}
-            value={LN.necker}
-            onChange={(x) => set('leaderNecker', x)}
-            options={[
-              { value: 'unit', label: t('outfit.neckerUnit') },
-              { value: 'association', label: t('outfit.neckerAssoc'), disabled: !LN.allowed.association },
-              { value: 'gilwell', label: t('outfit.neckerGilwell'), disabled: !LN.allowed.gilwell },
-            ]}
-          />
-          {LN.necker === 'unit' && (
-            <>
-              <NeckerColours outfit={outfit} setOutfit={setOutfit} />
-            </>
-          )}
-          <Segmented
-            label={t('outfit.leaderWoggle')}
-            value={LN.gilwellWoggle ? 'gilwell' : 'scout'}
-            onChange={(x) => set('leaderWoggle', x)}
-            options={[
-              { value: 'scout', label: t('outfit.woggleScout'), disabled: LN.necker === 'gilwell' },
-              { value: 'gilwell', label: t('outfit.woggleGilwell'), disabled: !LN.allowed.gilwellWoggle },
-            ]}
-          />
-        </>
-      )}
-      <Switch
-        label={t('outfit.woodBadge')}
-        checked={LN.woodBadge}
-        disabled={!LN.allowed.woodBadge || LN.necker === 'gilwell'}
-        onChange={(x) => set('woodBadge', x)}
-      />
-    </div>
-  );
-}
-
-/* ---------- 來源分頁：只列文件（用戶指示：制服手冊、小童軍活動指引、各支部訓練綱要） ---------- */
-const DOCUMENTS = [
-  ['UH', 'cub'],
-  ['GSG', 'grasshopper'],
-  ['CTS', 'cub'],
-  ['STS', 'scout'],
-  ['VTS', 'venture'],
-  ['RTS', 'rover'],
-].map(([k, sec]) => ({ k, ...SECTIONS[sec].sources[k] }));
-
-function SourcesTab() {
-  const { lang, t } = useLang();
-  return (
-    <div className="tabbody">
-      <h3 className="h3">{t('src.title')}</h3>
-      <ul className="plainlist">
-        {DOCUMENTS.map((d) => (
-          <li key={d.k}>
-            <strong>{bi(lang, d.zh, d.en)}</strong>
-            <span className="muted">{lang === 'en' ? d.edition.en.split(';')[0] : d.edition.zh.split('；')[0]}</span>
-            {d.url && (
-              <a href={d.url} target="_blank" rel="noopener noreferrer">
-                {t('src.open')}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-      <p className="muted">{t('src.handbookCopy')}</p>
-    </div>
-  );
-}
-
-/* ---------- 規定分頁：服裝、徽章嘅規定以列點顯示（src/rulesGuide.js + 規則資料） ---------- */
-function RulesTab({ section, rules: RULES, variant }) {
-  const { lang, t } = useLang();
-  const variants = RULES.variants ?? [];
-  const current = variantOf(RULES, variant)?.id ?? 'land';
-  const [v, setV] = useState(current);
-  useEffect(() => setV(current), [section, current]);
-  const V = variantOf(RULES, v);
-  const garments = garmentsFor(RULES, V?.id);
-  const colon = lang === 'en' ? ': ' : '：';
-  const named = (x) => (
-    <li key={x.id}>
-      <strong>{pick(lang, x, 'name')}</strong>
-      {colon}
-      {pick(lang, x, 'note')}
-    </li>
-  );
-  const items = (item) => {
-    if (typeof item === 'string') return <li key={item}>{t(item)}</li>;
-    const list = item.json === 'levels' ? RULES.levels ?? [] : item.json === 'uniforms' ? RULES.uniforms ?? [] : [];
-    return list.filter((x) => pick(lang, x, 'note')).map(named);
-  };
-  return (
-    <div className="tabbody rules">
-      <p className="rules__lead">{t('rules.lead').replace('{section}', bi(lang, RULES.section.zh, RULES.section.en))}</p>
-      {variants.length > 1 && (
-        <Segmented label={t('rules.variant')} value={v} onChange={setV} options={variants.map((x) => ({ value: x.id, label: pick(lang, x, 'name') }))} />
-      )}
-      {guideFor(section, v).map((g) => (
-        <section key={g.title} className="rules__group">
-          <h3 className="h3">{t(g.title)}</h3>
-          <ul className="rules__list">{g.items.map(items)}</ul>
-        </section>
-      ))}
-      <section className="rules__group">
-        <h3 className="h3">{t('rules.g.garments')}</h3>
-        <ul className="rules__list">
-          {V && pick(lang, V, 'note') && named(V)}
-          {garments.map((g) => (
-            <li key={g.id}>
-              <strong>{pick(lang, g, 'name')}</strong>
-              {colon}
-              {pick(lang, g, 'rule')}
-              <Sources rules={RULES} list={g.sources} />
-            </li>
+        <div className="sectionswitch seg" role="radiogroup" aria-label={t('section.label')}>
+          {SECTION_IDS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={section === id}
+              className={`seg__btn${section === id ? ' is-on' : ''}`}
+              onClick={() => onSection?.(id)}
+            >
+              {SECTION_NAMES[id][lang] ?? SECTION_NAMES[id].zh}
+            </button>
           ))}
-        </ul>
-      </section>
-      <section className="rules__group">
-        <h3 className="h3">{t('src.uninvested')}</h3>
-        <ul className="rules__list">
-          <li>{bi(lang, RULES.uninvested.zh, RULES.uninvested.en)}</li>
-        </ul>
-      </section>
-      <section className="rules__group">
-        <h3 className="h3">{t('src.notAllowed')}</h3>
-        <ul className="rules__list">
-          {RULES.notAllowed.map((n) => (
-            <li key={n.id}>
-              {bi(lang, n.zh, n.en)}
-              <Sources rules={RULES} list={n.sources} />
-            </li>
-          ))}
-        </ul>
-      </section>
-      {RULES.conflicts.length > 0 && (
-        <section className="rules__group">
-          <h3 className="h3">{t('src.conflicts')}</h3>
-          <ul className="rules__list">
-            {RULES.conflicts.map((c) => (
-              <li key={c.id}>{bi(lang, c.zh, c.en)}</li>
-            ))}
-          </ul>
-        </section>
-      )}
+        </div>
+      </header>
+      <div className="loadingcard" role="status" aria-live="polite">
+        <p>
+          {failed
+            ? lang === 'en'
+              ? 'Could not load the badge rules.'
+              : '載入唔到徽章規則資料。'
+            : lang === 'en'
+              ? 'Loading badge rules…'
+              : '載入徽章規則中…'}
+          {name ? ` ${lang === 'en' ? name.en : name.zh}` : ''}
+        </p>
+        {failed && onRetry && (
+          <button type="button" className="btn btn--ghost" onClick={onRetry}>
+            {lang === 'en' ? 'Try again' : '重試'}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 /* ---------- 主程式 ---------- */
+// 第 13 項：規則 JSON 逐個支部接需載入，所以外層負責「載入／失敗」，內層 AppBody 負責畫面。
+// 咁樣 hooks 次序唔會因為 early return 而改變，切支部時 AppBody 亦唔會 unmount（state 照舊保留）。
 export default function App() {
+  // `want` = 用戶揀咗（可能未載入）；`section` = 而家真正顯示嘅支部。
+  // 分開嘅原因：切去未下載嘅支部時，如果用 want 去畫切換掣，「載入中」畫面嘅切換掣
+  // 就會全部熄咗（睇落似壞）；用 section 畫就保持上一格亮住，載入完先跳。
+  const [want, setWant] = useState(DEFAULT_SECTION);
+  const [section, setSection] = useState(DEFAULT_SECTION);
+  const [rulesBySection, setRulesBySection] = useState(() => {
+    const first = SECTIONS[DEFAULT_SECTION];
+    return first ? { [DEFAULT_SECTION]: first } : {};
+  });
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (rulesBySection[want]) {
+      setSection(want);
+      setFailed(false);
+      return undefined;
+    }
+    let live = true;
+    setFailed(false);
+    loadRules(want)
+      .then((r) => {
+        if (!live) return;
+        setRulesBySection((all) => ({ ...all, [want]: r }));
+        setSection(want);
+      })
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [want, attempt, rulesBySection]);
+  const rules = rulesBySection[section];
+  if (!rules) return <RulesLoading failed={failed} section={want} onSection={setWant} onRetry={() => setAttempt((n) => n + 1)} />;
+  // pending：用戶撳咗新支部、規則仲落緊 → 切換掣顯示「忙緊」，但畫面照用舊支部（唔會閃白）
+  return <AppBody section={section} onSection={setWant} rules={rules} pending={want !== section} />;
+}
+
+export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   const { lang, t } = useLang();
-  const [section, setSection] = useState('grasshopper');
   const [outfits, setOutfits] = useState(DEFAULT_OUTFITS);
-  const [badgeStates, setBadgeStates] = useState(DEFAULT_BADGE_STATES);
+  // 該支部嘅預設徽章狀態：第一次去就計（用已載入嘅規則 JSON），之後由 state 管
+  const [badgeStates, setBadgeStates] = useState(() => ({ ...DEFAULT_BADGE_STATES, [section]: badgeDefaultsFor(section, RULES) }));
   const [picks, setPicks] = useState(DEFAULT_PICKS);
   const [selected, setSelected] = useState(null);
-  const RULES = SECTIONS[section];
+  useEffect(() => {
+    // 切去未去過嘅支部：補返佢嘅預設值（render 時已經用 derive 值頂住，所以唔會閃）
+    setBadgeStates((all) => (all[section] ? all : { ...all, [section]: badgeDefaultsFor(section, RULES) }));
+  }, [section, RULES]);
   // 成年成員一律已宣誓（冇未宣誓狀態）
   const outfit = section === 'leader' ? { ...outfits[section], invested: true } : outfits[section];
   // 童軍支部嘅款式（海童軍／空童軍）用自己嘅副標題、截圖說明同檔名
   // 成年成員禮服／晚禮服只有一款，海／空童軍領袖都一樣（手冊 P.57–62，用戶確認）
   const dressOn = section === 'leader' && isDress(leaderUniform(outfit.gender, outfit.uniform));
   const variantTag = (section === 'scout' || SENIOR.has(section) || section === 'leader') && !dressOn && outfit.variant && outfit.variant !== 'land' ? `${section}_${outfit.variant}` : section;
-  const badges = badgeStates[section];
+  // 第一次切去某個支部時，effect 未跑之前先用同一條函數計出嚟（唔會 render 出 undefined）
+  const badges = badgeStates[section] ?? badgeDefaultsFor(section, RULES);
   // 圖案要知嘅外觀設定：晚禮服季節（金屬職級肩章白／黑）、人物（女裝硬帽編號 M 改 F）
   const artPicks = useMemo(() => (section === 'leader' ? { ...picks, season: outfit.season, gender: outfit.gender } : { ...picks, level: null }), [section, picks, outfit.season, outfit.gender]);
   // 人物、外觀、宣誓各支部共用
@@ -1857,7 +1031,7 @@ export default function App() {
   );
   const switchSection = (id) => {
     setSelected(null);
-    setSection(id);
+    onSection(id);
   };
   const [tab, setTab] = useState('badges');
   const [toast, setToast] = useState('');
@@ -1926,7 +1100,7 @@ export default function App() {
             <h1 className="brand__title">{t('app.title')}</h1>
           </div>
         </div>
-        <div className="sectionswitch seg" role="radiogroup" aria-label={t('section.label')}>
+        <div className={`sectionswitch seg${pending ? ' is-busy' : ''}`} role="radiogroup" aria-label={t('section.label')} aria-busy={pending || undefined}>
           {SECTION_IDS.map((id) => (
             <button
               key={id}
@@ -1936,7 +1110,7 @@ export default function App() {
               className={`seg__btn${section === id ? ' is-on' : ''}`}
               onClick={() => switchSection(id)}
             >
-              {bi(lang, SECTIONS[id].section.zh, SECTIONS[id].section.en)}
+              {bi(lang, SECTION_NAMES[id].zh, SECTION_NAMES[id].en)}
             </button>
           ))}
         </div>
@@ -1965,16 +1139,20 @@ export default function App() {
       <main className="main">
         <section className="stage" aria-label={t('app.title')}>
           {webgl ? (
-            <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
-              <Scene ref={scene} section={section} look={look} outfit={outfit} badges={badges} picks={artPicks} selected={selected} onSelect={onSceneSelect} onHeight={onHeight} />
-            </Suspense>
+            // 3D 係最容易因為驅動／WebGL 擴充而 throw 嘅部分：壞就收埋呢塊，
+            // 設定面板同資料卡照用（唔會全站白屏）。
+            <ErrorBoundary lang={lang} className="stage__msg boundary--stage" onReset={() => scene.current?.view('front')}>
+              <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
+                <Scene ref={scene} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} selected={selected} onSelect={onSceneSelect} onHeight={onHeight} />
+              </Suspense>
+            </ErrorBoundary>
           ) : (
             <div className="stage__msg">{t('nowebgl')}</div>
           )}
           <p className="hint hint--mouse">{t('hint.drag')}</p>
           <p className="hint hint--touch">{t('hint.touch')}</p>
           {webgl && <HeightBar ref={heightBar} scene={scene} />}
-          {webgl && exportOpen && <ExportPanel scene={scene} variantTag={variantTag} onClose={() => setExportOpen(false)} toast={setToast} section={section} look={look} outfit={outfit} badges={badges} picks={artPicks} />}
+          {webgl && exportOpen && <ExportPanel scene={scene} variantTag={variantTag} onClose={() => setExportOpen(false)} toast={setToast} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} />}
           {webgl && (
             <div className="views" role="toolbar" aria-label={t('view.group')}>
               {['front', 'back', 'left', 'right'].map((v) => (
@@ -2049,7 +1227,6 @@ export default function App() {
                 setBadges={setBadges}
                 picks={artPicks}
                 setPicks={setPicks}
-                unavailable={unavailable}
                 selected={selected}
                 onPick={onPick}
               />
@@ -2058,9 +1235,9 @@ export default function App() {
               (section === 'cub' ? (
                 <CubOutfitTab outfit={outfit} setOutfit={setOutfit} />
               ) : section === 'leader' ? (
-                <LeaderOutfitTab outfit={outfit} setOutfit={setOutfit} picks={picks} />
+                <LeaderOutfitTab outfit={outfit} setOutfit={setOutfit} picks={picks} rules={RULES} />
               ) : section === 'scout' || SENIOR.has(section) ? (
-                <ScoutOutfitTab key={section} section={section} outfit={outfit} setOutfit={setOutfit} />
+                <ScoutOutfitTab key={section} section={section} outfit={outfit} setOutfit={setOutfit} rules={RULES} />
               ) : (
                 <OutfitTab outfit={outfit} setOutfit={setOutfit} />
               ))}

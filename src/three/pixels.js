@@ -324,7 +324,7 @@ export function brimFaces(size, colour) {
 export const skinFaces = (size) => tagKind(boxFaces(size, {}, C.skin), 'skin');
 
 function handFacesRaw(size) {
-  const [w, h, d] = size;
+  const [, h, d] = size; // 手掌貼圖唔用闊度
   // 手掌向內（±x 面），手指線喺下半
   const fingers = (g) => { for (let i = 1; i < 4; i++) g.rect((d / 4) * i - 0.25, h - 4, 0.5, 4, C.skinShade); };
   return boxFaces(size, { px: fingers, nx: fingers, pz: (g) => g.rect(0, 2, 1, 4, C.skinShade) }, C.skin);

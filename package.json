@@ -17,15 +17,29 @@
     "guard": "node scripts/guard.mjs",
     "preflight": "node scripts/preflight_v1.0.mjs . --json",
     "final-check": "node scripts/final_check_v1.0.mjs --json",
-    "sync": "node scripts/sync_index_v1.0.mjs"
+    "sync": "node scripts/sync_index_v1.0.mjs",
+    "pretest": "node scripts/test_preflight.mjs",
+    "lint": "eslint src api scripts tests",
+    "format": "prettier --write \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "lint:fix": "eslint src api scripts tests --fix"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.10.1",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
-    "@vitejs/plugin-react": "^4.7.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "^0.170.0",
-    "vite": "^6.4.6"
+    "three": "^0.170.0"
   }
 }

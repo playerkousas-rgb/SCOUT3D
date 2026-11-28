@@ -139,22 +139,119 @@ function checkHygiene() {
 }
 
 /* ---------- 4. dist 體積（S7） ---------- */
+export const DIST_LIMIT = 5 * 1024 * 1024;
+/** 單一 bundle 上限（docs/01-slim S7：唔好一個檔食晒個額度） */
+export const BUNDLE_LIMIT = 2 * 1024 * 1024;
+/**
+ * 餘裕警告線：貼住上限（<250 KB 剩餘）就出 warn，唔等爆咗先發現。
+ * 2026-11-28 實測：清走孤兒圖 + PNG 無損再壓之後仍有 31 KB 餘裕 —— 太薄，任何新圖都會爆。
+ */
+export const HEADROOM_WARN = 250 * 1024;
+
+/**
+ * 量度 dist（同 CI 用同一把尺）。
+ *
+ * 以前 guard 只加檔案 st.size（5,238,299 B），CI 用 `du -sb`（5,287,451 B）—— 目錄 inode 多咗
+ * ~49 KB，所以「本機綠、CI 紅」。而家兩邊都叫呢個函數：檔案 bytes + 每個目錄嘅 blocks×512
+ * （即係 du 嘅算法），數字一模一樣，唔會再有兩把尺。
+ *
+ * 返回 { total, fileBytes, dirBytes, biggest, biggestPath, files, dirs }
+ */
+export function distSize(dir) {
+  let fileBytes = 0, dirBytes = 0, biggest = 0, biggestPath = '', files = 0, dirs = 0;
+  const stack = [dir];
+  while (stack.length) {
+    const cur = stack.pop();
+    let st;
+    try { st = statSync(cur); } catch { continue; }
+    if (st.isDirectory()) {
+      dirs++;
+      dirBytes += st.blocks * 512;        // du -sb：目錄本身都佔位
+      for (const n of readdirSync(cur)) stack.push(path.join(cur, n));
+    } else {
+      files++;
+      fileBytes += st.size;
+      if (st.size > biggest) { biggest = st.size; biggestPath = cur; }
+    }
+  }
+  return { total: fileBytes + dirBytes, fileBytes, dirBytes, biggest, biggestPath, files, dirs };
+}
+
 function checkDist() {
   const d = path.join(ROOT, 'dist');
   if (!existsSync(d)) { ok('S7：無 dist（跳過，CI build 後會再驗）'); return; }
-  let total = 0, biggest = 0;
-  const stack = [d];
-  while (stack.length) {
-    const cur = stack.pop();
-    for (const n of readdirSync(cur)) {
-      const p = path.join(cur, n), st = statSync(p);
-      if (st.isDirectory()) stack.push(p);
-      else { total += st.size; biggest = Math.max(biggest, st.size); }
-    }
+  const s = distSize(d);
+  const mb = (n) => (n / 1024 / 1024).toFixed(2);
+  const head = `${mb(s.total)} MB（檔案 ${mb(s.fileBytes)} + 目錄 ${mb(s.dirBytes)}；${s.files} 檔／${s.dirs} 目錄）`;
+  if (s.total >= DIST_LIMIT) err(`S7：dist ${head} >= 5MB — 移除冇引用嘅圖（scripts/check_rules_v1.0.mjs）或拆 bundle`);
+  else ok(`S7：dist ${head} < 5MB（剩 ${mb(DIST_LIMIT - s.total)} MB）`);
+  if (s.biggest >= BUNDLE_LIMIT) err(`S7：單一 bundle ${rel(s.biggestPath)} ${mb(s.biggest)} MB >= 2MB`);
+  else ok(`S7：最大單一檔 ${rel(s.biggestPath)} ${mb(s.biggest)} MB < 2MB`);
+  if (s.total < DIST_LIMIT && DIST_LIMIT - s.total < HEADROOM_WARN) {
+    warn(`S7：dist 只剩 ${((DIST_LIMIT - s.total) / 1024).toFixed(0)} KB 餘裕（<250 KB）— 再加大圖就會爆；先跑 scripts/check_rules_v1.0.mjs 睇有冇孤兒圖`);
   }
-  if (total >= 5 * 1024 * 1024) err(`S7：dist ${(total / 1024 / 1024).toFixed(2)} MB >= 5MB`);
-  else ok(`S7：dist ${(total / 1024 / 1024).toFixed(2)} MB < 5MB`);
-  if (biggest >= 2 * 1024 * 1024) err(`S7：單一 bundle ${(biggest / 1024 / 1024).toFixed(2)} MB >= 2MB`);
+}
+
+
+/* ---------- 4a. 規則資料切塊（第 13 項：入口 chunk 唔准再食晒六個支部） ---------- */
+/**
+ * 三個約定，全部係「防止未來一次改動令入口再肥返 700 kB」：
+ *   1. src/data/rules.js 唔准**靜態** import 任何 *_rules_v1.0.json（只准 `import()`）
+ *   2. src/data/rulesMeta.js 嘅 SECTION_IDS／名字要同 JSON 一致（切換掣同資料唔可以走樣）
+ *   3. 有 dist 嘅話：六個支部要各自一個 chunk，入口 index-*.js 要細過 700 KB 文字
+ */
+export function checkRulesChunks() {
+  const rulesPath = path.join(ROOT, 'src', 'data', 'rules.js');
+  const metaPath = path.join(ROOT, 'src', 'data', 'rulesMeta.js');
+  if (!existsSync(rulesPath) || !existsSync(metaPath)) {
+    warn('S12：搵唔到 src/data/rules.js 或 rulesMeta.js（跳過規則切塊檢查）');
+    return;
+  }
+  const rules = readFileSync(rulesPath, 'utf8');
+  // 1. 靜態 import 規則 JSON = 入口會再肥
+  const staticImports = [...rules.matchAll(/^import\s+\w+\s+from\s+['"]\.\/\w+_rules_v1\.0\.json['"]/gm)].map((m) => m[1]);
+  if (staticImports.length) {
+    err(`S12：src/data/rules.js 有 ${staticImports.length} 個靜態 import 規則 JSON — 要改成 import()（見檔頭註解）`);
+  }
+  // 2. rulesMeta 同 JSON 一致
+  const meta = readFileSync(metaPath, 'utf8');
+  const ids = (meta.match(/SECTION_IDS\s*=\s*\[([^\]]*)\]/) || [])[1];
+  if (!ids) {
+    err('S12：rulesMeta.js 搵唔到 SECTION_IDS');
+    return;
+  }
+  const list = [...ids.matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+  const problems = [];
+  for (const id of list) {
+    const jsonPath = path.join(ROOT, 'src', 'data', `${id}_rules_v1.0.json`);
+    if (!existsSync(jsonPath)) { problems.push(`${id}：冇 ${path.basename(jsonPath)}`); continue; }
+    const j = JSON.parse(readFileSync(jsonPath, 'utf8'));
+    if (j.section?.id !== id) problems.push(`${id}：JSON section.id = ${j.section?.id}`);
+    // 注意：用 \\\\s 寫入原始碼，先會變成正則嘅 \\s（寫少一層就會變 literal 's'，靜靜地永遠唔 match）
+    const nameM = new RegExp(`${id}:\\s*\\{\\s*zh:\\s*'([^']*)'\\s*,\\s*en:\\s*'([^']*)'`).exec(meta);
+    if (!nameM) { problems.push(`${id}：rulesMeta 冇名字`); continue; }
+    if (nameM[1] !== j.section?.zh || nameM[2] !== j.section?.en) {
+      problems.push(`${id}：名字唔夾（meta ${nameM[1]}／${nameM[2]} vs JSON ${j.section?.zh}／${j.section?.en}）`);
+    }
+    if (!new RegExp(`${id}:\\s*\\(\\)\\s*=>\\s*import\\(`).test(rules)) problems.push(`${id}：rules.js 冇對應 loader`);
+  }
+  if (problems.length) err(`S12：規則切塊設定唔一致 — ${problems.join('；')}`);
+  else ok(`S12：${list.length} 個支部 loader 齊、名字同 JSON 一致、冇靜態 import 規則 JSON`);
+
+  // 3. dist：六個規則 chunk + 入口夠細
+  const assets = path.join(ROOT, 'dist', 'assets');
+  if (!existsSync(assets)) return;
+  const names = readdirSync(assets);
+  const ruleChunks = names.filter((n) => /_rules_v1\.0-.*\.js$/.test(n));
+  if (ruleChunks.length && ruleChunks.length < list.length) {
+    err(`S12：dist 只有 ${ruleChunks.length}/${list.length} 個規則 chunk（有支部被拉返入口 chunk）`);
+  }
+  const entry = names.filter((n) => /^index-.*\.js$/.test(n)).sort((a, b) => statSync(path.join(assets, b)).size - statSync(path.join(assets, a)).size)[0];
+  if (entry) {
+    const kb = statSync(path.join(assets, entry)).size / 1024;
+    if (kb > 700) err(`S12：入口 ${entry} ${kb.toFixed(0)} KB 文字 > 700 KB — 規則資料可能又被打包入入口（見第 13 項）`);
+    else if (ruleChunks.length) ok(`S12：入口 ${entry} ${kb.toFixed(0)} KB、規則切咗 ${ruleChunks.length} 個 chunk`);
+  }
 }
 
 /* ---------- 5. 疑似 secret（A1/W6） ---------- */
@@ -270,6 +367,34 @@ function checkLinks() {
   ok(`G10：驗咗 ${mds.length} 份 MD 嘅 ${links} 條內部連結`);
 }
 
+/* ---------- 6a. 文件引用（G10／F16）：引用嘅 docs/NN-*.md 要存在，否則要喺真理倉索引登記 ---------- */
+// 以前 src/version.js、scripts/guard.mjs、README、ADR 都會叫你去 docs/13-versioning.md 呢啲
+// 只存在於真理倉嘅檔，跟住做嘅人喺本 repo 搵唔到就卡住。而家：本 repo 有 = 過；
+// 本 repo 冇 = 一定要喺 docs/TRUTH-REPO.md 出現（一張表講清楚係真理倉文件）。
+const TRUTH_INDEX = 'docs/TRUTH-REPO.md';
+function checkDocRefs() {
+  const indexTxt = existsSync(path.join(ROOT, TRUTH_INDEX)) ? read(TRUTH_INDEX) : '';
+  const refRe = /docs\/[0-9]{2}-[a-z0-9-]+\.md/g;
+  const missing = new Map(); // 檔名 → 第一處引用
+  for (const f of files) {
+    if (!TEXT_EXT.has(f.ext) || f.ext === '.json') continue;
+    const r = rel(f.p).split(path.sep).join('/');
+    if (r.startsWith('dist/') || r.startsWith('node_modules/')) continue;
+    let txt;
+    try { txt = readFileSync(f.p, 'utf8'); } catch { continue; }
+    for (const m of txt.match(refRe) || []) {
+      if (existsSync(path.join(ROOT, m))) continue;            // 本 repo 有
+      if (indexTxt.includes(m)) continue;                       // 已登記係真理倉文件
+      if (m === TRUTH_INDEX) continue;
+      if (!missing.has(m)) missing.set(m, r);
+    }
+  }
+  for (const [m, where] of missing) {
+    err(`G10：${where} 引用 ${m} — 本 repo 冇呢個檔，亦未喺 ${TRUTH_INDEX} 登記（真理倉文件要入表）`);
+  }
+  if (!missing.size) ok(`G10：文件引用全部有着落（本 repo 或 ${TRUTH_INDEX} 已登記）`);
+}
+
 /* ---------- 6b. Markdown 錨點（G10） ---------- */
 function mdSlug(h) {
   return h.trim().toLowerCase()
@@ -368,17 +493,36 @@ function checkVersionSync() {
 }
 
 /* ---------- 8. COPYRIGHT SCOUT SYSTEM（W1/W2/W6） ---------- */
+/**
+ * 交付 HTML 嘅定義：repo 自己交付、用家會直接開嘅 HTML。
+ * 以前只掃 templates/ —— 呢個 repo 根本冇 templates/，所以「0 個交付 HTML 有版權」其實係
+ * 掃 0 個檔就當過（假綠）。而家掃 shell/（版本化源檔）、根目錄 index.html（產生檔）同 tools/。
+ * dev／build 工具（skills/、docs/ 嘅參考圖）唔算交付檔。
+ */
+function deliveryHtml() {
+  return files.filter((f) => {
+    if (f.ext !== '.html') return false;
+    const r = rel(f.p).split(path.sep).join('/');
+    if (r.startsWith('templates/')) return true;
+    if (r === 'index.html' || r.startsWith('shell/') || r.startsWith('tools/')) return true;
+    return false;
+  });
+}
+
 function checkCopyright() {
-  const htmls = files.filter((f) => f.ext === '.html' && f.p.includes(`${path.sep}templates${path.sep}`));
+  const htmls = deliveryHtml();
+  if (!htmls.length) err('W1：搵唔到任何交付 HTML（index.html／shell/／tools/）— 檢查範圍設定錯');
   for (const f of htmls) {
     const txt = readFileSync(f.p, 'utf8');
     if (!txt.includes('© SCOUT SYSTEM')) err(`W1：${rel(f.p)} 無 © SCOUT SYSTEM 版權標示`);
     if (!txt.includes('COPYRIGHT SCOUT SYSTEM') && !txt.includes('meta name="copyright"'))
       err(`W1：${rel(f.p)} 無 COPYRIGHT SCOUT SYSTEM 字串／meta`);
-    if (!/<meta name="app-version" content="v\d+\.\d+">/.test(txt)) err(`V2/W1：${rel(f.p)} 無 app-version meta`);
-    if (!/APP_VERSION\s*=\s*['"]v\d+\.\d+['"]/.test(txt)) err(`V2：${rel(f.p)} 無 APP_VERSION 常數`);
+    if (!/<meta name="app-version" content="v\d+\.\d+"/.test(txt)) err(`V2/W1：${rel(f.p)} 無 app-version meta`);
+    // 版號可以喺 HTML 常數、或者（app）由 src/version.js 出；兩者其一要存在
+    const hasConst = /(APP_VERSION|SCOUT3D_VERSION)\s*=\s*['"]v\d+\.\d+['"]/.test(txt);
+    if (!hasConst) err(`V2：${rel(f.p)} 無 APP_VERSION／SCOUT3D_VERSION 常數`);
   }
-  ok(`W1/V2：${htmls.length} 個交付 HTML 有版權 + 雙版號`);
+  ok(`W1/V2：${htmls.length} 個交付 HTML 有版權 + 雙版號（${htmls.map((f) => rel(f.p)).join('、')}）`);
 
   // W2/W3 只喺「有出圖」嘅 repo 先至硬性要求；普通 Vercel app 無圖就唔應該被判缺檔
   // 有「獨立 decoder/codec 檔」先至要求兩者齊；單一 HTML 內嵌解碼器唔使另外擺兩份檔。
@@ -672,9 +816,9 @@ function checkIcons() {
 if (ASSETS_ONLY) {
   checkHygiene(); checkDist();
 } else {
-  checkVercelIgnore(); checkHygiene(); checkDist(); checkSecrets();
+  checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSecrets();
   checkBundleLeak(); checkEnvLeakPattern(); checkEnvIgnore();
-  checkLinks(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
+  checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
 }
 
 for (const c of checks) console.log(`  ✓ ${c}`);

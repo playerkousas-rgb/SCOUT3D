@@ -1,5 +1,6 @@
 // v25：「精緻」外觀（圓角方塊、布紋、刺繡章、影樓燈）只改點樣畫，唔改任何徽章位置（ADR-0023）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
@@ -122,7 +123,7 @@ test('金屬章：勳章、別針、金屬肩章；布章唔係', () => {
 test('外觀掣：中英文字都有；記喺瀏覽器', () => {
   const i18n = src('src/i18n.jsx');
   for (const k of ['view.lookDetailed', 'view.lookSimple', 'view.lookHint']) assert.equal(i18n.split(`'${k}'`).length - 1, 2, k);
-  const app = src('src/App.jsx');
+  const app = uiSource();
   assert.match(app, /scout3d\.look/);
   assert.match(app, /look=\{look\}/);
 });

@@ -37,9 +37,10 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- 版號只用嚟畀「非打包」頁面（例如 tools/、外部偵錯）讀；app 本身用 src/version.js。
+         以前呢度有個 const 同名但冇人讀，升版時會同 src/version.js 各自漂移 —— 而家只公開一個 window 值。 -->
     <script>
-      const APP_VERSION = 'v1.0';
-      window.APP_VERSION = APP_VERSION;
+      window.SCOUT3D_VERSION = 'v1.0';
     </script>
   </head>
   <body>

@@ -1,5 +1,6 @@
 // v21：樂行童軍非基本章（綱要 P.12）＋成年成員獎章領袖標誌等（手冊 P.135–172）— SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { layout } from '../src/three/body.js';
@@ -189,7 +190,7 @@ test('成年成員：禮服、晚禮服、制服毛衣唔戴非基本章', () =>
 });
 
 test('介面：其他獎章及徽章一組、i18n 中英齊、規定分頁有說明', () => {
-  const app = text('src/App.jsx');
+  const app = uiSource();
   assert.ok(app.includes("b.group === 'extra'") && app.includes("t('badges.extra')"));
   const i18n = text('src/i18n.jsx');
   for (const k of ['badges.extra', 'badges.extraNoteRover', 'badges.extraNoteLeader', 'badge.why.slotFull', 'badge.why.replaced_peace']) assert.equal(i18n.split(`'${k}':`).length, 3, `${k} 中英各一`);

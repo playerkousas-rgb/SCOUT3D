@@ -14,10 +14,14 @@ test('五處版號一致：meta／title／檔頭／APP_VERSION／頁尾', () => 
     assert.match(html, /<meta name="app-version" content="v1\.0" \/>/);
     assert.match(html, /<title>[^<]*v1\.0<\/title>/);
     assert.match(html, /SCOUT3D v1\.0 — /);
-    assert.match(html, /const APP_VERSION = 'v1\.0'/);
+    // 以前呢度驗 const APP_VERSION（同 src/version.js 各自漂移、又冇人讀）；而家只公開 window.SCOUT3D_VERSION
+    assert.match(html, /window\.SCOUT3D_VERSION = 'v1\.0'/);
   }
   const i18n = read('src/i18n.jsx');
-  assert.ok(i18n.includes("'footer.copy': '© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D v1.0'"));
+  // 頁尾同 document.title 一律由 APP_VERSION 砌；唔准再寫死 'v1.0'
+  assert.equal((i18n.match(/SCOUT3D \$\{APP_VERSION\}/g) || []).length, 2, '中英文 footer.copy 都要用 APP_VERSION');
+  assert.ok(i18n.includes("${APP_VERSION}`"), 'document.title 用 APP_VERSION');
+  assert.ok(!/SCOUT3D v1\.0['"`]/.test(i18n), 'i18n.jsx 唔應該再寫死版號');
   assert.ok(read('package.json').includes('"version": "1.0.0"'));
   assert.ok(read('src/data/grasshopper_rules_v1.0.json').includes('"fileVersion": "v1.0"'));
   assert.ok(read('src/data/cub_rules_v1.0.json').includes('"fileVersion": "v1.0"'));

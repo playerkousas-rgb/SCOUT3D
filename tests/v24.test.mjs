@@ -1,5 +1,6 @@
 // v24：童軍專科徽章（綱要 P.45–47、P.84–86、P.124–125、P.146–147）、左袖菱形咬合（綱要 P.12 附圖）、專章帶（綱要 P.15–16）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -212,7 +213,7 @@ test('海童軍、空童軍：專章位置同陸上一樣', () => {
 });
 
 test('v24 介面：專科徽章格仔、專章帶開關、未能顯示提示；中英齊；規定分頁有專章帶', () => {
-  const app = text('src/App.jsx');
+  const app = uiSource();
   assert.ok(app.includes('function ProficiencyGrid'));
   assert.ok(app.includes("t('badges.profHidden')"));
   assert.ok(app.includes("t('badges.sash')"));

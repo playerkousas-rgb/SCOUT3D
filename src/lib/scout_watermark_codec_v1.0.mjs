@@ -47,6 +47,8 @@ export function coef(data, w, x0, y0) {
   return s;
 }
 
+/** 一張圖有幾多個 8×8 區塊（= payload 最多重複幾次）。解碼器對照用，唔好刪。 */
+// eslint-disable-next-line no-unused-vars
 function blockCount(w, h) {
   let n = 0;
   for (let y = 0; y + N <= h; y += N) for (let x = 0; x + N <= w; x += N) n++;

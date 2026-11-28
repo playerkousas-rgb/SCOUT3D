@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // SCOUT3D 規則資料檢查 — v1.0 · © SCOUT SYSTEM
 // build 前跑：資料唔齊（冇來源／冇頁碼／待確認冇原因／圖案檔唔見咗）就 fail，唔出貨。
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validateRules } from '../src/data/validate.js';
 
 export const VERSION = 'v1.0';
@@ -66,4 +68,66 @@ if (bad.length || pt.patrols.length !== 32) {
 } else {
   console.log(`✓ 童軍小隊 ${pt.fileVersion}：${pt.patrols.length} 隊，圖案齊`);
 }
+/* ---------- 反向檢查：public/badges 入面每個檔都要有人用（S7 減肥＋防改名漏清） ---------- */
+// 向前檢查只保證「引用嘅圖存在」；呢度保證「部署嘅圖都有人用」。
+// 以前已經有 4 個孤兒（改名／換圖之後留低）靜靜跟住出貨，佔用 5MB 額度。
+// 例外：帽章等由 code 直接引用嘅圖（CAP_ART），唔喺 JSON 入面。
+export const CAP_ART = [
+  '/badges/sea_scout_cap_tally.png',
+  '/badges/scout_cap_badge.png',
+  '/badges/venture_sea_cap_badge.png',
+  '/badges/cub_cap_badge.png',
+  '/badges/leader/sea_leader_cap_badge.png',
+  '/badges/leader/mess_cap_badge.png',
+  '/badges/leader/lapel_fleur.png',
+  '/badges/leader/gilwell_tartan.png',
+];
+/** 動態繪製嘅底圖（meritCanvas／troopTape／nameTag 用，唔會逐個 JSON 引用） */
+export const RUNTIME_ART = [
+  '/badges/meritorious_base_red.png',
+  '/badges/meritorious_base_purple.png',
+  '/badges/meritorious_base_blue.png',
+];
+
+export function referencedArt() {
+  const used = new Set([...CAP_ART, ...RUNTIME_ART]);
+  const walk = (o) => {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'file' && typeof v === 'string' && v.startsWith('/badges/')) used.add(v);
+      walk(v);
+    }
+  };
+  for (const id of SECTIONS) walk(read(`src/data/${id}_rules_v1.0.json`));
+  for (const f of ['src/data/districts_v1.0.json', 'src/data/patrols_v1.0.json']) walk(read(f));
+  return used;
+}
+
+export function orphanArt() {
+  const used = referencedArt();
+  const dir = fileURLToPath(new URL('../public/badges/', import.meta.url));
+  const out = [];
+  const walk = (d) => {
+    for (const n of readdirSync(d)) {
+      const p = path.join(d, n);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      const rel = `/badges/${path.relative(dir, p).split(path.sep).join('/')}`;
+      if (!used.has(rel)) out.push({ file: rel, bytes: statSync(p).size });
+    }
+  };
+  walk(dir);
+  return out.sort((a, b) => b.bytes - a.bytes);
+}
+
+const orphans = orphanArt();
+if (orphans.length) {
+  failed += orphans.length;
+  console.error(`✗ public/badges 有 ${orphans.length} 個冇人引用嘅圖（${(orphans.reduce((s, o) => s + o.bytes, 0) / 1024).toFixed(1)} KB）：`);
+  for (const o of orphans) console.error(`  - ${o.file}（${(o.bytes / 1024).toFixed(1)} KB）`);
+  console.error('  刪咗佢，或者喺 check_rules_v1.0.mjs 嘅 CAP_ART／RUNTIME_ART 登記（如果係 code 直接引用）。');
+} else {
+  console.log('✓ public/badges：冇冇人引用嘅圖（反向引用檢查）');
+}
+
 if (failed) process.exit(1);

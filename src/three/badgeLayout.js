@@ -480,7 +480,8 @@ export function onSash(list) {
   mine.slice(0, n).forEach((p, i) => {
     const q = S.slots[i];
     const d = S.badgeDiag;
-    const { slot, u, v, ...rest } = p; // eslint-disable-line no-unused-vars
+    const rest = { ...p };
+    delete rest.slot; delete rest.u; delete rest.v; // 唔再需要（已經搬去 sash 座標）
     moved.set(p.key, { ...rest, mount: 'torso', onSash: true, sashIndex: i, w: d, h: d, x: q.x, y: q.y, z: S.z, rot: [0, 0, S.rotZ] });
   });
   return list.map((p) => moved.get(p.key) ?? p);

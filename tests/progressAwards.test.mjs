@@ -1,5 +1,6 @@
 // 進度性胸章回歸測試 — v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { isProgressAward } from '../src/lib/progressAwards.js';
@@ -33,7 +34,7 @@ test('童軍四級按官方綱要次序；新資料不冒充已核對', () => {
   assert.ok(b.choices.slice(1).every(c => c.art.ref === 'STS'));
 });
 test('介面胸章清單常駐，並從摺疊其他章排除', () => {
-  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  const app = uiSource();
   assert.match(app, /<section aria-labelledby="progress-awards-heading">/);
   assert.match(app, /progressAwards\.map\(row\)/);
   assert.match(app, /b\.group === 'extra' && !isProgressAward\(b\)/);

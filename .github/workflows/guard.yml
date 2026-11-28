@@ -26,6 +26,12 @@ jobs:
         run: npm ci --include=dev
       - name: Build (rules check + vite build)
         run: npm run build
+      # 11：lint。ESLint 特意只開 react-hooks／jsx-a11y／正確性規則（見 eslint.config.mjs）。
+      - name: Lint (ESLint)
+        run: npm run lint
+      # 格式：唔喺 CI 硬擋。現存 47 個檔係舊風格（而且有測試 match 原文空白），
+      # 一次過 prettier --write 會產生一個巨大 diff，仲有機會整爆 source-text 測試。
+      # 約定：改到邊個檔，就 `npx prettier --write <file>` 嗰個檔（設定見 .prettierrc.json）。
       - name: Guard (docs / secrets / size / links)
         run: node scripts/guard.mjs
       - name: Brain guard tests (F14)
@@ -37,14 +43,12 @@ jobs:
         # L applies only to apps newly created after 2026-11-08; existing repos are not retroactive.
         # Default-required but exemptible: no bilingual implementation = WARN, not FAIL.
         # Exemptions must be recorded as `EXCEPTION: L1 - reason - mitigation` in the PR/SCOPE.
-      - name: Size gate (S7)
+      # S7：同 guard.mjs 叫同一個函數（distSize）。以前 CI 用 du -sb、guard 只加檔案 st.size，
+      # 兩個數相差 ~49 KB（目錄 inode），會出現「本機綠、CI 紅」。呢個 step 只係呼叫同一把尺。
+      - name: Size gate (S7 — 同 guard.mjs 同一把尺)
         if: hashFiles('package.json') != ''
-        run: |
-          if [ -d dist ]; then
-            BYTES=$(du -sb dist | cut -f1)
-            echo "dist = $BYTES bytes"
-            [ "$BYTES" -lt 5242880 ] || { echo "::error::dist >= 5MB (S7)"; exit 1; }
-          fi
+        run: node -e "import('./scripts/guard.mjs').then(m=>{const s=m.distSize('dist');console.log(JSON.stringify(s));if(s.total>=m.DIST_LIMIT){console.error('::error::dist >= 5MB (S7)');process.exit(1)}if(s.biggest>=m.BUNDLE_LIMIT){console.error('::error::single bundle >= 2MB (S7)');process.exit(1)}}).catch(e=>{console.error(e);process.exit(1)})"
+
       - name: Dependency audit (A16)
         if: hashFiles('package-lock.json') != ''
         run: npm audit --audit-level=high

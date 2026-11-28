@@ -760,6 +760,11 @@ a {
   white-space: nowrap;
 }
 
+/* 切去未下載嘅支部：規則仲落緊（畫面照用舊支部，唔會閃白），用少少透明度講「忙緊」 */
+.sectionswitch.is-busy {
+  opacity: 0.6;
+}
+
 @media (max-width: 599px) {
   .top {
     flex-wrap: wrap;
@@ -1346,4 +1351,59 @@ a {
     overflow-y: auto;
     min-height: 0;
   }
+}
+
+/* ---- 錯誤邊界（ERROR BOUNDARY）：局部壞唔好變白屏 ---- */
+.boundary {
+  margin: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pending-bg);
+  color: var(--ink);
+  text-align: left;
+}
+
+.boundary--full {
+  max-width: 520px;
+  margin: 12vh auto 0;
+}
+
+.boundary .boundary__title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.boundary .boundary__body {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 局部失敗（例如規則 chunk 下載失敗）：同邊界同一套觀感，唔會突然跳出未樣式化嘅字 */
+.loadingcard {
+  margin: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pending-bg);
+  color: var(--ink);
+}
+
+.loadingcard p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 3D 舞台入面嘅邊界：填滿舞台、置中，唔會將面板推到下面 */
+.stage__msg.boundary--stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }

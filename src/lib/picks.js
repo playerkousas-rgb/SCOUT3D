@@ -54,7 +54,9 @@ export function allDistricts(data) {
  * picks = { districtId, meritYear, patrolId }；patrols = patrols_v1.0.json
  */
 export function resolveArt(badge, picks, data, patrols = null) {
-  const fallback = { kind: 'image', file: Array.isArray(badge.art) ? badge.art[0].file : badge.art.file, example: !!badge.art.example };
+  // example 要跟「揀中嗰張圖」自己嘅旗標（以前用陣列 art 就永遠 false —— 手冊示例圖會被當成官方原圖）
+  const first = Array.isArray(badge.art) ? badge.art[0] : badge.art;
+  const fallback = { kind: 'image', file: first?.file ?? '', example: !!first?.example };
   if (badge.dynamic === 'region' && picks?.level === 'region') {
     // 成年成員地域層級：直接揀地域（唔使揀區），只戴地域章（手冊 P.94–95）
     const region = picks?.regionId ? (data?.regions || []).find((r) => r.id === picks.regionId) : null;
@@ -71,7 +73,8 @@ export function resolveArt(badge, picks, data, patrols = null) {
   if (badge.dynamic === 'district' || badge.dynamic === 'region') {
     const hit = picks?.districtId ? findDistrict(data, picks.districtId) : null;
     if (!hit) return fallback; // 未揀區：手冊示例色塊
-    if (badge.dynamic === 'district') return { kind: 'image', file: hit.district.file, example: false, district: hit.district, region: hit.region };
+    if (badge.dynamic === 'district')
+      return { kind: 'image', file: hit.district.file, example: false, district: hit.district, region: hit.region };
     if (!hit.region.badge) return null;
     return { kind: 'image', file: hit.region.badge.file, example: false, district: hit.district, region: hit.region };
   }
@@ -116,20 +119,33 @@ export function ordinalSuffix(n) {
   return { 1: 'ST', 2: 'ND', 3: 'RD' }[v % 10] ?? 'TH';
 }
 
-/** 旅號：由輸入攞第一組數字（「22」「22nd」「第22旅」都得），1–9999；冇就 null */
+/** 旅號上限：手冊同總會旅號係 1–9999 */
+export const TROOP_MAX = 9999;
+
+/**
+ * 旅號：由輸入攞第一組數字（「22」「22nd」「第22旅」都得），1–9999；冇或者超範圍就 null。
+ * 唔會再靜靜截短（以前 '12345' → 1234：喺一條官方樣式旅條上面印一個唔同嘅號碼）。
+ * 超範圍應該由 picker 話返畀用家知，唔係替佢改數。
+ */
 export function troopNumber(v) {
   const m = String(v ?? '').match(/\d+/);
   if (!m) return null;
-  const n = parseInt(m[0].slice(0, 4), 10);
-  return n > 0 ? n : null;
+  const digits = m[0].replace(/^0+/, ''); // 「007」→ 7；「0」→ ''
+  if (digits.length > 4) return null;
+  const n = parseInt(digits, 10);
+  return Number.isInteger(n) && n >= 1 && n <= TROOP_MAX ? n : null;
 }
 
 /** 名牌姓名：去走控制字元、頭尾空白，限長度 */
 export function cleanName(v, max) {
-  return String(v ?? '')
-    .replace(/[\u0000-\u001f\u007f<>]/g, '')
-    .trim()
-    .slice(0, max);
+  return (
+    String(v ?? '')
+      // 故意用控制字元範圍：名牌文字要清走 \u0000-\u001f 同 < >（唔可以入 canvas／當 markup）
+      // eslint-disable-next-line no-control-regex
+      .replace(/[\u0000-\u001f\u007f<>]/g, '')
+      .trim()
+      .slice(0, max)
+  );
 }
 
 /* ---------- 成年成員：單位層級、職級（手冊 P.94–95、P.103–105） ---------- */
@@ -147,7 +163,7 @@ export function ranksFor(rules, level) {
 /** 職級唔屬於呢個層級（例如由旅轉去總部）→ 改做呢個層級第一個職級 */
 export function fixRank(rules, level, rankId) {
   const list = ranksFor(rules, level);
-  return list.some((r) => r.id === rankId) ? rankId : list[0]?.id ?? null;
+  return list.some((r) => r.id === rankId) ? rankId : (list[0]?.id ?? null);
 }
 
 /** 揀咗嘅職級嘅帽章（職級帽章；海童軍領袖用海童軍領袖帽章，唔經呢度） */
@@ -177,9 +193,18 @@ export function leaderNeckwear(rules, outfit, picks) {
   const training = ['none', 'basic', 'woodBadge'].includes(outfit?.training) ? outfit.training : 'none';
   const level = picks?.level ?? 'group';
   const evening = outfit?.uniform === 'u2'; // 晚禮服唔戴木章（手冊 P.116）
-  const allowed = { association: level !== 'group', gilwell: training === 'woodBadge', gilwellWoggle: training !== 'none', woodBadge: training === 'woodBadge' && !evening };
+  const allowed = {
+    association: level !== 'group',
+    gilwell: training === 'woodBadge',
+    gilwellWoggle: training !== 'none',
+    woodBadge: training === 'woodBadge' && !evening,
+  };
   let necker = outfit?.leaderNecker ?? 'unit';
-  if (!['unit', 'association', 'gilwell'].includes(necker) || (necker === 'association' && !allowed.association) || (necker === 'gilwell' && !allowed.gilwell)) {
+  if (
+    !['unit', 'association', 'gilwell'].includes(necker) ||
+    (necker === 'association' && !allowed.association) ||
+    (necker === 'gilwell' && !allowed.gilwell)
+  ) {
     necker = 'unit';
   }
   const gilwell = necker === 'gilwell';

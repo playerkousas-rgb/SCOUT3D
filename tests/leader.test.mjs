@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
-import { placeAll, placeFor, visible, shownReason, levelOk, arrangeRacks, DISC_CM, MINI } from '../src/three/badgeLayout.js';
+import { placeAll, placeFor, visible, shownReason, levelOk, DISC_CM, MINI } from '../src/three/badgeLayout.js';
 import { layout, strapLayout, isSenior, leaderUniform, leaderLegwear, LEADER_VARIANTS, COLOURS, dressLayout, isDress } from '../src/three/body.js';
 import { ranksFor, fixRank, rankRowOf, rankCap, resolveArt, leaderNeckwear, messCapOf, cleanName } from '../src/lib/picks.js';
 
@@ -19,8 +19,9 @@ test('成年成員規則資料通過驗證，喺支部切換最後', () => {
   assert.equal(leader.section.id, 'leader');
   assert.equal(leader.fileVersion, 'v1.0');
   const src = readFileSync(new URL('../src/data/rules.js', import.meta.url), 'utf8');
-  assert.match(src, /import LEADER from '\.\/leader_rules_v1\.0\.json'/);
-  assert.match(src, /rover: ROVER, leader: LEADER \}/);
+  // 第 13 項：改成接需載入，所以係查 loader 表（同一個檔案、同一個次序）
+  assert.match(src, /leader: \(\) => import\('\.\/leader_rules_v1\.0\.json'\)/);
+  assert.match(src, /'grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader'|SECTION_IDS/);
   assert.ok(isSenior('leader'), '成年成員有肩帶');
 });
 

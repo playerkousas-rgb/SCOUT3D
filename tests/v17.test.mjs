@@ -1,5 +1,6 @@
 // 一般場合勳條模式（手冊 P.190、P.194–195）同掛頸勳章掛低啲 — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -12,7 +13,7 @@ const rules = JSON.parse(text('src/data/leader_rules_v1.0.json'));
 const i18n = text('src/i18n.jsx');
 const zh = i18n.slice(i18n.indexOf('  zh: {'), i18n.indexOf('  en: {'));
 const en = i18n.slice(i18n.indexOf('  en: {'));
-const app = text('src/App.jsx');
+const app = uiSource();
 const badge = (id) => rules.badges.find((b) => b.id === id);
 const outfit = (u, extra = {}) => ({ gender: 'boy', uniform: `u${u}`, invested: true, ...extra });
 const shown = (u, state, extra) => visible(placeFor(rules, outfit(u, extra)), state, { invested: true, level: 'group' });

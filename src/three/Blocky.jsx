@@ -43,11 +43,12 @@ function Box({ size, faces, painted, position, rotation, alpha = false, taper = 
   const smooth = useSmooth();
   const mats = useMemo(() => faces.map((c) => material(c, { painted, alpha, detailed })), [faces, painted, alpha, detailed]);
   useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
+  const [sizeW, sizeH, sizeD] = size;
   const geo = useMemo(() => {
-    const [w, h, d] = size;
+    const [w, h, d] = [sizeW, sizeH, sizeD];
     if (smooth) return smoothBox(w, h, d, { ...partShape(part ?? (radius < MAX_RADIUS ? 'sleeve' : null), w, h, d), taper });
     return detailed ? roundedBox(w, h, d, taper, radius) : plainBox(w, h, d);
-  }, [smooth, detailed, size[0], size[1], size[2], taper, radius, part]);
+  }, [smooth, detailed, sizeW, sizeH, sizeD, taper, radius, part]);
   return <mesh position={position} rotation={rotation} material={mats} geometry={geo} castShadow receiveShadow />;
 }
 
@@ -643,8 +644,10 @@ const BEIGE_SHORTS_BOTTOM = { cub: { boy: 47, girl: 45 }, scout: { boy: 54, girl
 const BEIGE_SOCK_H = { cub: 34, scout: 40 }; // 長襪到膝頭下
 const SOCK_H = { short: 6, long: 25 }; // 襪由腳底量起（短襪過腳眼；長襪到膝頭下）
 
-export default function Blocky({ section = 'grasshopper', outfit, badges = {}, picks = {}, selected = null, onSelect, registry }) {
-  const RULES = SECTIONS[section] ?? SECTIONS.grasshopper;
+export default function Blocky({ section = 'grasshopper', rules, outfit, badges = {}, picks = {}, selected = null, onSelect, registry }) {
+  // 第 13 項：規則改成接需載入（逐個支部一個 chunk）。由 App 傳入已載入嘅 rules，
+  // 唔再喺呢度 import 全部支部嘅 JSON；載入進度由 App 控制，所以呢度一定要有 rules。
+  const RULES = rules ?? SECTIONS[section];
   // 幼童軍同童軍：同款杏色恤衫、草青色短褲／裙褲、深草青色長襪（手冊 P.28、P.30）
   // 深資童軍：同樣係恤衫制服（兩胸袋、皮帶），另加肩帶；長褲／半截裙（手冊 P.36–41）
   // 樂行童軍（手冊 P.42–47）同深資童軍一樣：肩帶、長褲／半截裙、領帶
@@ -673,7 +676,7 @@ export default function Blocky({ section = 'grasshopper', outfit, badges = {}, p
   const VL = leader ? leaderLegwear(gender, outfit.uniform) : venture ? ventureLegwear(gender, outfit.ventureLegwear) : null;
   // 禮服（編號 1）／晚禮服（編號 2）外套：同毛衣一樣係一層殼（手冊 P.57–62）
   const dress = leader ? VL.dress : null;
-  const D = useMemo(() => (dress ? dressLayout(L, VL.uniform) : null), [dress, L, VL?.uniform]); // eslint-disable-line react-hooks/exhaustive-deps
+  const D = useMemo(() => (dress ? dressLayout(L, VL.uniform) : null), [dress, L, VL?.uniform]);
   const summer = outfit.season === 'summer';
   const jacketColour = dress === 'jacket' ? U.leg : dress === 'mess' ? (summer ? C.messWhite : C.messBlack) : null;
   // 制服毛衣（手冊 P.121–122）：幼童軍、童軍、深資童軍；深草青色，海／空童軍深藍色（禮服、晚禮服冇）
@@ -884,7 +887,7 @@ export default function Blocky({ section = 'grasshopper', outfit, badges = {}, p
   const gilwellWog = !!LN?.gilwellWoggle;
   const wogFaces = useMemo(
     () => (gilwellWog ? gilwellWogglePaint(GILWELL_WOG, { trainer: LN.trainer }) : leather ? scoutWogglePaint([8, 3, 1.4]) : wogglePaint([8, 2.6, 1.2], outfit.woggle)),
-    [outfit.woggle, leather, gilwellWog, LN?.trainer], // eslint-disable-line react-hooks/exhaustive-deps
+    [outfit.woggle, leather, gilwellWog, LN?.trainer],
   );
   // 木章（手冊 P.116–117、用戶附相）：皮繩由頸兩邊斜落到胸前中間打結，木珠吊喺結下面
   const wood = useMemo(() => {

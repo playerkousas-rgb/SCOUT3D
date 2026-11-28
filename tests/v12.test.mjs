@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { ordinalSuffix, troopNumber, resolveArt, ranksFor, rankCap, messCapOf, rankRowOf } from '../src/lib/picks.js';
 import { neckerPalettes, stripeIndex, NECKER_THIRD } from '../src/lib/necker.js';
 import { pinStatus, verifyPin, scaleStl } from '../src/lib/export3d.js';
-import { configuredPin, pinMatches, createLimiter, handlePin } from '../api/_pin.js';
+import { configuredPin, pinMatches, createLimiter, handlePin, readBody, clientKey, MAX_BODY, GLOBAL_MAX_FAILS, GLOBAL_WINDOW_MS } from '../api/_pin.js';
+import { EventEmitter } from 'node:events';
 import { readdirSync } from 'node:fs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -19,14 +20,30 @@ test('旅條：英文序數自動轉（1ST、22ND、33RD、44TH、11TH–13TH）
   for (const [n, s] of Object.entries(cases)) assert.equal(ordinalSuffix(Number(n)), s, `${n}`);
 });
 
-test('旅條：旅號輸入清理（攞第一組數字、最多 4 位、0 唔得）', () => {
+test('旅條：旅號輸入清理（攞第一組數字、1–9999、超範圍唔准猜）', () => {
   assert.equal(troopNumber('22'), 22);
   assert.equal(troopNumber('22nd'), 22);
   assert.equal(troopNumber('第33旅'), 33);
-  assert.equal(troopNumber('123456'), 1234);
+  assert.equal(troopNumber('007'), 7);
+  assert.equal(troopNumber('9999'), 9999);
+  // 回歸：以前 '12345' → 1234（靜靜改咗個號碼，印喺旅條上面）；而家要當「唔有效」
+  assert.equal(troopNumber('12345'), null);
+  assert.equal(troopNumber('123456'), null);
+  assert.equal(troopNumber('10000'), null);
   assert.equal(troopNumber(''), null);
   assert.equal(troopNumber('0'), null);
+  assert.equal(troopNumber('000'), null);
   assert.equal(troopNumber(null), null);
+  assert.equal(troopNumber('abc'), null);
+});
+
+test('resolveArt：陣列 art 都要跟返自己嘅 example 旗標（手冊示例圖唔可以當官方原圖）', () => {
+  const arr = { art: [{ file: '/badges/a.png', example: false }, { file: '/badges/b.png', example: false }] };
+  assert.equal(resolveArt(arr, {}).example, false);
+  const ex = { art: [{ file: '/badges/x.png', example: true }] };
+  assert.equal(resolveArt(ex, {}).example, true, '單張示例圖要標 example');
+  const exArr = { art: [{ file: '/badges/y.png', example: true }, { file: '/badges/z.png', example: false }] };
+  assert.equal(resolveArt(exArr, {}).example, true, '陣列第一張係示例就要標 example');
 });
 
 test('旅條：輸入旅號之後用動態旅條；冇輸入用手冊示例', () => {
@@ -196,4 +213,62 @@ test('STL：頂點按比例放大，法線唔變', () => {
   scaleStl(view, 100);
   assert.equal(view.getFloat32(84, true), 1);
   for (let j = 0; j < 9; j++) assert.ok(Math.abs(view.getFloat32(84 + 12 + j * 4, true) - j) < 1e-4);
+});
+
+/* ---------- 回歸：body 上限唔可以卡死 handler（舊版 req.destroy() 會令 promise 永不完結） ---------- */
+function streamReq(chunks) {
+  const req = new EventEmitter();
+  req.method = 'POST';
+  req.headers = {};
+  req.socket = {};
+  setImmediate(() => {
+    for (const c of chunks) req.emit('data', c);
+    req.emit('end');
+  });
+  return req;
+}
+
+test('readBody：正常 body 解得返；超上限回 tooLarge 而唔會 hang', async () => {
+  assert.deepEqual(await readBody(streamReq(['{"pin":"1234"}'])), { pin: '1234' });
+  // 5 KB > 1 KB 上限：以前叫 req.destroy()，promise 永遠唔 resolve（ECONNRESET、function 卡死）
+  const big = await readBody(streamReq(['x'.repeat(5000)]));
+  assert.deepEqual(big, { tooLarge: true });
+  // 連線中途斷（冇 'end'）：一樣要 settle
+  const aborted = new EventEmitter();
+  aborted.headers = {};
+  aborted.socket = {};
+  setImmediate(() => aborted.emit('close'));
+  assert.deepEqual(await readBody(aborted), {});
+});
+
+test('/api/export-pin：超大 body 回 413，唔會拖死 function', async () => {
+  const res = mockRes();
+  const req = { method: 'POST', body: `{"pin":"${'1'.repeat(4000)}"}`, headers: { 'x-forwarded-for': '7.7.7.7' }, socket: {} };
+  await handlePin(req, res, { EXPORT_PIN: '2468' }, { delayMs: 0 });
+  assert.equal(res.statusCode, 413);
+  assert.equal(res.body.error, 'too_large');
+  assert.ok(MAX_BODY <= 4096);
+});
+
+test('限流：全局預算擋「不停換 IP」嘅亂試，過期自動清零', () => {
+  let t = 0;
+  const L = createLimiter({ now: () => t });
+  for (let k = 0; k < GLOBAL_MAX_FAILS; k++) L.record(`ip-${k}`, false); // 每次換 IP，繞過 per-IP
+  assert.equal(L.globalLocked(), true);
+  assert.equal(L.locked('another-fresh-ip'), false, '全部 IP 清單唔會無限長大');
+  t = GLOBAL_WINDOW_MS + 1;
+  assert.equal(L.globalLocked(), false, '窗口過後放行（Vercel 冷啟都一樣）');
+  // 啱咗唔會計落全局預算
+  const L2 = createLimiter({ now: () => 0 });
+  for (let k = 0; k < GLOBAL_MAX_FAILS - 1; k++) L2.record(`n-${k}`, false);
+  L2.record('n-ok', true);
+  assert.equal(L2.globalLocked(), false);
+});
+
+test('clientKey：取 x-forwarded-for 第一段，冇就退返 socket', () => {
+  const { EventEmitter: EE } = { EventEmitter };
+  const mk = (headers, socket) => Object.assign(new EE(), { headers, socket });
+  assert.equal(clientKey(mk({ 'x-forwarded-for': '203.0.113.9, 10.0.0.1' }, {})), '203.0.113.9');
+  assert.equal(clientKey(mk({}, { remoteAddress: '::1' })), '::1');
+  assert.equal(clientKey(mk({}, {})), '?');
 });
