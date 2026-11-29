@@ -6,6 +6,7 @@ import { render, encodePNG } from './proto_body.mjs';
 import { buildScene } from './render_app_geometry.mjs';
 
 const SECTION = process.argv[2] ?? 'cub';
+const ZOOM = process.argv.includes('--head');
 const LOOKS = [
   ['smooth', '流線（現時）'],
   ['figure', '人物（新曲面）'],
@@ -18,7 +19,11 @@ const results = LOOKS.map(([look]) => buildScene(look, SECTION));
 const height = results[0].height;
 
 // 逐個 render，再橫向併埋
-const imgs = results.map(({ tris }) => render(tris, W, H, { camZ: 330, fov: 0.92, target: height * 0.52 }));
+const imgs = results.map(({ tris }) =>
+  ZOOM
+    ? render(tris, W, H, { camZ: 132, fov: 0.95, target: height - 16 }) // 頭＋帽近鏡
+    : render(tris, W, H, { camZ: 330, fov: 0.92, target: height * 0.52 }),
+);
 
 const GAP = 10;
 const OW = W * imgs.length + GAP * (imgs.length - 1);

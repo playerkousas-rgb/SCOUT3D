@@ -60,8 +60,10 @@ Status: accepted（試作階段）· 2026-11-28
 2. **沙盒冇瀏覽器**，所以「實際 render 出嚟乜樣」只能由用戶喺 preview 睇，我用 CPU 光栅化器出近似圖
    （`tools/compare_figure.mjs`，用 app 真正幾何函數）。
 3. 上面嘅 0.00 cm 只計 **上身** 佩戴帶。袖章（`sleeve` 表面）仍然用舊公式，未做人體化。
-4. 頭部曲面會令所有帽（`Hat`/`CubHat`/`ScoutBeret`/`HardHat`/`SeaCap`）嘅貼合**未經量度**——
-   帽仍然係 `Box` 砌，所以「扁扁」問題喺人物模式**仍然存在**。
+4. ~~帽仍然係 `Box` 砌，所以「扁扁」問題喺人物模式仍然存在。~~
+   **已於同日解決（v30）**：五種帽冠改用放樣（`src/three/hatShape.js`），軟帽帽冠 3.6 → 9 cm、
+   加側塌、帽簷有圓邊、膠邊按 `skullAt()` 貼住頭骨。呢個改動喺所有外觀生效，
+   見 `tests/hat_shape.test.mjs`。
 
 ## 防回歸
 

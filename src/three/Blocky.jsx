@@ -20,6 +20,8 @@ import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
 import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
 import { sculptBox } from './sculpt.js';
+import { crownGeometry, brimGeometry } from './hatShape.js';
+import { skullAt } from './sculpt.js';
 
 const CAP_BADGE = '/badges/cub_cap_badge.webp';
 const SCOUT_CAP_BADGE = '/badges/scout_cap_badge.webp';
@@ -115,26 +117,46 @@ function Arm({ L, side, painted, faces, long, children }) {
   );
 }
 
+/**
+ * 立體帽冠（v30）：用 crownGeometry 放樣取代 Box，令帽唔再「扁扁一嚿」。
+ * 貼圖面（faces）同原本一樣，只係換 geometry 同尺寸。
+ */
+function Crown({ kind, size, faces, painted, position, rotation, squish = 0 }) {
+  const geo = useMemo(() => crownGeometry(size, kind, { squish }), [size, kind, squish]);
+  const mats = useMemo(() => faces.map((c) => material(c, { painted, detailed: true })), [faces, painted]);
+  useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
+  return <mesh geometry={geo} material={mats} position={position} rotation={rotation} castShadow receiveShadow />;
+}
+
+/** 帽簷／帽舌：薄板但有圓邊（唔再係刀切平板） */
+function Brim({ size, faces, painted, position, rotation }) {
+  const geo = useMemo(() => brimGeometry(size), [size]);
+  const mats = useMemo(() => faces.map((c) => material(c, { painted, detailed: true })), [faces, painted]);
+  useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
+  return <mesh geometry={geo} material={mats} position={position} rotation={rotation} castShadow receiveShadow />;
+}
+
 /** 帽：漁夫帽（闊邊）／鴨咀帽（前面帽舌） */
 function Hat({ B, kind, colour, painted }) {
   const h = B.head;
   const headTop = h.y + h.h;
   const base = headTop - 4; // 帽口喺額頭上面
+  // v30：帽冠由 6–6.5 cm 加高到 8–9 cm（帽真正嘅高度），帽簷有圓邊
   const faces = useMemo(() => {
-    const crown = kind === 'bucket' ? [h.w + 1.6, 6.5, h.d + 1.6] : [h.w + 1.2, 6, h.d + 1.2];
-    const brim = kind === 'bucket' ? [h.w + 9, 0.8, h.d + 9] : [h.w - 2, 0.8, 9];
-    return { crown, brim, crownF: hatFaces(crown, colour, { band: kind === 'bucket' ? 1.2 : 0 }), brimF: brimFaces(brim, colour), knob: hatFaces([2, 1, 2], colour) };
+    const crown = kind === 'bucket' ? [h.w + 1.6, 8.6, h.d + 1.6] : [h.w + 1.2, 8, h.d + 1.2];
+    const brim = kind === 'bucket' ? [h.w + 9, 0.7, h.d + 9] : [h.w - 2, 0.7, 9];
+    return { crown, brim, crownF: hatFaces(crown, colour, { band: kind === 'bucket' ? 1.4 : 0 }), brimF: brimFaces(brim, colour), knob: hatFaces([2, 1, 2], colour) };
   }, [kind, colour, h]);
   const { crown, brim } = faces;
   return (
     <group>
-      <Box part="hat" size={crown} faces={faces.crownF} painted={painted} position={[0, base + crown[1] / 2, h.z]} />
+      <Crown kind={kind === 'bucket' ? 'bucket' : 'cap'} size={crown} faces={faces.crownF} painted={painted} position={[0, base - 0.4 + crown[1] / 2, h.z]} rotation={kind === 'bucket' ? [0, 0, 0] : [-0.06, 0, 0]} />
       {kind === 'bucket' ? (
-        <Box size={brim} faces={faces.brimF} painted={painted} position={[0, base + 0.2, h.z]} rotation={[0, 0, 0]} />
+        <Brim size={brim} faces={faces.brimF} painted={painted} position={[0, base + 0.2, h.z]} rotation={[0, 0, 0]} />
       ) : (
         <>
-          <Box size={brim} faces={faces.brimF} painted={painted} position={[0, base + 0.4, h.z + crown[2] / 2 + brim[2] / 2 - 1]} rotation={[0.08, 0, 0]} />
-          <Box size={[2, 1, 2]} faces={faces.knob} painted={painted} position={[0, base + crown[1] + 0.5, h.z]} />
+          <Brim size={brim} faces={faces.brimF} painted={painted} position={[0, base + 0.3, h.z + crown[2] / 2 + brim[2] / 2 - 1]} rotation={[0.1, 0, 0]} />
+          <Box size={[2, 1, 2]} faces={faces.knob} painted={painted} position={[0, base + crown[1] + 0.2, h.z]} />
         </>
       )}
     </group>
@@ -148,8 +170,8 @@ function CubHat({ B, girl, painted }) {
   const base = headTop - 4.5;
   const badgeTex = useTexture(CAP_BADGE);
   const F = useMemo(() => {
-    const crown = girl ? [h.w + 1.6, 7, h.d + 1.6] : [h.w + 1.2, 6.5, h.d + 1.2];
-    const brim = girl ? [h.w + 7, 0.8, h.d + 7] : [h.w - 2, 0.8, 8];
+    const crown = girl ? [h.w + 1.8, 9, h.d + 1.8] : [h.w + 1.2, 8.4, h.d + 1.2];
+    const brim = girl ? [h.w + 7, 0.7, h.d + 7] : [h.w - 2, 0.7, 8];
     return {
       crown, brim,
       crownF: cubCapFaces(crown, girl ? 'round' : 'cap'),
@@ -161,18 +183,18 @@ function CubHat({ B, girl, painted }) {
   const front = h.z + crown[2] / 2 + 0.06;
   return (
     <group>
-      <Box part="hat" size={crown} faces={F.crownF} painted={painted} position={[0, base + crown[1] / 2, h.z]} />
+      <Crown kind={girl ? 'bucket' : 'cap'} size={crown} faces={F.crownF} painted={painted} position={[0, base - 0.3 + crown[1] / 2, h.z]} rotation={girl ? [0, 0, 0] : [-0.05, 0, 0]} />
       {girl ? (
         <>
-          <Box size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.3, h.z]} />
+          <Brim size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.3, h.z]} />
           {[1, -1].map((s) => (
             <Box key={s} size={[2.4, 2.4, 1]} faces={F.bowF} painted={painted} position={[s * 1.5, base + 2.4, h.z - crown[2] / 2 - 0.5]} rotation={[0, 0, s * 0.5]} />
           ))}
         </>
       ) : (
-        <Box size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.4, h.z + crown[2] / 2 + brim[2] / 2 - 1]} rotation={[0.08, 0, 0]} />
+        <Brim size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.3, h.z + crown[2] / 2 + brim[2] / 2 - 1]} rotation={[0.1, 0, 0]} />
       )}
-      <mesh position={[0, base + crown[1] * 0.55, front]}>
+      <mesh position={[0, base + crown[1] * 0.5, front]}>
         <planeGeometry args={[3.2, 2.4]} />
         <meshStandardMaterial map={painted ? badgeTex : null} color={painted ? '#f2f2f2' : '#b4b6b9'} roughness={0.8} polygonOffset polygonOffsetFactor={-2} />
       </mesh>
@@ -188,11 +210,16 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
   const h = B.head;
   const headTop = h.y + h.h;
   const browY = headTop - 7.5; // pixels.js headFaces：眉毛離頭頂 7.5 cm
-  const bandY = browY + 2 + 1; // 膠邊底離眉 2 cm，膠邊高 2 cm
+  const figure = useFigure(); // 人物模式頭骨收窄，帽要坐低少少先貼
+  const bandY = browY + 2 + 1 - (figure ? 1.2 : 0); // 膠邊底離眉 2 cm，膠邊高 2 cm
   const badgeTex = useTexture(cap?.file ?? SCOUT_CAP_BADGE);
+  // v30：帽冠 3.6 cm → 9 cm（真正軟帽高度），加側塌（squish）令佢唔係對稱箱
   const F = useMemo(() => {
-    const band = [h.w + 0.8, 2, h.d + 0.8];
-    const crown = [h.w + 3.5, 3.6, h.d + 3];
+    // v30：膠邊唔再係直筒方塊——上窄下闊貼住頭骨（t 0.55 → 0.72）
+    const lo = skullAt(h.w, h.d, 0.55);
+    const hi = skullAt(h.w, h.d, 0.74);
+    const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
+    const crown = [h.w + 4.2, 9, h.d + 3.4];
     return {
       band, crown,
       bandF: hatFaces(band, C.beretBand),
@@ -208,9 +235,9 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
   const local = { x: eyeX - CROWN[0], bottom: -crown[1] / 2 + 0.15, z: crown[2] / 2 + 0.08 };
   return (
     <group>
-      <Box size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} />
-      <group position={CROWN} rotation={[-0.06, 0, 0.16]}>
-        <Box part="hat" size={crown} faces={F.crownF} painted={painted} position={[0, 0, 0]} />
+      <Crown kind="beret" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} squish={0} />
+      <group position={CROWN} rotation={[-0.05, 0, 0.14]}>
+        <Crown kind="beret" size={crown} faces={F.crownF} painted={painted} position={[0, 0, 0]} squish={0.55} />
         <Box size={[1.2, 0.8, 1.2]} faces={F.knob} painted={painted} position={[1.5, crown[1] / 2 + 0.4, 0]} />
         {cap ? (
           <RankCapBadge tex={badgeTex} painted={painted} position={[local.x, local.bottom, local.z]} />
@@ -252,12 +279,12 @@ function HardHat({ B, painted, cap }) {
   const headTop = h.y + h.h;
   const browY = headTop - 7.5;
   const base = browY + 4;
-  const size = useMemo(() => [h.w + 1.2, 7, h.d + 1.2], [h]);
+  const size = useMemo(() => [h.w + 1.2, 9.5, h.d + 1.2], [h]); // v30：7 → 9.5 cm
   const faces = useMemo(() => hardHatFaces(size), [size]);
   const tex = useTexture(cap.file);
   return (
     <group position={[0, base + size[1] / 2, h.z]}>
-      <Box size={size} faces={faces} painted={painted} position={[0, 0, 0]} />
+      <Crown kind="hard" size={size} faces={faces} painted={painted} position={[0, 0, 0]} />
       <RankCapBadge tex={tex} painted={painted} position={[-(size[0] / 2 + 0.08), -size[1] / 2 + 0.9, 0.5]} rotation={[0, -Math.PI / 2, 0]} />
     </group>
   );
@@ -296,7 +323,7 @@ function SeaCap({ B, painted }) {
   const sideX = band[0] / 2 + 0.25;
   return (
     <group>
-      <Box size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} />
+      <Crown kind="sea" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} />
       <Box size={wall} faces={F.wallF} painted={painted} position={[0, wallY, h.z]} />
       <Box size={top} faces={F.topF} painted={painted} position={[0, topY, h.z]} />
       <mesh position={[0, bandY, h.z + band[2] / 2 + 0.06]}>
@@ -344,7 +371,7 @@ function SeaLeaderCap({ B, girl, painted, badge = VENTURE_SEA_CAP_BADGE }) {
   const front = h.z + band[2] / 2;
   return (
     <group>
-      <Box size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} />
+      <Crown kind="sea" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} />
       <group position={[0, topY, h.z - (girl ? 0.4 : 0)]} rotation={[girl ? -0.12 : 0, 0, 0]}>
         <Box size={top} faces={F.topF} painted={painted} position={[0, 0, 0]} />
       </group>

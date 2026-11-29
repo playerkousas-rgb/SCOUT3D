@@ -317,3 +317,15 @@ function snapLegacyTorso([x, y, z], S, maxT = 2.5) {
   }
   return [X + S.cx, Y + S.cy, Z + S.cz];
 }
+
+/**
+ * 頭骨喺某個高度嘅半闊／半厚（帽貼合用）。
+ * 帽唔可以窄過頭骨，否則會「浮」喺半空；亦唔可以闊太多，否則似戴個箱。
+ * @param {number} w 頭嘅闊度（cm，body.js 嘅 head.w）
+ * @param {number} d 頭嘅厚度（cm）
+ * @param {number} t 高度比例 0（下巴）– 1（頭頂）
+ */
+export function skullAt(w, d, t) {
+  const p = profilePart('head', t);
+  return { a: (w / 2) * p.a, b: (d / 2) * p.b };
+}

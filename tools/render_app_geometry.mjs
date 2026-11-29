@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { smoothBox, partShape, roundedBox, plainBox } from '../src/three/look.js';
 import { sculptBox } from '../src/three/sculpt.js';
+import { crownGeometry, brimGeometry } from '../src/three/hatShape.js';
 import { BODIES } from '../src/three/body.js';
 
 /** 由 three geometry 抽三角（含世界座標偏移） */
@@ -71,5 +72,33 @@ export function buildScene(LOOK, SECTION) {
     out.push(...tris(boxGeo(LOOK, 'shoe', [B.shoe.w, B.shoe.h, B.shoe.d]), shoe, [lx, B.shoe.h / 2, B.shoe.z]));
   }
 
-  return { tris: out, height: B.height };
+  // 帽（帽冠用立體放樣；hats 只喺有戴帽嘅支部出）
+const beretColour = [0.10, 0.24, 0.16];
+const bandColour = [0.05, 0.05, 0.06];
+const headTop = h.y + h.h;
+const bandY = headTop - 7.5 + 3;
+const crownSize = [h.w + 4.2, 9, h.d + 3.4];
+const bandSize = [h.w + 0.8, 2.2, h.d + 0.8];
+/** 放樣幾何 → 三角（可帶 rotation / 位移） */
+const pushGeo = (geo, colour, pos, rot) => {
+  const m = new THREE.Matrix4();
+  if (rot) m.makeRotationFromEuler(new THREE.Euler(rot[0], rot[1], rot[2]));
+  const e = m.elements;
+  const g = geo.index ? geo.toNonIndexed() : geo;
+  const p2 = g.attributes.position;
+  for (let i = 0; i < p2.count; i += 3) {
+    const tri = [0, 1, 2].map((k) => {
+      const v = new THREE.Vector3(p2.getX(i + k), p2.getY(i + k), p2.getZ(i + k));
+      if (rot) v.applyMatrix4(m);
+      return v.add(new THREE.Vector3(pos[0], pos[1], pos[2]));
+    });
+    out.push({ tri, colour });
+  }
+};
+if (SECTION === 'scout' || SECTION === 'cub' || SECTION === 'venture' || SECTION === 'leader') {
+  pushGeo(crownGeometry(bandSize, 'beret'), bandColour, [0, bandY, h.z]);
+  pushGeo(crownGeometry(crownSize, 'beret', { squish: 0.55 }), beretColour, [-2, bandY + 1 + crownSize[1] / 2 - 0.2, h.z - 0.5], [-0.05, 0, 0.14]);
+}
+
+return { tris: out, height: B.height };
 }
