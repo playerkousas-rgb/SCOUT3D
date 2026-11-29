@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+### Added（2026-11-28 第四個外觀：「人物」＝真人比例曲面，試作）
+- **新外觀 `figure`「人物」**（`src/three/sculpt.js`）：以前每個部件都係「同一個橫切面由頭伸到尾」
+  （所以永遠似箱），而家沿高度換橫切面——腰窄、胸厚、膊頭前後收、頭骨蛋形、四肢有肌腹。
+  撳「外觀」掣次序變成：流線 → **人物** → 精緻 → 簡約（**預設仍然係流線**）。
+- **徽章精度唔受影響（0.00 cm）**：`sculptBox()` 出幾何、`sculptSurface()` 出徽章貼合表面，
+  兩者用**同一組輪廓表**；而上身徽章帶（t 0.42–0.97：胸袋、旅章、區章、專長帶、名牌）
+  直接委派返流線模式嘅公式。實測位移 **0.00 cm**（測試要求 ≤ 0.05 cm）。
+- 「人物」模式共用流線嘅立體細節：立體頭髮、耳仔、鼻、有手指嘅手、關節冇坑、手臂小腿收窄。
+- 工具：`tools/render_app_geometry.mjs`（用 app 真正幾何函數出圖，唔再自己另砌一套）、
+  `tools/compare_figure.mjs`（流線／人物／簡約三欄對比）、`tools/measure_figure.mjs`（徽章位移量度）。
+- `guard.mjs` **P4**：幾何同徽章唔准分家（`sculpt.js` 要有兩個出口、共用 `profilePart`、
+  `Blocky.jsx` 每個 `surfaceOf` 要接 `figure`）；已做突變測試確認會擋。
+- `tests/figure_look.test.mjs`（6 個測試）：含「徽章佩戴帶 < 0.5 cm」呢個出貨條件。
+
+> **老實講**：呢個係第 1 步，唔係「人靚」終點。皮膚、布料、頭髮、五官、眼球材質全部未做；
+> 帽仍然係 `Box` 砌（「扁扁」喺人物模式仍然存在）。取捨同限制詳見 [ADR-0031](docs/adr/0031-figure-look-surfaces.md)。
+
 ### Added（2026-11-28 預覽唔再俾白名單卡冚住）
 - **本機 dev／preview 自動注入「同分頁通行證」**（`scripts/preview_gate_pass.mjs`，只喺 `apply: 'serve'` 生效）：
   以前開 `localhost:5173` 或者沙盒預覽網址，只會見到白名單卡，要自己喺 console 打

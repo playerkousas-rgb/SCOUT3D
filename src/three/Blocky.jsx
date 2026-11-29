@@ -18,7 +18,8 @@ import {
 } from './pixels.js';
 import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
-import { useDetailed, useSmooth, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
+import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
+import { sculptBox } from './sculpt.js';
 
 const CAP_BADGE = '/badges/cub_cap_badge.webp';
 const SCOUT_CAP_BADGE = '/badges/scout_cap_badge.webp';
@@ -41,14 +42,16 @@ const PIGTAIL_TIE = '#5b3fa0';
 function Box({ size, faces, painted, position, rotation, alpha = false, taper = 1, radius = MAX_RADIUS, part = null }) {
   const detailed = useDetailed();
   const smooth = useSmooth();
+  const figure = useFigure(); // v29「人物」模式：解剖曲面
   const mats = useMemo(() => faces.map((c) => material(c, { painted, alpha, detailed })), [faces, painted, alpha, detailed]);
   useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
   const [sizeW, sizeH, sizeD] = size;
   const geo = useMemo(() => {
     const [w, h, d] = [sizeW, sizeH, sizeD];
+    if (figure) return sculptBox(w, h, d, { part: part ?? (radius < MAX_RADIUS ? 'sleeve' : 'limb'), taper });
     if (smooth) return smoothBox(w, h, d, { ...partShape(part ?? (radius < MAX_RADIUS ? 'sleeve' : null), w, h, d), taper });
     return detailed ? roundedBox(w, h, d, taper, radius) : plainBox(w, h, d);
-  }, [smooth, detailed, sizeW, sizeH, sizeD, taper, radius, part]);
+  }, [figure, smooth, detailed, sizeW, sizeH, sizeD, taper, radius, part]);
   return <mesh position={position} rotation={rotation} material={mats} geometry={geo} castShadow receiveShadow />;
 }
 
@@ -86,20 +89,22 @@ function Arm({ L, side, painted, faces, long, children }) {
   const cuff = [B.lowerArm.w + 1, B.lowerArm.h, B.lowerArm.d + 1.4];
   // v26 流線：前臂、手向上伸入上一截（ov cm），關節冇坑；手臂向下收窄
   const smooth = useSmooth();
-  const ov = smooth ? 2 : 0;
-  const ovH = smooth ? 1 : 0;
+  const figure = useFigure();
+  const soft = smooth || figure; // 流線／人物都要關節冇坑、有手指
+  const ov = soft ? 2 : 0;
+  const ovH = soft ? 1 : 0;
   return (
     <group position={[s * L.armX, L.shoulderY, 0]} rotation={[0, 0, s * 0.045]}>
-      <Box part="limb" size={[B.upperArm.w, B.upperArm.h, B.upperArm.d]} faces={faces.upper} painted={painted} position={[0, -B.upperArm.h / 2, 0]} taper={smooth ? 0.9 : 1} />
+      <Box part="limb" size={[B.upperArm.w, B.upperArm.h, B.upperArm.d]} faces={faces.upper} painted={painted} position={[0, -B.upperArm.h / 2, 0]} taper={soft ? 0.9 : 1} />
       <Box part="sleeve" size={sl} faces={long ? faces.sleeveLong : faces.sleeve} painted={painted} position={[0, seam - len / 2, 0]} radius={SLEEVE_RADIUS} />
       <group position={[0, -B.upperArm.h, 0]}>
         {long ? (
-          <Box part="limb" size={[cuff[0], cuff[1] + ov, cuff[2]]} faces={faces.cuff} painted={painted} position={[0, -(B.lowerArm.h - ov) / 2, 0]} taper={smooth ? 0.9 : 1} />
+          <Box part="limb" size={[cuff[0], cuff[1] + ov, cuff[2]]} faces={faces.cuff} painted={painted} position={[0, -(B.lowerArm.h - ov) / 2, 0]} taper={soft ? 0.9 : 1} />
         ) : (
-          <Box part="limb" size={[B.lowerArm.w, B.lowerArm.h + ov, B.lowerArm.d]} faces={faces.lower} painted={painted} position={[0, -(B.lowerArm.h - ov) / 2, 0]} taper={smooth ? 0.82 : 1} />
+          <Box part="limb" size={[B.lowerArm.w, B.lowerArm.h + ov, B.lowerArm.d]} faces={faces.lower} painted={painted} position={[0, -(B.lowerArm.h - ov) / 2, 0]} taper={soft ? 0.82 : 1} />
         )}
-        {smooth ? (
-          // v27 流線：有手指嘅手
+        {soft ? (
+          // v27 流線／v29 人物：有手指嘅手
           <SmoothHand size={[B.hand.w, B.hand.h, B.hand.d]} side={side} painted={painted} position={[0, -B.lowerArm.h, 0]} overlap={ovH} />
         ) : (
           <Box part="hand" size={[B.hand.w, B.hand.h + ovH, B.hand.d]} faces={faces.hand} painted={painted} position={[0, -B.lowerArm.h - (B.hand.h - ovH) / 2, 0]} />
@@ -672,6 +677,8 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   const gender = outfit.gender === 'girl' ? 'girl' : 'boy';
   const painted = outfit.finish !== 'unpainted';
   const smooth = useSmooth(); // v26 流線公仔
+  const figure = useFigure(); // v29 人物（解剖曲面）
+  const soft = smooth || figure; // 兩者都要：關節收窄、立體頭髮、手指
   const L = useMemo(() => layout(gender, section), [gender, section]);
   const VL = leader ? leaderLegwear(gender, outfit.uniform) : venture ? ventureLegwear(gender, outfit.ventureLegwear) : null;
   // 禮服（編號 1）／晚禮服（編號 2）外套：同毛衣一樣係一層殼（手冊 P.57–62）
@@ -835,15 +842,15 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   const vestBox = [t.w + VEST_T * 2, t.h + 1.5, t.d + VEST_T * 2];
   // v26 流線：最外面嗰件上衣（禮服／毛衣／背心／恤衫）嘅圓滑表面，章、專章帶、笛繩貼返落去；衫袖表面喺手臂座標
   const torsoSurf = useMemo(() => {
-    if (D && dressF) return surfaceOf('torso', [D.w, D.h, D.d], [0, D.bottom + D.h / 2, 0]);
-    if (sweater || vest) return surfaceOf('torso', vestBox, [0, t.y - 1 + vestBox[1] / 2, 0]);
-    return surfaceOf('torso', [t.w, t.h, t.d], [0, t.y + t.h / 2, 0]);
-  }, [D, dressF, sweater, vest, t.w, t.h, t.d, t.y]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (D && dressF) return surfaceOf('torso', [D.w, D.h, D.d], [0, D.bottom + D.h / 2, 0], figure);
+    if (sweater || vest) return surfaceOf('torso', vestBox, [0, t.y - 1 + vestBox[1] / 2, 0], figure);
+    return surfaceOf('torso', [t.w, t.h, t.d], [0, t.y + t.h / 2, 0], figure);
+  }, [D, dressF, sweater, vest, t.w, t.h, t.d, t.y, figure]); // eslint-disable-line react-hooks/exhaustive-deps
   const sleeveSurf = useMemo(() => {
     const seam = L.top - L.shoulderY;
     const len = long ? seam + B.upperArm.h : B.sleeve.len;
-    return surfaceOf('sleeve', [B.sleeve.w, len, B.sleeve.d], [0, seam - len / 2, 0]);
-  }, [L, B, long]);
+    return surfaceOf('sleeve', [B.sleeve.w, len, B.sleeve.d], [0, seam - len / 2, 0], figure);
+  }, [L, B, long, figure]);
   // v27：有冇戴帽（同下面畫帽嘅條件一樣）— 戴帽時立體頭髮壓薄啲
   const hatOn = !!outfit.hat && (
     (!cub && outfit.hat !== 'none') ||
@@ -918,8 +925,8 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
       <group position={[0, BASE_H, 0]} scale={0.01}>
         {/* 頭、頸、帽 */}
         <Box part="head" size={[h.w, h.h, h.d]} faces={body.head} painted={painted} position={[0, h.y + h.h / 2, h.z]} />
-        {smooth && <SmoothHead head={h} style={B.hair} hat={hatOn} painted={painted} tie={PIGTAIL_TIE} />}
-        {!smooth && B.hair === 'pigtails' &&
+        {(smooth || figure) && <SmoothHead head={h} style={B.hair} hat={hatOn} painted={painted} tie={PIGTAIL_TIE} />}
+        {!smooth && !figure && B.hair === 'pigtails' &&
           [1, -1].map((s) => (
             <Box part="limb" key={s} size={[4.5, 12, 4.5]} faces={body.pigtail} painted={painted} position={[s * (h.w / 2 + 1.6), h.y + 5, -4.5]} rotation={[0.15, 0, s * 0.12]} />
           ))}
@@ -972,7 +979,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
             ) : shorts ? (
               <>
                 <Box part="limb" size={legs.shortsSize} faces={legs.shorts} painted={painted} taper={1.05} position={[s * (L.legX + (culottes ? 0.4 : 0)), (shortsBottom + B.leg.top) / 2, 0]} />
-                <Box part="limb" size={smooth ? [legs.shinSize[0], legs.shinSize[1] + 2, legs.shinSize[2]] : legs.shinSize} faces={legs.shin} painted={painted} position={[s * L.legX, B.leg.y + legs.shinH / 2 + (smooth ? 1 : 0), 0]} taper={smooth ? 0.86 : 1} />
+                <Box part="limb" size={smooth ? [legs.shinSize[0], legs.shinSize[1] + 2, legs.shinSize[2]] : legs.shinSize} faces={legs.shin} painted={painted} position={[s * L.legX, B.leg.y + legs.shinH / 2 + (smooth ? 1 : 0), 0]} taper={soft ? 0.86 : 1} />
               </>
             ) : (
               <Box part="limb" size={[B.leg.w, body.legH, B.leg.d]} faces={legs.trousers} painted={painted} taper={0.9} position={[s * L.legX, (B.leg.y + B.leg.top) / 2, 0]} />

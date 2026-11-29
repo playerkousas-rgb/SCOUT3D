@@ -6,22 +6,41 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { placeAll } from '../src/three/badgeLayout.js';
 import { layout } from '../src/three/body.js';
-import { planarUV, roundedBox, plainBox, radiusFor, MAX_RADIUS, SLEEVE_RADIUS, BADGE_LIFT, BADGE_THICK, isMetalBadge, LOOKS, DEFAULT_LOOK } from '../src/three/look.js';
+import {
+  planarUV,
+  roundedBox,
+  plainBox,
+  radiusFor,
+  MAX_RADIUS,
+  SLEEVE_RADIUS,
+  BADGE_LIFT,
+  BADGE_THICK,
+  isMetalBadge,
+  LOOKS,
+  DEFAULT_LOOK,
+} from '../src/three/look.js';
 
 const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const SECTIONS = ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader'];
 const R = Object.fromEntries(SECTIONS.map((s) => [s, JSON.parse(src(`src/data/${s}_rules_v1.0.json`))]));
-const SIZES = [[24, 30, 12], [10, 22, 14], [7.7, 15.5, 10.5], [2, 1, 2], [0.4, 3, 0.4]];
+const SIZES = [
+  [24, 30, 12],
+  [10, 22, 14],
+  [7.7, 15.5, 10.5],
+  [2, 1, 2],
+  [0.4, 3, 0.4],
+];
 
-test('外觀：v26 起預設「流線」，仲可以轉「精緻」同「簡約」', () => {
-  assert.deepEqual(LOOKS, ['smooth', 'detailed', 'simple']);
-  assert.equal(DEFAULT_LOOK, 'smooth');
+test('外觀：v26 起預設「流線」，v29 加「人物」，仲可以轉「精緻」同「簡約」', () => {
+  assert.deepEqual(LOOKS, ['figure', 'smooth', 'detailed', 'simple']);
+  assert.equal(DEFAULT_LOOK, 'smooth', '預設仍然係流線（人物係試作，用戶滿意先轉）');
 });
 
 test('planarUV 同 three.js BoxGeometry 嘅 UV 一模一樣（六面）', () => {
   for (const [w, h, d] of SIZES) {
     const g = new THREE.BoxGeometry(w, h, d);
-    const pos = g.attributes.position, uv = g.attributes.uv;
+    const pos = g.attributes.position,
+      uv = g.attributes.uv;
     const per = pos.count / 6;
     for (let i = 0; i < pos.count; i++) {
       const [u, v] = planarUV(Math.floor(i / per), pos.getX(i), pos.getY(i), pos.getZ(i), w, h, d);
@@ -37,7 +56,8 @@ test('圓角方塊：平面部分嘅 UV 同普通方塊一樣（貼圖唔會郁�
     g.computeBoundingBox();
     const s = g.boundingBox.getSize(new THREE.Vector3());
     assert.ok(Math.abs(s.x - w) < 1e-6 && Math.abs(s.y - h) < 1e-6 && Math.abs(s.z - d) < 1e-6, '外框大小同普通方塊一樣');
-    const pos = g.attributes.position, uv = g.attributes.uv;
+    const pos = g.attributes.position,
+      uv = g.attributes.uv;
     const per = pos.count / 6;
     let flat = 0;
     for (let i = 0; i < pos.count; i++) {
@@ -96,8 +116,8 @@ test('所有支部、男女：袖章最多只係喺圓角邊浮起 0.03 cm（袖
 test('收窄／放闊只用喺冇章嘅褲腳、短褲、半截裙', () => {
   const b = src('src/three/Blocky.jsx');
   const lines = b.split('\n').filter((l) => /taper=\{/.test(l));
-  // 精緻模式：只有褲／短褲／半截裙；v26 流線模式另外收窄手臂同小腿（taper={smooth ? … : 1}），兩樣都冇章
-  const fixed = lines.filter((l) => !/taper=\{smooth \? [\d.]+ : 1\}/.test(l));
+  // 精緻模式：只有褲／短褲／半截裙；v26 流線／v29 人物另外收窄手臂同小腿（taper={soft ? … : 1}），兩樣都冇章
+  const fixed = lines.filter((l) => !/taper=\{soft \? [\d.]+ : 1\}/.test(l));
   assert.equal(fixed.length, 3);
   for (const l of fixed) assert.match(l, /legs\.(trousers|shorts|skirtF)/);
   for (const l of lines.filter((l) => !fixed.includes(l))) assert.match(l, /B\.(upperArm|lowerArm)|cuff\[0\]|legs\.shinSize/);

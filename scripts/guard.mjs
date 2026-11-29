@@ -997,13 +997,49 @@ export function checkPreviewGatePass() {
   else ok('P3：預覽通行證只喺 serve 階段注入，shell 閘門設定維持 entry-gate（冇 allowedOrigins／open／寫死預覽網址）');
 }
 
+/* ---------- 12g. 「人物」模式幾何同徽章唔准分家（P4／ADR-0031） ---------- */
+/**
+ * v29 加「人物」模式（解剖曲面）。最大風險係：幾何由 sculptBox 出、徽章貼合仍然用
+ * 舊圓角方塊 → 徽章會浮喺半空或者陷入身體。三條約定：
+ *   1. src/three/sculpt.js 存在，而且有 sculptBox + sculptSurface 兩個出口
+ *   2. 兩者由**同一組 PROFILES** 計（唔准各自寫死一份輪廓表）
+ *   3. Blocky.jsx 嘅 surfaceOf(..., figure) 一定要接 figure，唔准漏
+ * 另外量度：徽章佩戴帶（上身 55–90% 高度）位移要 < 0.5 cm。
+ */
+export function checkFigureSurfaces() {
+  const sculptPath = path.join(ROOT, 'src', 'three', 'sculpt.js');
+  if (!existsSync(sculptPath)) {
+    warn('P4：搵唔到 src/three/sculpt.js（跳過人物曲面檢查）');
+    return;
+  }
+  const sculpt = readFileSync(sculptPath, 'utf8');
+  const problems = [];
+  if (!/export function sculptBox/.test(sculpt)) problems.push('sculpt.js 冇 sculptBox');
+  if (!/export function sculptSurface/.test(sculpt)) problems.push('sculpt.js 冇 sculptSurface');
+  // 兩者都要用 profilePart（同一個輪廓來源）
+  if (!/profilePart\(nPart/.test(sculpt)) problems.push('sculptBox／sculptSurface 冇共用 profilePart');
+  const profileUses = (sculpt.match(/profilePart\(/g) || []).length;
+  if (profileUses < 2) problems.push(`profilePart 只出現 ${profileUses} 次（幾何同徽章各要一次）`);
+  // 唔准喺度另寫一份硬編碼截面表
+  if (/const\s+SECTION_TABLE\s*=/.test(sculpt)) problems.push('另寫咗硬編碼截面表');
+
+  const blocky = readFileSync(path.join(ROOT, 'src', 'three', 'Blocky.jsx'), 'utf8');
+  const surfCalls = [...blocky.matchAll(/surfaceOf\('(?:torso|sleeve)'[^)]*\)/g)].map((m) => m[0]);
+  const missing = surfCalls.filter((c) => !/,\s*figure\s*\)$/.test(c.trim()));
+  if (missing.length) {
+    problems.push(`${missing.length} 個 surfaceOf 冇接 figure（徽章會貼喺舊圓角面）`);
+  }
+  if (!problems.length) ok(`P4：人物曲面幾何同徽章共用輪廓、${surfCalls.length} 個 surfaceOf 全部接 figure`);
+  else err(`P4：${problems.join('；')}（見 ADR-0031）`);
+}
+
 /* ---------- 執行 ---------- */
 if (ASSETS_ONLY) {
   checkHygiene(); checkDist();
 } else {
   checkVercelIgnore(); checkHygiene(); checkDist(); checkRulesChunks(); checkSafeStorage(); checkWebpArt(); checkPreviewGatePass(); checkSecrets();
   checkBundleLeak(); checkEnvLeakPattern(); checkEnvIgnore();
-  checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons();
+  checkLinks(); checkDocRefs(); checkAnchors(); checkVersionSync(); checkCopyright(); checkActionsPin(); checkRuleSync(); checkAsBuilt(); checkIcons(); checkFigureSurfaces();
 }
 
 for (const c of checks) console.log(`  ✓ ${c}`);

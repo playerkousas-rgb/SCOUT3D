@@ -112,8 +112,9 @@ function saveSection(v) {
 /** v25 外觀（精緻／簡約）：記喺瀏覽器；私隱模式唔記得都照用 */
 const LOOK_KEY = 'scout3d.look';
 /** v26：流線（預設，圓滑公仔）→ 精緻（圓角方塊）→ 簡約（像素方塊），撳一下轉下一個 */
-const LOOK_ORDER = ['smooth', 'detailed', 'simple'];
-const LOOK_LABEL = { smooth: 'view.lookSmooth', detailed: 'view.lookDetailed', simple: 'view.lookSimple' };
+// v29：加「人物」（真人比例曲面）——排喺最前，但預設仍然係流線（用戶 2026-11-28：先試作，滿意先轉預設）
+const LOOK_ORDER = ['smooth', 'figure', 'detailed', 'simple'];
+const LOOK_LABEL = { figure: 'view.lookFigure', smooth: 'view.lookSmooth', detailed: 'view.lookDetailed', simple: 'view.lookSimple' };
 function readLook() {
   const v = safeGet(LOOK_KEY);
   return LOOK_ORDER.includes(v) ? v : LOOK_ORDER[0];
