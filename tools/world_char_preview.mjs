@@ -11,7 +11,9 @@
 import { writeFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { render, encodePNG } from './proto_body.mjs';
-import { buildCharacter } from './world_char.mjs';
+import { buildCharacter, addBadges } from './world_char.mjs';
+import { placeFor, visible } from '../src/three/badgeLayout.js';
+import { readFileSync } from 'node:fs';
 
 const argOut = (() => {
   const i = process.argv.indexOf('--out');
@@ -38,10 +40,35 @@ function collectTris(root) {
   return out;
 }
 
+/** 由 app 嘅規則計出徽章清單（位置同 A 完全同一套） */
+function badgesFor(section = 'scout', on = ['membership', 'hongKong', 'region', 'district', 'troop', 'patrol']) {
+  const r = JSON.parse(readFileSync(`src/data/${section}_rules_v1.0.json`, 'utf8'));
+  const all = placeFor(r, { gender: 'boy', vest: false, sweater: false, occasion: 'normal' });
+  // 全部關，只開指定嗰幾個（模擬「考到呢幾樣」）
+  const state = {};
+  for (const b of r.badges) state[b.id] = false;
+  for (const k of on) state[k] = true;
+  const shown = visible(all, state, { invested: true, school: false, unavailable: [], level: null, sash: false });
+  return shown
+    .filter((p) => p.mount !== 'torso' || ['membership', 'hongKong', 'progressAward'].includes(p.id))
+    .map((p) => ({
+      mount: p.mount,
+      u: p.u,
+      v: p.v,
+      x: p.x,
+      y: p.y,
+      w: p.w,
+      h: p.h,
+      shape: p.shape,
+      colour: p.mount === 'torso' ? '#F2E8D2' : '#EDE2C8',
+    }));
+}
+
 const ch = buildCharacter();
+addBadges(ch, badgesFor());
 const tris = collectTris(ch);
 const H = ch.userData.height;
-console.log(`角色：${tris.length} 三角、高 ${H.toFixed(1)} cm`);
+console.log(`角色：${tris.length} 三角、高 ${H.toFixed(1)} cm、徽章 ${ch.userData.badgeCount} 個`);
 
 const W = 520, HH = 760;
 const views = [

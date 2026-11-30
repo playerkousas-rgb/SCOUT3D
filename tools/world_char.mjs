@@ -244,6 +244,21 @@ export function buildCharacter(opts = {}) {
   tail.scale.set(1, 1, 0.35);
   g.add(tail);
 
+  /* ---- 量度資料（俾徽章貼面用） ---- */
+  // 袖：以膊頭為基準，v = 離膊頭頂幾多 cm（同 app 嘅 badgeLayout 一致）
+  // 胸：前面平面 z
+  const armX = S.torsoW * 0.5 + S.armR * 0.75;
+  g.userData.probe = {
+    shoulderY: armY + S.armL * 0.5, // 膊頭頂
+    armX, // 袖中軸 x
+    armR: S.armR, // 袖半徑（膠囊半徑）
+    armLen: S.armL,
+    torsoFrontZ: (S.torsoD / 2) * 0.80, // 衫身最前（lathe 半徑 0.80 × 半深）
+    torsoY, // 衫身中心 y
+    torsoH: S.torsoH,
+    torsoW: S.torsoW,
+    torsoD: S.torsoD,
+  };
   g.userData.triangles = countTris(g);
   g.userData.height = headY + S.headR * 1.05;
   return g;
@@ -261,3 +276,84 @@ function countTris(obj) {
 }
 
 export default buildCharacter;
+
+/* ============================================================
+ * 實體徽章（唔用貼圖）
+ * ============================================================
+ * 用戶要求：「放大後清楚，但縮小後唔可以變沒有，因為 3D 公仔係真實
+ * 存在嘅」。所以徽章一定係**有厚度嘅實體幾何**，唔可以係 billboard
+ * 貼圖。貼圖喺遠處會被 mipmap 糊成一片、或者被 LOD 剔除。
+ *
+ * 位置規則抄 app 嘅 badgeLayout：
+ *   袖章：v = 離膊頭頂幾多 cm（沿袖中軸向下）、u = 沿袖周向前後
+ *   胸章：x/y 直接喺衫身正面
+ * 但有兩個必要嘅調整（Q 版比例）：
+ *   1. 徽章按公仔比例放大 — 真 1:1 喺 70 cm 公仔上係一粒點
+ *   2. 袖章貼喺膠囊表面（用球座標計角度）
+ */
+
+/** 一個袖章：貼喺袖子（膠囊）外側表面 */
+function sleevePatch({ colour, w, h, thickness = 0.22 }) {
+  const g = new THREE.BoxGeometry(w, h, thickness, 1, 1, 1);
+  // 前面微微圓角感：用 scale 收邊（盒保持平，方便認得係章）
+  const m = mat(colour, 0.55);
+  return new THREE.Mesh(g, m);
+}
+
+/**
+ * 喺角色身上加徽章。
+ * @param {THREE.Group} char buildCharacter() 出嘅 group
+ * @param {Array} items [{ mount:'l'|'r'|'torso', u, v, w, h, x, y, colour, shape }]
+ *                （直接用 app 嘅 badgeLayout 輸出，座標系一致）
+ * @param {{scale?:number}} opts scale = 徽章放大倍數（預設 1.6）
+ */
+export function addBadges(char, items, opts = {}) {
+  const P2 = char.userData.probe;
+  // 徽章尺寸：app 用真 cm（地域章 3.8×5），但角色袖半徑只有 3.3 cm、
+  // 衫身半闊 8.5 cm。1:1 會變成「同一條手臂咁闊嘅板」。
+  // 0.42 ≈ 章佔袖闊 1/3，放大睇得清、縮細仍然見到。
+  const K = opts.scale ?? 0.42;
+  const out = [];
+  for (const it of items) {
+    if (it.mount === 'l' || it.mount === 'r') {
+      const s = it.mount === 'r' ? 1 : -1; // app：'r' 喺 +x（佩戴者右 = 畫面左）
+      // v = 離膊頭頂落幾多；v 增 → y 減
+      // app 嘅 v 係「離膊頭落幾多 cm」，但 app 袖長 22–25 cm、角色袖長 ~17 cm，
+      // 所以要按比例壓縮，否則章會跌落袖以外。
+      const vk = opts.vScale ?? P2.armLen / 22;
+      const y = P2.shoulderY - it.v * vk;
+      const w = it.w * K;
+      const h = it.h * K;
+      // u = 沿袖周向前後；u 增 → 向後（-z）
+      const uu = (it.u ?? 0) * (opts.uScale ?? 1);
+      // 貼喺膠囊外側面：x = 中軸 + 半徑，z = 沿周
+      // 袖章貼喺膠囊外側：x = 中軸 + 半徑，唔好再靠 rotation 轉面
+      // （盒本身已經有厚度，唔需要轉 90°；轉咗會變一塊側板）
+      // 貼喺膠囊外側表面：半徑 = armR，再加徽章半厚
+      const cx = s * (P2.armX + P2.armR + 0.1);
+      const patch = sleevePatch({ colour: it.colour ?? '#F0E6D2', w, h });
+      patch.position.set(cx, y, -uu);
+      patch.rotation.y = s * Math.PI * 0.5; // 面朝外（+x 或 -x）
+      char.add(patch);
+      out.push(patch);
+    } else if (it.mount === 'torso') {
+      // 胸章：x 直接對應（app 用 cm，x 正 = 佩戴者左）
+      const w = it.w * K;
+      const h = it.h * K;
+      // app 嘅 x 係 cm（離中線）；角色都係 cm，所以 1:1，但要按 Q 版比例縮
+      // 角色衫半闊 = torsoW/2（17/2 = 8.5），app 胸章 x 最多 ±8.6 → 剛好
+      const cx = (it.x ?? 0) * (opts.xScale ?? 1);
+      // app 嘅 y 係離地 cm（例如 102.5）；角色膊頭喺 shoulderY
+      // 用「胸章離膊頭幾多」對應，唔好直接乘
+      const APP_TOP = 127; // scout 膊頭離地 127 cm
+      const cy = P2.shoulderY - (APP_TOP - (it.y ?? 0)) * (opts.yScale ?? 0.42);
+      const patch = sleevePatch({ colour: it.colour ?? '#F0E6D2', w, h });
+      patch.position.set(cx, cy, P2.torsoFrontZ + 0.3);
+      char.add(patch);
+      out.push(patch);
+    }
+  }
+  char.userData.badgeCount = out.length;
+  char.userData.triangles = countTris(char);
+  return out;
+}

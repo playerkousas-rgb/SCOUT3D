@@ -55,6 +55,14 @@
 - **Preview 圖改放 `public/preview/`（2026-11-30）**：用戶反映「上面張圖我睇唔到」。
   原因：vite 只服務 `public/`，之前放 `tools/out/` 嘅 PNG 喺預覽網址開唔到。
   之後所有要畀用戶睇嘅圖一律放 `public/preview/`，唔再叫用戶去 `tools/out/` 搵。
+- **角色加實體徽章（B 線，2026-11-30）**：用戶講清楚架構 —— BOOK 就係未來嘅
+  個人化 SCOUT3D，考到章就同步出新 3D 公仔（同一個瀏覽器內），登入 WORLD 才同步出去。
+  而且「放大睇得清 ≠ 縮細變冇」，因為公仔係真實存在嘅 —— 所以徽章**一定要實體幾何**，
+  唔可以係 billboard 貼圖（貼圖遠處會被 mipmap 糊成一片）。
+  `tools/world_char.mjs` 新增 `addBadges(char, items)`：直接食 app `badgeLayout` 嘅
+  輸出（`mount/u/v/x/y/w/h`），座標系同 A 一致，但按角色比例換算：
+  袖長比 `v × armLen/22`、章尺寸 `× 0.42`、袖章貼膠囊表面 `x = 中軸 + 半徑 + 0.1`。
+  預覽：`node tools/world_char_preview.mjs` → `public/preview/char.png`。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
