@@ -12,23 +12,23 @@
 
 ## 5 分鐘
 
-| 我想… | 去 |
-|---|---|
-| 即刻跑 | `npm ci --include=dev && npm run dev` → <http://localhost:5173>（**只此一個安裝指令**：three／react 係 dependencies，但鎖檔要 `--include=dev` 才齊） |
-| 跑測試 | `npm test`（= `node --test`；`pretest` 會先驗依賴裝齊，唔齊會直接叫你跑上面嗰句） |
-| Lint | `npm run lint`（ESLint：react-hooks／jsx-a11y／漏 import／漏 key）；改完邊個檔就 `npx prettier --write <該檔>` |
-| 出正式版 | `npm run build`（先驗規則資料，再 `vite build` 去 `dist/`） |
-| 改徽章位置／規則 | `src/data/<支部>_rules_v1.0.json`（例：[`rover_rules_v1.0.json`](src/data/rover_rules_v1.0.json)）+ [docs/01-rules-review.md](docs/01-rules-review.md) |
-| 加新支部 | 三個地方：JSON、【[`src/data/rulesMeta.js`](src/data/rulesMeta.js) 清單＋名字】、【[`src/data/rules.js`](src/data/rules.js) 嘅 `LOADERS`】；規則 JSON **唔可以**靜態 import（[ADR-0027](docs/adr/0027-lazy-rule-chunks.md)，`guard.mjs` S12 會擋） |
-| 知規矩 | [AGENTS.md](AGENTS.md) · [SCOPE.md](SCOPE.md) · [GLOSSARY.md](GLOSSARY.md) |
-| 白名單點入 | [docs/whitelist.md](docs/whitelist.md)（由 APP STORE 入；直打網址會見提示卡） |
-| 一頁紙速查 | [docs/quickcard.md](docs/quickcard.md) |
-| 原本計劃書 | [docs/PLAN.md](docs/PLAN.md) |
-| 交付前檢查 | `node scripts/guard.mjs` + `node scripts/final_check_v1.0.mjs --json` |
-| 出事 | [docs/quickcard.md §出事](docs/quickcard.md#出事) |
-| 改版紀錄 | [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) |
-| 文件目錄 | [docs/README.md](docs/README.md) |
-| 見到 `docs/13-…` 但本 repo 冇？ | [docs/TRUTH-REPO.md](docs/TRUTH-REPO.md)（真理倉文件索引＋連結） |
+| 我想…                           | 去                                                                                                                                                                                                                                                 |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 即刻跑                          | `npm ci --include=dev && npm run dev` → <http://localhost:5173>（**只此一個安裝指令**：three／react 係 dependencies，但鎖檔要 `--include=dev` 才齊）                                                                                               |
+| 跑測試                          | `npm test`（= `node --test`；`pretest` 會先驗依賴裝齊，唔齊會直接叫你跑上面嗰句）                                                                                                                                                                  |
+| Lint                            | `npm run lint`（ESLint：react-hooks／jsx-a11y／漏 import／漏 key）；改完邊個檔就 `npx prettier --write <該檔>`                                                                                                                                     |
+| 出正式版                        | `npm run build`（先驗規則資料，再 `vite build` 去 `dist/`）                                                                                                                                                                                        |
+| 改徽章位置／規則                | `src/data/<支部>_rules_v1.0.json`（例：[`rover_rules_v1.0.json`](src/data/rover_rules_v1.0.json)）+ [docs/01-rules-review.md](docs/01-rules-review.md)                                                                                             |
+| 加新支部                        | 三個地方：JSON、【[`src/data/rulesMeta.js`](src/data/rulesMeta.js) 清單＋名字】、【[`src/data/rules.js`](src/data/rules.js) 嘅 `LOADERS`】；規則 JSON **唔可以**靜態 import（[ADR-0027](docs/adr/0027-lazy-rule-chunks.md)，`guard.mjs` S12 會擋） |
+| 知規矩                          | [AGENTS.md](AGENTS.md) · [SCOPE.md](SCOPE.md) · [GLOSSARY.md](GLOSSARY.md)                                                                                                                                                                         |
+| 白名單點入                      | [docs/whitelist.md](docs/whitelist.md)（由 APP STORE 入；直打網址會見提示卡）                                                                                                                                                                      |
+| 一頁紙速查                      | [docs/quickcard.md](docs/quickcard.md)                                                                                                                                                                                                             |
+| 原本計劃書                      | [docs/PLAN.md](docs/PLAN.md)                                                                                                                                                                                                                       |
+| 交付前檢查                      | `node scripts/guard.mjs` + `node scripts/final_check_v1.0.mjs --json`                                                                                                                                                                              |
+| 出事                            | [docs/quickcard.md §出事](docs/quickcard.md#出事)                                                                                                                                                                                                  |
+| 改版紀錄                        | [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                                                                  |
+| 文件目錄                        | [docs/README.md](docs/README.md)                                                                                                                                                                                                                   |
+| 見到 `docs/13-…` 但本 repo 冇？ | [docs/TRUTH-REPO.md](docs/TRUTH-REPO.md)（真理倉文件索引＋連結）                                                                                                                                                                                   |
 
 ## 有乜做到（v1.0）
 
@@ -56,26 +56,26 @@
 
 ## 3D 匯出密碼（`EXPORT_PIN`）
 
-| 步驟 | 做法 |
-|---|---|
-| 設定 | Vercel → Project → Settings → Environment Variables，加 `EXPORT_PIN` = 你自己揀嘅 4 位數字。**唔好加 `VITE_` 前綴**：`VITE_` 開頭嘅變數會打包入前端，人人睇到 |
-| 生效 | 重新 deploy |
-| 檢查 | 伺服器 function [`api/export-pin.js`](api/export-pin.js)（邏輯喺 [`api/_pin.js`](api/_pin.js)）：GET 只答「有冇設定」，POST 驗密碼；同一個 IP 15 分鐘內錯 5 次就鎖住，錯咗慢 0.6 秒先答 |
-| 本機 | `EXPORT_PIN=1234 npm run dev`（或者 `npm run preview`），或者寫入 `.env.local`（已 gitignore）；vite 會模擬同一個 `/api/export-pin` |
-| 唔設定 | 匯出面板只有 PNG，唔顯示 3D 匯出 |
+| 步驟   | 做法                                                                                                                                                                                    |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 設定   | Vercel → Project → Settings → Environment Variables，加 `EXPORT_PIN` = 你自己揀嘅 4 位數字。**唔好加 `VITE_` 前綴**：`VITE_` 開頭嘅變數會打包入前端，人人睇到                           |
+| 生效   | 重新 deploy                                                                                                                                                                             |
+| 檢查   | 伺服器 function [`api/export-pin.js`](api/export-pin.js)（邏輯喺 [`api/_pin.js`](api/_pin.js)）：GET 只答「有冇設定」，POST 驗密碼；同一個 IP 15 分鐘內錯 5 次就鎖住，錯咗慢 0.6 秒先答 |
+| 本機   | `EXPORT_PIN=1234 npm run dev`（或者 `npm run preview`），或者寫入 `.env.local`（已 gitignore）；vite 會模擬同一個 `/api/export-pin`                                                     |
+| 唔設定 | 匯出面板只有 PNG，唔顯示 3D 匯出                                                                                                                                                        |
 
 密碼唔會出現喺打包後嘅 JS 入面。不過匯出本身喺瀏覽器做，密碼只係一道門檻：4 位數字始終有限，識寫程式嘅人可以繞過前端。唔好用同其他系統一樣嘅密碼。GLB 有顏色同徽章貼圖；STL 係 1:10 毫米、冇顏色，徽章係薄片，打印前喺切片軟件調整。
 
 ## 準入白名單（APP STORE 入口）
 
-| 項目 | 設定 |
-|---|---|
-| 點入 | 喺 [SCOUT APP STORE](https://scoutappstore.vercel.app/?app=scout3d) 撳「開啟」；由通告圖書館撳入亦自動放行（唔畫成掣） |
-| 直接打網址 | 唔會白屏／404：會出清晰提示卡，得「前往 SCOUT APP STORE」一粒掣（`autoRedirectSeconds: 0`，唔秒彈走） |
-| 模式 | `entry-gate`（頂層跳板，唔用 `iframe-only`，保住每個瀏覽器嘅語言設定同 PWA「加入主畫面」）；`allowStandalone: true` |
-| 設定喺邊 | 根目錄 `index.html`／`shell/index_v1.0.html` 嘅 `initStoreGate`；閘門程式 `public/store_gate_v1.0.js` 由真理倉模板原封不動抄入，唔喺本 repo 改邏輯 |
-| 主站讚好／收藏 | 頂欄 ❤️ 掣（SG18），用 `ScoutStoreGate.getAppStoreUrl('scout3d')` 開新分頁返 App 詳情卡；唔直連主站資料庫 |
-| 技術邊界 | 前端閘門只擋一般直入，識改 `Referer` 嘅人仍可繞過；`/api/export-pin` 仍然公開可打，但只驗 4 位 PIN、唔寫資料、唔使外部額度。唔做帳號／後端簽票（SG12） |
+| 項目           | 設定                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 點入           | 喺 [SCOUT APP STORE](https://scoutappstore.vercel.app/?app=scout3d) 撳「開啟」；由通告圖書館撳入亦自動放行（唔畫成掣）                                 |
+| 直接打網址     | 唔會白屏／404：會出清晰提示卡，得「前往 SCOUT APP STORE」一粒掣（`autoRedirectSeconds: 0`，唔秒彈走）                                                  |
+| 模式           | `entry-gate`（頂層跳板，唔用 `iframe-only`，保住每個瀏覽器嘅語言設定同 PWA「加入主畫面」）；`allowStandalone: true`                                    |
+| 設定喺邊       | 根目錄 `index.html`／`shell/index_v1.0.html` 嘅 `initStoreGate`；閘門程式 `public/store_gate_v1.0.js` 由真理倉模板原封不動抄入，唔喺本 repo 改邏輯     |
+| 主站讚好／收藏 | 頂欄 ❤️ 掣（SG18），用 `ScoutStoreGate.getAppStoreUrl('scout3d')` 開新分頁返 App 詳情卡；唔直連主站資料庫                                              |
+| 技術邊界       | 前端閘門只擋一般直入，識改 `Referer` 嘅人仍可繞過；`/api/export-pin` 仍然公開可打，但只驗 4 位 PIN、唔寫資料、唔使外部額度。唔做帳號／後端簽票（SG12） |
 
 **本機同預覽唔會俾白名單卡冚住**：`npm run dev`（`localhost:5173`）同 `npm run preview`（任何 host，包括沙盒預覽網址）都由 `scripts/preview_gate_pass.mjs` 喺 serve 階段自動寫一張同分頁通行證（`sessionStorage`），所以一開就係 3D 畫面；出貨 `dist`／Vercel 冇呢段碼（[ADR-0030](docs/adr/0030-preview-gate-pass.md)，`guard.mjs` P3 會擋回流）。想睇白名單卡本身：開 DevTools 清 `sessionStorage` 再重整。
 
@@ -83,11 +83,11 @@
 
 ## 資料來源
 
-| 代號 | 文件 | 用咗乜 |
-|---|---|---|
-| UH | 香港童軍總會《儀容與制服手冊》（網上版：<https://www.scout.org.hk/uniformhandbook>） | 小童軍服裝 p.23–24、巾圈 p.110、基本徽章 p.26、名牌 p.128、服務年星 p.129 |
-| GSG | 《小童軍活動指引》（第三版，青少年活動署，2026 年 2 月） | 服裝 P.8–9、團員章 P.10、進步獎章 P.11–12、小草蜢獎章 P.12 |
-| 各支部訓練綱要 | 幼童軍、童軍、深資童軍、樂行童軍支部訓練綱要 | 制服表、肩章、小隊章（頁碼見各支部規則 JSON 嘅 `sources`） |
+| 代號           | 文件                                                                                 | 用咗乜                                                                    |
+| -------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| UH             | 香港童軍總會《儀容與制服手冊》（網上版：<https://www.scout.org.hk/uniformhandbook>） | 小童軍服裝 p.23–24、巾圈 p.110、基本徽章 p.26、名牌 p.128、服務年星 p.129 |
+| GSG            | 《小童軍活動指引》（第三版，青少年活動署，2026 年 2 月）                             | 服裝 P.8–9、團員章 P.10、進步獎章 P.11–12、小草蜢獎章 P.12                |
+| 各支部訓練綱要 | 幼童軍、童軍、深資童軍、樂行童軍支部訓練綱要                                         | 制服表、肩章、小隊章（頁碼見各支部規則 JSON 嘅 `sources`）                |
 
 手冊同指引內容**版權屬香港童軍總會**；本工具只作摘要引用並逐項列明出處；徽章圖案係由手冊／綱要原圖裁出（冇重畫、冇自己設計），每個圖案都寫明來源頁。例外係**銅狼勳章**同 **110 周年／童心抗疫／同行未來獎章**：手冊冇圖案，用用戶提供嘅圖片（後者係總會官方參考圖），資料卡會標明「圖片由用戶提供」（ADR-0012、ADR-0014）。
 
@@ -127,6 +127,10 @@ tools/               本機用工具（水印解碼器，唔部署）
 `public/badges/` **只可以有 `.webp`**（無損）；原始 PNG 放 `assets/art/` 同一個相對路徑。
 `guard.mjs` P2 會擋 PNG 回流、缺原始檔、同 `.png` 引用（[ADR-0029](docs/adr/0029-webp-badge-art.md)）。
 
+想**直接印一個制服人偶**：用 `node tools/emit_openscad.mjs --section scout --out out.scad`，
+整段貼入 MakerWorld Parametric Model Maker 即出 3MF/STL（徽章位置同 app 預覽一致）：
+見 [docs/openscad-pmm.md](docs/openscad-pmm.md)、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
+
 想用外部 3D 模型（Blender 自建／拓竹 Image-to-3D）餵入本工具：見 [docs/glb-pipeline.md](docs/glb-pipeline.md)（七條合約 + `node tools/glb_check.mjs`）；取捨見 [ADR-0032](docs/adr/0032-glb-ingest-contract.md)。
 
 ```bash
@@ -134,6 +138,7 @@ python3 -m venv .venv-webp && .venv-webp/bin/pip install pillow
 .venv-webp/bin/python scripts/convert_webp_v1.0.py --report   # 先睇會轉幾多
 .venv-webp/bin/python scripts/convert_webp_v1.0.py           # 真正轉換（png → webp）
 ```
+
 新圖流程：把 PNG 放 `assets/art/<同一路徑>.png` → 跑上面腳本（會生成 `public/badges/...webp`）
 → 規則 JSON 寫 `.webp` → `npm test`。
 
