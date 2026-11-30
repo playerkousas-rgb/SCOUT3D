@@ -74,10 +74,12 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   const LEG_X = B.leg.w / 2 + B.leg.gap / 2;
   // 手臂要貼住**加闊後**嘅恤衫（徽章喺 x ±10.8，唔會撞到）
   // logo 手臂短、貼身；短袖長度受袖章限制（v 去到 18.7），唔可以縮
-  const ARM_X = (t.w * 1.14) / 2 + B.upperArm.w / 2 - 3.0;
+  // 袖內側面要貼住恤衫最闊處：(t.w*1.14)/2。所以中軸 = 恤衫半闊 + 袖半闊
+  const SLEEVE_W_PLAN = B.sleeve.w * 1.10;
+  const ARM_X = (t.w * 1.14) / 2 + SLEEVE_W_PLAN / 2 - 0.6;
   const SHOULDER_Y = top + 0.5;
   const SLEEVE_BOT = SHOULDER_Y - B.sleeve.len;
-  const FOREARM_H = B.lowerArm.h * 0.62; // logo 前臂短
+  const FOREARM_H = B.lowerArm.h; // 全長：手要垂到大腿中段，唔可以停喺腰
   const WRIST_Y = SLEEVE_BOT - FOREARM_H;
   const HAND_CY = WRIST_Y - B.hand.w * 0.5;
   const ARM_TILT = 12; // A-pose 度數
@@ -108,18 +110,21 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   }
 
   /* ---------- 腿 ---------- */
+  // 短褲每隻腳唔可以闊過兩腿中心距離（LEG_X*2 = 14），否則左右融埋變一條裙。
+  // 之前用 1.22 倍 = 15.9 闊 → 直接疊埋，所以下身睇落似裙。
+  const SHORT_W = Math.min(B.leg.w * 1.10, LEG_X * 2 * 0.94);
   for (const side of [-1, 1]) {
     const x = side * LEG_X;
-    add({ kind: 'cyl', x, y: SHOE_H - 1, h: SHORTS_Y - SHOE_H + 2, d: B.leg.w * 1.06, colour: 'skin' });
-    add({ kind: 'cyl', x, y: SHOE_H - 0.6, h: SOCK_H, d: B.leg.w * 1.1, colour: 'sock' });
+    add({ kind: 'cyl', x, y: SHOE_H - 1, h: SHORTS_Y - SHOE_H + 2, d: B.leg.w * 1.02, colour: 'skin' });
+    add({ kind: 'cyl', x, y: SHOE_H - 0.6, h: SOCK_H, d: B.leg.w * 1.06, colour: 'sock' });
     add({
       kind: 'taperbox',
       x,
       y: SHORTS_Y,
-      w0: B.leg.w * 1.16,
-      w1: B.leg.w * 1.22,
-      d0: B.leg.d * 1.1,
-      d1: B.leg.d * 1.14,
+      w0: SHORT_W,
+      w1: SHORT_W,
+      d0: B.leg.d * 1.06,
+      d1: B.leg.d * 1.10,
       h: SHORTS_TOP - SHORTS_Y,
       round: r,
       colour: 'shorts',
@@ -174,7 +179,11 @@ export function planFigure(section, gender = 'boy', opts = {}) {
     });
   }
 
-  /* ---------- 恤衫 ---------- */
+  /* ---------- 恤衫 ----------
+     關鍵：徽章貼喺 z = torso.d / 2，所以恤衫**前面板一定要平**。
+     之前用 round: 0.95（近乎圓筒）→ 前面變弧面 → 喺 x = ±11 嗰度
+     表面退到 z = 7.5，啲章就浮空 1 cm、側面見到縫。
+     所以恤衫用細圓角（0.22）：正面平得嚟，側邊仍然圓潤。 */
   add({
     kind: 'taperbox',
     x: 0,
@@ -184,7 +193,9 @@ export function planFigure(section, gender = 'boy', opts = {}) {
     d0: t.d * 0.97,
     d1: t.d,
     h: top - t.y,
-    round: r,
+    // 圓角 = min(風格圓角, 0.22)：cute 要圓潤但前面要平（章貼 z = t.d/2），
+    // blocky 保持 0.06 嘅方角感。0.22 係「前面仍然平」嘅上限。
+    round: Math.min(r, 0.22),
     colour: 'shirt',
   });
 

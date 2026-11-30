@@ -111,10 +111,15 @@ function saveSection(v) {
 
 /** v25 外觀（精緻／簡約）：記喺瀏覽器；私隱模式唔記得都照用 */
 const LOOK_KEY = 'scout3d.look';
-/** v26：流線（預設，圓滑公仔）→ 精緻（圓角方塊）→ 簡約（像素方塊），撳一下轉下一個 */
-// v29：加「人物」（真人比例曲面）——排喺最前，但預設仍然係流線（用戶 2026-11-28：先試作，滿意先轉預設）
-const LOOK_ORDER = ['smooth', 'figure', 'detailed', 'simple'];
-const LOOK_LABEL = { figure: 'view.lookFigure', smooth: 'view.lookSmooth', detailed: 'view.lookDetailed', simple: 'view.lookSimple' };
+/**
+ * v30：只留兩款（用戶 2026-11-30：想減輕負擔）。
+ *   smooth — 流線型（圓滑公仔，預設）
+ *   simple — 像素方塊（Minecraft 感）
+ * v29 嘅「人物」(figure) 同 v26 嘅「精緻」(detailed) 已收起唔再由 UI 揀；
+ * 幾何程式仍然留喺 three/ 入面（useFigure／useDetailed），以免影響匯出同舊設定。
+ */
+const LOOK_ORDER = ['smooth', 'simple'];
+const LOOK_LABEL = { smooth: 'view.lookSmooth', simple: 'view.lookSimple' };
 function readLook() {
   const v = safeGet(LOOK_KEY);
   return LOOK_ORDER.includes(v) ? v : LOOK_ORDER[0];

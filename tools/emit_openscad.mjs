@@ -200,7 +200,9 @@ function partScad(p) {
 
 /* ============ 4. 徽章幾何（位置 100% 跟 badgeLayout） ============ */
 const ARM_X = D.ARM_X;
-const SLEEVE_HALF_W = (B.sleeve.w / 2) * 0.98;
+// 袖嘅外側面 = ARM_X + SLEEVE_W/2。袖章貼呢個面（figure_plan 用 SLEEVE_W）。
+const SLEEVE_W = B.sleeve.w * 1.10;
+const SLEEVE_HALF_W = SLEEVE_W / 2;
 
 function torsoBadge(b) {
   const z = num(b.z ?? t.d / 2);
@@ -208,11 +210,21 @@ function torsoBadge(b) {
     return `    translate([${num(b.x)}, ${num(b.y)}, ${z}]) rotate([90, 0, 0]) cylinder(h = 0.16, d = ${num(Math.min(b.w, b.h))}, $fn = 32);`;
   return `    translate([${num(b.x - b.w / 2)}, ${num(b.y - b.h / 2)}, ${z}]) rbox(${num(b.w)}, 0.16, ${num(b.h)}, 0.18);`;
 }
+/**
+ * 袖章。
+ * - 一般章：貼喺袖外側面（x = 中軸 + 袖半闊），沿 Z 前後排。
+ * - 環帶（mourningBand）：w 闊過成個袖（10 cm vs 袖 11 cm 深）、v 去到袖口，
+ *   即係**繞住個袖一圈嘅帶**，唔係平面章。呢個要砌成環形，否則會變一塊浮喺側面嘅方牌。
+ */
 function sleeveBadge(b, side) {
-  // u = 沿袖面前後、v = 離膊頂；貼喺袖外側面
   const x = side * (ARM_X + SLEEVE_HALF_W);
-  const y = top - b.v;
-  return `    translate([${num(x)}, ${num(y)}, ${num(b.u)}]) rotate([0, ${num(side * 90)}, 0]) cube([${num(b.w)}, ${num(b.h)}, 0.16], center = true);`;
+  const yTop = top - b.v + b.h / 2; // v 係章中心離膊頂
+  const isBand = b.w >= B.sleeve.d * 0.9 && b.h >= B.sleeve.d * 0.9;
+  if (isBand) {
+    // 環帶：一個略大過袖嘅圓角盒，套住袖（高度 = 章高）
+    return `    translate([${num(side * ARM_X)}, ${num(yTop - b.h)}, 0]) robox2(${num(B.sleeve.w * 1.14)}, ${num(B.sleeve.w * 1.16)}, ${num(B.sleeve.d * 1.02)}, ${num(B.sleeve.d * 1.04)}, ${num(b.h)}, 0.25);`;
+  }
+  return `    translate([${num(x)}, ${num(yTop)}, ${num(b.u)}]) rotate([0, ${num(side * 90)}, 0]) cube([${num(b.w)}, ${num(b.h)}, 0.16], center = true);`;
 }
 
 const slotLines = (want) => {
