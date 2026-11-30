@@ -36,6 +36,14 @@
   同 **像素方塊（`simple`，Minecraft 感）**。v29 嘅「人物」`figure` 同
   「精緻」`detailed` 唔再由 UI 揀得到；`three/` 入面嘅幾何程式仍然保留
   （`useFigure`／`useDetailed`），舊有用戶已儲存嘅設定唔會爆。
+- **減輕負擔：清走一次性原型腳本（2026-11-30）**：用戶指「章準確的 A 想先減輕負擔」。
+  A（`src/three/` 嘅 app 3D 預覽）**冇改動**——佢本身已經正確。
+  只刪走 `tools/` 入面 5 個用完嘅原型腳本（`proto_body2`、`proto_closeup`、
+  `proto_shots`、`proto_compare`、`measure_figure`，共 543 行），
+  佢哋只係「人物」外觀嘅探索用，而「人物」已經收起。
+  保留嘅 11 個：`emit_openscad`、`figure_plan`、`scad_lint`、`plan_preview`
+  （PMM 線核心）＋ `glb_check`、`sheets`（GLB／B 線）＋ `compare_figure`、
+  `render_app_geometry`（驗證用）。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
