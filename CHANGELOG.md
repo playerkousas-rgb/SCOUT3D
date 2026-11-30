@@ -52,6 +52,9 @@
   零件全部可以用 `palette`／`proportions` 覆寫，方便之後換膚色、髮型、制服。
   預覽：`node tools/world_char_preview.mjs` → `tools/out/char.png`（正面｜側面｜頭部）。
   **未做**：骨架、動畫、名牌、GLB 匯出實測。
+- **Preview 圖改放 `public/preview/`（2026-11-30）**：用戶反映「上面張圖我睇唔到」。
+  原因：vite 只服務 `public/`，之前放 `tools/out/` 嘅 PNG 喺預覽網址開唔到。
+  之後所有要畀用戶睇嘅圖一律放 `public/preview/`，唔再叫用戶去 `tools/out/` 搵。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
