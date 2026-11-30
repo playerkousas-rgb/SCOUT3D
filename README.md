@@ -127,6 +127,8 @@ tools/               本機用工具（水印解碼器，唔部署）
 `public/badges/` **只可以有 `.webp`**（無損）；原始 PNG 放 `assets/art/` 同一個相對路徑。
 `guard.mjs` P2 會擋 PNG 回流、缺原始檔、同 `.png` 引用（[ADR-0029](docs/adr/0029-webp-badge-art.md)）。
 
+想用外部 3D 模型（Blender 自建／拓竹 Image-to-3D）餵入本工具：見 [docs/glb-pipeline.md](docs/glb-pipeline.md)（七條合約 + `node tools/glb_check.mjs`）；取捨見 [ADR-0032](docs/adr/0032-glb-ingest-contract.md)。
+
 ```bash
 python3 -m venv .venv-webp && .venv-webp/bin/pip install pillow
 .venv-webp/bin/python scripts/convert_webp_v1.0.py --report   # 先睇會轉幾多

@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+### Added（2026-11-28 外來 3D 模型接收管線）
+- **`tools/glb_check.mjs`**：驗證外來 GLB 符唔符合合約（單位 cm、Y-up／+Z 前／+X 左、
+  腳底 y=0、分件命名、無相機燈光動畫、貼圖 ≤2048、<3 MB、無徽章）。
+  會直接講「應該點改」（例如「單位係米 → 要 ×100」），唔止報錯。
+- **`tools/sheets.mjs`**：由 app 真正幾何出四視角正投影圖（前／左／後／右 + 2×2 拼版），
+  用嚟對照手冊或餵 Image-to-3D。
+- **`tests/glb_check.test.mjs`**（10 個）：合約齊全→pass、米／毫米→FAIL 並講明倍數、
+  腳底偏移、全部併成一個 mesh、有相機／動畫、Z-up 偵測、爛檔唔 throw、PNG／JPEG header 讀尺寸。
+- 文件：`docs/glb-pipeline.md`（Blender 匯出設定、拓竹路線用法、循環問題）、
+  [ADR-0032](docs/adr/0032-glb-ingest-contract.md)。
+
+> **老實講**：拓竹 MakerLab 冇公開 API（瀏覽器工具 + 帳號，免費約 2 次），我寫唔到程式直接叫佢出 3D；
+> 而且 AI mesh 冇分件、冇乾淨 UV、背面靠估、STL 冇色，**唔可以取代現有制服模型**（會失去換章／換色／關件／cm 精度）。
+> 真正可行嘅係「用 Blender 自建著制服 GLB」，用上面嘅合約同驗證器收貨。
+
 ### Changed（2026-11-28 帽唔再「扁扁一嚿」）
 - **五種帽冠改用立體放樣**（`src/three/hatShape.js`），唔再係 `Box` 砌：
   軟帽帽冠 **3.6 cm → 9 cm**、漁夫帽／幼童軍帽冠 6–7 cm → 8.4–9 cm、硬帽 7 → 9.5 cm、海童軍帽帶跟帽形。
