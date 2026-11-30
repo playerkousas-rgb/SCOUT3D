@@ -192,3 +192,136 @@ export function writePNG(path, img, W, H) {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, encodePNG(img, W, H));
 }
+
+/* ============================================================
+ * 卡通着色（cel / toon）— 手遊真正用嘅那一類
+ * ============================================================
+ * 手遊（原神、崩壞、王者）唔係靠「圓滑」，而係靠：
+ *   ① 光照**分級**（唔係連續漸變，係 3–4 段硬邊）
+ *   ② 邊光（rim）勾出輪廓
+ *   ③ 手繪貼圖（布紋、皺褶、面部）
+ * 呢個函數做 ① ②，第 ③ 樣要人手畫，程式做唔到。
+ */
+export function renderToon(tris, W, H, opts = {}) {
+  const {
+    bg = [0.10, 0.12, 0.16],
+    camZ = 200,
+    fov = 0.82,
+    target = 55,
+    bands = 3, // 光照分幾段
+    rimAmt = 0.22,
+    outline = true,
+    outlineCol = [0.06, 0.05, 0.07],
+    outlineW = 1.4,
+  } = opts;
+
+  const img = new Float32Array(W * H * 3).fill(0);
+  for (let i = 0; i < W * H; i++) img.set(bg, i * 3);
+  const depth = new Float32Array(W * H).fill(Infinity);
+  const gn = new Float32Array(W * H * 3); // 法線緩衝（邊緣偵測用）
+
+  const focal = H / (2 * Math.tan(fov / 2));
+  const proj = (v) => {
+    const z = camZ - v.z;
+    return [W / 2 + (v.x * focal) / z, H / 2 - ((v.y - target) * focal) / z, z];
+  };
+  const L = new THREE.Vector3(-0.42, 0.72, 0.55).normalize();
+  const RIM = new THREE.Vector3(0.25, 0.35, -0.90).normalize();
+
+  for (const { tri, colour, normal: normals } of tris) {
+    const n0 = new THREE.Vector3().subVectors(tri[1], tri[0]).cross(new THREE.Vector3().subVectors(tri[2], tri[0]));
+    if (n0.lengthSq() === 0) continue;
+    n0.normalize();
+    const centre = tri[0].clone().add(tri[1]).add(tri[2]).multiplyScalar(1 / 3);
+    const view = new THREE.Vector3(0, 0, camZ).sub(centre).normalize();
+    const fc = n0.dot(view) >= 0 ? 1 : -1;
+    const nv = normals ?? [n0, n0, n0];
+
+    const p = tri.map(proj);
+    const minX = Math.max(0, Math.floor(Math.min(p[0][0], p[1][0], p[2][0])));
+    const maxX = Math.min(W - 1, Math.ceil(Math.max(p[0][0], p[1][0], p[2][0])));
+    const minY = Math.max(0, Math.floor(Math.min(p[0][1], p[1][1], p[2][1])));
+    const maxY = Math.min(H - 1, Math.ceil(Math.max(p[0][1], p[1][1], p[2][1])));
+    if (maxX < 0 || maxY < 0 || minX >= W || minY >= H) continue;
+
+    const edge = (a, b, px, py) => (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]);
+    const area = edge(p[0], p[1], p[2][0], p[2][1]);
+    if (Math.abs(area) < 1e-9) continue;
+    const sign = area > 0 ? 1 : -1;
+
+    for (let y = minY; y <= maxY; y++) {
+      for (let x = minX; x <= maxX; x++) {
+        const px = x + 0.5;
+        const py = y + 0.5;
+        const e0 = edge(p[1], p[2], px, py) * sign;
+        const e1 = edge(p[2], p[0], px, py) * sign;
+        const e2 = edge(p[0], p[1], px, py) * sign;
+        if (e0 < 0 || e1 < 0 || e2 < 0) continue;
+        const sum = e0 + e1 + e2;
+        const i = y * W + x;
+        const z = (e0 * p[0][2] + e1 * p[1][2] + e2 * p[2][2]) / sum;
+        if (z >= depth[i]) continue;
+        depth[i] = z;
+
+        const b0 = e0 / sum;
+        const b1 = e1 / sum;
+        const b2 = e2 / sum;
+        let nx = nv[0].x * b0 + nv[1].x * b1 + nv[2].x * b2;
+        let ny = nv[0].y * b0 + nv[1].y * b1 + nv[2].y * b2;
+        let nz = nv[0].z * b0 + nv[1].z * b1 + nv[2].z * b2;
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        nx = (nx / nl) * fc;
+        ny = (ny / nl) * fc;
+        nz = (nz / nl) * fc;
+        gn[i * 3] = nx;
+        gn[i * 3 + 1] = ny;
+        gn[i * 3 + 2] = nz;
+
+        // ---- 分級光照（呢個就係「卡通感」來源）----
+        const ndl = nx * L.x + ny * L.y + nz * L.z;
+        const raw = Math.max(0, ndl); // 0..1
+        const q = Math.min(bands - 1, Math.floor(raw * bands)) / (bands - 1); // 0, .5, 1
+        const shade = 0.52 + 0.48 * q; // 暗面唔會死黑
+        const rim = Math.pow(Math.max(0, nx * RIM.x + ny * RIM.y + nz * RIM.z), 2.2) * rimAmt;
+        const c = [
+          Math.min(1, colour[0] * shade + rim),
+          Math.min(1, colour[1] * shade + rim),
+          Math.min(1, colour[2] * shade + rim),
+        ];
+        img[i * 3] = c[0];
+        img[i * 3 + 1] = c[1];
+        img[i * 3 + 2] = c[2];
+      }
+    }
+  }
+
+  // ---- 邊線：只描輪廓（silhouette）----
+  // 之前同時描「折邊」（法線差 > 0.55），結果腮紅、眼、袋邊全部勾出雜訊。
+  // 手遊嘅描邊其實多數只描外輪廓（+ 少數硬邊），所以呢度只做 silhouette。
+  if (outline) {
+    const mask = new Uint8Array(W * H);
+    const R = Math.max(1, Math.round(outlineW));
+    for (let y = R; y < H - R; y++) {
+      for (let x = R; x < W - R; x++) {
+        const i = y * W + x;
+        if (depth[i] === Infinity) continue;
+        for (let dy = -R; dy <= R && !mask[i]; dy++) {
+          for (let dx = -R; dx <= R; dx++) {
+            if (depth[(y + dy) * W + (x + dx)] === Infinity) {
+              mask[i] = 1;
+              break;
+            }
+          }
+        }
+      }
+    }
+    for (let i = 0; i < W * H; i++) {
+      if (!mask[i]) continue;
+      img[i * 3] = outlineCol[0];
+      img[i * 3 + 1] = outlineCol[1];
+      img[i * 3 + 2] = outlineCol[2];
+    }
+  }
+
+  return img;
+}
