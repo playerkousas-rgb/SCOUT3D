@@ -63,6 +63,10 @@
   輸出（`mount/u/v/x/y/w/h`），座標系同 A 一致，但按角色比例換算：
   袖長比 `v × armLen/22`、章尺寸 `× 0.42`、袖章貼膠囊表面 `x = 中軸 + 半徑 + 0.1`。
   預覽：`node tools/world_char_preview.mjs` → `public/preview/char.png`。
+- **B 版展示圖（2026-11-30）**：用戶指 B 才是重點，之後其他 App 會照佢做藍本。
+  新增 `tools/world_char_sheet.mjs` → `public/preview/char-sheet.png`，四格：
+  未考到章｜考到加章（實體徽章）｜側面（睇厚度）｜頭部特寫。
+  同時調比例（衫身 19.5 闊、手 18 長、腳 14 長）同相機距離，之前角色太細。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
