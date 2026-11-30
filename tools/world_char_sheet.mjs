@@ -67,11 +67,13 @@ addBadges(dressed, badgesFor('scout', ['membership', 'hongKong', 'region', 'dist
 
 const Hh = bare.userData.height;
 
+// camZ 要夠遠：角色高 112.8 cm，fov 0.82 時可見高度 ≈ 2 * camZ * tan(0.41)
+// → camZ 200 才睇得完（之前 125 個頭被切）。
 const panels = [
-  { ch: bare, label: '未考到章', rot: 0, camZ: 125, fov: 0.82, target: Hh * 0.5 },
-  { ch: dressed, label: '考到 → 加章', rot: 0, camZ: 125, fov: 0.82, target: Hh * 0.5 },
-  { ch: dressed, label: '側面（實體厚度）', rot: Math.PI * 0.5, camZ: 125, fov: 0.82, target: Hh * 0.5 },
-  { ch: dressed, label: '頭部', rot: 0.22, camZ: 62, fov: 0.80, target: Hh * 0.87 },
+  { ch: bare, label: '未考到章（對照）', rot: 0, camZ: 200, fov: 0.82, target: Hh * 0.48 },
+  { ch: dressed, label: '考到 → 加章（正面）', rot: 0, camZ: 200, fov: 0.82, target: Hh * 0.48 },
+  { ch: dressed, label: '轉 40° 見左袖章', rot: Math.PI * 0.22, camZ: 200, fov: 0.82, target: Hh * 0.48 },
+  { ch: dressed, label: '頭部特寫', rot: 0.20, camZ: 62, fov: 0.80, target: Hh * 0.92 },
 ];
 
 const imgs = panels.map((p) =>

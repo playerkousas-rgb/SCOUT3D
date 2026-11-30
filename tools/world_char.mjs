@@ -18,6 +18,8 @@
  *   node tools/world_char.mjs [--out tools/out/char.png]
  */
 import * as THREE from 'three';
+import { smoothBox, partShape } from '../src/three/look.js';
+import { sleevePose } from '../src/three/badgeLayout.js';
 
 /* ---------------- 調色 ---------------- */
 export const PALETTE = {
@@ -34,20 +36,41 @@ export const PALETTE = {
 };
 
 /* ---------------- 比例（cm 為單位，之後整體縮放） ---------------- */
+/**
+ * 比例：**直接用 app 嘅真 cm**（src/three/body.js SCOUT，boy）。
+ *
+ * 之前用 Q 版自訂比例（身 19.5 闊、袖 8 闊）→ 徽章貼唔到、要縮放估數。
+ * 用戶：「你要是完全和章沒有關係我就做另一個 REPO 了」⇒ 制服同章就係重點。
+ * 用返 app 尺寸，徽章就可以 1:1 擺，唔使靠比例猜。
+ *
+ * 但可愛度靠**頭**：app 頭 20 cm，呢度放大到 26 cm（Q 版大頭），
+ * 身體照 app 真實比例 —— 大頭 + 真身 = 認得出係童軍，又有公仔感。
+ */
 const P = {
-  headR: 15, // 頭半徑 → 直徑 30
-  headSquash: 0.94, // 微微壓扁
-  neckR: 3.4,
-  neckH: 1.4,
-  torsoW: 19.5,
-  torsoH: 16,
-  torsoD: 12,
-  armR: 4.0,
-  armL: 18,
-  legR: 5.2,
-  legL: 14,
-  eyeR: 3.1,
-  blushR: 2.5,
+  // 頭（Q 版：比 app 20 cm 大 30%）
+  headR: 13,
+  headSquash: 0.94,
+  neckR: 4.75,
+  neckH: 2,
+  // 衫身：app SCOUT boy 真實尺寸
+  torsoW: 31,
+  torsoH: 50,
+  torsoD: 17,
+  // 袖：app sleeve { w:10, d:14, len:22 }，臂喺衫身邊
+  sleeveW: 10,
+  sleeveD: 14,
+  armL: 22,
+  upperArmW: 8,
+  // 腳：app leg { w:13, d:13 }，襪／鞋
+  legW: 13,
+  legD: 13,
+  legL: 26,
+  shoeW: 12.5,
+  shoeH: 7,
+  shoeD: 22,
+  // 五官（跟頭半徑縮放）
+  eyeR: 2.9,
+  blushR: 2.2,
 };
 
 /* ---------------- 小工具 ---------------- */
@@ -71,28 +94,24 @@ function headGeo(r) {
   return g;
 }
 
-/** 軀幹：用 Lathe 造一個圓潤嘅桶（上窄下闊），再用 scale 壓扁前後 */
+/**
+ * 軀幹：**唔可以用球體或圓柱**。
+ *
+ * 徽章係剛性平面（地域章 3.8 × 5 cm）。球體表面任何位置都係曲面，
+ * 章嘅兩角一定浮空 —— 實測：半徑 3.3 cm 嘅圓柱，3.8 cm 闊嘅章
+ * 兩角離面 0.60 cm；半徑 4.0 cm 都要 0.48 cm。
+ *
+ * 所以衫身要用 app 嘅 smoothBox：**前面係真平面**（實測 84 個頂點
+ * 喺同一 z），邊緣大圓角。咁樣章貼得 0.00 cm，同時睇落唔方。
+ */
 function torsoGeo() {
-  const w = P.torsoW / 2;
-  const d = P.torsoD / 2;
-  const h = P.torsoH;
-  const pts = [];
-  const N = 14;
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    // 衫身：上下略收窄、中段接近直身（唔可以太鼓，否則變球）
-    const rr = 0.80 + 0.20 * Math.sin(Math.PI * t);
-    pts.push(new THREE.Vector2(rr * w, -h / 2 + h * t));
-  }
-  const g = new THREE.LatheGeometry(pts, 32);
-  g.scale(1, 1, d / w); // 前後壓扁
-  g.computeVertexNormals();
-  return g;
+  // taper 1 = 直身（app TORSO_PROFILE 已經做咗上下收窄）
+  return smoothBox(P.torsoW, P.torsoH, P.torsoD, { ...partShape('torso', P.torsoW, P.torsoH, P.torsoD) });
 }
 
-function capsule(r, len, seg = 12) {
-  // three r170：CapsuleGeometry(radius, length, capSeg, radialSeg)
-  return new THREE.CapsuleGeometry(r, len, 6, seg);
+/** 袖：app 嘅袖係 10 闊 × 14 深 × 22 長嘅圓角盒，唔係圓柱 */
+function sleeveGeo() {
+  return smoothBox(P.sleeveW, P.armL, P.sleeveD, { ...partShape('sleeve', P.sleeveW, P.armL, P.sleeveD) });
 }
 
 /* ---------------- 主角 ---------------- */
@@ -114,48 +133,58 @@ export function buildCharacter(opts = {}) {
   const mouthM = mat(C.mouth, 0.5);
   const neckerM = mat(C.necker, 0.6);
 
-  /* ---- 腳（由地面起） ---- */
-  const legY = S.legL / 2 + 3;
+  /* ---- 腳（由地面起）：app leg 13 闊、shoe 22 深 ---- */
+  const shoeTop = S.shoeH; // 鞋底 0、鞋頂 7
+  const legY = shoeTop + S.legL / 2;
   for (const s of [-1, 1]) {
-    const leg = new THREE.Mesh(capsule(S.legR, S.legL - S.legR * 2), skinM);
-    leg.position.set(s * S.legR * 1.05, legY, 0);
+    const lx = s * (S.legW / 2 + 0.5); // app leg gap 1 → 兩腿各偏 7
+    const leg = new THREE.Mesh(smoothBox(S.legW, S.legL, S.legD, { ...partShape('limb', S.legW, S.legL, S.legD) }), skinM);
+    leg.position.set(lx, legY, 0);
     g.add(leg);
 
-    // 鞋：圓頭扁盒（用扁球 + 盒混合太貴，改用球壓扁）
-    const shoe = new THREE.Mesh(new THREE.SphereGeometry(S.legR * 1.15, 20, 14), shoeM);
-    shoe.scale.set(1, 0.62, 1.5);
-    shoe.position.set(s * S.legR * 1.05, S.legR * 0.42, S.legR * 0.35);
-    g.add(shoe);
-
-    // 襪：短一截，套住小腿底
-    const sock = new THREE.Mesh(capsule(S.legR * 1.04, 3.4), sockM);
-    sock.position.set(s * S.legR * 1.05, S.legR * 0.95 + 2.2, 0);
+    // 襪：套住小腿底 6 cm
+    const sock = new THREE.Mesh(smoothBox(S.legW + 0.4, 6, S.legD + 0.4, { ...partShape('limb', S.legW, 6, S.legD) }), sockM);
+    sock.position.set(lx, shoeTop + 3, 0);
     g.add(sock);
+
+    // 鞋：app shoe { w:12.5, h:7, d:22, z:3 }
+    const shoe = new THREE.Mesh(smoothBox(S.shoeW, S.shoeH, S.shoeD, { ...partShape('shoe', S.shoeW, S.shoeH, S.shoeD) }), shoeM);
+    shoe.position.set(lx, S.shoeH / 2, 3);
+    g.add(shoe);
   }
 
-  /* ---- 短褲（一個圓桶，蓋住兩條腿頂） ---- */
-  const shortsGeo = new THREE.CylinderGeometry(S.torsoW * 0.5, S.torsoW * 0.56, S.legL * 0.62, 28, 1, false);
-  const shorts = new THREE.Mesh(shortsGeo, shortsM);
-  shorts.position.set(0, legY + S.legL * 0.5 + S.legL * 0.30, 0);
-  shorts.scale.z = S.torsoD / S.torsoW;
-  g.add(shorts);
+  /* ---- 短褲：app waist 81、leg top 80 ---- */
+  const shortsH = 24;
+  const shortsY = shoeTop + S.legL - shortsH / 2 + 4;
+  for (const s of [-1, 1]) {
+    const lx = s * (S.legW / 2 + 0.5);
+    const leg2 = new THREE.Mesh(smoothBox(S.legW + 3, shortsH, S.legD + 3, { ...partShape('limb', S.legW, shortsH, S.legD) }), shortsM);
+    leg2.position.set(lx, shortsY, 0);
+    g.add(leg2);
+  }
 
-  /* ---- 軀幹 ---- */
-  const torsoY = legY + S.legL * 0.5 + S.legL * 0.60 + S.torsoH * 0.5;
+  /* ---- 軀幹：衫腳 = 短褲頂 ---- */
+  const torsoY = shortsY + shortsH / 2 + S.torsoH / 2 - 2;
   const torso = new THREE.Mesh(torsoGeo(), shirtM);
   torso.position.y = torsoY;
   g.add(torso);
+  const shoulderY = torsoY + S.torsoH / 2; // app 膊頭 = 127
 
-  /* ---- 手臂：貼身上，微微外傾 ---- */
-  const armY = torsoY + S.torsoH * 0.22;
+  /* ---- 手臂：app armX = torso.w/2 + upperArm.w/2 + 0.3 ---- */
+  const armX = S.torsoW / 2 + S.upperArmW / 2 + 0.3;
+  const armTop = shoulderY; // 袖頂 = 膊頭
+  const armCY = armTop - S.armL / 2;
   for (const s of [-1, 1]) {
-    const arm = new THREE.Mesh(capsule(S.armR, S.armL - S.armR * 2), shirtM);
-    arm.position.set(s * (S.torsoW * 0.5 + S.armR * 0.75), armY, 0);
-    arm.rotation.z = s * 0.13;
+    // 袖：app 嘅圓角盒（10 × 22 × 14），唔係圓柱、唔係膠囊
+    const arm = new THREE.Mesh(sleeveGeo(), shirtM);
+    arm.position.set(s * armX, armCY, 0);
+    arm.rotation.z = s * 0.06; // app 微微外傾
     g.add(arm);
 
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(S.armR * 1.02, 16, 12), skinM);
-    hand.position.set(s * (S.torsoW * 0.5 + S.armR * 0.9), armY - S.armL * 0.5 + S.armR * 0.4, 0);
+    // 手：袖下面
+    const hand = new THREE.Mesh(smoothBox(S.upperArmW * 0.85, 11, S.upperArmW * 0.62, { ...partShape('hand', S.upperArmW, 11, S.upperArmW) }), skinM);
+    hand.position.set(s * armX, armTop - S.armL - 5, 0);
+    hand.rotation.z = s * 0.06;
     g.add(hand);
   }
 
@@ -247,13 +276,13 @@ export function buildCharacter(opts = {}) {
   /* ---- 量度資料（俾徽章貼面用） ---- */
   // 袖：以膊頭為基準，v = 離膊頭頂幾多 cm（同 app 嘅 badgeLayout 一致）
   // 胸：前面平面 z
-  const armX = S.torsoW * 0.5 + S.armR * 0.75;
   g.userData.probe = {
-    shoulderY: armY + S.armL * 0.5, // 膊頭頂
+    shoulderY, // 膊頭頂（袖頂）
     armX, // 袖中軸 x
-    armR: S.armR, // 袖半徑（膠囊半徑）
+    sleeveW: S.sleeveW, // 袖闊（圓角盒，外側面平）
+    sleeveD: S.sleeveD, // 袖深
     armLen: S.armL,
-    torsoFrontZ: (S.torsoD / 2) * 0.80, // 衫身最前（lathe 半徑 0.80 × 半深）
+    torsoFrontZ: S.torsoD / 2, // 衫身前面平面 z
     torsoY, // 衫身中心 y
     torsoH: S.torsoH,
     torsoW: S.torsoW,
@@ -293,7 +322,7 @@ export default buildCharacter;
  */
 
 /** 一個袖章：貼喺袖子（膠囊）外側表面 */
-function sleevePatch({ colour, w, h, thickness = 0.22 }) {
+function sleevePatch({ colour, w, h, thickness = 0.12 }) {
   const g = new THREE.BoxGeometry(w, h, thickness, 1, 1, 1);
   // 前面微微圓角感：用 scale 收邊（盒保持平，方便認得係章）
   const m = mat(colour, 0.55);
@@ -308,51 +337,50 @@ function sleevePatch({ colour, w, h, thickness = 0.22 }) {
  * @param {{scale?:number}} opts scale = 徽章放大倍數（預設 1.6）
  */
 export function addBadges(char, items, opts = {}) {
-  const P2 = char.userData.probe;
-  // 徽章尺寸：app 用真 cm（地域章 3.8×5），但角色袖半徑只有 3.3 cm、
-  // 衫身半闊 8.5 cm。1:1 會變成「同一條手臂咁闊嘅板」。
-  // 0.42 ≈ 章佔袖闊 1/3，放大睇得清、縮細仍然見到。
-  const K = opts.scale ?? 0.42;
+  const Pb = char.userData.probe;
   const out = [];
+
   for (const it of items) {
+    const w = it.w * (opts.scale ?? 1);
+    const h = it.h * (opts.scale ?? 1);
+
     if (it.mount === 'l' || it.mount === 'r') {
-      const s = it.mount === 'r' ? 1 : -1; // app：'r' 喺 +x（佩戴者右 = 畫面左）
-      // v = 離膊頭頂落幾多；v 增 → y 減
-      // app 嘅 v 係「離膊頭落幾多 cm」，但 app 袖長 22–25 cm、角色袖長 ~17 cm，
-      // 所以要按比例壓縮，否則章會跌落袖以外。
-      const vk = opts.vScale ?? P2.armLen / 22;
-      const y = P2.shoulderY - it.v * vk;
-      const w = it.w * K;
-      const h = it.h * K;
-      // u = 沿袖周向前後；u 增 → 向後（-z）
-      const uu = (it.u ?? 0) * (opts.uScale ?? 1);
-      // 貼喺膠囊外側面：x = 中軸 + 半徑，z = 沿周
-      // 袖章貼喺膠囊外側：x = 中軸 + 半徑，唔好再靠 rotation 轉面
-      // （盒本身已經有厚度，唔需要轉 90°；轉咗會變一塊側板）
-      // 貼喺膠囊外側表面：半徑 = armR，再加徽章半厚
-      const cx = s * (P2.armX + P2.armR + 0.1);
-      const patch = sleevePatch({ colour: it.colour ?? '#F0E6D2', w, h });
-      patch.position.set(cx, y, -uu);
-      patch.rotation.y = s * Math.PI * 0.5; // 面朝外（+x 或 -x）
+      /*
+       * 袖章位置：**直接用 app 嘅 sleevePose()**（src/three/badgeLayout.js）。
+       * 唔可以自己估 —— 之前估錯三次（變側板、飛出體外、同手臂一樣粗）。
+       *
+       * sleevePose(side, sleeveW, seamY, p) 回傳：
+       *   position = [s*(sleeveW/2 + eps), seamY - p.v, -s*p.u]
+       *   rotY     = s * π/2
+       * 即：x 貼外側面、y 由袖頂（膊頭）向下量 v、z 沿袖周前後。
+       */
+      const pose = sleevePose(it.mount, Pb.sleeveW, Pb.shoulderY, it);
+      const patch = sleevePatch({ colour: it.colour ?? '#EDE2C8', w, h });
+      // 手臂 group 本身喺 s * armX（左袖 +x、右袖 −x）。
+      // pose.position[0] 係「相對手臂中軸」嘅偏移，所以要加 s * armX，
+      // 唔可以淨係加 armX —— 否則袖章會跌落衫身入面（實測 x=14.7 < 衫半闊 15.5）。
+      const sgn = it.mount === 'l' ? 1 : -1;
+      patch.position.set(sgn * Pb.armX + pose.position[0], pose.position[1], pose.position[2]);
+      patch.rotation.y = pose.rotY;
       char.add(patch);
       out.push(patch);
     } else if (it.mount === 'torso') {
-      // 胸章：x 直接對應（app 用 cm，x 正 = 佩戴者左）
-      const w = it.w * K;
-      const h = it.h * K;
-      // app 嘅 x 係 cm（離中線）；角色都係 cm，所以 1:1，但要按 Q 版比例縮
-      // 角色衫半闊 = torsoW/2（17/2 = 8.5），app 胸章 x 最多 ±8.6 → 剛好
-      const cx = (it.x ?? 0) * (opts.xScale ?? 1);
-      // app 嘅 y 係離地 cm（例如 102.5）；角色膊頭喺 shoulderY
-      // 用「胸章離膊頭幾多」對應，唔好直接乘
-      const APP_TOP = 127; // scout 膊頭離地 127 cm
-      const cy = P2.shoulderY - (APP_TOP - (it.y ?? 0)) * (opts.yScale ?? 0.42);
-      const patch = sleevePatch({ colour: it.colour ?? '#F0E6D2', w, h });
-      patch.position.set(cx, cy, P2.torsoFrontZ + 0.3);
+      /*
+       * 胸章：x/y 直接係 app cm（x 正 = 佩戴者左，即 +x；y 係離地）。
+       * 角色用同一比例，所以只要把 app 嘅「離地 cm」換成角色座標：
+       *   y_char = app_y - (app 膊頭高度 - 角色膊頭高度)
+       * 咁胸章同膊頭嘅相對位置就同 app 完全一樣。
+       */
+      const APP_SHOULDER = 127; // scout boy 膊頭離地 cm（body.js）
+      const cy = Pb.shoulderY - (APP_SHOULDER - (it.y ?? 0));
+      const patch = sleevePatch({ colour: it.colour ?? '#F2E8D2', w, h });
+      // 貼面：衫前面 z + 章半厚（唔可以加全厚，否則浮空 0.06 cm）
+      patch.position.set(it.x ?? 0, cy, Pb.torsoFrontZ + 0.06);
       char.add(patch);
       out.push(patch);
     }
   }
+
   char.userData.badgeCount = out.length;
   char.userData.triangles = countTris(char);
   return out;
