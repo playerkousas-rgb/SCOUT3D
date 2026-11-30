@@ -188,6 +188,66 @@ export function buildCharacter(opts = {}) {
     g.add(hand);
   }
 
+  /* ---- 制服細節（app 有，我第一版漏咗）----
+   * 呢啲係「好唔好睇」嘅關鍵：淨色圓角盒永遠似積木，
+   * 有袋、有袋蓋、有前襟、有鈕、有袖口縫線，就認得出係童軍恤。
+   * 全部用薄板貼喺衫身前面平面（z = torsoFrontZ），唔會影響徽章位置。
+   */
+  const dk = (hex, k = 0.82) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString();
+  // app 嘅袋同前襟係**同色**，只係多條邊界線 —— 唔可以調深，
+  // 調深就變補丁（第一版試過 0.86/0.92，好難睇）。
+  const placketM = mat(dk(C.shirt, 0.94), 0.66);
+  const pocketM = mat(dk(C.shirt, 0.97), 0.7);
+  const buttonM = mat('#E8E2D4', 0.5);
+  const frontZ = S.torsoD / 2;
+
+  // 前襟（恤衫鈕門條）：一條窄直條，由領口落到衫腳
+  const placket = new THREE.Mesh(smoothBox(2.6, S.torsoH - 6, 0.5, { ...partShape(null, 2.6, S.torsoH, 0.5) }), placketM);
+  placket.position.set(0, torsoY + 1, frontZ + 0.06);
+  g.add(placket);
+
+  // 鈕：5 粒細圓（app 恤衫有鈕）
+  for (let i = 0; i < 5; i++) {
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 12), buttonM);
+    btn.rotation.x = Math.PI / 2;
+    btn.position.set(0, torsoY + S.torsoH / 2 - 8 - i * 7.5, frontZ + 0.5);
+    g.add(btn);
+  }
+
+  // 胸袋 ×2（app pocket：x 8.6、闊 11、高 13.5、袋蓋 4.5、離膊頭 15.5）
+  const PK = { x: 8.6, w: 11, h: 13.5, flap: 4.5, top: 15.5 };
+  const pkTop = shoulderY - PK.top;
+  for (const sg of [-1, 1]) {
+    const body = new THREE.Mesh(smoothBox(PK.w, PK.h, 0.55, { ...partShape(null, PK.w, PK.h, 0.55) }), pocketM);
+    body.position.set(sg * PK.x, pkTop - PK.h / 2, frontZ + 0.08);
+    g.add(body);
+
+    // 袋蓋：橫過袋口，微微闊過袋
+    const flap = new THREE.Mesh(smoothBox(PK.w + 0.6, PK.flap, 0.7, { ...partShape(null, PK.w, PK.flap, 0.7) }), pocketM);
+    flap.position.set(sg * PK.x, pkTop - PK.flap / 2 + 0.3, frontZ + 0.14);
+    g.add(flap);
+  }
+
+  // 袖口縫線（app sleeve.band = 2 cm，喺離膊頂 20 cm）
+  const bandY = shoulderY - (S.armL - 2);
+  for (const sg of [-1, 1]) {
+    const band = new THREE.Mesh(
+      smoothBox(S.sleeveW + 0.5, 2, S.sleeveD + 0.5, { ...partShape('sleeve', S.sleeveW, 2, S.sleeveD) }),
+      placketM,
+    );
+    band.position.set(sg * armX, bandY, 0);
+    g.add(band);
+  }
+
+  // 領：兩片向後斜嘅小片（app 恤衫領）
+  for (const sg of [-1, 1]) {
+    const col = new THREE.Mesh(smoothBox(7, 5, 0.6, { ...partShape(null, 7, 5, 0.6) }), placketM);
+    col.position.set(sg * 3.2, shoulderY - 2.5, frontZ - 0.6);
+    col.rotation.z = sg * 0.32;
+    col.rotation.x = -0.22;
+    g.add(col);
+  }
+
   /* ---- 頸 ---- */
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(S.neckR, S.neckR * 1.1, S.neckH * 2, 16), skinM);
   neck.position.y = torsoY + S.torsoH * 0.5 + S.neckH * 0.5;
