@@ -17,6 +17,10 @@
   front/side PNG，用眼捉穿崩。
 - **`tests/emit_openscad.test.mjs`**（8 個）：12 組合語法、無 NaN、程式碼區無 CJK、
   參數名合法、徽章分組、袖章喺外側面、帽唔浮空、手臂用絕對 Y。
+- **面部／頭髮／多色**（2026-11-30 晚）：蛋形頭 + 耳仔、眼白凸 + 凹瞳孔（用 `difference`
+  做，先至唔會瞳孔埋喺眼白入面）、眉、鼻、口；`show_hair` 摘帽用；
+  `face_cut` 改為真正喺 `head()` 挖凹；七個 `// color` 參數俾 PMM 出多色（AMS）揀色器；
+  徽章凸字（`rank_text`，用 `Liberation Sans:style=Bold`，太細嘅章唔出字）。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、

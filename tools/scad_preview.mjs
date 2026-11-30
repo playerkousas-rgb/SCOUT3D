@@ -169,8 +169,58 @@ for (const side of [-1, 1]) {
 // 恤衫
 pushTaperRbox(t.w * 0.93, t.w * 0.93 * 1.075, t.d, t.d, top - t.y, C.shirt, [0, t.y, 0]);
 // 頭 + 頸
-pushSphere(h.w, C.skin, [0, h.y + h.h / 2, h.z], [1, 1.1, 0.94]);
+const HCY = h.y + h.h / 2;
+const HRX = h.w / 2,
+  HRY = h.w * 0.55,
+  HRZ = h.w * 0.47;
+pushSphere(h.w, C.skin, [0, HCY, h.z], [1, 1.1, 0.94]);
 pushCyl(n.w, n.h + 2, C.skin, [0, n.y, 0]);
+// 耳仔
+for (const sx of [-1, 1]) pushSphere(4.4, C.skin, [sx * HRX * 0.97, HCY + 1.5, h.z], [0.32, 1, 0.62]);
+
+// 蛋形表面點
+const headPt = (az, elev, out) => [
+  HRX * Math.cos(elev) * Math.sin(az) * (1 + out / HRX),
+  HRY * Math.sin(elev) * (1 + out / HRY),
+  HRZ * Math.cos(elev) * Math.cos(az) * (1 + out / HRZ),
+];
+const D2R = Math.PI / 180;
+
+// 眼：眼白 + 凹瞳孔（先push眼白，再push深色瞳孔喺表面）
+for (const sx of [-1, 1]) {
+  const p = headPt(sx * 20 * D2R, 9 * D2R, 0.22);
+  pushSphere(3.9, [0.97, 0.97, 0.97], [p[0], HCY + p[1], h.z + p[2]], [1, 0.86, 0.52]);
+  const q = headPt(sx * 20 * D2R, 9 * D2R, 1.02);
+  pushSphere(1.75, [0.09, 0.06, 0.03], [q[0], HCY + q[1], h.z + q[2]], [1, 0.9, 0.6]);
+}
+// 眉
+for (const sx of [-1, 1]) {
+  const p = headPt(sx * 21 * D2R, 20 * D2R, 0.1);
+  pushRbox(5.2, 0.2, 1.0, 0.42, [0.16, 0.11, 0.08], [p[0] - 2.6, HCY + p[1] - 0.1, h.z + p[2] - 0.5]);
+}
+// 鼻
+{
+  const g = new THREE.CylinderGeometry(0.43, 1.1, 1.6, 16, 1);
+  push(
+    g,
+    C.skin,
+    M()
+      .makeRotationX(Math.PI / 2)
+      .premultiply(M().makeTranslation(0, HCY + HRY * 0.02, h.z + HRZ * 0.99 + 0.8)),
+  );
+}
+// 口
+{
+  const g = new THREE.CylinderGeometry(1.15, 1.15, 0.55, 16, 1);
+  g.scale(1.95, 1, 1);
+  push(
+    g,
+    [0.55, 0.22, 0.22],
+    M()
+      .makeRotationX(Math.PI / 2)
+      .premultiply(M().makeTranslation(0, HCY - HRY * 0.32, h.z + HRZ * 0.94 + 0.28)),
+  );
+}
 // 旅巾
 pushCyl(n.w + 5.2, 2.2, C.hat, [0, top - 0.4, 0], 32);
 // 前三角巾（向胸口斜落）
@@ -181,9 +231,9 @@ pushCyl(n.w + 5.2, 2.2, C.hat, [0, top - 0.4, 0], 32);
   push(g, C.hat, M().makeTranslation(0, top + 0.6, t.d / 2 + 0.1));
 }
 // 帽
-const HAT_Y = h.y + h.h - 6.5;
-pushCyl(h.w * 1.02, 2.2, C.band, [0, HAT_Y, h.z], 32);
-pushCone(h.w * 1.16, h.w * 0.66, 9, C.hat, [0, HAT_Y + 2.2, h.z], 32);
+const HAT_Y = h.y + h.h - 5.6;
+pushCyl(h.w * 0.99, 2.2, C.band, [0, HAT_Y, h.z], 32);
+pushCone(h.w * 1.05, h.w * 0.66, 7.5, C.hat, [0, HAT_Y + 2.2, h.z], 32);
 
 // 袖章（外側面、沿 Z 排）— 揀第一個 profL 示範
 {
@@ -214,5 +264,10 @@ const rot = tris.map(({ tri, colour }) => ({
 const img2 = render(rot, W, H, { camZ: 400, fov: 0.92, target: B.height * 0.52 });
 writeFileSync(`${OUT}-side.png`, encodePNG(img2, W, H));
 
-console.log(`${OUT}-front.png、${OUT}-side.png（${tris.length} 三角、${SECTION} ${B.height} cm）`);
+// 頭部特寫（睇面部有冇穿崩）
+const headTris = tris.filter(({ tri }) => tri.some((v) => v.y > B.height * 0.74));
+const img3 = render(headTris, 420, 420, { camZ: 120, fov: 0.62, target: B.height * 0.885 });
+writeFileSync(`${OUT}-head.png`, encodePNG(img3, 420, 420));
+
+console.log(`${OUT}-head.png、${OUT}-front.png、${OUT}-side.png（${tris.length} 三角、${SECTION} ${B.height} cm）`);
 void face;

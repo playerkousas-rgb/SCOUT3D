@@ -150,11 +150,22 @@ for (const side of ['l', 'r']) {
 /** 一個章嘅幾何（假設已經 translate 到位置） */
 const oneBadge = (b, indent = '  ') => {
   const z = num(t.d / 2);
+  const out = [];
   if (b.shape === 'circle') {
     const d = num(Math.min(b.w, b.h));
-    return `${indent}translate([${num(b.x)}, ${num(b.y)}, ${z}]) rotate([90, 0, 0]) cylinder(h = 0.14, d = ${d}, $fn = 32);`;
+    out.push(`${indent}translate([${num(b.x)}, ${num(b.y)}, ${z}]) rotate([90, 0, 0]) cylinder(h = 0.14, d = ${d}, $fn = 32);`);
+  } else {
+    out.push(
+      `${indent}translate([${num(b.x - b.w / 2)}, ${num(b.y - b.h / 2)}, ${z}]) rbox(w = ${num(b.w)}, h = 0.14, d = ${num(b.h)}, r = 0.18);`,
+    );
+    // 凸字：貼喺章面再 +0.16 cm。字太細嘅章（< 3 cm）唔出字，否則印出嚟一團
+    if (Math.min(b.w, b.h) >= 3.0) {
+      out.push(
+        `${indent}translate([${num(b.x)}, ${num(b.y)}, ${num(z) + 0.14}]) rotate([90, 0, 0]) badge_text(d = ${num(Math.min(b.w, b.h) * 0.78)});`,
+      );
+    }
   }
-  return `${indent}translate([${num(b.x - b.w / 2)}, ${num(b.y - b.h / 2)}, ${z}]) rbox(w = ${num(b.w)}, h = 0.14, d = ${num(b.h)}, r = 0.18);`;
+  return out.join('\n');
 };
 
 /**
@@ -203,7 +214,18 @@ const scad = `// ============================================================
 show_badges = true;   // 徽章凸起 0.14 cm
 show_base = true;     // 底座（企得穩）
 show_hat = true;      // 帽
-face_cut = false;     // 面部凹槽（打印後上色用）
+show_hair = true;     // 頭髮（摘帽時用）
+face_cut = false;     // 眼／鼻／口凹槽（唔上色都睇得出樣）
+
+/* [Badge text] */
+show_badge_text = true;   // 徽章上出字（唔要字就關）
+rank_text = "1ST";        // 徽章文字
+rank_sub = "HK";          // 細字（可以留空）
+
+/* [Faces] */
+show_eyes = true;     // 眼（凸粒 + 凹瞳孔）
+show_brows = true;    // 眉
+show_mouth = true;    // 口
 
 /* [Quality] */
 SEG = 48;             // 圓嘅段數，大 = 靚但慢
@@ -320,24 +342,83 @@ module arm(side) {
 HEAD_CY = HEAD_Y + HEAD_H / 2;
 HEAD_ELLIPSE_H = HEAD_W * 1.1;   // 蛋形：縱向拉長 1.1
 
-module head() {
-  translate([0, HEAD_CY, HEAD_Z]) scale([1, 1.1, 0.94]) sphere(d = HEAD_W);
-  translate([0, NECK_Y, 0]) cylinder(h = NECK_H + 2, d = NECK_W);
+// 頭半徑（三個方向）——面部特徵要貼住個蛋形，唔可以當佢係球
+HRX = HEAD_W / 2;
+HRY = HEAD_W * 0.55;      // 縱向放大 1.1 之後嘅半高
+HRZ = HEAD_W * 0.47;      // 前後放大 0.94 之後嘅半深
+
+// 蛋形表面上嘅一點：az 0 = 正前，正值向 +X（戴者左邊）；elev 正值向上；out = 突出幾多
+function head_pt(az, elev, out) =
+  [HRX * cos(elev) * sin(az) * (1 + out / HRX),
+   HRY * sin(elev) * (1 + out / HRY),
+   HRZ * cos(elev) * cos(az) * (1 + out / HRZ)];
+
+// 眼：凸嘅眼白 + 凹嘅瞳孔（同一個 module 做 difference，否則瞳孔會埋喺眼白入面）
+module eye(sx) {
+  difference() {
+    translate(head_pt(sx * 20, 9, 0.22)) scale([1, 0.86, 0.52]) sphere(d = 3.9);
+    translate(head_pt(sx * 20, 9, 1.02)) sphere(d = 1.75);
+  }
 }
 
-module face_detail() {
-  translate([0, ${num(h.y + h.h * 0.56)}, ${num(h.z + h.d * 0.42)}]) {
-    for (sx = [-1, 1]) translate([sx * 2.5, 0, 0]) sphere(d = 2.4);
-    translate([0, -2.4, 0.5]) sphere(d = 1.7);
-    translate([0, -5.2, 0.4]) scale([1.6, 1, 0.55]) sphere(d = 1.3);
+module head() {
+  difference() {
+    union() {
+      translate([0, HEAD_CY, HEAD_Z]) scale([1, 1.1, 0.94]) sphere(d = HEAD_W);
+      translate([0, NECK_Y, 0]) cylinder(h = NECK_H + 2, d = NECK_W);
+      // 耳仔
+      for (sx = [-1, 1])
+        translate([sx * HRX * 0.97, HEAD_CY + 1.5, HEAD_Z]) scale([0.32, 1, 0.62]) sphere(d = 4.4);
+    }
+    if (face_cut) face_cut_geo();
+  }
+}
+
+// 頭髮：包住後腦同頭頂，前額留皮膚。摘帽都唔會變光頭蛋
+module hair() {
+  difference() {
+    translate([0, HEAD_CY + 0.9, HEAD_Z]) scale([1.05, 1.14, 0.99]) sphere(d = HEAD_W);
+    // 挖走面部（前上方一個球）——令前額同眼區露皮膚
+    translate([0, HEAD_CY - 1.6, HEAD_Z + HRZ * 3.4]) sphere(d = HEAD_W * 1.22);
+    // 挖走頸以下
+    translate([0, HEAD_CY - HRY * 1.45, HEAD_Z]) cube([HEAD_W * 3, HEAD_W * 2, HEAD_W * 3], center = true);
+  }
+}
+
+// 眼／眉／鼻／口：唔上色都認得係一塊面
+module face_features() {
+  translate([0, HEAD_CY, HEAD_Z]) {
+    if (show_eyes) for (sx = [-1, 1]) eye(sx);
+    if (show_brows) for (sx = [-1, 1])
+      translate(head_pt(sx * 21, 20, 0.10)) rotate([0, 0, sx * -9])
+        rbox(w = 5.2, h = 0.20, d = 1.0, r = 0.42);
+    if (show_eyes)
+      translate([0, HRY * 0.02, HRZ * 0.99]) rotate([90, 0, 0])
+        cylinder(h = 1.6, d1 = 2.2, d2 = 0.85);
+    if (show_mouth)
+      translate([0, -HRY * 0.32, HRZ * 0.94]) rotate([90, 0, 0])
+        scale([1.95, 1, 1]) cylinder(h = 0.55, d = 2.3);
+  }
+}
+
+// face_cut = true 時，喺頭部挖出眼窩／鼻孔／口縫（打印後填色或者單色都見樣）
+module face_cut_geo() {
+  translate([0, HEAD_CY, HEAD_Z]) {
+    for (sx = [-1, 1])
+      translate(head_pt(sx * 20, 8, -0.75)) scale([1, 0.88, 0.62]) sphere(d = 4.0);
+    for (sx = [-1, 1])
+      translate(head_pt(sx * 21, 20, -0.30)) rotate([0, 0, sx * -9])
+        rbox(w = 5.4, h = 0.34, d = 1.1, r = 0.5);
+    translate([0, -HRY * 0.32, HRZ * 0.94]) rotate([90, 0, 0])
+      scale([1.95, 1, 1]) cylinder(h = 1.4, d = 2.4);
   }
 }
 
 // 帽：膠邊坐喺頭骨上（頭頂 HEAD_CY + 頭半高，帽邊低 ~6 cm），唔可以浮喺半空
 HAT_TOP = HEAD_Y + HEAD_H;                 // 頭頂
-HAT_Y = HAT_TOP - 6.5;                     // 膠邊底
-HAT_BAND_D = ${num(h.w * 1.02)};
-HAT_CROWN_D1 = ${num(h.w * 1.16)};
+HAT_Y = HAT_TOP - 5.6;                     // 膠邊底
+HAT_BAND_D = ${num(h.w * 0.99)};
+HAT_CROWN_D1 = ${num(h.w * 1.05)};
 HAT_CROWN_D2 = ${num(h.w * 0.66)};
 
 module hat() {
@@ -384,22 +465,42 @@ module badges_sleeve_right() {
 ${slotLines('r').join('\n') || '  // （冇右袖章）'}
 }
 
+// 徽章文字（凸字）。字型用 PMM 一定有嘅 Liberation Sans；冇字就唔會出
+module badge_text(d) {
+  linear_extrude(height = 0.16)
+    resize([d, d * 0.52])
+      text(rank_text, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+}
+
+/* [Colours（多色打印：AMS）] */
+c_shirt = "#7A7550";  // color
+c_shorts = "#2A4A2E"; // color
+c_skin = "#E0AC8C";   // color
+c_hat = "#1B3D2A";    // color
+c_badge = "#C8A94E";  // color
+c_shoe = "#191919";   // color
+c_sock = "#2A5632";   // color
+
 // ---------------- 組合 ----------------
 module figure() {
-  shoes();
-  legs();
-  arm(-1);
-  arm(1);
-  shirt();
-  head();
-  neckerchief();
-${pocket ? '  pockets();\n' : ''}  if (show_hat) hat();
-  if (face_cut) face_detail();
+  color(c_shoe)   shoes();
+  color(c_shorts) legs();
+  color(c_shirt)  arm(-1);
+  color(c_shirt)  arm(1);
+  color(c_shirt)  shirt();
+  color(c_skin)   head();
+  if (show_hair && !show_hat) color(c_hat) hair();
+  color(c_hat)    neckerchief();
+${pocket ? `  color(c_shirt) pockets();\n` : ''}  if (show_hat) color(c_hat) hat();
   if (show_badges) {
-    badges_torso();
-    badges_sleeve_left();
-    badges_sleeve_right();
+    color(c_badge) {
+      badges_torso();
+      badges_sleeve_left();
+      badges_sleeve_right();
+    }
   }
+  // 面部特徵：凸出嚟（同皮膚同色，靠陰影見樣）
+  color(c_skin) face_features();
 }
 
 if (show_base) base_plate();
