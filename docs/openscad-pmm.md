@@ -42,6 +42,25 @@
 
 ---
 
+## 2b. 兩種風格（`--style`）
+
+```bash
+node tools/emit_openscad.mjs --section scout --style cute   --out out.scad   # 可愛圓潤（預設）
+node tools/emit_openscad.mjs --section scout --style blocky --out out.scad   # 方塊（Minecraft 味）
+```
+
+| 風格     | 圓角             | 頭部                       | 定位                     |
+| -------- | ---------------- | -------------------------- | ------------------------ |
+| `cute`   | 0.95（近乎圓筒） | 身高 1/4–1/5（chibi 大頭） | 可愛公仔；眼、腮紅、微笑 |
+| `blocky` | 0.06（幾乎尖角） | 同上                       | 方塊風，唔會卡喺中間     |
+
+**為什麼唔可以全套都跟 app 嘅 BODIES 比例**：原本 app 係 1:7.75 頭身比（寫實成人），
+出嚟就係你講嘅「太硬綁綁又唔似 Minecraft」。所以可愛風**改咗三件事**：
+
+1. 頭由 23 cm 放大到 33 cm（1:4.7）
+2. 恤衫／腿加闊加圓、鞋放大 18%
+3. 一切用圓角盒／蛋形，唔用尖角 cube + 正圓 sphere 兩套語言撈埋
+
 ## 3. Customizer 參數
 
 | 群組         | 參數                        | 意思                                 |
@@ -101,24 +120,40 @@ app 嘅 `placeAll()` 回傳 151 個章，但**只有 16 個位置**：
 
 ---
 
-## 6. 兩個工具
+## 6. 架構：單一幾何來源（唔會再唔同步）
+
+之前出過事：`emit_openscad.mjs` 同 `scad_preview.mjs` **各自抄一份參數**，
+改咗 `.scad`、預覽冇改，睇圖以為冇事，貼上 PMM 才穿崩。
+
+而家：
+
+```
+tools/figure_plan.mjs   planFigure(section, gender, {style, badges})
+      │                    ↓ 部件清單（純數據，cm）
+      ├── tools/emit_openscad.mjs   → .scad 文字
+      └── tools/plan_preview.mjs    → front / side / head PNG
+```
+
+兩邊讀**同一份** plan，冇得唔同步。`tools/scad_preview.mjs`（舊版，自己抄參數）已刪。
+
+## 7. 工具
 
 ```bash
 # 生成
-node tools/emit_openscad.mjs --section scout [--girl] [--out 檔案]
+node tools/emit_openscad.mjs --section scout [--girl] [--style cute|blocky] [--out 檔案]
 
-# 語法檢查（沙盒冇 openscad，呢個係唯一防線）
-node tools/scad_lint.mjs tools/out/scout3d-scout-boy.scad
+# 語法檢查（沙盒冇 openscad，呢個係唯一語法防線）
+node tools/scad_lint.mjs out.scad
 
-# CPU 預覽（front + side PNG）
-node tools/scad_preview.mjs --section scout
+# CPU 預覽（front / side / head PNG，讀同一份 plan）
+node tools/plan_preview.mjs --section scout [--style cute]
 ```
 
 `scad_lint.mjs` 捉：括號唔配對、字串漏收尾、`NaN`/`undefined` 漏入數值、Customizer 參數名唔合法、本地 `include`、`module` 撞內建／重複、空向量。
 
 ---
 
-## 7. PMM 嘅已知限制
+## 8. PMM 嘅已知限制
 
 - **冇 `include` 本地檔案**（BOSL2 等內建庫可以用，但呢個 emitter 一個都唔用，全部自己寫）。
 - **唔可以 import STL**。
@@ -128,7 +163,7 @@ node tools/scad_preview.mjs --section scout
 
 ---
 
-## 8. 「真人」呢個問題（老實答）
+## 9. 「真人」呢個問題（老實答）
 
 呢個生成器**出得幾真，但唔會變真人**。原因係物理，唔係懶：
 
@@ -139,7 +174,10 @@ node tools/scad_preview.mjs --section scout
 | PMM 環境   | 冇 `include`、冇 STL import、OpenSCAD 版本未公開 → 唔可以用現成解剖模型，只可以自己用原語砌                                                                                                               |
 | 徽章合約   | 徽章位置要同 app 預覽 **cm 級一致**（ADR-0023–0025）。任何改動身體比例嘅「真人化」都會移動徽章 → 唔准                                                                                                     |
 
-所以定位係：**「公仔／figurine」而唔係「肖像」**。已經做到嘅係「一眼認得係一個人」：
+**但「唔似真人」唔等於「唔可以可愛」**——你講得對。所以預設已改成可愛 chibi 風，
+唔係追求寫實。如果你想要 Minecraft 味就用 `--style blocky`。
+
+所以定位係：**「可愛公仔」而唔係「肖像」**。已經做到嘅係「一眼認得係一個人」：
 
 - 蛋形頭 + 耳仔 + 頸
 - 眼白凸 + 凹瞳孔、眉、鼻錐、口
@@ -148,7 +186,7 @@ node tools/scad_preview.mjs --section scout
 
 **如果真要更貼近真人**，唯一實際路線係 GLB／AI 網格（見 [ADR-0032](adr/0032-glb-ingest-contract.md)），但代價係徽章位置一定唔準。兩條路線可以並存：OpenSCAD 出「印得出、徽章準」，GLB 出「好睇、參考用」。
 
-## 9. 同其他路線嘅關係
+## 10. 同其他路線嘅關係
 
 - **GLB 路線**（[glb-pipeline](glb-pipeline.md)、[ADR-0032](adr/0032-glb-ingest-contract.md)）：如果你想用 AI／Blender 做更靚嘅人，仍然可以用；但 AI 生成嘅單一網格冇分件、冇厘米控制，**徽章一定唔準**。
 - **呢條 OpenSCAD 路線**：外形係簡化嘅木人偶，但**徽章位置 100% 同 app 預覽一致**，而且完全參數化。

@@ -8,6 +8,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { lintScad } from '../tools/scad_lint.mjs';
+import { planFigure } from '../tools/figure_plan.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const tmp = mkdtempSync(join(tmpdir(), 'scout3d-scad-'));
@@ -81,23 +82,47 @@ test('袖章綁喺外側面（x 喺手臂外側），唔係疊喺胸口', () => 
   for (const x of xs) assert.ok(x > 15, `袖章 x=${x} 太細，似係疊喺身上`);
 });
 
-test('155 cm 童軍：帽貼頭，唔浮空', () => {
-  const { scad } = emit('scout');
-  const headTop = 131 + 23; // HEAD_Y + HEAD_H
-  // HAT_Y = HAT_TOP - 6.5（模板會出表達式，所以直接計）
-  const hatBottom = headTop - 6.5;
-  assert.ok(hatBottom < headTop, `帽底 ${hatBottom} 高過頭頂 ${headTop}`);
-  assert.ok(hatBottom > headTop - 10, `帽底 ${hatBottom} 離頭頂 ${headTop} 太遠（浮空）`);
+test('帽貼頭，唔浮空', () => {
+  for (const s of SECTIONS) {
+    const plan = planFigure(s, 'boy', { style: 'cute' });
+    const headTop = plan.dims.HAT_TOP;
+    const hatBottom = plan.dims.HAT_Y;
+    assert.ok(hatBottom < headTop, `${s}：帽底 ${hatBottom} 高過頭頂 ${headTop}`);
+    assert.ok(hatBottom > headTop - plan.dims.h.h * 0.5, `${s}：帽底 ${hatBottom} 離頭頂太遠（浮空）`);
+  }
 });
 
-test('手臂用絕對 Y，唔會出現「前臂同袖口斷開」', () => {
-  const { scad } = emit('scout');
-  const v = (n) => Number(new RegExp(`^${n} = (-?[\\d.]+);`, 'm').exec(scad)[1]);
-  // 模板應該出表達式而唔係預先算好嘅數字，咁改參數時唔會前後唔一致
-  assert.match(scad, /^WRIST_Y = SLEEVE_BOT - LOWER_ARM_H;/m, 'WRIST_Y 要用絕對式表示');
-  assert.match(scad, /^SLEEVE_BOT = SHOULDER_Y - SLEEVE_LEN;/m, 'SLEEVE_BOT 要用絕對式表示');
-  const lowerArmH = Number(/^LOWER_ARM_H = ([\d.]+);/m.exec(scad)[1]);
-  assert.equal(lowerArmH, 21);
+test('手臂唔會同袖口斷開（喺 plan 層面驗，唔再靠 .scad 文字）', () => {
+  const plan = planFigure('scout', 'boy', { style: 'cute' });
+  const d = plan.dims;
+  assert.ok(Math.abs(d.WRIST_Y - (d.SLEEVE_BOT - d.B.lowerArm.h)) < 0.001, '手腕位置要同袖口一致');
+  assert.ok(d.HAND_CY < d.WRIST_Y, '手掌中心要喺手腕之下');
+  assert.ok(d.WRIST_Y - d.HAND_CY < d.B.hand.w * 1.2, '手掌唔可以離手腕太遠');
+});
+
+test('可愛風：頭夠大（chibi），但唔會食住胸章', () => {
+  const plan = planFigure('scout', 'boy', { style: 'cute' });
+  const d = plan.dims;
+  // 頭底一定要高過最高嘅胸章（用實際徽章數據驗，唔寫死數字）
+  const topBadge = Math.max(...plan.parts.filter((p) => p.kind === 'badgeRect' || p.kind === 'badgeCircle').map((p) => p.y + p.h / 2));
+  assert.ok(d.h.y >= topBadge + 0.5, `頭底 ${d.h.y} 太低，會食住最高嘅胸章 y=${topBadge}`);
+  assert.ok(d.h.h >= plan.height / 5.5, `頭高 ${d.h.h} 太細，未夠 chibi`);
+});
+
+test('可愛風圓角夠高、方塊風圓角夠細', () => {
+  const roundOf = (p) => Math.max(...p.parts.filter((x) => x.round !== undefined).map((x) => x.round));
+  assert.ok(roundOf(planFigure('scout', 'boy', { style: 'cute' })) > 0.8, 'cute 風圓角要大');
+  assert.ok(roundOf(planFigure('scout', 'boy', { style: 'blocky' })) < 0.2, 'blocky 風圓角要細');
+});
+
+test('肩膀唔可以凸出恤衫（曾經變「護甲」）', () => {
+  const plan = planFigure('scout', 'boy', { style: 'cute' });
+  const d = plan.dims;
+  const torsoHalf = (d.t.w * 0.98) / 2;
+  const caps = plan.parts.filter((p) => p.kind === 'egg' && Math.abs(p.x) > 5 && p.y > d.SHOULDER_Y - 6);
+  for (const c of caps) {
+    assert.ok(Math.abs(c.x) - c.d / 2 < torsoHalf + d.B.upperArm.w, `膊頭 ${c.x} 凸得太出`);
+  }
 });
 
 process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));

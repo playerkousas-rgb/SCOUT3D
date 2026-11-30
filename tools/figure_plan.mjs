@@ -1,0 +1,289 @@
+// SCOUT3D v1.0 · © SCOUT SYSTEM
+// 人偶嘅**唯一**幾何來源。
+//
+// 之前出過事：`emit_openscad.mjs` 同 `scad_preview.mjs` 各自抄一份參數，
+// 改咗 .scad、預覽冇改，睇圖以為冇事。所以而家：
+//   planFigure() → 部件清單（純數據，cm 單位）
+//        ├─ emitOpenScad()  砌 .scad 文字
+//        └─ buildPreview()  砌三角出 PNG
+// 兩邊讀同一份清單，冇得唔同步。
+//
+// 座標約定（同 app 一致，唔可以改）：
+//   Y 向上、腳底 y = 0（cm）；+Z 向前（胸口）；+X 戴者左手邊。
+
+import { BODIES } from '../src/three/body.js';
+
+/** 風格：'cute'（圓潤 chibi，預設）| 'blocky'（Minecraft 風，四四方方） */
+export const STYLES = {
+  cute: {
+    label: '可愛圓潤',
+    round: 0.95, // 圓角比例：1 = 圓柱
+    headBoost: 1.34, // 頭部放大倍數（chibi = 大頭；徽章喺 y 98–120，唔受影響）
+    limbRound: 1.0,
+  },
+  blocky: {
+    label: '方塊風',
+    round: 0.06, // 幾乎尖角
+    headBoost: 1.0,
+    limbRound: 0.0,
+  },
+};
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/**
+ * 出部件清單。
+ * @param {string} section 支部
+ * @param {'boy'|'girl'} gender
+ * @param {{style?: 'cute'|'blocky'}} opts
+ */
+export function planFigure(section, gender = 'boy', opts = {}) {
+  const B = BODIES[section]?.[gender];
+  if (!B) throw new Error(`唔認識 ${section}/${gender}`);
+  const S = STYLES[opts.style ?? 'cute'];
+  const r = S.round;
+
+  const t = B.torso;
+  const top0 = t.y + t.h;
+  /* 頭部：chibi 大頭，但有兩個硬限制：
+     1. 唔可以食住最高嘅胸章（venture／leader 嘅肩章去 y 140）
+     2. 闊度唔可以離譜到超過恤衫 1.2 倍
+     徽章座標係合約，唔可以為咗可愛而移。 */
+  const torsoBadgeTop = (opts.badges ?? [])
+    .filter((b) => b.mount === 'torso' && b.y !== undefined)
+    .reduce((m, b) => Math.max(m, b.y + b.h / 2), -Infinity);
+  const badgeCeil = Number.isFinite(torsoBadgeTop) ? torsoBadgeTop + 1.6 : top0 - 6;
+  const headBottom = Math.min(Math.max(top0 - 6, badgeCeil), B.height - B.height * 0.2);
+  const headH = B.height - headBottom;
+  const headW = Math.min(headH, t.w * 1.2);
+  const h = { ...B.head, h: headH, w: headW, d: headW * 0.92, y: headBottom };
+  const n = B.neck;
+  const top = t.y + t.h;
+  const parts = [];
+  const add = (p) => parts.push(p);
+
+  /* ---------- 高度分界 ---------- */
+  const SHOE_H = B.shoe.h;
+  const SHOE_Z = B.shoe.z;
+  const SHORTS_TOP = B.leg.top;
+  // 短褲底：矮過 app 嘅 leg.y + d*0.55（chibi 短褲要短啲、圓啲）
+  const SHORTS_Y = Math.max(B.leg.y + B.leg.d * 0.55, B.height * 0.3);
+  const SOCK_H = Math.max(4, B.height * 0.17);
+
+  const LEG_X = B.leg.w / 2 + B.leg.gap / 2;
+  // 手臂要貼住**加闊後**嘅恤衫（徽章喺 x ±10.8，唔會撞到）
+  const ARM_X = (t.w * 1.14) / 2 + B.upperArm.w / 2 + 0.4;
+  const SHOULDER_Y = top - 1;
+  const SLEEVE_BOT = SHOULDER_Y - B.sleeve.len;
+  const WRIST_Y = SLEEVE_BOT - B.lowerArm.h;
+  const HAND_CY = WRIST_Y - B.hand.w * 0.5;
+  const ARM_TILT = 12; // A-pose 度數
+
+  const HAT_TOP = h.y + h.h;
+  const HAT_Y = HAT_TOP - h.h * 0.24;
+  const HEAD_CY = h.y + h.h / 2;
+  const HRX = h.w / 2;
+  const HRY = h.w * 0.55;
+  const HRZ = h.w * 0.47;
+
+  /* ---------- 底座 ---------- */
+  add({ kind: 'base', y: -0.6, h: 1.2, r: Math.max(B.shoe.w * 1.7, 10), colour: 'base' });
+
+  /* ---------- 鞋（圓頭）---------- */
+  for (const side of [-1, 1]) {
+    add({
+      kind: 'shoe',
+      x: side * LEG_X,
+      y: SHOE_Z - SHOE_H * 0.35,
+      // chibi：鞋放大 18%（細粒大鞋係可愛嘅關鍵）
+      w: B.shoe.w * 1.18,
+      h: SHOE_H * 1.06,
+      d: B.shoe.d * 1.12,
+      round: r,
+      colour: 'shoe',
+    });
+  }
+
+  /* ---------- 腿 ---------- */
+  for (const side of [-1, 1]) {
+    const x = side * LEG_X;
+    add({ kind: 'cyl', x, y: SHOE_H - 1, h: SHORTS_Y - SHOE_H + 2, d: B.leg.w * 0.98, colour: 'skin' });
+    add({ kind: 'cyl', x, y: SHOE_H - 0.6, h: SOCK_H, d: B.leg.w * 1.02, colour: 'sock' });
+    add({
+      kind: 'taperbox',
+      x,
+      y: SHORTS_Y,
+      w0: B.leg.w * 1.12,
+      w1: B.leg.w * 1.16,
+      d0: B.leg.d * 1.05,
+      d1: B.leg.d * 1.08,
+      h: SHORTS_TOP - SHORTS_Y,
+      round: r,
+      colour: 'shorts',
+    });
+  }
+
+  /* ---------- 手臂 ---------- */
+  for (const side of [-1, 1]) {
+    const tilt = side * ARM_TILT;
+    // 袖：圓柱（上闊下窄少少），圓潤唔會似護甲
+    add({
+      kind: 'cyl',
+      x: side * ARM_X,
+      y: SLEEVE_BOT,
+      h: B.sleeve.len - 0.5,
+      d: B.sleeve.w * 1.2,
+      dTop: B.sleeve.w * 1.26,
+      rotZ: tilt,
+      pivotY: SHOULDER_Y,
+      colour: 'shirt',
+    });
+    // 圓膊頭：填平恤衫頂同袖之間嘅直角，睇落圓潤（唔會似護甲）
+    add({
+      kind: 'egg',
+      x: side * (t.w * 0.5 - 3.4),
+      y: SHOULDER_Y - 2.6,
+      d: B.sleeve.w * 1.16,
+      sy: 1.05,
+      sz: 1.15,
+      colour: 'shirt',
+    });
+    add({
+      kind: 'cyl',
+      x: side * ARM_X,
+      y: WRIST_Y,
+      h: B.lowerArm.h + 1.2,
+      d: B.lowerArm.w * 1.14,
+      rotZ: tilt,
+      pivotY: SHOULDER_Y,
+      colour: 'skin',
+    });
+    add({
+      kind: 'egg',
+      x: side * ARM_X,
+      y: HAND_CY,
+      d: B.hand.w * 1.12,
+      sy: 1.15,
+      sz: 0.9,
+      rotZ: tilt,
+      pivotY: SHOULDER_Y,
+      colour: 'skin',
+    });
+  }
+
+  /* ---------- 恤衫 ---------- */
+  add({
+    kind: 'taperbox',
+    x: 0,
+    y: t.y,
+    w0: t.w * 1.02,
+    w1: t.w * 1.14,
+    d0: t.d * 0.97,
+    d1: t.d,
+    h: top - t.y,
+    round: r,
+    colour: 'shirt',
+  });
+
+  /* ---------- 頭 + 頸 + 耳 + 腮紅 ---------- */
+  add({ kind: 'egg', x: 0, y: HEAD_CY, z: h.z, d: h.w, sy: 1.06, sz: 0.96, colour: 'skin' });
+  // chibi 幾乎冇頸：一小截就夠
+  add({ kind: 'cyl', x: 0, y: headBottom - 3, h: 6, d: n.w * 1.06, colour: 'skin' });
+  for (const side of [-1, 1])
+    add({ kind: 'egg', x: side * HRX * 0.95, y: HEAD_CY + 1.2, z: h.z, d: 4.6, sy: 1.0, sz: 0.62, colour: 'skin' });
+  for (const side of [-1, 1]) {
+    const p = headPt(HRX, HRY, HRZ, side * 34, -7, 0.03);
+    add({ kind: 'egg', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: 4.8, sy: 0.72, sz: 0.34, colour: 'blush' });
+  }
+
+  /* ---------- 面部 ---------- */
+  for (const side of [-1, 1]) {
+    const p = headPt(HRX, HRY, HRZ, side * 20, 9, 0.3);
+    add({ kind: 'eye', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: 4.6 });
+  }
+  for (const side of [-1, 1]) {
+    const p = headPt(HRX, HRY, HRZ, side * 21, 26, 0.06);
+    // 外側略高（side * 10）= 友善；負數會變嬲豬
+    add({ kind: 'brow', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], w: 4.6, hh: 0.5, d: 0.9, rotZ: side * 10 });
+  }
+  add({ kind: 'nose', y: HEAD_CY + HRY * 0.02, z: h.z + HRZ * 0.98 });
+  add({ kind: 'mouth', y: HEAD_CY - HRY * 0.34, z: h.z + HRZ * 0.92 });
+
+  /* ---------- 帽 ---------- */
+  add({
+    kind: 'hat',
+    y: HAT_Y,
+    z: h.z,
+    bandD: h.w * 0.99,
+    crownD1: h.w * 1.03,
+    crownD2: h.w * 0.62,
+    crownH: 7.4,
+    colour: 'hat',
+  });
+
+  /* ---------- 領巾 ---------- */
+  add({ kind: 'necker', y: top - 0.6, d: n.w + 5.4, hole: n.w * 1.02, h: 2.0, colour: 'hat' });
+  add({ kind: 'neckerTail', y: top + 0.4, z: t.d * 0.47, w: 7.0, h: 14.5, colour: 'hat' });
+
+  /* ---------- 徽章（位置由 badgeLayout 決定，唔可以改）---------- */
+  const badges = opts.badges ?? [];
+  for (const b of badges) {
+    if (b.mount === 'torso' && b.x !== undefined) {
+      add({
+        kind: b.shape === 'circle' ? 'badgeCircle' : 'badgeRect',
+        x: b.x,
+        y: b.y,
+        z: b.z ?? t.d / 2,
+        w: b.w,
+        h: b.h,
+        colour: 'badge',
+        key: b.id,
+      });
+    }
+  }
+
+  return {
+    section,
+    gender,
+    style: opts.style ?? 'cute',
+    height: B.height,
+    parts,
+    dims: {
+      top,
+      HEAD_CY,
+      HRX,
+      HRY,
+      HRZ,
+      h,
+      t,
+      n,
+      SHOE_H,
+      SHORTS_Y,
+      SHORTS_TOP,
+      SOCK_H,
+      LEG_X,
+      ARM_X,
+      SHOULDER_Y,
+      SLEEVE_BOT,
+      WRIST_Y,
+      HAND_CY,
+      ARM_TILT,
+      HAT_Y,
+      HAT_TOP,
+      B,
+    },
+  };
+}
+
+/** 蛋形表面上一點（az 0 = 正前，+X = 戴者左，elev 正 = 上） */
+export function headPt(HRX, HRY, HRZ, azDeg, elevDeg, out) {
+  const az = (azDeg * Math.PI) / 180;
+  const el = (elevDeg * Math.PI) / 180;
+  return [
+    HRX * Math.cos(el) * Math.sin(az) * (1 + out / HRX),
+    HRY * Math.sin(el) * (1 + out / HRY),
+    HRZ * Math.cos(el) * Math.cos(az) * (1 + out / HRZ),
+  ];
+}
+
+export { clamp };

@@ -21,6 +21,13 @@
   做，先至唔會瞳孔埋喺眼白入面）、眉、鼻、口；`show_hair` 摘帽用；
   `face_cut` 改為真正喺 `head()` 挖凹；七個 `// color` 參數俾 PMM 出多色（AMS）揀色器；
   徽章凸字（`rank_text`，用 `Liberation Sans:style=Bold`，太細嘅章唔出字）。
+- **風格重做（2026-11-30 晚，回應「太硬綁綁又唔似 Minecraft」）**：
+  - 新增 `tools/figure_plan.mjs` —— **單一幾何來源**。`.scad` 同預覽 PNG 讀同一份，
+    唔會再出現「改咗 .scad、預覽冇改」。
+  - 兩種風格 `--style cute|blocky`：cute 用圓角盒／蛋形 + chibi 大頭（身高 1/4–1/5）、
+    腮紅、圓眼、微笑；blocky 用 0.06 圓角直落。
+  - 刪 `tools/scad_preview.mjs`（自己抄參數，係唔同步嘅根源）。
+  - 修：眉毛繞 y=0 轉飛到膊頭外、膊頭「護甲」、頭部尺寸跳。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
