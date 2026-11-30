@@ -44,6 +44,14 @@
   保留嘅 11 個：`emit_openscad`、`figure_plan`、`scad_lint`、`plan_preview`
   （PMM 線核心）＋ `glb_check`、`sheets`（GLB／B 線）＋ `compare_figure`、
   `render_app_geometry`（驗證用）。
+- **Scout World 3D 角色（B 線）第一版（2026-11-30）**：用戶確認 B = 成員喺
+  Scout World 裡面嘅 **3D 虛擬身份**（唔係 2D SVG，亦唔關徽章事）。
+  新增 `tools/world_char.mjs`：用 three.js 曲面（sphere／capsule／lathe）
+  砌 Q 版角色，16.7k 三角、約 70 cm 高，大黑眼珠＋高光、腮紅、細嘴、
+  髮帽＋後腦髮團＋額前碎髮、橙衫、棗紅領巾、深藍短褲、白襪黑鞋。
+  零件全部可以用 `palette`／`proportions` 覆寫，方便之後換膚色、髮型、制服。
+  預覽：`node tools/world_char_preview.mjs` → `tools/out/char.png`（正面｜側面｜頭部）。
+  **未做**：骨架、動畫、名牌、GLB 匯出實測。
 - 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
 
 > **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
