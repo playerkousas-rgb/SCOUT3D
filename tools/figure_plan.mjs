@@ -67,15 +67,18 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   const SHOE_Z = B.shoe.z;
   const SHORTS_TOP = B.leg.top;
   // 短褲底：矮過 app 嘅 leg.y + d*0.55（chibi 短褲要短啲、圓啲）
-  const SHORTS_Y = Math.max(B.leg.y + B.leg.d * 0.55, B.height * 0.3);
-  const SOCK_H = Math.max(4, B.height * 0.17);
+  // logo 風：短褲長到近膝（腿睇落短粗），露出嘅小腿好短
+  const SHORTS_Y = Math.max(B.leg.y + B.leg.d * 0.4, B.height * 0.24);
+  const SOCK_H = Math.max(4, B.height * 0.135);
 
   const LEG_X = B.leg.w / 2 + B.leg.gap / 2;
   // 手臂要貼住**加闊後**嘅恤衫（徽章喺 x ±10.8，唔會撞到）
-  const ARM_X = (t.w * 1.14) / 2 + B.upperArm.w / 2 + 0.4;
-  const SHOULDER_Y = top - 1;
+  // logo 手臂短、貼身；短袖長度受袖章限制（v 去到 18.7），唔可以縮
+  const ARM_X = (t.w * 1.14) / 2 + B.upperArm.w / 2 - 3.0;
+  const SHOULDER_Y = top + 0.5;
   const SLEEVE_BOT = SHOULDER_Y - B.sleeve.len;
-  const WRIST_Y = SLEEVE_BOT - B.lowerArm.h;
+  const FOREARM_H = B.lowerArm.h * 0.62; // logo 前臂短
+  const WRIST_Y = SLEEVE_BOT - FOREARM_H;
   const HAND_CY = WRIST_Y - B.hand.w * 0.5;
   const ARM_TILT = 12; // A-pose 度數
 
@@ -107,16 +110,16 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   /* ---------- 腿 ---------- */
   for (const side of [-1, 1]) {
     const x = side * LEG_X;
-    add({ kind: 'cyl', x, y: SHOE_H - 1, h: SHORTS_Y - SHOE_H + 2, d: B.leg.w * 0.98, colour: 'skin' });
-    add({ kind: 'cyl', x, y: SHOE_H - 0.6, h: SOCK_H, d: B.leg.w * 1.02, colour: 'sock' });
+    add({ kind: 'cyl', x, y: SHOE_H - 1, h: SHORTS_Y - SHOE_H + 2, d: B.leg.w * 1.06, colour: 'skin' });
+    add({ kind: 'cyl', x, y: SHOE_H - 0.6, h: SOCK_H, d: B.leg.w * 1.1, colour: 'sock' });
     add({
       kind: 'taperbox',
       x,
       y: SHORTS_Y,
-      w0: B.leg.w * 1.12,
-      w1: B.leg.w * 1.16,
-      d0: B.leg.d * 1.05,
-      d1: B.leg.d * 1.08,
+      w0: B.leg.w * 1.16,
+      w1: B.leg.w * 1.22,
+      d0: B.leg.d * 1.1,
+      d1: B.leg.d * 1.14,
       h: SHORTS_TOP - SHORTS_Y,
       round: r,
       colour: 'shorts',
@@ -141,19 +144,19 @@ export function planFigure(section, gender = 'boy', opts = {}) {
     // 圓膊頭：填平恤衫頂同袖之間嘅直角，睇落圓潤（唔會似護甲）
     add({
       kind: 'egg',
-      x: side * (t.w * 0.5 - 3.4),
-      y: SHOULDER_Y - 2.6,
-      d: B.sleeve.w * 1.16,
-      sy: 1.05,
-      sz: 1.15,
+      x: side * (t.w * 0.52 - 2.0),
+      y: top - B.sleeve.w * 0.62,
+      d: B.sleeve.w * 1.45,
+      sy: 0.95,
+      sz: 1.1,
       colour: 'shirt',
     });
     add({
       kind: 'cyl',
       x: side * ARM_X,
       y: WRIST_Y,
-      h: B.lowerArm.h + 1.2,
-      d: B.lowerArm.w * 1.14,
+      h: FOREARM_H + 1.2,
+      d: B.lowerArm.w * 1.18,
       rotZ: tilt,
       pivotY: SHOULDER_Y,
       colour: 'skin',
@@ -185,39 +188,100 @@ export function planFigure(section, gender = 'boy', opts = {}) {
     colour: 'shirt',
   });
 
-  /* ---------- 頭 + 頸 + 耳 + 腮紅 ---------- */
-  add({ kind: 'egg', x: 0, y: HEAD_CY, z: h.z, d: h.w, sy: 1.06, sz: 0.96, colour: 'skin' });
-  // chibi 幾乎冇頸：一小截就夠
-  add({ kind: 'cyl', x: 0, y: headBottom - 3, h: 6, d: n.w * 1.06, colour: 'skin' });
+  /* ---------- 頭 + 頸 + 耳 + 腮紅（對住 app logo 個 3D 公仔做） ---------- */
+  add({ kind: 'egg', x: 0, y: HEAD_CY, z: h.z, d: h.w, sy: 1.04, sz: 0.97, colour: 'skin' });
+  // logo 幾乎冇頸：一小截就夠
+  add({ kind: 'cyl', x: 0, y: headBottom - 3, h: 6, d: n.w * 1.04, colour: 'skin' });
+  // 耳仔
   for (const side of [-1, 1])
-    add({ kind: 'egg', x: side * HRX * 0.95, y: HEAD_CY + 1.2, z: h.z, d: 4.6, sy: 1.0, sz: 0.62, colour: 'skin' });
+    add({ kind: 'egg', x: side * HRX * 0.96, y: HEAD_CY + 0.5, z: h.z, d: 5.0, sy: 1.05, sz: 0.62, colour: 'skin' });
+  // 腮紅：logo 係淡淡嘅橢圓，貼喺面珠
   for (const side of [-1, 1]) {
-    const p = headPt(HRX, HRY, HRZ, side * 34, -7, 0.03);
-    add({ kind: 'egg', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: 4.8, sy: 0.72, sz: 0.34, colour: 'blush' });
+    const p = headPt(HRX, HRY, HRZ, side * 36, -8, 0.02);
+    add({ kind: 'egg', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: 5.4, sy: 0.66, sz: 0.3, colour: 'blush' });
   }
 
-  /* ---------- 面部 ---------- */
+  /* ---------- 面部：logo 係「大黑眼珠 + 微笑」，冇眼白 ---------- */
   for (const side of [-1, 1]) {
-    const p = headPt(HRX, HRY, HRZ, side * 20, 9, 0.3);
-    add({ kind: 'eye', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: 4.6 });
+    const p = headPt(HRX, HRY, HRZ, side * 21, 4, 0.1);
+    add({ kind: 'logoEye', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: h.w * 0.185 });
   }
+  // 眉：logo 好淡、貼住眼上
   for (const side of [-1, 1]) {
-    const p = headPt(HRX, HRY, HRZ, side * 21, 26, 0.06);
-    // 外側略高（side * 10）= 友善；負數會變嬲豬
-    add({ kind: 'brow', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], w: 4.6, hh: 0.5, d: 0.9, rotZ: side * 10 });
+    const p = headPt(HRX, HRY, HRZ, side * 21, 19, 0.04);
+    add({ kind: 'brow', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], w: h.w * 0.155, hh: h.w * 0.022, d: h.w * 0.03, rotZ: side * 6 });
   }
-  add({ kind: 'nose', y: HEAD_CY + HRY * 0.02, z: h.z + HRZ * 0.98 });
-  add({ kind: 'mouth', y: HEAD_CY - HRY * 0.34, z: h.z + HRZ * 0.92 });
+  add({ kind: 'nose', y: HEAD_CY - HRY * 0.04, z: h.z + HRZ * 0.97, scale: h.w / 20 });
+  // logo 個口其實係好細嘅一條線：用單一扁橢圓（唔用一排小球，會變一粒粒）
+  add({
+    kind: 'ellip',
+    x: 0,
+    y: HEAD_CY - HRY * 0.34,
+    z: h.z + HRZ * 0.925,
+    d: h.w * 0.085,
+    sx: 2.6,
+    sy: 0.62,
+    sz: 0.55,
+    colour: 'mouth',
+  });
+
+  /* ---------- 頭髮：貼住頭骨嘅髮帽 + 額前碎髮（唔可以遮住塊面） ---------- */
+  if (opts.hair !== false) {
+    // 髮帽：比頭大少少、向上向後移，令前額同眼區露皮膚
+    add({
+      kind: 'hairCap',
+      x: 0,
+      y: HEAD_CY + h.h * 0.2,
+      z: h.z - h.d * 0.12,
+      d: h.w * 1.06,
+      sy: 0.94,
+      sz: 1.0,
+      tilt: 10,
+      colour: 'hair',
+    });
+    // 後腦／兩側幾團，令個形唔會太圓
+    for (const [az, elev, sc] of [
+      [180, 22, 0.34],
+      [140, 18, 0.3],
+      [220, 18, 0.3],
+      [95, 10, 0.26],
+      [265, 10, 0.26],
+    ]) {
+      const p = headPt(HRX, HRY, HRZ, az, elev, 0.45);
+      add({ kind: 'tuft', x: p[0], y: HEAD_CY + p[1], z: h.z + p[2], d: h.w * sc, sy: 1.0, sz: 1.0, colour: 'hair' });
+    }
+    // 額前碎髮：只喺頭頂前方（elev 高），唔會落眼
+    for (const [az, elev, tilt] of [
+      [-34, 46, -14],
+      [-8, 50, -6],
+      [18, 47, 6],
+      [40, 43, 16],
+    ]) {
+      const p = headPt(HRX, HRY, HRZ, az, elev, 0.5);
+      add({
+        kind: 'tuft',
+        x: p[0],
+        y: HEAD_CY + p[1],
+        z: h.z + p[2],
+        d: h.w * 0.19,
+        sy: 0.85,
+        sz: 1.5,
+        tiltZ: tilt,
+        colour: 'hair',
+      });
+    }
+  }
 
   /* ---------- 帽 ---------- */
+  // 帽要坐喺髮帽（比頭大 1.06 倍）上面，唔可以穿過頭髮
   add({
     kind: 'hat',
-    y: HAT_Y,
-    z: h.z,
-    bandD: h.w * 0.99,
-    crownD1: h.w * 1.03,
-    crownD2: h.w * 0.62,
-    crownH: 7.4,
+    y: HAT_Y + h.h * 0.06,
+    z: h.z - h.d * 0.1,
+    bandD: h.w * 1.12,
+    crownD1: h.w * 1.16,
+    crownD2: h.w * 0.7,
+    crownH: h.h * 0.24,
     colour: 'hat',
   });
 
@@ -268,6 +332,7 @@ export function planFigure(section, gender = 'boy', opts = {}) {
       WRIST_Y,
       HAND_CY,
       ARM_TILT,
+      FOREARM_H,
       HAT_Y,
       HAT_TOP,
       B,

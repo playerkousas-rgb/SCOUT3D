@@ -27,6 +27,7 @@ const COL = {
   pupil: [0.08, 0.06, 0.04],
   brow: [0.16, 0.11, 0.08],
   mouth: [0.55, 0.22, 0.22],
+  hair: [0.27, 0.18, 0.13],
 };
 
 const args = process.argv.slice(2);
@@ -181,6 +182,43 @@ for (const p of plan.parts) {
       const q = new THREE.SphereGeometry((p.d * 0.48) / 2, 20, 14);
       q.scale(1, 0.9, 0.65);
       push(q, 'pupil', mat.clone().multiply(M().makeTranslation(p.x, p.y, p.z + p.d * 0.22)));
+      break;
+    }
+    case 'logoEye': {
+      // 大黑眼珠（唔要眼白）＋ 一點高光
+      const g = new THREE.SphereGeometry(p.d / 2, 26, 18);
+      g.scale(1, 1.12, 0.62);
+      push(g, 'pupil', at(p.x, p.y, p.z));
+      const hl = new THREE.SphereGeometry(p.d * 0.2, 12, 10);
+      push(hl, [1, 1, 1], mat.clone().multiply(M().makeTranslation(p.x - p.d * 0.16, p.y + p.d * 0.24, p.z + p.d * 0.3)));
+      break;
+    }
+    case 'smile': {
+      // logo 嘅微笑係「兩粒小圓 + 中間一小段」組成的淺笑，唔係一條線
+      // 微笑：5 粒細球排成「向下彎」嘅弧，互相重疊 → 睇落一段淺笑
+      const N = 11;
+      for (let i = 0; i < N; i++) {
+        const t = (i / (N - 1)) * 2 - 1;
+        const sx = t * p.w * 2.0;
+        const sy2 = (1 - t * t) * p.w * 0.62;
+        push(new THREE.SphereGeometry(p.w * 0.55, 10, 8), 'mouth', mat.clone().multiply(M().makeTranslation(sx, p.y + sy2, p.z)));
+      }
+      break;
+    }
+    case 'tuft': {
+      const g = new THREE.SphereGeometry(p.d / 2, 18, 14);
+      g.scale(1, p.sy, p.sz);
+      let m2 = at(p.x, p.y, p.z);
+      if (p.tiltZ) m2 = m2.multiply(M().makeRotationZ((p.tiltZ * Math.PI) / 180));
+      push(g, p.colour ?? 'hair', m2);
+      break;
+    }
+    case 'hairCap': {
+      const g = new THREE.SphereGeometry(p.d / 2, 30, 20);
+      g.scale(1, p.sy, p.sz);
+      let m2 = at(p.x, p.y, p.z);
+      if (p.tilt) m2 = m2.multiply(M().makeRotationX((p.tilt * Math.PI) / 180));
+      push(g, p.colour ?? 'hair', m2);
       break;
     }
     case 'brow':

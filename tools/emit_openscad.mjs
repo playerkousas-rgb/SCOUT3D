@@ -52,6 +52,7 @@ const COLOURS = {
   pupil: '#1A120C',
   brow: '#3A2A20',
   mouth: '#8C3838',
+  hair: '#4A2F24',
 };
 
 /* ============ 2. 徽章：按位置分組（每格一個 dropdown） ============ */
@@ -144,6 +145,29 @@ function partScad(p) {
     scale([1, 0.9, 0.55]) sphere(d = ${num(p.d)}, $fn = 36);
     translate([0, 0, ${num(p.d * 0.34)}]) sphere(d = ${num(p.d * 0.48)}, $fn = 28);
   }`;
+    case 'logoEye':
+      // logo 風：大黑眼珠 + 高光點，冇眼白
+      return `${wrap(`${T(p.x, p.y, p.z)} scale([1, 1.12, 0.62]) sphere(d = ${num(p.d)}, $fn = 32);`)}
+  color("#FFFFFF") ${T(p.x - p.d * 0.16, p.y + p.d * 0.24, p.z + p.d * 0.3)} sphere(d = ${num(p.d * 0.4)}, $fn = 18);`;
+    case 'smile': {
+      // 淺笑：三個小球排成弧形（比 torus 更似 logo，亦唔會變一條黑線）
+      // 5 粒細球排成向下彎嘅弧（打印時會融合成一段淺笑）
+      const balls = [];
+      const N = 11;
+      for (let i = 0; i < N; i++) {
+        const tt = (i / (N - 1)) * 2 - 1;
+        balls.push(`${T(tt * p.w * 2.0, p.y + (1 - tt * tt) * p.w * 0.62, p.z)} sphere(d = ${num(p.w * 1.1)}, $fn = 12);`);
+      }
+      return wrap(balls.join('\n  '));
+    }
+    case 'tuft':
+      return wrap(
+        `${T(p.x, p.y, p.z)} rotate([0, 0, ${num(p.tiltZ ?? 0)}]) scale([1, ${num(p.sy)}, ${num(p.sz)}]) sphere(d = ${num(p.d)}, $fn = 20);`,
+      );
+    case 'hairCap':
+      return wrap(
+        `${T(p.x, p.y, p.z)} rotate([${num(p.tilt ?? 0)}, 0, 0]) scale([1, ${num(p.sy)}, ${num(p.sz)}]) sphere(d = ${num(p.d)}, $fn = 32);`,
+      );
     case 'brow':
       return wrap(`${T(p.x, p.y, p.z)} rotate([0, 0, ${num(p.rotZ ?? 0)}]) cube([${num(p.w)}, ${num(p.hh)}, ${num(p.d)}], center = true);`);
     case 'nose':

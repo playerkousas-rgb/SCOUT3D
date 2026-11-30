@@ -95,7 +95,9 @@ test('帽貼頭，唔浮空', () => {
 test('手臂唔會同袖口斷開（喺 plan 層面驗，唔再靠 .scad 文字）', () => {
   const plan = planFigure('scout', 'boy', { style: 'cute' });
   const d = plan.dims;
-  assert.ok(Math.abs(d.WRIST_Y - (d.SLEEVE_BOT - d.B.lowerArm.h)) < 0.001, '手腕位置要同袖口一致');
+  // logo 風前臂刻意縮短（FOREARM_H），所以驗「手腕 = 袖口 − 前臂長」
+  assert.ok(Math.abs(d.WRIST_Y - (d.SLEEVE_BOT - d.FOREARM_H)) < 0.001, '手腕位置要同袖口一致');
+  assert.ok(d.FOREARM_H > 5, '前臂唔可以短到消失');
   assert.ok(d.HAND_CY < d.WRIST_Y, '手掌中心要喺手腕之下');
   assert.ok(d.WRIST_Y - d.HAND_CY < d.B.hand.w * 1.2, '手掌唔可以離手腕太遠');
 });
