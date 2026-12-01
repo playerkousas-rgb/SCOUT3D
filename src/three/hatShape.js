@@ -199,10 +199,28 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 40, rings = 28, 
       idx.push(a, b, a2, a2, b, b2);
     }
   }
-  // 倒數第二圈 → 頂點扇形
+  /*
+   * 倒數第二圈 → 頂點扇形（v42）
+   *
+   * 頂點唔可以放喺 (0, h/2, 0)。原因：側塌（squish）會把**所有** x 推去
+   * +x 一邊，但呢個寫死嘅 (0, ·, 0) 冇跟住推 →
+   *   · 貝雷帽（squish 0.55）真帽頂喺 x = +7.48，但「頂點」留喺 x = 0
+   *   · 個頂就變成一個斜錐，錐尖插喺帽身中間，唔喺帽頂
+   * 實測：帽頂最高點 4.750 喺 x=0，但頂部一圈其實延伸到 x=8.83
+   *   → 帽頂被削平，帽頂鈕（同帽章）睇落都好似浮喺半空
+   *
+   * 修法：頂點跟最後一圈嘅重心。
+   */
   const lastRow = (ROWS - 1) * N;
   const apex = pos.length / 3;
-  pos.push(0, h / 2, 0);
+  {
+    let cx = 0, cz = 0;
+    for (let i = 0; i < N; i++) {
+      cx += pos[(lastRow + i) * 3];
+      cz += pos[(lastRow + i) * 3 + 2];
+    }
+    pos.push(cx / N, h / 2, cz / N);
+  }
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
     idx.push(lastRow + i, apex, lastRow + i2);
@@ -238,6 +256,38 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 40, rings = 28, 
   const g = build(pos, idx, w, h, d);
   cache.set(key, g);
   return g;
+}
+
+/**
+ * 帽冠「頂蓋」表面高度：喺 (x, z) 呢個位置，帽冠表面最高 y 係幾多。
+ *
+ * 點解要呢個函數（v42，用戶：「頭頂上那一個立方體」）：
+ *   帽頂鈕同帽章一樣，唔可以用「中心 + 半高」估算位置 ——
+ *   帽冠係曲面，帽頂鈕擺喺 x=1.5 時，帽冠喺嗰度嘅高度同最高點差 0，
+ *   但一旦側塌（squish）令帽頂移去 x=2.11，鈕就會偏離帽頂。
+ *   唯一可靠做法 = 查帽冠**實際頂點**。
+ *
+ * 回傳：{ maxY, x, z } —— maxY = 該範圍內最高 y；x/z = 最高點位置。
+ * 冇任何頂點喺範圍內就回傳 null。
+ */
+export function crownTopAt(geo, x = 0, z = 0, radius = 2.2) {
+  const P = geo.attributes.position;
+  let maxY = -Infinity;
+  let bx = 0;
+  let bz = 0;
+  const r2 = radius * radius;
+  for (let i = 0; i < P.count; i++) {
+    const dx = P.getX(i) - x;
+    const dz = P.getZ(i) - z;
+    if (dx * dx + dz * dz > r2) continue;
+    const y = P.getY(i);
+    if (y > maxY) {
+      maxY = y;
+      bx = P.getX(i);
+      bz = P.getZ(i);
+    }
+  }
+  return Number.isFinite(maxY) ? { maxY, x: bx, z: bz } : null;
 }
 
 /** 帽簷／帽舌：一片薄板，但邊緣唔係刀切（有 0.25 cm 圓邊），斜度用 rotation 做 */

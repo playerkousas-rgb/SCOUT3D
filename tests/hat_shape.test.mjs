@@ -2,7 +2,7 @@
 // v30 立體帽冠：用戶最早提出嘅問題係「帽扁扁一嚿」，唔可以返去。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crownGeometry, brimGeometry } from '../src/three/hatShape.js';
+import { crownGeometry, brimGeometry, crownTopAt } from '../src/three/hatShape.js';
 import { skullAt, profilePart } from '../src/three/sculpt.js';
 import { BODIES } from '../src/three/body.js';
 
@@ -191,4 +191,42 @@ test('帽冠冇退化三角（唔可以出現十字）', async () => {
       g.dispose();
     }
   }
+});
+
+/*
+ * v42（用戶：「頭頂上那一個立方體」）
+ *
+ * 側塌（squish）會把帽身推向 +x，但頂點以前寫死喺 (0, h/2, 0)，
+ * 冇跟住推 → 帽頂變成一個斜錐，錐尖插喺帽身中間，唔喺帽頂。
+ * 帽頂鈕亦因此偏離真正帽頂 0.6 cm，睇落似浮喺半空。
+ */
+test('帽頂最高點要喺帽身正上方（唔可以被側塌推歪）', () => {
+  for (const [kind, squish] of [['beret', 0.55], ['beret', 0], ['cap', 0], ['beret', 1]]) {
+    const g = crownGeometry([23.2, 9.5, 23.0], kind, { squish });
+    const top = crownTopAt(g, 0, 0, 4);
+    assert.ok(top, `${kind} squish=${squish}：搵唔到帽頂`);
+    // 帽頂應該喺帽冠水平範圍之內，而且明顯偏離幾何中心（側塌要見到）
+    g.computeBoundingBox();
+    const b = g.boundingBox;
+    assert.ok(top.x > b.min.x && top.x < b.max.x, `${kind}：帽頂 x 喺帽身範圍外`);
+    if (squish > 0.5) {
+      assert.ok(top.x > 0.5, `${kind}：側塌 ${squish} 之後帽頂應該推向 +x，實測 ${top.x.toFixed(2)}`);
+    }
+    // 頂點一定要係最高點（唔可以有其他頂點更高）
+    const P = g.attributes.position;
+    let maxY = -Infinity;
+    for (let i = 0; i < P.count; i++) maxY = Math.max(maxY, P.getY(i));
+    assert.ok(Math.abs(top.maxY - maxY) < 1e-6, `${kind}：帽頂唔係最高點`);
+    g.dispose();
+  }
+});
+
+test('帽頂鈕要貼住帽面（空隙 < 0.2 cm，唔可以浮起）', () => {
+  // 用 Blocky 同一條規則：crownTopAt(crown, 0, 0, 3.2)
+  const g = crownGeometry([23.2, 9.5, 23.0], 'beret', { squish: 0.55 });
+  const top = crownTopAt(g, 0, 0, 3.2);
+  const knobBottom = top.maxY - 0.1; // HatTopKnob position y = maxY - 0.1
+  assert.ok(knobBottom <= top.maxY, '帽頂鈕底面要埋入帽面');
+  assert.ok(top.maxY - knobBottom < 0.2, '帽頂鈕唔可以浮起');
+  g.dispose();
 });

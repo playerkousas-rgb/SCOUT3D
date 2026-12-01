@@ -20,7 +20,7 @@ import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
 import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
 import { sculptBox } from './sculpt.js';
-import { crownGeometry, brimGeometry } from './hatShape.js';
+import { crownGeometry, brimGeometry, crownTopAt } from './hatShape.js';
 import { skullAt } from './sculpt.js';
 
 const CAP_BADGE = '/badges/cub_cap_badge.webp';
@@ -283,6 +283,34 @@ function CubHat({ B, girl, painted }) {
 }
 
 /**
+ * 帽頂鈕（v42）：貝雷帽頂嘅「小蒂」。
+ *
+ * 以前用 1.2 × 0.8 × 1.2 嘅硬邊方塊（Box）。擺喺一個連續曲面上面，
+ * 邊緣同曲面成 90°，無論點擺都見到四個直角 —— 用戶就係見到「一個立方體」。
+ *
+ * 而家：一個直徑 1.1 cm、高 0.55 cm 嘅圓頂（球缺 + 一圈薄裙邊），
+ * 全部圓滑，冇直線邊。落面 0.1 cm 埋入帽冠，唔會見到接縫。
+ */
+function HatTopKnob({ colour, painted, position }) {
+  const r = 0.55; // 半徑 cm（真貝雷帽嘅「蒂」大約 1 cm 闊）
+  const h = 0.55; // 凸出高度 cm
+  const mat = useMemo(
+    () => new THREE.MeshStandardMaterial({ color: colour, roughness: 0.85, metalness: 0, flatShading: false }),
+    [colour],
+  );
+  useEffect(() => () => mat.dispose(), [mat]);
+  // 半球壓扁成球缺：緯度由 0 到 90°，高度乘 h/r
+  const geo = useMemo(() => {
+    const g = new THREE.SphereGeometry(r, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+    g.scale(1, h / r, 1);
+    return g;
+  }, [h, r]);
+  useEffect(() => () => geo.dispose(), [geo]);
+  void painted;
+  return <mesh geometry={geo} material={mat} position={position} castShadow receiveShadow />;
+}
+
+/**
  * 童軍深綠色軟帽（手冊 P.30、P.98–99、P.102）：黑色膠邊離眉毛約 2 cm；向穿著者右邊（-x）拉低；
  * 金屬帽章戴喺帽身、膠邊上面、左眼（+x）上方（用戶 v17：唔好低到似戴喺頭髮上）。方塊造型只係示意。
  */
@@ -312,6 +340,20 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
     };
   }, [h, colour]);
   const { band, crown } = F;
+  /*
+   * 帽頂鈕位置（v42，用戶：「頭頂上那一個立方體」）
+   *
+   * 兩個問題：
+   *   ① 位置：以前寫死 x = 1.5。但側塌（squish 0.55）會把帽頂推去 +x，
+   *      實測真正帽頂喺 x = 2.11 —— 鈕偏離帽頂 0.6 cm，睇落就係「浮喺頭頂上面」。
+   *   ② 形狀：1.2 × 0.8 × 1.2 嘅硬邊方塊，擺喺一個順滑曲面上面，
+   *      邊緣同曲面成 90°，無論點擺都會見到四個直角 = 睇落就係「一個立方體」。
+   *      （貝雷帽頂係有一粒「小蒂」，但係圓嘅、貼住布面。）
+   *
+   * 修法：位置查帽冠實際頂點（crownTopAt），形狀改用圓頂鈕（Knob）。
+   */
+  const topAt = useMemo(() => crownTopAt(crownGeometry(crown, 'beret', { squish: 0.55 }), 0, 0, 3.2), [crown]);
+  const knob = { x: topAt?.x ?? 1.5, y: topAt?.maxY ?? crown[1] / 2, z: topAt?.z ?? 0 };
   const eyeX = h.w / 2 - 5.25; // 穿著者左眼（+x）
   // 帽章戴喺帽身（綠色）上、左眼上方，底邊貼住膠邊頂（v17 用戶：以前太低，好似戴喺頭髮上）。
   // 放喺帽身 group 入面，跟帽身一齊側；group 原點 x = -2，所以本地 x = eyeX + 2。
@@ -328,7 +370,8 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
       <Crown kind="beret" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} squish={0} />
       <group position={CROWN} rotation={[-0.05, 0, 0.14]}>
         <Crown kind="beret" size={crown} faces={F.crownF} painted={painted} position={[0, 0, 0]} squish={0.55} />
-        <Box size={[1.2, 0.8, 1.2]} faces={F.knob} painted={painted} position={[1.5, crown[1] / 2 + 0.4, 0]} />
+        {/* 帽頂鈕：底邊埋入帽面 0.1 cm，唔會見到縫 */}
+        <HatTopKnob colour={colour} painted={painted} position={[knob.x, knob.y - 0.1, knob.z]} />
         {cap ? (
           <RankCapBadge tex={badgeTex} painted={painted} position={[local.x, local.bottom, local.z]} />
         ) : (
