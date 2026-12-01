@@ -1,6 +1,7 @@
 // SCOUT3D v1.0 · © SCOUT SYSTEM
 // v30 立體帽冠：用戶最早提出嘅問題係「帽扁扁一嚿」，唔可以返去。
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { crownGeometry, brimGeometry, crownTopAt } from '../src/three/hatShape.js';
 import { skullAt, profilePart } from '../src/three/sculpt.js';
@@ -229,4 +230,40 @@ test('帽頂鈕要貼住帽面（空隙 < 0.2 cm，唔可以浮起）', () => {
   assert.ok(knobBottom <= top.maxY, '帽頂鈕底面要埋入帽面');
   assert.ok(top.maxY - knobBottom < 0.2, '帽頂鈕唔可以浮起');
   g.dispose();
+});
+
+/*
+ * v43（用戶：「帽章要上移一點點，現在貼在帽的底邊」）
+ *
+ * 帽章底邊以前用「帽冠底面 + 0.15」計，但帽冠底面同黑色膠邊頂差 3.35 cm，
+ * 所以帽章整個戴喺膠邊上面。呢個 test 直接計返真實高度，唔靠讀原始碼字串。
+ */
+test('軟帽帽章要喺黑色膠邊上面，而且成個章都仍然喺帽身上', async () => {
+  const { skullAt } = await import('../src/three/sculpt.js');
+  for (const s of ['scout', 'venture', 'rover', 'leader']) {
+    const B = BODIES[s].boy;
+    const h = B.head;
+    const headTop = h.y + h.h;
+    const browY = headTop - 7.5;
+    const bandY = browY + 3;
+    const lo = skullAt(h.w, h.d, 0.55);
+    const hi = skullAt(h.w, h.d, 0.74);
+    const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
+    const crown = [h.w + 4.2, 9.5, h.d + 3.4];
+    const crownBottom = browY + 0.6;
+    const crownTop = crownBottom + crown[1];
+    const bandTop = bandY + band[1] / 2;
+    // 直接讀 Blocky.jsx 嘅常數（唔好喺 test 再寫死一次，否則改壞咗都驗唔到）
+    const BADGE_ABOVE_BAND = parseFloat(
+      readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8').match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1],
+    );
+    const badgeH = 2.6; // scout_cap_badge 係正方形，闊 2.6
+    const badgeBottom = bandTop + BADGE_ABOVE_BAND;
+    const badgeTop = badgeBottom + badgeH;
+
+    assert.ok(badgeBottom > bandTop, `${s}：帽章底邊 ${badgeBottom.toFixed(2)} 要高過膠邊頂 ${bandTop.toFixed(2)}`);
+    assert.ok(badgeTop < crownTop, `${s}：帽章頂 ${badgeTop.toFixed(2)} 唔可以超出帽冠頂 ${crownTop.toFixed(2)}`);
+    // 帽章要成個（由底到頂）都喺帽冠高度範圍之內
+    assert.ok(badgeBottom > crownBottom, `${s}：帽章底邊要高過帽冠底`);
+  }
 });

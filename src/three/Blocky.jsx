@@ -20,7 +20,7 @@ import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
 import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS } from './look.js';
 import { sculptBox } from './sculpt.js';
-import { crownGeometry, brimGeometry, crownTopAt } from './hatShape.js';
+import { crownGeometry, brimGeometry, crownTopAt, crownFrontAt } from './hatShape.js';
 import { skullAt } from './sculpt.js';
 
 const CAP_BADGE = '/badges/cub_cap_badge.webp';
@@ -31,6 +31,17 @@ const SEA_LEADER_CAP_BADGE = '/badges/leader/sea_leader_cap_badge.webp'; // 海�
 const HK_BADGE = '/badges/hong_kong_badge.webp'; // 會巾領巾尖嘅香港章（手冊 P.108）
 const GILWELL_TARTAN = '/badges/leader/gilwell_tartan.webp'; // 基維爾領巾尖格仔布（手冊 P.109）
 const MESS_CAP_BADGE = '/badges/leader/mess_cap_badge.webp'; // 晚禮服黑色硬帽銀色帽章（手冊 P.208）
+/**
+ * 帽章幾何常數（v43）
+ *
+ * BADGE_ABOVE_BAND：帽章底邊離黑色膠邊頂幾遠（cm）。
+ *   貝雷帽嘅帽章戴喺膠邊上面嘅帽身，唔係貼住膠邊 —— 但亦唔可以太高，
+ *   太高會頂到帽頂收窄位。帽冠高 9.5 cm，2.0 cm = 由帽底起 21% 高度，
+ *   成個章（4.5 cm）都仍然喺帽身中段，唔會頂到帽頂收窄位。
+ * CAP_BADGE_W：帽章闊度（cm），同下面 planeGeometry 一樣。
+ */
+const BADGE_ABOVE_BAND = 2.0;
+const CAP_BADGE_W = 2.6;
 const LAPEL_FLEUR = '/badges/leader/lapel_fleur.webp'; // 晚禮服翻領銀色童軍徽（手冊 P.208–211 金屬肩章入面嘅銀色童軍徽）
 const LONG_SKIRT_BOTTOM = 13; // 晚禮服黑色長裙腳離地（手冊 P.62 附圖：去到腳眼上面）
 
@@ -364,7 +375,27 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
   // 帽冠底面 = 眉上面 0.6 cm（唔會遮眉、唔會遮眼；原本設計 129.5 係啱嘅）
   const CROWN_BOTTOM = browY + 0.6;
   const CROWN = [-2, CROWN_BOTTOM + crown[1] / 2, h.z - 0.5];
-  const local = { x: eyeX - CROWN[0], bottom: -crown[1] / 2 + 0.15, z: crown[2] / 2 + 0.08 };
+  /*
+   * 帽章位置（v43，用戶：「帽章要上移一點點，現在貼在帽的底邊」）
+   *
+   * 之前 local.bottom = −crown[1]/2 + 0.15 —— 即係帽冠底面再落 0.15 cm。
+   * 實測（scout 軟帽）：帽冠底 147.10、**黑色膠邊頂 150.60** → 帽章底 147.25
+   * 比膠邊頂仲低 3.35 cm，即係整個章都戴喺黑色膠邊上面（難怪睇落「貼住帽底邊」）。
+   * 而且 z 用 crown[2]/2（帽冠最大半深 12.2），喺帽章高度帽面實際只有 11.94
+   * → 浮空 0.34 cm。
+   *
+   * 修法：唔再用「帽冠底面加幾多」呢種寫法（帽冠底面同膠邊頂差幾遠，
+   * 每個支部都唔同，寫死就會錯）。改為：
+   *   ① 直接量膠邊頂，帽章底 = 膠邊頂 + 1.0 cm（用戶：「真的是高一點點」）
+   *   ② z 查帽冠喺該高度嘅**實際最大 z**（唔用最大半深），再貼 0.1 cm
+   */
+  const badgeBottomWorld = bandY + band[1] / 2 + BADGE_ABOVE_BAND;
+  const localBottom = badgeBottomWorld - (CROWN[1] + crown[1] / 2); // 帽身 group 嘅本地 y
+  const local = {
+    x: eyeX - CROWN[0],
+    bottom: localBottom,
+    z: crownFrontAt(crown, eyeX - CROWN[0], localBottom + CAP_BADGE_W * 0.75, h.z) - CROWN[2] + 0.1,
+  };
   return (
     <group>
       <Crown kind="beret" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} squish={0} />

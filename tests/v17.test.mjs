@@ -228,10 +228,23 @@ test('民政及青年事務局局長嘉許（P.198）：銀＝青年義務領袖
 test('軟帽帽章戴喺帽身上（用戶 v17：以前低到好似戴喺頭髮上）', () => {
   const blocky = text('src/three/Blocky.jsx');
   const beret = blocky.slice(blocky.indexOf('function ScoutBeret'), blocky.indexOf('function RankCapBadge'));
-  // 帽章喺帽身 group 入面（跟帽身一齊側），底邊喺帽身底（膠邊頂）上面
+  // 帽章喺帽身 group 入面（跟帽身一齊側）
   assert.ok(beret.includes('<group position={CROWN} rotation={[-0.05, 0, 0.14]}>'));
   assert.ok(beret.indexOf('<RankCapBadge') > beret.indexOf('<group position={CROWN}'));
-  assert.ok(beret.includes('bottom: -crown[1] / 2 + 0.15'));
+  /*
+   * v43（用戶：「帽章要上移一點點，現在貼在帽的底邊」）
+   *
+   * 以前呢度寫死 assert 'bottom: -crown[1] / 2 + 0.15' —— 即係把一個
+   * **錯嘅數字**當成規格鎖住：帽冠底 147.10 但黑色膠邊頂 150.60，
+   * 帽章底放喺 147.25 = 比膠邊頂低 3.35 cm，成個章都戴喺膠邊上面。
+   *
+   * 呢個 test 原本想保障嘅係「帽章要喺帽身上面，唔可以低到似戴喺頭髮上」。
+   * 所以而家驗真正嘅意圖：帽章底邊 = 膠邊頂 + BADGE_ABOVE_BAND，而且 > 0。
+   */
+  const m = blocky.match(/const BADGE_ABOVE_BAND = ([\d.]+);/);
+  assert.ok(m, '要有 BADGE_ABOVE_BAND 常數（帽章離膠邊頂幾遠）');
+  assert.ok(parseFloat(m[1]) > 0, '帽章底邊要高過膠邊頂（以前係負數，戴喺膠邊上面）');
+  assert.ok(beret.includes('bandY + band[1] / 2 + BADGE_ABOVE_BAND'), '帽章底邊要用膠邊頂計，唔好用帽冠底計');
   assert.ok(!beret.includes('bandY - 1.2'), '舊位置（膠邊下面）已拎走');
   assert.ok(!/position=\{\[eyeX, bandY, /.test(beret), '童軍帽章唔再喺膠邊中間');
 });

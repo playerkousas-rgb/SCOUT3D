@@ -290,6 +290,28 @@ export function crownTopAt(geo, x = 0, z = 0, radius = 2.2) {
   return Number.isFinite(maxY) ? { maxY, x: bx, z: bz } : null;
 }
 
+/**
+ * 帽冠「正面」深度：喺 (x, y) 呢個位置，帽冠表面最出嘅 z 係幾多（本地座標）。
+ *
+ * 用途：帽章貼帽面。唔可以用 crown[j]/2（帽冠**最大**半深）——
+ * 帽冠係超橢圓截面，喺帽章嘅高度同左右位置，實際深度細過最大值，
+ * 用最大值就會令帽章浮喺帽面前面（實測浮 0.34 cm）。
+ *
+ * yFrom / yTo = 帽章嘅高度範圍（本地 y），一齊掃，取最出嗰點，
+ * 保證帽章成個高度都唔會陷入帽冠。
+ */
+export function crownFrontAt(geo, x, yFrom, yTo, radius = 1.6) {
+  const P = geo.attributes.position;
+  let best = -Infinity;
+  for (let i = 0; i < P.count; i++) {
+    if (Math.abs(P.getX(i) - x) > radius) continue;
+    const y = P.getY(i);
+    if (y < yFrom || y > yTo) continue;
+    best = Math.max(best, P.getZ(i));
+  }
+  return Number.isFinite(best) ? best : null;
+}
+
 /** 帽簷／帽舌：一片薄板，但邊緣唔係刀切（有 0.25 cm 圓邊），斜度用 rotation 做 */
 export function brimGeometry([w, h, d], { segs = 40 } = {}) {
   const key = `brim|${w}|${h}|${d}|${segs}`;
