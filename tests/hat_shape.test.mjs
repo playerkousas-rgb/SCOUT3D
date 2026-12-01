@@ -111,3 +111,19 @@ test('帽冠全部三角繞向都向外（唔可以有透視）', async () => {
     }
   }
 });
+
+test('帽冠比例似貝雷帽（闊／高 ≥ 2.2），唔可以變高帽', async () => {
+  // 用戶：「改為修帽形，現在太高了」
+  // 參考圖（貝雷帽）比例 ≈ 闊 2.5 × 高。之前 8.5 高 → 闊/高 只得 2.4 但視覺上似桶。
+  const { crownGeometry: cg } = await import('../src/three/hatShape.js');
+  for (const [w, h, d] of [[22.6, 7.5, 23.6], [23.4, 8.5, 24.4]]) {
+    const g = cg([w, h, d], 'cap', { squish: 0 });
+    g.computeBoundingBox();
+    const bb = g.boundingBox;
+    const width = bb.max.x - bb.min.x;
+    const height = bb.max.y - bb.min.y;
+    const ratio = width / height;
+    assert.ok(ratio >= 2.2, `帽冠闊 ${width.toFixed(1)} / 高 ${height.toFixed(1)} = ${ratio.toFixed(2)}，要 ≥ 2.2（唔可以太像高帽）`);
+    g.dispose();
+  }
+});

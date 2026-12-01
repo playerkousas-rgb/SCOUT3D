@@ -91,7 +91,7 @@ import { crownGeometry as cg2 } from '../src/three/hatShape.js';
 
 function cubHatRange(head, girl) {
   const headTop = head.y + head.h;
-  const crown = girl ? [head.w + 4.4, 9.5, head.d + 4.4] : [head.w + 3.6, 8.5, head.d + 3.6];
+  const crown = girl ? [head.w + 4.4, 8.5, head.d + 4.4] : [head.w + 3.6, 7.5, head.d + 3.6];
   const cy = headTop - 7.0 + crown[1] / 2;
   const g = cg2(crown, girl ? 'bucket' : 'cap', { squish: 0 });
   const p = g.attributes.position;
