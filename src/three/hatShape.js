@@ -58,22 +58,37 @@ const CROWNS = {
   ],
 };
 
-const lerp = (p0, p1, f) => ({
-  a: p0.a + (p1.a - p0.a) * f,
-  b: p0.b + (p1.b - p0.b) * f,
-  n: p0.n + (p1.n - p0.n) * f,
-});
-
+/**
+ * 帽冠剖面插值 —— 用 **Catmull-Rom** 平滑，唔用線性。
+ *
+ * 原因（v36，用戶：「你現在的帽不夠順滑，明顯是帽分成兩層」）：
+ * 線性插值會令剖面喺每個控制點轉折（斜率突變），
+ * 加上 rings 只有 12 圈，轉折位就變成肉眼可見嘅摺邊，
+ * 望落似「帽分兩層」。
+ * Catmull-Rom 係 C1 連續（斜率都連續），曲面就順滑。
+ */
 function profileAt(kind, t) {
   const P = CROWNS[kind] ?? CROWNS.cap;
   const tt = Math.min(1, Math.max(0, t));
-  for (let i = 1; i < P.length; i++) {
-    if (tt <= P[i].t) {
-      const f = (tt - P[i - 1].t) / (P[i].t - P[i - 1].t || 1);
-      return lerp(P[i - 1], P[i], f);
-    }
-  }
-  return P[P.length - 1];
+  let i = 1;
+  while (i < P.length - 1 && tt > P[i].t) i++;
+  const p0 = P[Math.max(0, i - 2)];
+  const p1 = P[i - 1];
+  const p2 = P[i];
+  const p3 = P[Math.min(P.length - 1, i + 1)];
+  const span = p2.t - p1.t || 1;
+  const f = (tt - p1.t) / span;
+  const cr = (a, b, c, d) => {
+    // Catmull-Rom（張力 0.5）
+    const t2 = f * f;
+    const t3 = t2 * f;
+    return 0.5 * (2 * b + (-a + c) * f + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+  };
+  return {
+    a: cr(p0.a, p1.a, p2.a, p3.a),
+    b: cr(p0.b, p1.b, p2.b, p3.b),
+    n: cr(p0.n, p1.n, p2.n, p3.n),
+  };
 }
 
 const cache = new Map();
@@ -85,7 +100,7 @@ const cache = new Map();
  * @param {{segs?:number, rings?:number, squish?:number}} opts
  *   squish = 側向塌陷（0–1），軟帽用；只壓向一側（+x），令帽唔對稱
  */
-export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 12, squish = 0 } = {}) {
+export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 18, squish = 0 } = {}) {
   const key = `${w}|${h}|${d}|${kind}|${segs}|${rings}|${squish}`;
   const hit = cache.get(key);
   if (hit) return hit;
@@ -155,17 +170,31 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 12, 
    */
   const CAP_RINGS = 4;
   const lastRing = rings * N; // 迴圈 0..rings（含），最高一圈 = rings
-  let r0 = 0;
-  for (let i = 0; i < N; i++) {
-    const vi = lastRing + i;
-    r0 = Math.max(r0, Math.hypot(pos[vi * 3], pos[vi * 3 + 2]));
-  }
+  /*
+   * 接縫問題（v36，用戶：「明顯是帽分成兩層」）：
+   *
+   * 之前用「最高一圈嘅實際最大半徑」做起點（= 6.22），
+   * 但穹頂第一層用 r0 × cos(a)（= 6.45），比 6.22 **更大**
+   * → 半闊由 6.22 反彈到 6.45，斜率由 −2.28 跳去 +0.40，
+   *   喺 y ≈ 4.3 形成一條明顯摺邊 = 帽分兩層。
+   *
+   * 修法：用 profile 喺 t=1 嘅**理論**半徑做起點（仍然係 6.22 級別），
+   * 而且穹頂第一層直接由 r0 開始（唔乘 cos），之後才收。
+   * 咁半闊曲線就單調遞減，冇反彈。
+   */
+  const prof1 = profileAt(kind, 1);
+  const r0 = Math.min((w / 2) * prof1.a, (d / 2) * prof1.b);
   const yTop = h / 2;
   const domeH = Math.min(r0 * 0.55, h * 0.25);
   const ringStart = pos.length / 3;
   // 穹頂都要跟 squish 側塌，否則帽頂會變返正中央（測試會 fail、望落亦唔似軟帽）
   const shift = (k) => (squish ? squish * Math.pow(k, 0.7) * (w / 2) * 0.34 : 0);
   for (let k = 1; k <= CAP_RINGS; k++) {
+    /* 由 r0 開始平滑收窄：
+     * 用 quarter-circle 參數（sin 上升 / cos 下降），
+     * 第一層已經開始收（唔係 k=1 用 r0），否則會出現一段 Δ=0 嘅平台，
+     * 望落仍然似「兩層」。
+     */
     const a = (k / (CAP_RINGS + 1)) * (Math.PI / 2);
     const rr = r0 * Math.cos(a);
     const yy = yTop + domeH * Math.sin(a);

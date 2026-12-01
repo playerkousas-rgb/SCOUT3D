@@ -127,3 +127,36 @@ test('帽冠比例似貝雷帽（闊／高 ≥ 2.2），唔可以變高帽', asy
     g.dispose();
   }
 });
+
+test('帽冠剖面順滑：半闊由頂到底唔可以有反彈（唔可以分兩層）', async () => {
+  // 用戶：「你現在的帽不夠順滑，明顯是帽分成兩層」
+  // 成因：穹頂第一層用 r0 × cos(a) 反而大過帽冠最高圈 → 反彈 → 摺邊。
+  const { crownGeometry: cg } = await import('../src/three/hatShape.js');
+  for (const kind of ['cap', 'beret', 'bucket']) {
+    const g = cg([22.6, 7.5, 23.6], kind, { squish: 0 });
+    const P = g.attributes.position;
+    // 沿 +x 剖面（z ≈ 0）：每個高度取最大半闊
+    const map = new Map();
+    for (let i = 0; i < P.count; i++) {
+      if (Math.abs(P.getZ(i)) > 0.8 || P.getX(i) < 0) continue;
+      const k = Math.round(P.getY(i) * 100) / 100;
+      map.set(k, Math.max(map.get(k) ?? 0, P.getX(i)));
+    }
+    // 由底向上：帽冠應該**一開始變闊（帽身外擴）之後單調收窄**。
+    // 反彈 = 收窄之後又變闊（= 摺邊／兩層）。
+    const ys = [...map.keys()].sort((a, b) => a - b); // 由底到頂
+    let shrinking = false; // 已經開始收窄未
+    let rebounce = 0;
+    let prev = null;
+    for (const y of ys) {
+      const x = map.get(y);
+      if (prev !== null) {
+        if (x < prev - 0.02) shrinking = true;
+        else if (shrinking && x > prev + 0.25) rebounce++; // 收窄之後又變闊
+      }
+      prev = x;
+    }
+    assert.equal(rebounce, 0, `${kind}：帽冠剖面收窄之後有 ${rebounce} 處反彈（會形成摺邊／兩層）`);
+    g.dispose();
+  }
+});

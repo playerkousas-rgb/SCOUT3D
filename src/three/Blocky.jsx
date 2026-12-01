@@ -198,7 +198,33 @@ function CubHat({ B, girl, painted }) {
     };
   }, [girl, h]);
   const { crown, brim } = F;
-  const front = h.z + crown[2] / 2 + 0.06;
+  /*
+   * 帽章位置（v36，用戶：「帽章位置也不對，貼著帽下端是錯的」）
+   *
+   * 錯喺兩處：
+   *   ① y：用 base + crown[1] × 0.5 = 帽冠正中央（130.75），
+   *      但帽冠中心已經因為改高而移咗，帽章視覺上跌到帽冠下半部。
+   *   ② z：用 crown[2] / 2（帽冠**最大**深度）貼死，
+   *      但帽章 y = 132.4 時帽冠已經收窄（半深只有 ~9），
+   *      所以帽章浮喺帽冠前面 2 cm。
+   *
+   * 正解：y 放喺帽冠上面 1/3（= 帽冠底 + 0.72 × 高），
+   *       z 按該高度嘅 profile 半徑計，再貼多 0.15 cm。
+   */
+  const crownBottomY = headTop - 7.0;
+  const badgeY = crownBottomY + crown[1] * 0.72; // 帽冠上面 1/3
+  const tBadge = (badgeY - crownBottomY) / crown[1]; // 0..1
+  // 該高度嘅 profile 係幾多（用同 hatShape 一樣嘅插值點）
+  const prof = (() => {
+    const P = [
+      [0.0, 0.94], [0.15, 1.0], [0.4, 1.02], [0.62, 0.96], [0.82, 0.82], [1.0, 0.55],
+    ];
+    let i = 1;
+    while (i < P.length - 1 && tBadge > P[i][0]) i++;
+    const f = (tBadge - P[i - 1][0]) / (P[i][0] - P[i - 1][0] || 1);
+    return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f;
+  })();
+  const front = h.z + (crown[2] / 2) * prof + 0.15;
   return (
     <group>
       <Crown
@@ -224,7 +250,7 @@ function CubHat({ B, girl, painted }) {
       ) : (
         <Brim size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.3, h.z + crown[2] / 2 + brim[2] / 2 - 1]} rotation={[0.1, 0, 0]} />
       )}
-      <mesh position={[0, base + crown[1] * 0.5, front]}>
+      <mesh position={[0, badgeY, front]}>
         <planeGeometry args={[3.2, 2.4]} />
         <meshStandardMaterial map={painted ? badgeTex : null} color={painted ? '#f2f2f2' : '#b4b6b9'} roughness={0.8} polygonOffset polygonOffsetFactor={-2} />
       </mesh>
