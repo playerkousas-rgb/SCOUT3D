@@ -38,7 +38,7 @@ const dirOf = (theta, phi) => [Math.sin(phi) * Math.sin(theta), Math.cos(phi), M
  * 男仔：短陰（4.5 cm，前面一撮撮）、鬢角、耳仔上面、後面去到 15 cm。
  * 女仔：齊陰、兩邊遮住耳仔、後面去到下巴高度。
  */
-export function hairDrop(theta, style, h) {
+export function hairDrop(theta, style, h, hat = false) {
   const c = Math.cos(theta); // 1 = 前，-1 = 後
   const s = Math.abs(Math.sin(theta)); // 1 = 側
   const long = style === 'pigtails';
@@ -58,6 +58,11 @@ export function hairDrop(theta, style, h) {
   drop += (long ? 0.35 : 0.45) * Math.pow(Math.abs(Math.sin(theta * (long ? 30 : 24))), 3);
   // 男仔鬢角（耳仔前面）
   if (!long && s > 0.75 && c > 0.05 && c < 0.45) drop += 3 * Math.sin(((c - 0.05) / 0.4) * Math.PI);
+  // 戴帽：髮腳要收短，否則碎髮會由帽冠下面穿出嚟
+  // （用戶：「戴帽子頭頂會有頭髮穿出來」）。
+  // 帽冠底面喺眉上面 0.6 cm；頭髮原本去到眉下面 2 cm → 穿 2.6 cm。
+  // 收短到眉上面 1.5 cm 就完全藏喺帽入面。
+  if (hat) drop = Math.min(drop, h / 2 - 6.0);
   return drop;
 }
 
@@ -79,7 +84,7 @@ export function hairGeometry(head, style = 'short', hat = false) {
   const row = NV + 2; // 0..NV 表面 + 1 行摺入
   for (let i = 0; i <= NU; i++) {
     const theta = (i / NU) * Math.PI * 2;
-    const drop = hairDrop(theta, style, head.h);
+    const drop = hairDrop(theta, style, head.h, hat);
     // 搵 phi：表面點嘅 y = top − drop
     let lo = 0, hi = Math.PI * 0.98;
     for (let it = 0; it < 30; it++) {

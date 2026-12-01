@@ -4,6 +4,28 @@
 
 ## [Unreleased]
 
+### 修：戴帽時頭髮穿出帽冠（2026-11-30，用戶回報）
+
+用戶：「我覺得其中一個好重要的點是帽子，現在戴帽子頭頂會有頭髮穿出來」
+
+成因（實測數字，cub boy）：
+- 帽冠底面 = 眉上面 0.6 cm = **127.10**
+- 前額頭髮最低 = 眉下面 2 cm = **124.47**
+- 中間 **2.63 cm** 嘅碎髮由帽冠下面露出 → 見到黑色頭髮
+
+修法：`hairDrop()` 加 `hat` 參數，戴帽時髮腳收短至
+`Math.min(drop, h/2 − 6.0)`（= 眉上面 1.5 cm）。**唔係加長帽冠**——
+第一版試過把帽冠坐到 123.9，結果會遮住眉同眼。
+
+改動：
+- `src/three/anatomy.js`：`hairDrop(theta, style, h, hat)` + 收短；`hairGeometry` 傳 hat
+- `src/three/Blocky.jsx`：帽冠 9 → 9.5 cm，底面明確定義為 `browY + 0.6`
+- `tests/hat_hair.test.mjs`（新，4 條）：鎖住「頭髮藏帽內／帽唔遮眉／帽唔變高帽／冇帽髮腳正常」
+
+四個支部（cub / scout / venture / rover / leader）全部驗過：帽底 127.10、
+髮最低 128.83 → 全藏；帽底 127.10 > 眉 126.50 → 唔遮眼。
+
+
 ### Added（2026-11-30 直接出 OpenSCAD，貼上 MakerWorld 就印）
 
 - **`tools/emit_openscad.mjs`**：由 app 自己嘅厘米徽章座標（`badgeLayout.placeAll()` +

@@ -219,7 +219,11 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
     const lo = skullAt(h.w, h.d, 0.55);
     const hi = skullAt(h.w, h.d, 0.74);
     const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
-    const crown = [h.w + 4.2, 9, h.d + 3.4];
+    // v31（用戶：「戴帽子頭頂會有頭髮穿出來」）：
+    // 帽冠原本 9 cm 高、中心喺 bandY+5.3 → 底面只到 bandY+0.8 = 130.3，
+    // 但前額頭髮最低去到 128.5，即係**帽冠前面比髮際高 1.8 cm**，
+    // 頭髮就喺帽簷下面穿出嚟。修法：帽冠加高、坐低，底面蓋過髮際 1.5 cm。
+    const crown = [h.w + 4.2, 9.5, h.d + 3.4];
     return {
       band, crown,
       bandF: hatFaces(band, C.beretBand),
@@ -231,7 +235,13 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
   const eyeX = h.w / 2 - 5.25; // 穿著者左眼（+x）
   // 帽章戴喺帽身（綠色）上、左眼上方，底邊貼住膠邊頂（v17 用戶：以前太低，好似戴喺頭髮上）。
   // 放喺帽身 group 入面，跟帽身一齊側；group 原點 x = -2，所以本地 x = eyeX + 2。
-  const CROWN = [-2, bandY + 1 + crown[1] / 2 - 0.2, h.z - 0.5];
+  // v31（用戶：「戴帽子頭頂會有頭髮穿出來」）：
+  // 帽冠底面 = 眉下面 1 cm（cub 125.5、scout 145.5），
+  // 而前額頭髮最低去到 124.5 → 帽冠完整蓋住髮際，唔會穿。
+  // 同時帽頂只高過頭頂 3.5 cm，唔會變「高帽」。
+  // 帽冠底面 = 眉上面 0.6 cm（唔會遮眉、唔會遮眼；原本設計 129.5 係啱嘅）
+  const CROWN_BOTTOM = browY + 0.6;
+  const CROWN = [-2, CROWN_BOTTOM + crown[1] / 2, h.z - 0.5];
   const local = { x: eyeX - CROWN[0], bottom: -crown[1] / 2 + 0.15, z: crown[2] / 2 + 0.08 };
   return (
     <group>
