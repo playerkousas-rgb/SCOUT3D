@@ -381,3 +381,26 @@ test('帽章要喺帽冠中間，而且四角唔可以凸出帽冠側影', () =>
     assert.ok(worst > -0.3, `${s}：帽章有角凸出帽冠側影 ${(-worst).toFixed(2)} cm`);
   }
 });
+
+/*
+ * v47（用戶：「如果將帽分成 5 份，帽章應該放在由上數下來 3.5–4.5 或 3–4 那位置」）
+ *
+ * 帽章要喺帽冠**下段**，唔係中間。呢個 test 把「由上數幾多份」呢個
+ * 用戶用嘅語言，直接換算成比例去驗 —— 咁以後就唔會又推返上中間。
+ */
+test('帽章要喺帽冠由上數落 3–4.5 / 5 嘅位置（唔可以推返上中間）', () => {
+  const src = readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8');
+  const frac = parseFloat(src.match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/)[1]);
+  const BH = parseFloat(src.match(/const CAP_BADGE_H = ([\d.]+);/)[1]);
+  const crownH = 9.5; // beret crown[1]
+  // 由上數落幾多份（5 等分）；frac 由下數
+  const centreFromTop = (1 - frac) * 5;
+  const topFromTop = (1 - (frac + BH / 2 / crownH)) * 5;
+  const bottomFromTop = (1 - (frac - BH / 2 / crownH)) * 5;
+  assert.ok(
+    centreFromTop >= 3.0 && centreFromTop <= 4.5,
+    `帽章中心喺由上數 ${centreFromTop.toFixed(2)}/5（用戶要 3–4.5）`,
+  );
+  assert.ok(topFromTop >= 2.6, `帽章頂喺由上數 ${topFromTop.toFixed(2)}/5，太高（唔可以入到上半）`);
+  assert.ok(bottomFromTop <= 4.5, `帽章底喺由上數 ${bottomFromTop.toFixed(2)}/5，太低`);
+});
