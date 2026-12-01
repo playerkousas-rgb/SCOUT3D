@@ -10,7 +10,6 @@ import { isProgressAward } from './lib/progressAwards.js';
 import ErrorBoundary from './ui/ErrorBoundary.jsx';
 import { safeGet, safeSet } from './lib/safeStorage.js';
 import ExportPanel from './ExportPanel.jsx';
-import BadgePins from './three/BadgePins.jsx';
 import { Segmented, Switch, Sources } from './ui/controls.jsx';
 import { OutfitTab, CubOutfitTab, ScoutOutfitTab, LeaderOutfitTab, SourcesTab, RulesTab } from './OutfitTabs.jsx';
 
@@ -1047,7 +1046,6 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     setPicksState(v);
   }, []);
   const [selected, setSelected] = useState(null);
-  const [pins, setPins] = useState([]);
   useEffect(() => {
     // 切去未去過嘅支部：補返佢嘅預設值（render 時已經用 derive 值頂住，所以唔會閃）
     setBadgeStates((all) => (all[section] ? all : { ...all, [section]: badgeDefaultsFor(section, RULES) }));
@@ -1198,13 +1196,12 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
             // 設定面板同資料卡照用（唔會全站白屏）。
             <ErrorBoundary lang={lang} className="stage__msg boundary--stage" onReset={() => scene.current?.view('front')}>
               <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
-                <Scene ref={scene} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} selected={selected} onSelect={onSceneSelect} onHeight={onHeight} onPins={setPins} />
+                <Scene ref={scene} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} selected={selected} onSelect={onSceneSelect} onHeight={onHeight} />
               </Suspense>
             </ErrorBoundary>
           ) : (
             <div className="stage__msg">{t('nowebgl')}</div>
           )}
-          {webgl && <BadgePins pins={pins} selected={selected} onPick={onPick} />}
           <p className="hint hint--mouse">{t('hint.drag')}</p>
           <p className="hint hint--touch">{t('hint.touch')}</p>
           {webgl && <HeightBar ref={heightBar} scene={scene} />}

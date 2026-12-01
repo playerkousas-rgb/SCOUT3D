@@ -188,66 +188,6 @@ a {
   box-shadow: inset 0 0 0 1px var(--ink-2);
 }
 
-/* 徽章定位點（pin）：喺 3D 公仔身上指出「呢度有章」。
-   參考 3D configurator 共識：用接觸點而唔係純側欄列表；
-   手機要放大（手指要撳得中）。呢層只係顯示，唔影響徽章幾何。 */
-.pins {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.pin {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-  display: grid;
-  place-items: center;
-}
-
-.pin__dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: #fff;
-  border: 2.5px solid var(--accent);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  transition: transform 0.14s ease, background 0.14s ease;
-}
-
-.pin:hover .pin__dot,
-.pin:focus-visible .pin__dot {
-  transform: scale(1.45);
-  background: var(--accent);
-}
-
-.pin--on .pin__dot {
-  background: var(--accent);
-  border-color: #fff;
-  transform: scale(1.5);
-}
-
-/* 手機：手指要撳得中，pin 放大（參考 Squoosh／configurator 建議） */
-@media (max-width: 640px) {
-  .pin {
-    width: 40px;
-    height: 40px;
-    margin: -20px 0 0 -20px;
-  }
-
-  .pin__dot {
-    width: 14px;
-    height: 14px;
-  }
-}
-
 .chipbtn--lang {
   min-width: 56px;
   flex: none;
