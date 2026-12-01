@@ -2,6 +2,7 @@
 import { Suspense, forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment, Lightformer, useProgress } from '@react-three/drei';
+import { computePins } from './BadgePins.jsx';
 import * as THREE from 'three';
 import Blocky from './Blocky.jsx';
 import { useLang } from '../i18n.jsx';
@@ -118,6 +119,28 @@ const Rig = forwardRef(function Rig({ lift: liftProp = 0, zoom: zoomProp = 1, on
   );
 });
 
+/**
+ * 每幀把徽章 mesh 嘅世界座標投影成畫面座標，交返俾 App 畫 pin。
+ * 用 requestAnimationFrame 節流（每 2 幀一次就夠，唔會拖慢）。
+ * 完全唔改動幾何 —— 只係讀位置。
+ */
+function PinsProbe({ registry, onPins, selected }) {
+  const { camera, size } = useThree();
+  const frame = useRef(0);
+  const last = useRef('');
+  useFrame(() => {
+    if (!onPins) return;
+    frame.current += 1;
+    if (frame.current % 2) return;
+    const pins = computePins(registry, camera, size, selected);
+    const sig = pins.map((p) => `${p.id}:${p.x}:${p.y}`).join('|');
+    if (sig === last.current) return;
+    last.current = sig;
+    onPins(pins);
+  });
+  return null;
+}
+
 function Loading() {
   const { active, progress } = useProgress();
   const { t } = useLang();
@@ -195,7 +218,7 @@ function StudioLights() {
   );
 }
 
-const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight }, ref) {
+const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight, onPins }, ref) {
   const rig = useRef();
   const lift = LIFT[section] ?? 0;
   const zoom = ZOOM[section] ?? 1;
@@ -305,6 +328,7 @@ const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look =
         ) : (
           <ContactShadows position={[0, 0.001, 0]} scale={1.8} blur={2.6} opacity={0.4} far={0.5} />
         )}
+        <PinsProbe registry={registry} onPins={onPins} selected={selected} />
         <Rig ref={rig} lift={lift} zoom={zoom} onHeight={onHeight} />
         <Grab into={getState} />
       </Canvas>
