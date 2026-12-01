@@ -313,3 +313,64 @@ test('帽身組件嘅計算路線唔會 throw（四個支部 × 男女）', asyn
     }
   }
 });
+
+/*
+ * v45：帽章唔可以高過帽冠正面嘅平整範圍。
+ *
+ * 用戶 2026-12-01 第二次回報：「現在你一推又直接推到上沿了」。
+ *
+ * 帽冠前面（帽章所在嘅 x）最闊嘅位置 = 膠邊頂；由嗰度往上就一路收。
+ * 帽章係一塊平嘅平面，放得太高，章頂就會凸出帽冠側影。
+ * 呢個 test 直接量「正面由邊個高度開始收」，計返帽章最高可以放幾高。
+ */
+test('帽章高度唔可以超出帽冠正面嘅平整範圍', () => {
+  const src = readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8');
+  const AB = parseFloat(src.match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1]);
+  const BH = parseFloat(src.match(/const CAP_BADGE_H = ([\d.]+);/)[1]);
+  for (const s of ['scout', 'venture', 'rover', 'leader']) {
+    const B = BODIES[s].boy;
+    const h = B.head;
+    const browY = h.y + h.h - 7.5;
+    const bandY = browY + 3;
+    const lo = skullAt(h.w, h.d, 0.55);
+    const hi = skullAt(h.w, h.d, 0.74);
+    const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
+    const crown = [h.w + 4.2, 9.5, h.d + 3.4];
+    const crownBottom = browY + 0.6;
+    const CROWN_Y = crownBottom + crown[1] / 2;
+    const bandTop = bandY + band[1] / 2;
+    const lx = h.w / 2 - 5.25 + 2;
+    const P = crownGeometry(crown, 'beret', { squish: 0.55 }).attributes.position;
+    const fz = (y) => {
+      let m = -Infinity;
+      for (let i = 0; i < P.count; i++) {
+        if (Math.abs(P.getX(i) - lx) > 1.0) continue;
+        if (Math.abs(P.getY(i) - y) > 0.3) continue;
+        m = Math.max(m, P.getZ(i));
+      }
+      return m;
+    };
+    let zmax = -Infinity;
+    let zmaxLy = 0;
+    for (let ly = -4.5; ly <= 3.5; ly += 0.05) {
+      const z = fz(ly);
+      if (z > zmax) {
+        zmax = z;
+        zmaxLy = ly;
+      }
+    }
+    let flatTop = zmaxLy;
+    for (let ly = zmaxLy; ly <= 4; ly += 0.05) {
+      if (fz(ly) < zmax - 0.35) {
+        flatTop = ly;
+        break;
+      }
+    }
+    const maxAB = flatTop - BH - (bandTop - CROWN_Y);
+    assert.ok(
+      AB <= maxAB + 1e-9,
+      `${s}：帽章底離膠邊頂 ${AB} cm，超出上限 ${maxAB.toFixed(2)} cm（會凸出帽冠上沿）`,
+    );
+    assert.ok(AB >= 0, `${s}：帽章底唔可以低過膠邊頂`);
+  }
+});
