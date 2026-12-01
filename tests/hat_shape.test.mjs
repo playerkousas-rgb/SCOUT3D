@@ -160,3 +160,35 @@ test('帽冠剖面順滑：半闊由頂到底唔可以有反彈（唔可以分�
     g.dispose();
   }
 });
+
+test('帽冠冇退化三角（唔可以出現十字）', async () => {
+  // 用戶：「大帽最高點有 1 個十字」
+  // 成因：最後一圈 40 個頂點半徑收成 0 → 全部重疊喺同一點 →
+  // 連四邊形時產生 40 個「兩點重疊」嘅退化三角，頂部就見到一個十字。
+  // 修法：最後一圈只用一個頂點（頂點扇形）。
+  const { crownGeometry: cg } = await import('../src/three/hatShape.js');
+  for (const kind of ['cap', 'beret', 'bucket', 'hard', 'sea']) {
+    for (const squish of [0, 0.55]) {
+      const g = cg([22.6, 7.5, 23.6], kind, { squish });
+      const P = g.attributes.position;
+      let degen = 0;
+      for (let t = 0; t < P.count; t += 3) {
+        const [x0, y0, z0] = [P.getX(t), P.getY(t), P.getZ(t)];
+        const [x1, y1, z1] = [P.getX(t + 1), P.getY(t + 1), P.getZ(t + 1)];
+        const [x2, y2, z2] = [P.getX(t + 2), P.getY(t + 2), P.getZ(t + 2)];
+        const ax = x1 - x0;
+        const ay = y1 - y0;
+        const az = z1 - z0;
+        const bx = x2 - x0;
+        const by = y2 - y0;
+        const bz = z2 - z0;
+        const nx = ay * bz - az * by;
+        const ny = az * bx - ax * bz;
+        const nz = ax * by - ay * bx;
+        if (nx * nx + ny * ny + nz * nz < 1e-10) degen++;
+      }
+      assert.equal(degen, 0, `${kind}（squish ${squish}）：${degen} 個退化三角（頂部會出現十字）`);
+      g.dispose();
+    }
+  }
+});

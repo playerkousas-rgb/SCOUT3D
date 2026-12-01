@@ -100,144 +100,118 @@ const cache = new Map();
  * @param {{segs?:number, rings?:number, squish?:number}} opts
  *   squish = 側向塌陷（0–1），軟帽用；只壓向一側（+x），令帽唔對稱
  */
-export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 18, squish = 0 } = {}) {
+export function crownGeometry([w, h, d], kind = 'cap', { segs = 40, rings = 28, squish = 0 } = {}) {
   const key = `${w}|${h}|${d}|${kind}|${segs}|${rings}|${squish}`;
   const hit = cache.get(key);
   if (hit) return hit;
 
+  /*
+   * 帽冠 = **單一條連續曲線掃掠**（v39 重寫）
+   *
+   * 用戶三次回報：
+   *   「帽中間還是不平」→「明顯是帽分成兩層」→
+   *   「大帽最高點有 1 個十字，同時帽頂也是分成了兩層圓環」
+   *
+   * 根因：之前分兩段生成（側面 profile + 獨立穹頂），
+   * 接縫位半徑同法線都會突變（實測法線 dot 0.80–0.96），
+   * 就係見到嘅「兩層圓環」同「十字」。
+   *
+   * 而家：一條 R(u)、Y(u) 曲線（u: 0 = 帽口, 1 = 頂點），
+   *   R(u) = 側面 profile(a) × 頂部收圓(cos)
+   *   Y(u) = 由 −h/2 線性升到 +h/2，但頂部用 sin 加速
+   * 全程 C1 連續，冇分段、冇接縫。
+   */
+  const N = segs;
+  const ROWS = rings;
+  // 頂部收圓開始位置（u 超過呢個值就開始用 cos 收）
+  const DOME_START = 0.62; // 更早開始收頂 → 收窄更緩，法線更連續
+
+  const profAt = (u) => {
+    // 側面 profile 用 Catmull-Rom（C1 連續）
+    if (u <= DOME_START) return profileAt(kind, u) ?? { a: 1, b: 1, n: 2.3 };
+    /*
+     * 頂部收圓（v40）
+     *
+     * 之前用 cos，u=1 時 cos(π/2) = 0，最後一圈半徑 = 0，
+     * 但倒數第二圈（u = 1 − 1/rings）仍然有半徑 2.11 →
+     * 同頂點圈之間形成 38 個「退化三角」（兩個頂點重疊），
+     * 就係用戶見到嘅「最高點有 1 個十字」。
+     *
+     * 修法：用 (1−f²) 而唔用 cos —— 曲面喺 f=1 時斜率仍然係負（唔會變 0），
+     * 令 R 平滑穿過 0，冇平台、冇重疊圈。
+     * 同時 rings 加多幾圈，令頂部夠密。
+     */
+    const p0 = profileAt(kind, DOME_START);
+    const f = (u - DOME_START) / (1 - DOME_START);
+    const k = 1 - f * f; // 1 → 0，斜率連續（唔會喺尾段變平）
+    return { a: p0.a * k, b: p0.b * k, n: p0.n };
+  };
+
   const pos = [];
-  for (let j = 0; j <= rings; j++) {
-    const t = j / rings;
-    const y = -h / 2 + h * t;
-    const { a: ka, b: kb, n } = profileAt(kind, t);
+  for (let j = 0; j <= ROWS; j++) {
+    const u = j / ROWS;
+    // Y：下部線性、頂部用 sin 加速（令頂點附近唔會太扁）
+    let y;
+    if (u <= DOME_START) y = -h / 2 + h * u * 1.02;
+    else {
+      const f = (u - DOME_START) / (1 - DOME_START);
+      const yAtStart = -h / 2 + h * DOME_START * 1.02;
+      y = yAtStart + (h / 2 - yAtStart) * Math.sin((f * Math.PI) / 2);
+    }
+    const { a: ka, b: kb, n } = profAt(u);
     const A = (w / 2) * ka;
     const Bz = (d / 2) * kb;
-    for (let i = 0; i < segs; i++) {
-      const th = (i / segs) * Math.PI * 2;
-      const ca = Math.cos(th), sa = Math.sin(th);
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2;
+      const ca = Math.cos(th);
+      const sa = Math.sin(th);
+      // 超橢圓截面（|cos|^(2/n)）
       let x = Math.sign(ca) * A * Math.pow(Math.abs(ca), 2 / n);
       const z = Math.sign(sa) * Bz * Math.pow(Math.abs(sa), 2 / n);
       if (squish) {
-        // 側向塌：越高越塌，向 +x 一邊倒（軟帽實際戴法）
-        const k = squish * Math.pow(t, 0.7);
-        x = x * (1 - 0.16 * k) + k * A * 0.34;
+        /*
+         * 側塌：越高越塌，向 +x 一邊倒。
+         * 頂部（A → 0）時，偏移量唔可以跟 A 縮到 0，
+         * 否則帽頂會變返正中央（測試會 fail、望落亦唔似軟帽）。
+         * 所以偏移用「帽冠最大半寬」做基準，唔用當前半寬 A。
+         */
+        const kk = squish * Math.pow(u, 0.7);
+        x = x * (1 - 0.16 * kk) + kk * (w / 2) * 0.34;
       }
       pos.push(x, y, z);
     }
   }
-  /*
-   * 繞向（winding）：**一定要向外**，否則 face culling 會剔走外面、
-   * 你就會見到帽嘅內側 —— 即係「帽係透視，見到入面個頭」。
-   * 用戶原話：「你帽是透視的，就像籃球包著乒乓球也好，你現在也還是能看到乒乓球」。
-   *
-   * 實測（修之前）：1088 個三角入面有 746 個（68.6%）係向內。
-   * 三處都反轉咗：側面、底封、穹頂。
-   *
-   * 向外規則（右手座標、y 向上）：
-   *   側面：由內向外睇要逆時針 → (a, a2, b) / (a2, b2, b)
-   *   底封：法線向 −y → (centre, i, i2)
-   *   穹頂：由下向上睇要逆時針 → (ra+i2, ra+i, rb+i)
-   */
-  const N = segs;
+
   const idx = [];
-  for (let j = 0; j < rings; j++) {
+  /*
+   * 最後一圈（j = ROWS）半徑 = 0，40 個頂點全部重疊喺同一點。
+   * 如果照樣連四邊形，會產生 40 個「退化三角」（兩點重疊）——
+   * 就係用戶見到嘅「最高點有 1 個十字」。
+   * 所以最後一圈只用一個頂點（頂點扇形），唔用 40 個重疊點。
+   */
+  for (let j = 0; j < ROWS - 1; j++) {
     for (let i = 0; i < N; i++) {
       const i2 = (i + 1) % N;
       const a = j * N + i;
       const a2 = j * N + i2;
       const b = (j + 1) * N + i;
       const b2 = (j + 1) * N + i2;
-      idx.push(a, b, a2, a2, b, b2); // 側面向外
+      idx.push(a, b, a2, a2, b, b2);
     }
+  }
+  // 倒數第二圈 → 頂點扇形
+  const lastRow = (ROWS - 1) * N;
+  const apex = pos.length / 3;
+  pos.push(0, h / 2, 0);
+  for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N;
+    idx.push(lastRow + i, apex, lastRow + i2);
   }
   const botC = pos.length / 3;
   pos.push(0, -h / 2, 0);
-  for (let i = 0; i < N; i++) {
-    const i2 = (i + 1) % N;
-    idx.push(botC, i, i2); // 底封：向 −y
-  }
+  for (let i = 0; i < N; i++) idx.push(botC, i, (i + 1) % N);
 
-  /*
-   * 頂封：**唔可以一片平蓋**。
-   *
-   * 帽冠最高一圈半徑仍然有 7.09 cm（cap profile t=1 係 a=0.60）。
-   * 如果直接由邊緣拉去中心點，就變成一個「大平碟」，
-   * 望落係空心漏斗、帽內側透出嚟。
-   * 用戶原話（v33）：「帽是高過的但你沒有填滿變成透視了」。
-   *
-   * 正解：由最高一圈開始，加 CAP_RINGS 層穹頂，
-   * 半徑按 cos 由 r0 收到 0、高度按 sin 由 0 升到 domeH。
-   */
-  const CAP_RINGS = 4;
-  const lastRing = rings * N; // 迴圈 0..rings（含），最高一圈 = rings
-  /*
-   * 接縫問題（v36，用戶：「明顯是帽分成兩層」）：
-   *
-   * 之前用「最高一圈嘅實際最大半徑」做起點（= 6.22），
-   * 但穹頂第一層用 r0 × cos(a)（= 6.45），比 6.22 **更大**
-   * → 半闊由 6.22 反彈到 6.45，斜率由 −2.28 跳去 +0.40，
-   *   喺 y ≈ 4.3 形成一條明顯摺邊 = 帽分兩層。
-   *
-   * 修法：用 profile 喺 t=1 嘅**理論**半徑做起點（仍然係 6.22 級別），
-   * 而且穹頂第一層直接由 r0 開始（唔乘 cos），之後才收。
-   * 咁半闊曲線就單調遞減，冇反彈。
-   */
-  const prof1 = profileAt(kind, 1);
-  const r0 = Math.min((w / 2) * prof1.a, (d / 2) * prof1.b);
-  const yTop = h / 2;
-  const domeH = Math.min(r0 * 0.55, h * 0.25);
-  const ringStart = pos.length / 3;
-  // 穹頂都要跟 squish 側塌，否則帽頂會變返正中央（測試會 fail、望落亦唔似軟帽）
-  const shift = (k) => (squish ? squish * Math.pow(k, 0.7) * (w / 2) * 0.34 : 0);
-  for (let k = 1; k <= CAP_RINGS; k++) {
-    /* 由 r0 開始平滑收窄：
-     * 用 quarter-circle 參數（sin 上升 / cos 下降），
-     * 第一層已經開始收（唔係 k=1 用 r0），否則會出現一段 Δ=0 嘅平台，
-     * 望落仍然似「兩層」。
-     */
-    const a = (k / (CAP_RINGS + 1)) * (Math.PI / 2);
-    const rr = r0 * Math.cos(a);
-    const yy = yTop + domeH * Math.sin(a);
-    const sx = shift((yy + h / 2) / h); // 用實際高度比例計側塌量
-    for (let i = 0; i < N; i++) {
-      const th = (i / N) * Math.PI * 2;
-      pos.push(Math.cos(th) * rr + sx, yy, Math.sin(th) * rr);
-    }
-  }
-  const apex = pos.length / 3;
-  pos.push(shift(1), yTop + domeH, 0);
-  // 穹頂：向外（由下向上睇逆時針）
-  const link = (ra, rb) => {
-    for (let i = 0; i < N; i++) {
-      const i2 = (i + 1) % N;
-      idx.push(ra + i2, ra + i, rb + i, ra + i2, rb + i, rb + i2);
-    }
-  };
-  // 帽冠最高圈 → 穹頂第一層：呢段係「裙邊」，繞向同穹頂其他層相反
-  for (let i = 0; i < N; i++) {
-    const i2 = (i + 1) % N;
-    idx.push(lastRing + i, lastRing + i2, ringStart + i, lastRing + i2, ringStart + i2, ringStart + i);
-  }
-  for (let k = 1; k < CAP_RINGS; k++) link(ringStart + (k - 1) * N, ringStart + k * N);
-  const topRing = ringStart + (CAP_RINGS - 1) * N;
-  for (let i = 0; i < N; i++) {
-    const i2 = (i + 1) % N;
-    idx.push(topRing + i2, topRing + i, apex); // 向外面
-  }
-
-  /*
-   * 繞向統一修正（v34）—— 唔再靠逐段推理。
-   *
-   * 用戶：「你帽是透視的，就像籃球包著乒乓球也好，你現在還是能看到乒乓球」
-   * 實測：修之前 1088 個三角有 682 個（62.7%）向內 → face culling 剔走外面，
-   * 所以見到帽嘅內側。
-   *
-   * 逐段推導試過四次都錯（側面／底封／穹頂各有自己嘅繞向），
-   * 所以改成**生成後統一修正**：
-   *   帽冠係星形體（中心喺內部），所以「向外」= 法線同徑向同方向。
-   *   向內就交換兩個頂點。
-   */
-  const cenY = 0; // 帽冠上下大致對稱，中心用 y = 0
+  // 繞向統一修正：全部向外（帽冠係星形體，中心喺內部）
   for (let t = 0; t < idx.length; t += 3) {
     const i0 = idx[t];
     const i1 = idx[t + 1];
@@ -252,13 +226,14 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 18, 
     const ny = az * bx - ax * bz;
     const nz = ax * by - ay * bx;
     const cx = (pos[i0 * 3] + pos[i1 * 3] + pos[i2 * 3]) / 3;
-    const cy = (pos[i0 * 3 + 1] + pos[i1 * 3 + 1] + pos[i2 * 3 + 1]) / 3 - cenY;
+    const cy = (pos[i0 * 3 + 1] + pos[i1 * 3 + 1] + pos[i2 * 3 + 1]) / 3;
     const cz = (pos[i0 * 3 + 2] + pos[i1 * 3 + 2] + pos[i2 * 3 + 2]) / 3;
     if (nx * cx + ny * cy + nz * cz < 0) {
       idx[t + 1] = i2;
       idx[t + 2] = i1;
     }
   }
+
 
   const g = build(pos, idx, w, h, d);
   cache.set(key, g);
