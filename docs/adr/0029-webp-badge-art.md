@@ -47,3 +47,24 @@
 - 代價：新增 `assets/art/`（3.7 MB 喺 git，唔部署）；改圖要記住跑轉換腳本（P2 會擋）。
 - 測試：`tests/webp_art.test.mjs`（4 個）；舊測試嘅 PNG IHDR 讀取統一改經 `tests/_image_size.mjs`
   （同時識 PNG 同 WebP），像素級驗證改讀 `assets/art/` 原始 PNG。
+
+## 更正（2026-12-01）：當年嘅「逐像素驗證」驗錯咗解碼器
+
+用戶回報「世界童軍會員章、帽章全部係黑色圓圈」。查咗三輪幾何（帽章位置、深度、遮擋）都唔關事。
+
+真正原因：**135 個原始 PNG 嘅 `PLTE` 寫咗喺 `IDAT` 之後**（違反 PNG spec，PLTE 必須喺第一個 IDAT 之前）。
+
+- **Pillow 解碼器寬鬆**，會自己處理好 → 所以上面第 1 點「549 個逐像素驗證全部一樣」技術上係真嘅。
+- **瀏覽器解碼器嚴守 spec** → IDAT 嚟到仍未見到 PLTE → 當張圖係「索引色但冇調色板」→ **渲染成純黑**。
+
+即係：驗證用嘅解碼器同實際跑嘅解碼器唔一樣，所以驗證通過但畫面係黑。
+
+### 修正
+- `scripts/fix_png_chunk_order_v1.0.py`：只搬 chunk 位置（每個 chunk 原始 bytes 連 CRC 原封不動），
+  驗證方式改為 **compressed IDAT 解壓後掃描線逐一相同** + **chunk bytes 集合不變**。
+- `tests/webp_art.test.mjs` 新增兩條：驗 chunk 次序、以及**用 Node 自己解 PNG**（唔用 Pillow）驗唔可以全黑。
+  兩條都做過 mutation test。
+
+### 教訓（寫落嚟免得再犯）
+> 驗圖片嘅時候，「用邊個解碼器」同「驗乜」一樣重要。
+> 用一個比瀏覽器寬鬆嘅解碼器去驗，等於冇驗。

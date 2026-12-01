@@ -1,3 +1,35 @@
+# 變更紀錄
+
+## 2026-12-01 — 135 個徽章由全黑修返正常；帽頂十字消除
+
+用戶：「帽章和會員章還是全黑」＋「中間那十字紋還是在」。兩個獨立 bug，之前都排查錯方向。
+
+### ① 135 個徽章全黑 —— 解碼失敗，唔係圖黑
+
+135 個 `assets/art/*.png` 嘅 chunk 次序係 `IHDR → IDAT → PLTE`，但 PNG spec 規定
+`PLTE` 必須喺第一個 `IDAT` 之前。Pillow 寬鬆解得返（所以 ADR-0029 當年嘅「逐像素驗證」係真話），
+但瀏覽器嚴守 spec → 當成「索引色但冇調色板」→ 渲染成純黑。
+
+世界童軍會員章、香港章、帽章、地域章、區章全部受影響。之前三輪改帽章幾何（位置、深度、遮擋）
+都唔關事 —— 圖本身喺瀏覽器度根本冇解碼成功。
+
+- 新增 `scripts/fix_png_chunk_order_v1.0.py`（只搬 chunk 位置，CRC 原封不動）+ 重寫對應無損 WebP
+- 修正 ADR-0029，記低「驗證用嘅解碼器同實際跑嘅解碼器唔一樣」呢個教訓
+- `public/badges` 而家冇任何全黑／全透明圖
+
+### ② 帽頂十字 —— 唔係幾何，係貼圖
+
+上一輪已經實測帽冠退化三角 0、繞向全向外，但用戶仍然見到十字。
+因為十字喺 `hatFaces()` 嘅**帽頂貼圖**度：原本畫「十字車線」模擬方塊帽四塊布接縫，
+帽冠由 v30 起已經係放樣曲面，`planarUV` 就會把呢個十字投影落帽頂正中。
+
+- 帽冠貼圖唔再畫六面車線，只保留帽口膠邊
+
+### 驗證
+- tests 399 → **401 全綠**（新增 2 條 PNG 測試，兩條都做過 mutation test）
+- guard 29 PASS、`npm run lint` 0 error
+- 預覽：`public/preview/hat-cross-fix.png`、`public/preview/badges-fixed.png`
+
 # Changelog — SCOUT3D
 
 > 格式跟 [Keep a Changelog](https://keepachangelog.com/)；每次交付檔改版號要同步加一行（V 規則）。
