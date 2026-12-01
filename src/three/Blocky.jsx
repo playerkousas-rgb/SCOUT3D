@@ -224,7 +224,31 @@ function CubHat({ B, girl, painted }) {
     const f = (tBadge - P[i - 1][0]) / (P[i][0] - P[i - 1][0] || 1);
     return P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f;
   })();
-  const front = h.z + (crown[2] / 2) * prof + 0.15;
+  /*
+   * 黑圓圈問題（v37，用戶：「世界會員章和帽徽變成了黑色圓圈」）
+   *
+   * 成因：帽章原本用 profile 值（0.905）估算 z = 11.33，
+   * 但帽冠喺同一高度嘅**實際最大 z = 11.54**（超橢圓截面喺斜角位仲凸），
+   * 帽章被帽冠遮住 0.21 cm → 見到帽冠背面（黑）。
+   *
+   * 修法：唔再估算。帽章直接放喺**帽冠最深點**（前後最大半深）+ 0.15 cm，
+   * 咁樣任何高度都一定喺帽冠前面，唔會被遮。
+   * 代價：帽章會輕微離開帽面（斜角位約 0.2 cm），但貼帽章嘅視覺唔會察覺，
+   * 而「見到黑色圓圈」係硬錯誤。
+   */
+  // 用「帽冠喺帽章高度嘅實際最大 z」+ 0.12（實測 11.54 + 0.12 = 11.66）
+  // 之前用 crown[2] / 2 + 0.15 = 12.45 會浮空 0.91 cm，太大。
+  const crownMaxZAtBadge = (() => {
+    const g = crownGeometry(crown, girl ? 'bucket' : 'cap', { squish: 0 });
+    const P = g.attributes.position;
+    let mx = -Infinity;
+    for (let i = 0; i < P.count; i++) {
+      const y = P.getY(i) + crownBottomY + crown[1] / 2;
+      if (Math.abs(y - badgeY) < 0.4) mx = Math.max(mx, P.getZ(i) + h.z);
+    }
+    return Number.isFinite(mx) ? mx : h.z + (crown[2] / 2) * prof;
+  })();
+  const front = crownMaxZAtBadge + 0.12;
   return (
     <group>
       <Crown
