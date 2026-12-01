@@ -38,10 +38,10 @@ const MESS_CAP_BADGE = '/badges/leader/mess_cap_badge.webp'; // 晚禮服黑色�
  *   貝雷帽嘅帽章戴喺膠邊上面嘅帽身，唔係貼住膠邊 —— 但亦唔可以太高，
  *   太高會頂到帽頂收窄位。帽冠高 9.5 cm，2.0 cm = 由帽底起 21% 高度，
  *   成個章（4.5 cm）都仍然喺帽身中段，唔會頂到帽頂收窄位。
- * CAP_BADGE_W：帽章闊度（cm），同下面 planeGeometry 一樣。
+ * CAP_BADGE_H：帽章高度（cm）。scout_cap_badge 係 128×128 正方形，闊 = 高 = 2.6。
  */
 const BADGE_ABOVE_BAND = 2.0;
-const CAP_BADGE_W = 2.6;
+const CAP_BADGE_H = 2.6; // 帽章高度（scout_cap_badge 係正方形，闊 = 高）
 const LAPEL_FLEUR = '/badges/leader/lapel_fleur.webp'; // 晚禮服翻領銀色童軍徽（手冊 P.208–211 金屬肩章入面嘅銀色童軍徽）
 const LONG_SKIRT_BOTTOM = 13; // 晚禮服黑色長裙腳離地（手冊 P.62 附圖：去到腳眼上面）
 
@@ -374,7 +374,7 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
   // 同時帽頂只高過頭頂 3.5 cm，唔會變「高帽」。
   // 帽冠底面 = 眉上面 0.6 cm（唔會遮眉、唔會遮眼；原本設計 129.5 係啱嘅）
   const CROWN_BOTTOM = browY + 0.6;
-  const CROWN = [-2, CROWN_BOTTOM + crown[1] / 2, h.z - 0.5];
+  const CROWN = useMemo(() => [-2, CROWN_BOTTOM + crown[1] / 2, h.z - 0.5], [CROWN_BOTTOM, crown, h.z]);
   /*
    * 帽章位置（v43，用戶：「帽章要上移一點點，現在貼在帽的底邊」）
    *
@@ -390,12 +390,24 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
    *   ② z 查帽冠喺該高度嘅**實際最大 z**（唔用最大半深），再貼 0.1 cm
    */
   const badgeBottomWorld = bandY + band[1] / 2 + BADGE_ABOVE_BAND;
-  const localBottom = badgeBottomWorld - (CROWN[1] + crown[1] / 2); // 帽身 group 嘅本地 y
-  const local = {
-    x: eyeX - CROWN[0],
-    bottom: localBottom,
-    z: crownFrontAt(crown, eyeX - CROWN[0], localBottom + CAP_BADGE_W * 0.75, h.z) - CROWN[2] + 0.1,
-  };
+  const local = useMemo(() => {
+    const lx = eyeX - CROWN[0];
+    /*
+     * 帽身 group 嘅原點 = CROWN，所以本地 y 同幾何本地 y 係同一個座標系：
+     *   worldY = CROWN[1] + localY  →  localY = worldY - CROWN[1]
+     * （帽冠底面 localY = −crown[1]/2；帽章底 localY = +0.75 就等於膠邊頂再 2 cm）
+     */
+    const bottom = badgeBottomWorld - CROWN[1];
+    /*
+     * crownFrontAt 要收**幾何**（唔係尺寸陣列），而且 y 係**幾何本地 y**。
+     * 帽章底 / 頂嘅世界 y 換成本地 y 之後才掃描。
+     */
+    const geo = crownGeometry(crown, 'beret', { squish: 0.55 });
+    const yBottom = badgeBottomWorld - CROWN[1];
+    const yTop = yBottom + CAP_BADGE_H;
+    const z = crownFrontAt(geo, lx, yBottom, yTop);
+    return { x: lx, bottom, z: (z ?? crown[2] / 2) - CROWN[2] + 0.1 };
+  }, [crown, eyeX, badgeBottomWorld, CROWN]);
   return (
     <group>
       <Crown kind="beret" size={band} faces={F.bandF} painted={painted} position={[0, bandY, h.z]} squish={0} />

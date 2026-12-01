@@ -3,7 +3,7 @@
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { crownGeometry, brimGeometry, crownTopAt } from '../src/three/hatShape.js';
+import { crownGeometry, brimGeometry, crownTopAt, crownFrontAt } from '../src/three/hatShape.js';
 import { skullAt, profilePart } from '../src/three/sculpt.js';
 import { BODIES } from '../src/three/body.js';
 
@@ -265,5 +265,51 @@ test('軟帽帽章要喺黑色膠邊上面，而且成個章都仍然喺帽身�
     assert.ok(badgeTop < crownTop, `${s}：帽章頂 ${badgeTop.toFixed(2)} 唔可以超出帽冠頂 ${crownTop.toFixed(2)}`);
     // 帽章要成個（由底到頂）都喺帽冠高度範圍之內
     assert.ok(badgeBottom > crownBottom, `${s}：帽章底邊要高過帽冠底`);
+  }
+});
+
+/*
+ * v44：crownFrontAt / crownTopAt 要收「幾何」唔係「尺寸陣列」。
+ *
+ * 2026-12-01 預覽整版 3D 載入失敗（「3D 或資料載入失敗」）。
+ * 成因：ScoutBeret 傳咗 crown（尺寸陣列 [w,h,d]）入 crownFrontAt，
+ * 函數讀 geo.attributes → undefined.position → TypeError → 整個 Canvas 崩。
+ *
+ * 呢類 bug 只有喺瀏覽器跑到先會爆，Node 測試如果只驗字串係捉唔到嘅。
+ */
+test('帽冠查詢函數唔會因為參數錯而拋錯（要擋得住）', () => {
+  const geo = crownGeometry([24.2, 9.5, 24.4], 'beret', { squish: 0.55 });
+  // 正常用法
+  assert.ok(crownFrontAt(geo, 6.75, 0, 2.6) !== undefined);
+  assert.ok(crownTopAt(geo, 0, 0, 3.2));
+  // 尺寸陣列（舊 bug）：應該拋錯 —— 咁至少係「即刻 Fail」而唔係靜靜出錯
+  assert.throws(() => crownFrontAt([24.2, 9.5, 24.4], 6.75, 0, 2.6), TypeError);
+});
+
+test('帽身組件嘅計算路線唔會 throw（四個支部 × 男女）', async () => {
+  const { skullAt } = await import('../src/three/sculpt.js');
+  const src = readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8');
+  const above = parseFloat(src.match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1]);
+  const badgeH = parseFloat(src.match(/const CAP_BADGE_H = ([\d.]+);/)[1]);
+  for (const s of ['scout', 'venture', 'rover', 'leader']) {
+    for (const who of ['boy', 'girl']) {
+      const B = BODIES[s][who];
+      if (!B) continue;
+      const h = B.head;
+      const browY = h.y + h.h - 7.5;
+      const bandY = browY + 3;
+      const lo = skullAt(h.w, h.d, 0.55);
+      const hi = skullAt(h.w, h.d, 0.74);
+      const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
+      const crown = [h.w + 4.2, 9.5, h.d + 3.4];
+      const CROWN = [-2, browY + 0.6 + crown[1] / 2, h.z - 0.5];
+      const geo = crownGeometry(crown, 'beret', { squish: 0.55 });
+      const top = crownTopAt(geo, 0, 0, 3.2);
+      assert.ok(top, `${s}/${who}：搵唔到帽頂`);
+      const badgeBottomWorld = bandY + band[1] / 2 + above;
+      const z = crownFrontAt(geo, h.w / 2 - 5.25 - CROWN[0], badgeBottomWorld - CROWN[1], badgeBottomWorld - CROWN[1] + badgeH);
+      assert.ok(z !== null, `${s}/${who}：帽章高度搵唔到帽面`);
+      assert.ok(Number.isFinite((z ?? 0) - CROWN[2] + 0.1), `${s}/${who}：帽章 z 唔係有限數`);
+    }
   }
 });
