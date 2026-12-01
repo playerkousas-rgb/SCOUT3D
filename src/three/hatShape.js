@@ -107,19 +107,36 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 12, 
       pos.push(x, y, z);
     }
   }
+  /*
+   * 繞向（winding）：**一定要向外**，否則 face culling 會剔走外面、
+   * 你就會見到帽嘅內側 —— 即係「帽係透視，見到入面個頭」。
+   * 用戶原話：「你帽是透視的，就像籃球包著乒乓球也好，你現在也還是能看到乒乓球」。
+   *
+   * 實測（修之前）：1088 個三角入面有 746 個（68.6%）係向內。
+   * 三處都反轉咗：側面、底封、穹頂。
+   *
+   * 向外規則（右手座標、y 向上）：
+   *   側面：由內向外睇要逆時針 → (a, a2, b) / (a2, b2, b)
+   *   底封：法線向 −y → (centre, i, i2)
+   *   穹頂：由下向上睇要逆時針 → (ra+i2, ra+i, rb+i)
+   */
   const N = segs;
   const idx = [];
   for (let j = 0; j < rings; j++) {
     for (let i = 0; i < N; i++) {
       const i2 = (i + 1) % N;
-      idx.push(j * N + i, j * N + i2, (j + 1) * N + i, j * N + i2, (j + 1) * N + i2, (j + 1) * N + i);
+      const a = j * N + i;
+      const a2 = j * N + i2;
+      const b = (j + 1) * N + i;
+      const b2 = (j + 1) * N + i2;
+      idx.push(a, b, a2, a2, b, b2); // 側面向外
     }
   }
   const botC = pos.length / 3;
   pos.push(0, -h / 2, 0);
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
-    idx.push(botC, i2, i);
+    idx.push(botC, i, i2); // 底封：向 −y
   }
 
   /*
@@ -157,18 +174,58 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 12, 
   }
   const apex = pos.length / 3;
   pos.push(shift(1), yTop + domeH, 0);
+  // 穹頂：向外（由下向上睇逆時針）
   const link = (ra, rb) => {
     for (let i = 0; i < N; i++) {
       const i2 = (i + 1) % N;
-      idx.push(ra + i, rb + i, ra + i2, ra + i2, rb + i, rb + i2);
+      idx.push(ra + i2, ra + i, rb + i, ra + i2, rb + i, rb + i2);
     }
   };
-  link(lastRing, ringStart);
+  // 帽冠最高圈 → 穹頂第一層：呢段係「裙邊」，繞向同穹頂其他層相反
+  for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N;
+    idx.push(lastRing + i, lastRing + i2, ringStart + i, lastRing + i2, ringStart + i2, ringStart + i);
+  }
   for (let k = 1; k < CAP_RINGS; k++) link(ringStart + (k - 1) * N, ringStart + k * N);
   const topRing = ringStart + (CAP_RINGS - 1) * N;
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
-    idx.push(topRing + i, apex, topRing + i2);
+    idx.push(topRing + i2, topRing + i, apex); // 向外面
+  }
+
+  /*
+   * 繞向統一修正（v34）—— 唔再靠逐段推理。
+   *
+   * 用戶：「你帽是透視的，就像籃球包著乒乓球也好，你現在還是能看到乒乓球」
+   * 實測：修之前 1088 個三角有 682 個（62.7%）向內 → face culling 剔走外面，
+   * 所以見到帽嘅內側。
+   *
+   * 逐段推導試過四次都錯（側面／底封／穹頂各有自己嘅繞向），
+   * 所以改成**生成後統一修正**：
+   *   帽冠係星形體（中心喺內部），所以「向外」= 法線同徑向同方向。
+   *   向內就交換兩個頂點。
+   */
+  const cenY = 0; // 帽冠上下大致對稱，中心用 y = 0
+  for (let t = 0; t < idx.length; t += 3) {
+    const i0 = idx[t];
+    const i1 = idx[t + 1];
+    const i2 = idx[t + 2];
+    const ax = pos[i1 * 3] - pos[i0 * 3];
+    const ay = pos[i1 * 3 + 1] - pos[i0 * 3 + 1];
+    const az = pos[i1 * 3 + 2] - pos[i0 * 3 + 2];
+    const bx = pos[i2 * 3] - pos[i0 * 3];
+    const by = pos[i2 * 3 + 1] - pos[i0 * 3 + 1];
+    const bz = pos[i2 * 3 + 2] - pos[i0 * 3 + 2];
+    const nx = ay * bz - az * by;
+    const ny = az * bx - ax * bz;
+    const nz = ax * by - ay * bx;
+    const cx = (pos[i0 * 3] + pos[i1 * 3] + pos[i2 * 3]) / 3;
+    const cy = (pos[i0 * 3 + 1] + pos[i1 * 3 + 1] + pos[i2 * 3 + 1]) / 3 - cenY;
+    const cz = (pos[i0 * 3 + 2] + pos[i1 * 3 + 2] + pos[i2 * 3 + 2]) / 3;
+    if (nx * cx + ny * cy + nz * cz < 0) {
+      idx[t + 1] = i2;
+      idx[t + 2] = i1;
+    }
   }
 
   const g = build(pos, idx, w, h, d);

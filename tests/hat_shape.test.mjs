@@ -77,3 +77,37 @@ test('頭骨夠闊先戴得穩帽（帽唔會浮喺半空）', () => {
     }
   }
 });
+
+test('帽冠全部三角繞向都向外（唔可以有透視）', async () => {
+  // 用戶：「你帽是透視的，就像籃球包著乒乓球也好，你現在還是能看到乒乓球」
+  // 成因：帽冠 62.7% 三角向內 → face culling 剔走外面，見到內側。
+  // 呢條測試守死：全部法線要同「由帽冠中心指向三角重心」同方向。
+  const { crownGeometry: cg } = await import('../src/three/hatShape.js');
+  for (const kind of ['cap', 'beret', 'bucket', 'hard', 'sea']) {
+    for (const squish of [0, 0.55]) {
+      const g = cg([22.6, 8.5, 23.6], kind, { squish });
+      const P = g.attributes.position;
+      let inward = 0;
+      for (let t = 0; t < P.count; t += 3) {
+        const [x0, y0, z0] = [P.getX(t), P.getY(t), P.getZ(t)];
+        const [x1, y1, z1] = [P.getX(t + 1), P.getY(t + 1), P.getZ(t + 1)];
+        const [x2, y2, z2] = [P.getX(t + 2), P.getY(t + 2), P.getZ(t + 2)];
+        const ax = x1 - x0;
+        const ay = y1 - y0;
+        const az = z1 - z0;
+        const bx = x2 - x0;
+        const by = y2 - y0;
+        const bz = z2 - z0;
+        const nx = ay * bz - az * by;
+        const ny = az * bx - ax * bz;
+        const nz = ax * by - ay * bx;
+        const cx = (x0 + x1 + x2) / 3;
+        const cy = (y0 + y1 + y2) / 3;
+        const cz = (z0 + z1 + z2) / 3;
+        if (nx * cx + ny * cy + nz * cz < 0) inward++;
+      }
+      assert.equal(inward, 0, `${kind}（squish ${squish}）：${inward} 個三角向內 → 會有透視`);
+      g.dispose();
+    }
+  }
+});
