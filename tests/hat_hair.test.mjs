@@ -85,3 +85,46 @@ test('冇戴帽時頭髮照樣有正常髮腳（唔可以一刀切平）', () =>
   };
   assert.ok(low(bare) < low(hatted), '戴帽版髮腳應該比冇帽版高（收短咗）');
 });
+
+/* ---------- CubHat（小童軍帽）：之前只測 ScoutBeret，所以漏咗呢個 ---------- */
+import { crownGeometry as cg2 } from '../src/three/hatShape.js';
+
+function cubHatRange(head, girl) {
+  const headTop = head.y + head.h;
+  const crown = girl ? [head.w + 1.8, 10.5, head.d + 1.8] : [head.w + 1.2, 10, head.d + 1.2];
+  const cy = headTop - 6.5 + crown[1] / 2;
+  const g = cg2(crown, girl ? 'bucket' : 'cap', { squish: 0 });
+  const p = g.attributes.position;
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i);
+    if (y < lo) lo = y;
+    if (y > hi) hi = y;
+  }
+  return { bottom: cy + lo, top: cy + hi, headTop };
+}
+
+test('小童軍帽（CubHat）帽冠要蓋住髮腳，餘量 ≥ 1 cm', () => {
+  const head = CUB_BODY.boy.head;
+  const hg = hairGeometry({ w: head.w, h: head.h, d: head.d }, 'short', true);
+  hg.translate(0, head.y + head.h / 2, head.z);
+  const p = hg.attributes.position;
+  let lowest = Infinity;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) < lowest) lowest = p.getY(i);
+  for (const girl of [false, true]) {
+    const { bottom } = cubHatRange(head, girl);
+    assert.ok(
+      lowest - bottom >= 1,
+      `${girl ? '女' : '男'}童軍帽：髮最低 ${lowest.toFixed(2)} − 帽冠底 ${bottom.toFixed(2)} 餘量只有 ${(lowest - bottom).toFixed(2)} cm，要大過 1`,
+    );
+  }
+});
+
+test('小童軍帽帽頂唔可以高過頭頂 5 cm', () => {
+  const head = CUB_BODY.boy.head;
+  for (const girl of [false, true]) {
+    const { top, headTop } = cubHatRange(head, girl);
+    assert.ok(top - headTop < 5, `${girl ? '女' : '男'}童軍帽：帽頂離頭頂 ${(top - headTop).toFixed(2)} cm 要細過 5`);
+  }
+});

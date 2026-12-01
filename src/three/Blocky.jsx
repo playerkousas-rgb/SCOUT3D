@@ -167,10 +167,16 @@ function Hat({ B, kind, colour, painted }) {
 function CubHat({ B, girl, painted }) {
   const h = B.head;
   const headTop = h.y + h.h;
-  const base = headTop - 4.5;
+  const base = headTop - 6.5; // 帽冠底（同帽冠 position 一致）
   const badgeTex = useTexture(CAP_BADGE);
   const F = useMemo(() => {
-    const crown = girl ? [h.w + 1.8, 9, h.d + 1.8] : [h.w + 1.2, 8.4, h.d + 1.2];
+    // v31（用戶：「戴帽子頭頂會有頭髮穿出來」「現在更奇怪，是整個頭穿了出來」）：
+    // 原本帽冠 8.4 高 → 帽冠底 = headTop − 4.8 = 129.20，
+    // 但戴帽時頭髮最低仍然去到 128.83 → 只差 0.37 cm，
+    // 帽冠一圓角／一斜就穿（實測就係帽前面嗰條黑邊）。
+    // 修法：帽冠加高到 10 cm，底面下移到 127.5（比髮腳低 1.3 cm 安全餘量）。
+    // 帽頂只高過頭頂 3.5 cm，唔會變高帽。
+    const crown = girl ? [h.w + 1.8, 10.5, h.d + 1.8] : [h.w + 1.2, 10, h.d + 1.2];
     const brim = girl ? [h.w + 7, 0.7, h.d + 7] : [h.w - 2, 0.7, 8];
     return {
       crown, brim,
@@ -183,7 +189,15 @@ function CubHat({ B, girl, painted }) {
   const front = h.z + crown[2] / 2 + 0.06;
   return (
     <group>
-      <Crown kind={girl ? 'bucket' : 'cap'} size={crown} faces={F.crownF} painted={painted} position={[0, base - 0.3 + crown[1] / 2, h.z]} rotation={girl ? [0, 0, 0] : [-0.05, 0, 0]} />
+      <Crown
+        kind={girl ? 'bucket' : 'cap'}
+        size={crown}
+        faces={F.crownF}
+        painted={painted}
+        // 帽冠底 = headTop − 6.5 = 127.5（比髮腳 128.83 低 1.3 cm）
+        position={[0, headTop - 6.5 + crown[1] / 2, h.z]}
+        rotation={girl ? [0, 0, 0] : [-0.05, 0, 0]}
+      />
       {girl ? (
         <>
           <Brim size={brim} faces={F.brimF} painted={painted} position={[0, base + 0.3, h.z]} />
