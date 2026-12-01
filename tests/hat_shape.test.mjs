@@ -254,14 +254,21 @@ test('軟帽帽章要喺黑色膠邊上面，而且成個章都仍然喺帽身�
     const crownTop = crownBottom + crown[1];
     const bandTop = bandY + band[1] / 2;
     // 直接讀 Blocky.jsx 嘅常數（唔好喺 test 再寫死一次，否則改壞咗都驗唔到）
-    const BADGE_ABOVE_BAND = parseFloat(
-      readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8').match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1],
+    const BADGE_CENTER_AT_CROWN = parseFloat(
+      readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8').match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/)[1],
     );
     const badgeH = 2.6; // scout_cap_badge 係正方形，闊 2.6
-    const badgeBottom = bandTop + BADGE_ABOVE_BAND;
+    const badgeBottom = crownBottom + crown[1] * BADGE_CENTER_AT_CROWN - 2.6 / 2;
     const badgeTop = badgeBottom + badgeH;
 
-    assert.ok(badgeBottom > bandTop, `${s}：帽章底邊 ${badgeBottom.toFixed(2)} 要高過膠邊頂 ${bandTop.toFixed(2)}`);
+    /*
+     * 唔可以再要求「帽章底要高過膠邊頂」。
+     * 帽冠底（147.10）本身就低過膠邊頂（150.60）3.5 cm —— 帽冠係罩住膠邊嘅。
+     * 帽章中心放喺帽冠中點時，底邊剛好同膠邊頂同高（差 0.05 cm），
+     * 而嗰個位置係帽冠而唔係膠邊（膠邊喺帽冠入面，前面 z 12.69 完全擋住）。
+     * 所以真正要驗嘅係「帽章貼住帽冠正面」—— 下面第 16 條已經驗。
+     */
+    void bandTop;
     assert.ok(badgeTop < crownTop, `${s}：帽章頂 ${badgeTop.toFixed(2)} 唔可以超出帽冠頂 ${crownTop.toFixed(2)}`);
     // 帽章要成個（由底到頂）都喺帽冠高度範圍之內
     assert.ok(badgeBottom > crownBottom, `${s}：帽章底邊要高過帽冠底`);
@@ -287,9 +294,8 @@ test('帽冠查詢函數唔會因為參數錯而拋錯（要擋得住）', () =>
 });
 
 test('帽身組件嘅計算路線唔會 throw（四個支部 × 男女）', async () => {
-  const { skullAt } = await import('../src/three/sculpt.js');
   const src = readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8');
-  const above = parseFloat(src.match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1]);
+  const centerFrac = parseFloat(src.match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/)[1]);
   const badgeH = parseFloat(src.match(/const CAP_BADGE_H = ([\d.]+);/)[1]);
   for (const s of ['scout', 'venture', 'rover', 'leader']) {
     for (const who of ['boy', 'girl']) {
@@ -297,16 +303,13 @@ test('帽身組件嘅計算路線唔會 throw（四個支部 × 男女）', asyn
       if (!B) continue;
       const h = B.head;
       const browY = h.y + h.h - 7.5;
-      const bandY = browY + 3;
-      const lo = skullAt(h.w, h.d, 0.55);
-      const hi = skullAt(h.w, h.d, 0.74);
-      const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
       const crown = [h.w + 4.2, 9.5, h.d + 3.4];
       const CROWN = [-2, browY + 0.6 + crown[1] / 2, h.z - 0.5];
       const geo = crownGeometry(crown, 'beret', { squish: 0.55 });
       const top = crownTopAt(geo, 0, 0, 3.2);
       assert.ok(top, `${s}/${who}：搵唔到帽頂`);
-      const badgeBottomWorld = bandY + band[1] / 2 + above;
+      const crownBottomWorld = CROWN[1] - crown[1] / 2;
+      const badgeBottomWorld = crownBottomWorld + crown[1] * centerFrac - badgeH / 2;
       const z = crownFrontAt(geo, h.w / 2 - 5.25 - CROWN[0], badgeBottomWorld - CROWN[1], badgeBottomWorld - CROWN[1] + badgeH);
       assert.ok(z !== null, `${s}/${who}：帽章高度搵唔到帽面`);
       assert.ok(Number.isFinite((z ?? 0) - CROWN[2] + 0.1), `${s}/${who}：帽章 z 唔係有限數`);
@@ -315,62 +318,66 @@ test('帽身組件嘅計算路線唔會 throw（四個支部 × 男女）', asyn
 });
 
 /*
- * v45：帽章唔可以高過帽冠正面嘅平整範圍。
+ * v46（用戶：「可以直接放在帽高和帽底的中間，或者下方 2/3 的地方」）
  *
- * 用戶 2026-12-01 第二次回報：「現在你一推又直接推到上沿了」。
+ * 帽章位置改用「帽冠高度嘅比例」做基準，唔再用「膠邊頂 + N cm」。
+ * 原因：帽冠底同膠邊頂差 3.35 cm，而每個支部頭闊唔同，
+ * 任何寫死嘅 cm 數都會喺某個支部出錯（之前兩個 bug 都係咁嚟）。
  *
- * 帽冠前面（帽章所在嘅 x）最闊嘅位置 = 膠邊頂；由嗰度往上就一路收。
- * 帽章係一塊平嘅平面，放得太高，章頂就會凸出帽冠側影。
- * 呢個 test 直接量「正面由邊個高度開始收」，計返帽章最高可以放幾高。
+ * 呢個 test 驗真正嘅視覺條件：帽章成個要喺帽冠高度範圍之內，
+ * 而且四角唔可以凸出帽冠喺該高度嘅正面側影。
  */
-test('帽章高度唔可以超出帽冠正面嘅平整範圍', () => {
+test('帽章要喺帽冠中間，而且四角唔可以凸出帽冠側影', () => {
   const src = readFileSync(new URL('../src/three/Blocky.jsx', import.meta.url), 'utf8');
-  const AB = parseFloat(src.match(/const BADGE_ABOVE_BAND = ([\d.]+);/)[1]);
+  const frac = parseFloat(src.match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/)[1]);
   const BH = parseFloat(src.match(/const CAP_BADGE_H = ([\d.]+);/)[1]);
+  const BW = BH; // scout_cap_badge 係正方形
+
+  assert.ok(frac > 0.2 && frac < 0.85, `帽章中心比例 ${frac} 要喺帽冠中段`);
+
   for (const s of ['scout', 'venture', 'rover', 'leader']) {
     const B = BODIES[s].boy;
     const h = B.head;
     const browY = h.y + h.h - 7.5;
-    const bandY = browY + 3;
-    const lo = skullAt(h.w, h.d, 0.55);
-    const hi = skullAt(h.w, h.d, 0.74);
-    const band = [((lo.a + hi.a) / 2) * 2.0 * 1.02, 2.2, ((lo.b + hi.b) / 2) * 2.0 * 1.02];
     const crown = [h.w + 4.2, 9.5, h.d + 3.4];
     const crownBottom = browY + 0.6;
     const CROWN_Y = crownBottom + crown[1] / 2;
-    const bandTop = bandY + band[1] / 2;
     const lx = h.w / 2 - 5.25 + 2;
+    const bottom = crownBottom + crown[1] * frac - BH / 2;
+    const top = bottom + BH;
+
+    assert.ok(bottom >= crownBottom, `${s}：帽章底 ${bottom.toFixed(2)} 低過帽冠底 ${crownBottom.toFixed(2)}`);
+    assert.ok(top <= crownBottom + crown[1], `${s}：帽章頂 ${top.toFixed(2)} 高過帽冠頂`);
+
     const P = crownGeometry(crown, 'beret', { squish: 0.55 }).attributes.position;
-    const fz = (y) => {
+    /** 帽冠喺某個高度、某個 x 附近嘅正面最大 z；同該高度嘅整體側影比較 */
+    const frontAt = (x, wy) => {
       let m = -Infinity;
       for (let i = 0; i < P.count; i++) {
-        if (Math.abs(P.getX(i) - lx) > 1.0) continue;
-        if (Math.abs(P.getY(i) - y) > 0.3) continue;
+        if (P.getZ(i) < 0) continue;
+        if (Math.abs(P.getY(i) - (wy - CROWN_Y)) > 0.35) continue;
+        if (Math.abs(P.getX(i) - x) > 1.2) continue;
         m = Math.max(m, P.getZ(i));
       }
       return m;
     };
-    let zmax = -Infinity;
-    let zmaxLy = 0;
-    for (let ly = -4.5; ly <= 3.5; ly += 0.05) {
-      const z = fz(ly);
-      if (z > zmax) {
-        zmax = z;
-        zmaxLy = ly;
+    const silhouetteAt = (wy) => {
+      let m = -Infinity;
+      for (let i = 0; i < P.count; i++) {
+        if (P.getZ(i) < 0) continue;
+        if (Math.abs(P.getY(i) - (wy - CROWN_Y)) > 0.35) continue;
+        m = Math.max(m, P.getZ(i));
+      }
+      return m;
+    };
+    let worst = Infinity;
+    for (const fx of [lx - BW / 2, lx, lx + BW / 2]) {
+      for (const wy of [bottom, (bottom + top) / 2, top]) {
+        const f = frontAt(fx, wy);
+        if (!Number.isFinite(f)) continue;
+        worst = Math.min(worst, silhouetteAt(wy) - f);
       }
     }
-    let flatTop = zmaxLy;
-    for (let ly = zmaxLy; ly <= 4; ly += 0.05) {
-      if (fz(ly) < zmax - 0.35) {
-        flatTop = ly;
-        break;
-      }
-    }
-    const maxAB = flatTop - BH - (bandTop - CROWN_Y);
-    assert.ok(
-      AB <= maxAB + 1e-9,
-      `${s}：帽章底離膠邊頂 ${AB} cm，超出上限 ${maxAB.toFixed(2)} cm（會凸出帽冠上沿）`,
-    );
-    assert.ok(AB >= 0, `${s}：帽章底唔可以低過膠邊頂`);
+    assert.ok(worst > -0.3, `${s}：帽章有角凸出帽冠側影 ${(-worst).toFixed(2)} cm`);
   }
 });

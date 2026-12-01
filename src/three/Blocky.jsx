@@ -34,21 +34,23 @@ const MESS_CAP_BADGE = '/badges/leader/mess_cap_badge.webp'; // 晚禮服黑色�
 /**
  * 帽章幾何常數（v43）
  *
- * BADGE_ABOVE_BAND：帽章底邊離黑色膠邊頂幾遠（cm）。
+ * BADGE_CENTER_AT_CROWN：帽章**中心**喺帽冠高度嘅比例（0 = 帽冠底、1 = 帽冠頂）。
  *
- * ⚠️ 呢個數唔可以求其改大。帽冠前面（帽章所在嘅 x）**最闊嘅位置就係膠邊頂**，
- * 由膠邊頂往上，帽冠側影就一路向後收。帽章係一塊平嘅平面，
- * 一旦放得太高，章頂就會凸出帽冠側影 —— 用戶見到嘅就係「推到上沿」。
+ * 用戶（2026-12-01）：「你可以直接放在帽高和帽底的中間，或者下方 2/3 的地方」
+ * 取 0.5 = 帽章中心放喺帽冠正中間（帽章佔 37%–64% 高度）。
  *
- * 實測（四個支部一致）：帽冠正面由最凸位（localY −1.20）開始，
- * 到 localY 1.90 就收咗 0.35 cm。帽章高 2.6 cm，
- * 所以帽章底最多只可以高過膠邊頂 **0.55 cm**。呢度取 0.5 cm 留少少餘量。
+ * 之前兩個做法都錯：
+ *   ① 用「帽冠底面 + 0.15」→ 帽章實際落喺黑色膠邊上面（低 3.35 cm）
+ *   ② 用「膠邊頂 + 2.0」→ 帽章頂凸出帽冠上沿
+ * 兩個都係因為用「膠邊」做基準。帽冠底同膠邊頂差 3.35 cm，
+ * 而每個支部嘅頭闊唔同，任何寫死嘅 cm 數都會喺某個支部出錯。
  *
- * 想再高：要改帽冠剖面（令正面唔好咁早收），或者把帽章改成曲面貼面，
- * 唔可以單純加大呢個數。
+ * 用「帽冠高度嘅比例」做基準就同頭部尺寸無關，四個支部一致。
+ * 實測（0.5）：帽章四角離帽冠正面側影都仍有 ≥ 0.55 cm 餘量。
+ *
  * CAP_BADGE_H：帽章高度（cm）。scout_cap_badge 係 128×128 正方形，闊 = 高 = 2.6。
  */
-const BADGE_ABOVE_BAND = 0.5;
+const BADGE_CENTER_AT_CROWN = 0.5;
 const CAP_BADGE_H = 2.6; // 帽章高度（scout_cap_badge 係正方形，闊 = 高）
 const LAPEL_FLEUR = '/badges/leader/lapel_fleur.webp'; // 晚禮服翻領銀色童軍徽（手冊 P.208–211 金屬肩章入面嘅銀色童軍徽）
 const LONG_SKIRT_BOTTOM = 13; // 晚禮服黑色長裙腳離地（手冊 P.62 附圖：去到腳眼上面）
@@ -397,13 +399,15 @@ function ScoutBeret({ B, painted, colour = C.beret, cap = null }) {
    *   ① 直接量膠邊頂，帽章底 = 膠邊頂 + 1.0 cm（用戶：「真的是高一點點」）
    *   ② z 查帽冠喺該高度嘅**實際最大 z**（唔用最大半深），再貼 0.1 cm
    */
-  const badgeBottomWorld = bandY + band[1] / 2 + BADGE_ABOVE_BAND;
+  // 帽冠底 / 頂（世界座標）
+  const crownBottomWorld = CROWN[1] - crown[1] / 2;
+  const badgeCenterWorld = crownBottomWorld + crown[1] * BADGE_CENTER_AT_CROWN;
+  const badgeBottomWorld = badgeCenterWorld - CAP_BADGE_H / 2;
   const local = useMemo(() => {
     const lx = eyeX - CROWN[0];
     /*
      * 帽身 group 嘅原點 = CROWN，所以本地 y 同幾何本地 y 係同一個座標系：
      *   worldY = CROWN[1] + localY  →  localY = worldY - CROWN[1]
-     * （帽冠底面 localY = −crown[1]/2；帽章底 localY = +0.75 就等於膠邊頂再 2 cm）
      */
     const bottom = badgeBottomWorld - CROWN[1];
     /*

@@ -239,12 +239,13 @@ test('軟帽帽章戴喺帽身上（用戶 v17：以前低到好似戴喺頭髮�
    * 帽章底放喺 147.25 = 比膠邊頂低 3.35 cm，成個章都戴喺膠邊上面。
    *
    * 呢個 test 原本想保障嘅係「帽章要喺帽身上面，唔可以低到似戴喺頭髮上」。
-   * 所以而家驗真正嘅意圖：帽章底邊 = 膠邊頂 + BADGE_ABOVE_BAND，而且 > 0。
+   * 所以而家驗真正嘅意圖：帽章要喺帽冠中段（見 BADGE_CENTER_AT_CROWN）。
    */
-  const m = blocky.match(/const BADGE_ABOVE_BAND = ([\d.]+);/);
-  assert.ok(m, '要有 BADGE_ABOVE_BAND 常數（帽章離膠邊頂幾遠）');
-  assert.ok(parseFloat(m[1]) > 0, '帽章底邊要高過膠邊頂（以前係負數，戴喺膠邊上面）');
-  assert.ok(beret.includes('bandY + band[1] / 2 + BADGE_ABOVE_BAND'), '帽章底邊要用膠邊頂計，唔好用帽冠底計');
+  const m = blocky.match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/);
+  assert.ok(m, '要有 BADGE_CENTER_AT_CROWN 常數（帽章中心喺帽冠高度嘅比例）');
+  const frac = parseFloat(m[1]);
+  assert.ok(frac > 0.2 && frac < 0.85, `帽章中心比例 ${frac} 要喺帽冠中段（唔可以貼帽底或帽頂）`);
+  assert.ok(beret.includes('crownBottomWorld + crown[1] * BADGE_CENTER_AT_CROWN'), '帽章位置要用帽冠高度比例計');
   assert.ok(!beret.includes('bandY - 1.2'), '舊位置（膠邊下面）已拎走');
   assert.ok(!/position=\{\[eyeX, bandY, /.test(beret), '童軍帽章唔再喺膠邊中間');
 });

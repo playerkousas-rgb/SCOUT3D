@@ -45,7 +45,7 @@ function build(aboveBand, outPath) {
   // 帽冠
   push(geo, hatC, CROWN, RM);
   // 帽章
-  const badgeBottomWorld = bandTop + aboveBand;
+  const badgeBottomWorld = CROWN_BOTTOM + crown[1] * 0.5 - BH / 2; // 同一條新規則
   const ly = badgeBottomWorld - CROWN[1];
   const z = crownFrontAt(geo, localX, ly, ly + BH, 1.6);
   const centre = new THREE.Vector3(localX, ly + BH / 2, z - CROWN[2] + 0.08).applyMatrix4(RM).add(new THREE.Vector3(...CROWN));
@@ -55,7 +55,7 @@ function build(aboveBand, outPath) {
   return { aboveBand, badgeBottomWorld, z };
 }
 
-for (const ab of [-3.35, 0.5]) {
-  const r = build(ab, `/tmp/cbz-${ab}.png`);
+for (const ab of [0]) {
+  const r = build(ab, `/tmp/cbfin-${ab}.png`);
   console.log(ab, r.badgeBottomWorld.toFixed(2), 'z', r.z.toFixed(2));
 }
