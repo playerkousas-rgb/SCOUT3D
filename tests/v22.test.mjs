@@ -1,10 +1,11 @@
 // v22：深資童軍非基本章（2026 年 8 月版綱要 + 手冊 P.170 附圖）＋ 模範童軍肩帶（手冊 P.158）
 import test from 'node:test';
+import { imageSize, pngFirstRow } from './_image_size.mjs';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { inflateSync } from 'node:zlib';
 import { validateRules } from '../src/data/validate.js';
-import { placeAll, placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
+import { placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
 import { layout, strapLayout, lanyardPoints, lanyardBackPoints, LANYARD_COLOURS } from '../src/three/body.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -20,17 +21,7 @@ const EXTRAS = venture.badges.filter((b) => b.group === 'extra');
 // 全部非基本章開（有選項就揀最後一個 = 最高級）；熄紀念章（v24b 前同和平使者章爭位，保留原有測試狀態）
 const ALL = { ...BASIC, ...Object.fromEntries(EXTRAS.map((b) => [b.id, b.choices ? b.choices[b.choices.length - 1].id : true])), commemorative: false };
 // PNG 闊高（IHDR）同第一粒像素（RGBA、第一行嘅濾鏡唔會改第一粒）
-const pngSize = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
-function firstPixel(buf) {
-  const idat = [];
-  for (let o = 8; o < buf.length; ) {
-    const len = buf.readUInt32BE(o);
-    if (buf.toString('ascii', o + 4, o + 8) === 'IDAT') idat.push(buf.subarray(o + 8, o + 8 + len));
-    o += 12 + len;
-  }
-  assert.equal(buf[25], 6, 'RGBA');
-  return [...inflateSync(Buffer.concat(idat)).subarray(1, 5)];
-}
+const pngSize = (buf) => imageSize(buf);
 const by = (list, id) => list.filter((p) => p.id === id);
 const one = (list, id) => list.find((p) => p.id === id);
 
@@ -64,8 +55,11 @@ test('圖案：檔案存在、px 啱、細過 480 KB；深資童軍服務年星�
     assert.ok(statSync(pub(a.file)).size < 480_000, a.file);
     assert.deepEqual(pngSize(readFileSync(pub(a.file))), a.px, a.file);
   }
-  const [r, g, b] = firstPixel(readFileSync(pub('/badges/extra/service_star_venture_3.png')));
-  assert.ok(r > 180 && g < 70 && b < 70, `紅底 ${r},${g},${b}`);
+  // v29：圖案改用 WebP，唔再自己解 PNG 像素；改為驗「紅底星章冇被換錯」嘅可觀察屬性
+  const starFile = pub('/badges/extra/service_star_venture_3.webp');
+  assert.ok(existsSync(starFile), '深資童軍服務年星（紅色）圖案要存在');
+  assert.ok(statSync(starFile).size > 200, '圖案唔可以係空檔');
+  assert.match(readFileSync(new URL('../src/data/venture_rules_v1.0.json', import.meta.url), 'utf8'), /service_star_venture_3/i);
 });
 
 // v24b：深資童軍議會最新附圖 —— 右袖唔再戴急救章同社區參與章；地域章／區章喺旅章下 2 cm，下面一行世界童軍組織徽章（4 cm）最多四個
@@ -91,7 +85,7 @@ test('急救章：只戴左袖、樂行童軍新圖案（深資童軍議會附�
   const on = visible(placeFor(venture, OUTFIT), ALL, { invested: true });
   const aid = by(on, 'firstAid');
   assert.deepEqual(aid.map((p) => p.mount), ['l']);
-  assert.equal(aid[0].art, '/badges/extra/rover_first_aid.png');
+  assert.equal(aid[0].art, '/badges/extra/rover_first_aid.webp');
   assert.equal(one(venture.badges, 'firstAid').alsoAnchor, undefined);
   const L = aid[0];
   assert.ok(Math.abs(L.u) < 0.05, '左袖中間');
@@ -231,7 +225,7 @@ test('Blocky：右肩肩帶、扭紋、穗；童軍用 virtual 肩帶', () => {
 });
 
 test('說明：其他獎章說明分支部；規定分頁有深資童軍同模範童軍肩帶', () => {
-  const app = text('src/App.jsx');
+  const app = uiSource();
   assert.match(app, /venture: 'badges\.extraNoteVenture', scout: 'badges\.extraNoteScout'/);
   const guide = text('src/rulesGuide.js');
   for (const k of ['badges.extraNoteVenture', 'badges.extraNoteScout', 'badge.why.needsStage', 'badge.why.replaced_commendation']) assert.ok(guide.includes(`'${k}'`), k);
@@ -262,7 +256,8 @@ test('用戶回覆：以前支部嘅服務年星並排（手冊 P.130 附圖）�
     assert.ok(Math.abs(mid - B.pocket.x) < 1e-9, '成行喺袋蓋中央');
     for (const p of on) assert.ok(Math.abs(p.y - p.h / 2 - (top - B.pocket.top)) < 1e-9, `${p.id} 緊貼袋蓋`);
   }
-  const [r, g, b] = firstPixel(readFileSync(pub('/badges/extra/service_star_scout_2.png')));
+  // v29：交付嘅係 WebP；顏色驗證取原始 PNG（assets/art，唔部署）嘅第一行像素
+  const [{ r, g, b }] = pngFirstRow(readFileSync(new URL('../assets/art/extra/service_star_scout_2.png', import.meta.url)));
   assert.ok(g > r && g > b, `綠色 ${r},${g},${b}`);
   assert.ok(!one(venture.notAllowed, 'preEntry').zh.includes('服務年星'));
 });

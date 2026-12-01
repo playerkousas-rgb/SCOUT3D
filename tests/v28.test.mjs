@@ -9,7 +9,9 @@ const leader = JSON.parse(src('src/data/leader_rules_v1.0.json'));
 
 /** 8-bit RGBA、非交錯 PNG 解碼（只用 node:zlib） */
 function decodeRGBA(path) {
-  const buf = readFileSync(new URL(`../${path}`, import.meta.url));
+  // v29：交付用 WebP；像素驗證改讀未部署嘅原始 PNG（assets/art）
+  const pngPath = path.replace(/^public\/badges\//, '').replace(/\.webp$/, '.png');
+  const buf = readFileSync(new URL(`../assets/art/${pngPath}`, import.meta.url));
   const W = buf.readUInt32BE(16);
   const H = buf.readUInt32BE(20);
   assert.equal(buf[24], 8, `${path} bit depth`);
@@ -127,6 +129,6 @@ test('v28 揀中／hover 外框：透明底圖案跟輪廓，跟表面屈，唔�
   assert.match(b, /export function silhouetteCanvas\(/);
   assert.match(b, /if \(clear < total \* 0\.25\) return null;/); // 普通布章照舊長方形
   assert.match(b, /alphaMap=\{sil\}/);
-  assert.match(b, /bendGeometry\(g, bend\.matrix, bend\.surf\);\n    return g;/); // 外框都屈
+  assert.match(b, /bendGeometry\(g, bend\.matrix, bend\.surf\);\n {4}return g;/); // 外框都屈
   assert.equal((b.match(/depthWrite=\{false\} polygonOffset polygonOffsetFactor=\{-1\}/g) || []).length, 2);
 });

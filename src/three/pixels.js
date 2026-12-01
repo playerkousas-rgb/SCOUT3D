@@ -294,13 +294,28 @@ export function vestFaces(size, colour, neck) {
 export function hatFaces(size, colour, { band = 0 } = {}) {
   const [w, h, d] = size;
   const dark = shade(colour, colour === '#ffffff' ? 0.86 : 0.78);
+  /*
+   * 帽冠貼圖（v41，用戶：「中間那十字紋還是在」）
+   *
+   * 原本帽冠每一個面中間都畫一條「車線」（0.5 cm 深色線）：
+   *   px/nx 面（左右側）畫垂直線、pz/nz 面（前後）畫垂直線、
+   *   py 面（帽頂）畫十字（橫 + 直）。
+   *
+   * 但帽冠由 v30 起已經**唔再係方塊**，係放樣出嚟嘅連續曲面。
+   * planarUV 會把六個面嘅 UV 平面投影落曲面：帽頂嗰個「十字」
+   * 就投影喺曲面正中，變成四條由中心散開嘅深色線 ——
+   * 就係用戶見到嘅「最高點有 1 個十字」。
+   *
+   * 呢啲車線本來係模擬「方塊帽四塊布縫埋」嘅縫線；
+   * 曲面帽冇布片接縫，所以直接唔畫（只保留帽口膠邊同帽頂鈕）。
+   */
   const side = (ww) => (g) => {
-    if (band) g.rect(0, h - band, ww, band, dark);
-    g.rect(ww / 2 - 0.25, 0, 0.5, h - band, dark); // 車線
+    if (band) g.rect(0, h - band, ww, band, dark); // 帽口膠邊
   };
   return boxFaces(size, {
     px: side(d), nx: side(d), pz: side(w), nz: side(w),
-    py: (g) => { g.rect(w / 2 - 0.25, 0, 0.5, d, dark); g.rect(0, d / 2 - 0.25, w, 0.5, dark); },
+    // 帽頂留白：以前喺呢度畫十字做「四塊布」，而家唔畫
+    py: () => {},
     ny: (g) => g.fill(dark),
   }, colour);
 }
@@ -324,7 +339,7 @@ export function brimFaces(size, colour) {
 export const skinFaces = (size) => tagKind(boxFaces(size, {}, C.skin), 'skin');
 
 function handFacesRaw(size) {
-  const [w, h, d] = size;
+  const [, h, d] = size; // 手掌貼圖唔用闊度
   // 手掌向內（±x 面），手指線喺下半
   const fingers = (g) => { for (let i = 1; i < 4; i++) g.rect((d / 4) * i - 0.25, h - 4, 0.5, 4, C.skinShade); };
   return boxFaces(size, { px: fingers, nx: fingers, pz: (g) => g.rect(0, 2, 1, 4, C.skinShade) }, C.skin);

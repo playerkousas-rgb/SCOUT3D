@@ -6,11 +6,13 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PX } from './body.js';
 
-export const LOOKS = ['smooth', 'detailed', 'simple'];
+export const LOOKS = ['figure', 'smooth', 'detailed', 'simple'];
 export const DEFAULT_LOOK = 'smooth';
 export const LookContext = createContext(DEFAULT_LOOK);
 /** 而家係咪「精緻」模式 */
 export const useDetailed = () => useContext(LookContext) !== 'simple';
+/** 「人物」模式：真人比例曲面（v29） */
+export const useFigure = () => useContext(LookContext) === 'figure';
 
 /* ---------------- 圓角方塊 ---------------- */
 /**
@@ -483,6 +485,8 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
  * S = { cx, cy, cz, w, h, d, rc, reTop, reBot }（同 smoothBox 一樣嘅形狀）。maxT：離表面太遠（例如喺手臂）就唔郁。
  */
 export function snapToSurface([x, y, z], S, maxT = 2.5) {
+  // 「人物」模式（v29）：解剖曲面自己識投影，交返俾佢
+  if (S && typeof S.snapFn === 'function') return S.snapFn([x, y, z], maxT);
   const hh = S.h / 2;
   const Y = y - S.cy;
   let X = x - S.cx;
@@ -542,8 +546,18 @@ function roundRectDist(X, Z, a, b, r) {
 }
 
 /** 部件表面描述（俾 snapToSurface 用）：中心、大小、形狀 */
-export function surfaceOf(part, [w, h, d], [cx, cy, cz]) {
+export function surfaceOf(part, [w, h, d], [cx, cy, cz], figure = false) {
+  if (figure) {
+    // 交俾 sculptSurface（由 sculpt.js 注入，避免 look.js 依賴它）
+    if (typeof sculptSurfaceFactory === 'function') return sculptSurfaceFactory(part, [w, h, d], [cx, cy, cz]);
+  }
   return { cx, cy, cz, w, h, d, ...partShape(part, w, h, d) };
+}
+
+/** 「人物」模式嘅表面工廠（由 src/three/sculpt.js 註冊；未註冊就照用圓角方塊） */
+let sculptSurfaceFactory = null;
+export function registerSculptSurface(fn) {
+  sculptSurfaceFactory = fn;
 }
 
 /** 章最多偏離平面幾多 cm 都仲當係平（照畫厚度，成塊平移）；腰身微微收窄只會令章斜少少 */

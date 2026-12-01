@@ -110,7 +110,7 @@ test('小隊章圖案跟用戶揀：未揀 = 示例，揀咗 = 嗰隊', () => {
   assert.equal(none.example, true);
   assert.ok(pub(none.file));
   const fox = resolveArt(b, { patrolId: 'fox' }, districts, patrols);
-  assert.equal(fox.file, '/badges/patrols/fox.png');
+  assert.equal(fox.file, '/badges/patrols/fox.webp');
   assert.equal(fox.example, false);
   assert.equal(fox.patrol.zh, '狐狸');
   // 亂打 id：返去示例，唔會爆
@@ -161,7 +161,7 @@ test('童軍支部三款制服：童軍／海童軍／空童軍（手冊 P.30–
     assert.match(by(list, 'shorts').zh.rule, /深藍色短褲.*深藍色裙褲/);
     assert.equal(by(list, 'socks').zh.rule, '深藍色。');
   }
-  assert.ok(pub('/badges/sea_scout_cap_tally.png'), '海童軍帽帶圖案（手冊 P.102）');
+  assert.ok(pub('/badges/sea_scout_cap_tally.webp'), '海童軍帽帶圖案（手冊 P.102）');
 });
 
 test('海童軍、空童軍：必備徽章同擺位同童軍完全一樣（包括小隊章）', () => {

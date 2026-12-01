@@ -1,0 +1,31 @@
+# 誰要 review 邊部分 — 防止「資料／章擺位／匯出格式」無聲改壞
+# 注意：呢個 repo 係單人專案，CODEOWNERS 用嚟做「改到呢啲檔案會自動 tag 負責人」嘅標記。
+
+# 所有嘢預設由專案負責人 review
+*                                   @playerkousas-rgb
+
+# 徽章規則資料：改一個數字就會令成個支部嘅章擺錯位
+/src/data/                          @playerkousas-rgb
+/scripts/check_rules_v1.0.mjs       @playerkousas-rgb
+/public/badges/                     @playerkousas-rgb
+
+# 3D 擺位幾何（cm 為單位嘅 layout）
+/src/three/                         @playerkousas-rgb
+
+# 對外承諾：匯出格式、動畫碼、水印
+/src/lib/export3d.js                @playerkousas-rgb
+/src/lib/scout_watermark_codec_v1.0.mjs @playerkousas-rgb
+/src/ExportPanel.jsx                @playerkousas-rgb
+
+# 安全／PIN／後端
+/api/                               @playerkousas-rgb
+/vercel.json                        @playerkousas-rgb
+
+# 閘門（SHA-256 白名單，唔可以無聲改）
+/public/store_gate_v1.0.js          @playerkousas-rgb
+/shell/index_v1.0.html              @playerkousas-rgb
+
+# 檢查／CI：唔好為咗過關而放寬
+/scripts/guard.mjs                  @playerkousas-rgb
+/tests/                             @playerkousas-rgb
+/.github/                           @playerkousas-rgb

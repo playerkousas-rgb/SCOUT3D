@@ -1,9 +1,10 @@
 // v23：幼童軍非基本章（2026 年 8 月版綱要 P.7 附圖）＋ 隊長／副隊長章（手冊 P.132；童軍綱要 P.12）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
-import { placeAll, placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
+import { placeFor, visible, shownReason, sleeveFace } from '../src/three/badgeLayout.js';
 import { layout } from '../src/three/body.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -19,8 +20,6 @@ const top = (id) => (b) => b.id === id;
 const ALL = { ...BASIC, ...Object.fromEntries(NONBASIC.map((b) => [b.id, b.choices ? b.choices[b.choices.length - 1].id : true])), peace: false };
 const shown = (rules, state, outfit = OUTFIT) => visible(placeFor(rules, outfit), state, { invested: outfit.invested });
 const one = (list, id) => list.find(top(id));
-const overlap = (a, b, ax = 'x', ay = 'y') =>
-  Math.abs(a[ax] - b[ax]) < (a.w + b.w) / 2 - 0.01 && Math.abs(a[ay] - b[ay]) < (a.h + b.h) / 2 - 0.01;
 
 test('v23 規則資料通過驗證；每個新章都有 default／圖案檔', () => {
   assert.deepEqual(validateRules(cub), []);
@@ -130,7 +129,7 @@ test('幼童軍活動徽章：少過一行就由前面格位排起；三級章�
   assert.equal(v.length, 2);
   const m = one(v, 'actMusic');
   assert.equal(m.choice, 'silver');
-  assert.ok(m.art.endsWith('act_music_silver.png'));
+  assert.ok(m.art.endsWith('act_music_silver.webp'));
   assert.ok(v.every((p) => p.u < 0), '左袖前面（u −）兩格');
 });
 
@@ -165,7 +164,7 @@ test('童軍：隊長／副隊長／團隊長章喺左胸袋會員章下面（�
 });
 
 test('v23 介面：活動徽章細格仔、說明文字中英齊', () => {
-  const app = text('src/App.jsx');
+  const app = uiSource();
   assert.ok(app.includes('function ActivityGrid'));
   assert.ok(app.includes("cub: 'badges.extraNoteCub'"));
   const i18n = text('src/i18n.jsx');

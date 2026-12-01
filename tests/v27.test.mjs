@@ -1,5 +1,6 @@
 // v27：流線細節（立體頭髮、手指、耳仔、鼻）＋手機版面（ADR-0025）
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
@@ -10,14 +11,21 @@ const src = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const SECTIONS = ['grasshopper', 'cub', 'scout', 'venture', 'leader'];
 
 function outwardBad(g, centre = [0, 0, 0], axisOnly = false) {
-  const P = g.attributes.position, idx = g.index;
+  const P = g.attributes.position,
+    idx = g.index;
   const v = [0, 1, 2].map(() => new THREE.Vector3());
-  let bad = 0, n = 0;
+  let bad = 0,
+    n = 0;
   for (let i = 0; i < idx.count; i += 3) {
     for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(P, idx.getX(i + k));
     const nrm = v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0]));
     if (nrm.lengthSq() < 1e-10) continue;
-    const c = v[0].clone().add(v[1]).add(v[2]).divideScalar(3).sub(new THREE.Vector3(...centre));
+    const c = v[0]
+      .clone()
+      .add(v[1])
+      .add(v[2])
+      .divideScalar(3)
+      .sub(new THREE.Vector3(...centre));
     if (axisOnly) c.y = 0;
     n++;
     if (nrm.dot(c) < 0) bad++;
@@ -50,7 +58,8 @@ test('頭髮殼：包住個頭（唔會陷入面）、向外', () => {
         const g = hairGeometry(head, B.hair, hat);
         const P = g.attributes.position;
         const row = 32; // NV + 2
-        let inside = 0, total = 0;
+        let inside = 0,
+          total = 0;
         for (let i = 0; i < P.count; i++) {
           if (i % row === row - 1) continue; // 摺入頭皮嗰行
           total++;
@@ -74,7 +83,8 @@ test('孖辮：向外、上幼中脹尾尖', () => {
 
 test('手：四隻手指＋拇指；手指喺手掌闊度入面、左右對稱', () => {
   const B = layout('boy', 'scout').B;
-  const L = handLayout(B.hand, 1), R = handLayout(B.hand, -1);
+  const L = handLayout(B.hand, 1),
+    R = handLayout(B.hand, -1);
   assert.equal(L.fingers.length, 4);
   const breadth = L.palm[2];
   for (const f of L.fingers) assert.ok(Math.abs(f.z) + f.r <= breadth / 2 + 0.3);
@@ -87,11 +97,11 @@ test('手：四隻手指＋拇指；手指喺手掌闊度入面、左右對稱',
   assert.ok(Math.abs(cap.boundingBox.max.y) < 1e-6 && Math.abs(cap.boundingBox.min.y + 3) < 1e-6);
 });
 
-test('接線：流線先用立體頭髮／手指；流線嘅頭冇畫頭髮', () => {
+test('接線：流線／人物先用立體頭髮／手指；兩者嘅頭都冇畫頭髮', () => {
   const b = src('src/three/Blocky.jsx');
-  assert.match(b, /\{smooth \? \(\s*\/\/ v27 流線：有手指嘅手\s*<SmoothHand/);
-  assert.match(b, /\{smooth && <SmoothHead head=\{h\} style=\{B\.hair\} hat=\{hatOn\}/);
-  assert.match(b, /\{!smooth && B\.hair === 'pigtails' &&/);
+  assert.match(b, /\{soft \? \(\s*\/\/ v27 流線／v29 人物：有手指嘅手\s*<SmoothHand/);
+  assert.match(b, /\{\(smooth \|\| figure\) && <SmoothHead head=\{h\} style=\{B\.hair\} hat=\{hatOn\}/);
+  assert.match(b, /\{!smooth && !figure && B\.hair === 'pigtails' &&/);
   assert.match(b, /head: headFaces\(B, smooth\)/);
   const px = src('src/three/pixels.js');
   assert.match(px, /if \(smooth\) \{\s*\/\/ 流線：/);
@@ -105,7 +115,7 @@ test('手機：3D 區上下掃可以捲頁；打橫時面板喺右邊；觸控�
   assert.match(css, /\.stage \.scene canvas \{\s*touch-action: pan-y !important;/);
   assert.match(css, /@media \(min-width: 600px\) and \(max-width: 1023px\) and \(max-height: 560px\) and \(orientation: landscape\)/);
   assert.match(css, /@media \(pointer: coarse\)/);
-  const app = src('src/App.jsx');
+  const app = uiSource();
   assert.match(app, /className="hint hint--touch">\{t\('hint\.touch'\)\}/);
   const i18n = src('src/i18n.jsx');
   assert.equal((i18n.match(/'hint\.touch'/g) || []).length, 2);

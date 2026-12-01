@@ -40,7 +40,7 @@
         "#815487",
         "#ffffff"
       ],
-      "file": "/badges/patrols/badger.png",
+      "file": "/badges/patrols/badger.webp",
       "page": "200"
     },
     {
@@ -55,7 +55,7 @@
         "#33b3e5",
         "#e3cf41"
       ],
-      "file": "/badges/patrols/beaver.png",
+      "file": "/badges/patrols/beaver.webp",
       "page": "200"
     },
     {
@@ -70,7 +70,7 @@
         "#c23146",
         "#ffffff"
       ],
-      "file": "/badges/patrols/buffalo.png",
+      "file": "/badges/patrols/buffalo.webp",
       "page": "200"
     },
     {
@@ -85,7 +85,7 @@
         "#c23146",
         "#c23146"
       ],
-      "file": "/badges/patrols/bull.png",
+      "file": "/badges/patrols/bull.webp",
       "page": "200"
     },
     {
@@ -100,7 +100,7 @@
         "#4b859e",
         "#631f2f"
       ],
-      "file": "/badges/patrols/bulldog.png",
+      "file": "/badges/patrols/bulldog.webp",
       "page": "200"
     },
     {
@@ -115,7 +115,7 @@
         "#cb5842",
         "#231f20"
       ],
-      "file": "/badges/patrols/cobra.png",
+      "file": "/badges/patrols/cobra.webp",
       "page": "200"
     },
     {
@@ -130,7 +130,7 @@
         "#6b6b7a",
         "#6b6b7a"
       ],
-      "file": "/badges/patrols/cuckoo.png",
+      "file": "/badges/patrols/cuckoo.webp",
       "page": "200"
     },
     {
@@ -145,7 +145,7 @@
         "#41714d",
         "#41714d"
       ],
-      "file": "/badges/patrols/curlew.png",
+      "file": "/badges/patrols/curlew.webp",
       "page": "200"
     },
     {
@@ -160,7 +160,7 @@
         "#41714d",
         "#231f20"
       ],
-      "file": "/badges/patrols/eagle.png",
+      "file": "/badges/patrols/eagle.webp",
       "page": "200"
     },
     {
@@ -175,7 +175,7 @@
         "#c23146",
         "#cb5842"
       ],
-      "file": "/badges/patrols/falcon.png",
+      "file": "/badges/patrols/falcon.webp",
       "page": "200"
     },
     {
@@ -190,7 +190,7 @@
         "#e3cf41",
         "#41714d"
       ],
-      "file": "/badges/patrols/fox.png",
+      "file": "/badges/patrols/fox.webp",
       "page": "200"
     },
     {
@@ -205,7 +205,7 @@
         "#e3cf41",
         "#103650"
       ],
-      "file": "/badges/patrols/gannet.png",
+      "file": "/badges/patrols/gannet.webp",
       "page": "200"
     },
     {
@@ -220,7 +220,7 @@
         "#be4661",
         "#be4661"
       ],
-      "file": "/badges/patrols/hawk.png",
+      "file": "/badges/patrols/hawk.webp",
       "page": "201"
     },
     {
@@ -235,7 +235,7 @@
         "#cb5842",
         "#cb5842"
       ],
-      "file": "/badges/patrols/hound.png",
+      "file": "/badges/patrols/hound.webp",
       "page": "201"
     },
     {
@@ -250,7 +250,7 @@
         "#24408f",
         "#41714d"
       ],
-      "file": "/badges/patrols/kestrel.png",
+      "file": "/badges/patrols/kestrel.webp",
       "page": "201"
     },
     {
@@ -265,7 +265,7 @@
         "#3d8ec3",
         "#3d8ec3"
       ],
-      "file": "/badges/patrols/kingfisher.png",
+      "file": "/badges/patrols/kingfisher.webp",
       "page": "201"
     },
     {
@@ -280,7 +280,7 @@
         "#e3cf41",
         "#ea2525"
       ],
-      "file": "/badges/patrols/lion.png",
+      "file": "/badges/patrols/lion.webp",
       "page": "201"
     },
     {
@@ -295,7 +295,7 @@
         "#24408f",
         "#8e262a"
       ],
-      "file": "/badges/patrols/merlin.png",
+      "file": "/badges/patrols/merlin.webp",
       "page": "201"
     },
     {
@@ -310,7 +310,7 @@
         "#6f3636",
         "#ffffff"
       ],
-      "file": "/badges/patrols/otter.png",
+      "file": "/badges/patrols/otter.webp",
       "page": "201"
     },
     {
@@ -325,7 +325,7 @@
         "#223950",
         "#223950"
       ],
-      "file": "/badges/patrols/owl.png",
+      "file": "/badges/patrols/owl.webp",
       "page": "201"
     },
     {
@@ -340,7 +340,7 @@
         "#e3cf41",
         "#e3cf41"
       ],
-      "file": "/badges/patrols/panther.png",
+      "file": "/badges/patrols/panther.webp",
       "page": "201"
     },
     {
@@ -355,7 +355,7 @@
         "#41714d",
         "#ffffff"
       ],
-      "file": "/badges/patrols/peewit.png",
+      "file": "/badges/patrols/peewit.webp",
       "page": "201"
     },
     {
@@ -370,7 +370,7 @@
         "#231f20",
         "#231f20"
       ],
-      "file": "/badges/patrols/raven.png",
+      "file": "/badges/patrols/raven.webp",
       "page": "201"
     },
     {
@@ -385,7 +385,7 @@
         "#43c5e4",
         "#ea2525"
       ],
-      "file": "/badges/patrols/seagull.png",
+      "file": "/badges/patrols/seagull.webp",
       "page": "201"
     },
     {
@@ -400,7 +400,7 @@
         "#2e3686",
         "#d2232a"
       ],
-      "file": "/badges/patrols/snipe.png",
+      "file": "/badges/patrols/snipe.webp",
       "page": "202"
     },
     {
@@ -415,7 +415,7 @@
         "#6b6b7a",
         "#d2232a"
       ],
-      "file": "/badges/patrols/squirrel.png",
+      "file": "/badges/patrols/squirrel.webp",
       "page": "202"
     },
     {
@@ -430,7 +430,7 @@
         "#6c3f98",
         "#231f20"
       ],
-      "file": "/badges/patrols/stag.png",
+      "file": "/badges/patrols/stag.webp",
       "page": "202"
     },
     {
@@ -445,7 +445,7 @@
         "#2e3686",
         "#2e3686"
       ],
-      "file": "/badges/patrols/swift.png",
+      "file": "/badges/patrols/swift.webp",
       "page": "202"
     },
     {
@@ -460,7 +460,7 @@
         "#6c3f98",
         "#6c3f98"
       ],
-      "file": "/badges/patrols/tiger.png",
+      "file": "/badges/patrols/tiger.webp",
       "page": "202"
     },
     {
@@ -475,7 +475,7 @@
         "#e3cf41",
         "#231f20"
       ],
-      "file": "/badges/patrols/wolf.png",
+      "file": "/badges/patrols/wolf.webp",
       "page": "202"
     },
     {
@@ -490,7 +490,7 @@
         "#43c5e4",
         "#6b6b7a"
       ],
-      "file": "/badges/patrols/wood_pigeon.png",
+      "file": "/badges/patrols/wood_pigeon.webp",
       "page": "202"
     },
     {
@@ -505,7 +505,7 @@
         "#41714d",
         "#6c3f98"
       ],
-      "file": "/badges/patrols/woodpecker.png",
+      "file": "/badges/patrols/woodpecker.webp",
       "page": "202"
     }
   ]

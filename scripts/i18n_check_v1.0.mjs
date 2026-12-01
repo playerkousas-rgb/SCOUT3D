@@ -76,7 +76,7 @@ function langTable(block, lang) {
   if (body === null) return null;
   const table = new Map();
   // 兩種鍵都認：引號鍵（'action.save':）同裸鍵（save:）；值只收字串字面值
-  for (const kv of body.matchAll(/(?:^|[,{\s])['"]?([A-Za-z0-9_.\-]+)['"]?\s*:\s*(['"])((?:\\.|(?!\2)[^\\])*)\2/g))
+  for (const kv of body.matchAll(/(?:^|[,{\s])['"]?([A-Za-z0-9_.-]+)['"]?\s*:\s*(['"])((?:\\.|(?!\2)[^\\])*)\2/g))
     table.set(kv[1], kv[3]);
   return table;
 }

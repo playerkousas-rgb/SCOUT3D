@@ -318,7 +318,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/grasshopper_membership.png",
+        "file": "/badges/grasshopper_membership.webp",
         "ref": "UH",
         "page": "23",
         "example": false
@@ -372,25 +372,25 @@
       "status": "verified",
       "art": [
         {
-          "file": "/badges/grasshopper_progress1_red.png",
+          "file": "/badges/grasshopper_progress1_red.webp",
           "ref": "GSG",
           "page": "P.11",
           "example": false
         },
         {
-          "file": "/badges/grasshopper_progress2_brown.png",
+          "file": "/badges/grasshopper_progress2_brown.webp",
           "ref": "GSG",
           "page": "P.11",
           "example": false
         },
         {
-          "file": "/badges/grasshopper_progress3_blue.png",
+          "file": "/badges/grasshopper_progress3_blue.webp",
           "ref": "GSG",
           "page": "P.11",
           "example": false
         },
         {
-          "file": "/badges/grasshopper_progress4_green.png",
+          "file": "/badges/grasshopper_progress4_green.webp",
           "ref": "GSG",
           "page": "P.11",
           "example": false
@@ -444,7 +444,7 @@
         "en": "Only in the 2026 3rd-edition guide (P.9 figure: left sleeve, above the Progress Awards); not yet in the Uniform Handbook. Size and gap are not stated; the model uses 5 cm diameter and a 1 cm gap from the figure's proportions."
       },
       "art": {
-        "file": "/badges/grasshopper_award.png",
+        "file": "/badges/grasshopper_award.webp",
         "ref": "GSG",
         "page": "P.12",
         "example": false
@@ -493,7 +493,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_troop.png",
+        "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -548,7 +548,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_district.png",
+        "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -602,7 +602,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/meritorious_base_blue.png",
+        "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
         "example": false
@@ -656,7 +656,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_commemorative.png",
+        "file": "/badges/handbook_example_commemorative.webp",
         "ref": "UH",
         "page": "25",
         "example": true

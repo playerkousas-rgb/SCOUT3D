@@ -1,6 +1,8 @@
 // SCOUT3D 雙語（docs/44）— v1.0 · © SCOUT SYSTEM
 // 一次一種語言；預設中文；唔用 navigator.language；缺譯 fall back 中文。
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { APP_VERSION } from './version.js';
+import { safeGet, safeSet } from './lib/safeStorage.js';
 
 export const LANG_KEY = 'scout3d.lang';
 
@@ -65,6 +67,7 @@ const STRINGS = {
     'pick.year': '獲獎年份',
     'pick.yearCycle': '顏色每 3 年輪一次：1999 紅、2000 紫、2001 藍，如此類推。為期一年。',
     'pick.yearBad': '請輸入 1999 年至明年之間嘅年份。',
+    'pick.troopBad': '旅號請輸入 1 至 9999 嘅數字（唔會自動改你嘅號碼）。',
     'pick.artWeb': '圖案：香港童軍總會網頁「地域及區」',
     'pick.artMerit': '圖案：手冊 P.159（只換年份）',
     'outfit.investedNoteCub': '未宣誓可穿全套制服（唔使扣衣領鈕）；世界童軍會員章、制服帽、旅巾要宣誓後先戴（手冊 P.26）。',
@@ -102,10 +105,11 @@ const STRINGS = {
     'view.right': '右側（穿著者）',
     'view.reset': '重設',
     'view.shot': '截圖',
+    'view.lookFigure': '外觀：人物',
     'view.lookSmooth': '外觀：流線',
     'view.lookDetailed': '外觀：精緻',
     'view.lookSimple': '外觀：簡約',
-    'view.lookHint': '撳一下轉「流線」（圓滑公仔）→「精緻」（圓角方塊）→「簡約」（像素方塊）；章嘅位置一樣',
+    'view.lookHint': '撳一下轉「流線」（圓滑公仔）→「簡約」（像素方塊）；兩款章嘅位置完全一樣',
     'view.group': '視角',
     'hint.drag': '拖曳旋轉・滾輪或雙指向住指住嘅位置縮放・右邊 ▲▼ 或雙指拖上落移動人物',
     'hint.touch': '手指左右拖旋轉・上下掃捲落去睇設定・雙指縮放・右邊 ▲▼ 移動人物',
@@ -267,7 +271,25 @@ const STRINGS = {
     'shot.caption.grasshopper': '小童軍服裝預覽',
     'shot.caption.cub': '幼童軍制服預覽',
     'shot.caption.scout': '童軍制服預覽',
-    'footer.copy': '© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D v1.0',
+    'a11y.skip': '跳到設定分頁',
+    'worn.title': '已佩戴徽章清單',
+    'worn.count': '共',
+    'worn.empty': '而家未揀任何徽章。去「徽章」分頁撳返已考獲／已佩戴嘅章，呢張清單會自動更新。',
+    'worn.uniform': '制服',
+    'worn.pos': '佩戴位置',
+    'worn.part.torso': '上身（胸前／袋位）',
+    'worn.part.sleeve': '衣袖',
+    'worn.part.shoulder': '肩部／肩帶',
+    'worn.part.neck': '頸部（掛頸）',
+    'worn.part.other': '其他位置',
+    'worn.note': '呢張清單只列出 3D 畫面而家有戴嘅章；位置文字抄自規則資料（手冊頁數見資料來源）。',
+    'rules.loading': '載入徽章規則中…',
+    'rules.loadFailed': '載入唔到徽章規則資料。',
+    'rules.retry': '重試',
+    'rules.loadingSources': '載入文件清單中…',
+    'rules.print': '列印',
+    'rules.printHint': '列印只會出「規定」分頁嘅文字（3D 畫面唔會印）',
+    'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': '載入緊 3D 模型…',
     'nowebgl': '呢部裝置或者瀏覽器開唔到「WebGL」，3D 模型顯示唔到。下面嘅文字資料照樣可以睇。',
     'shot.caption.leader': '領袖制服預覽',
@@ -437,6 +459,7 @@ const STRINGS = {
     'pick.year': 'Year awarded',
     'pick.yearCycle': 'The colour cycles every 3 years: 1999 red, 2000 purple, 2001 blue, and so on. Worn for one year.',
     'pick.yearBad': 'Enter a year from 1999 to next year.',
+    'pick.troopBad': 'Enter a troop number from 1 to 9999 (your number is never silently changed).',
     'pick.artWeb': 'Artwork: SAHK “Regions and Districts” page',
     'pick.artMerit': 'Artwork: Handbook p.159 (year changed only)',
     'outfit.investedNoteCub': 'Uninvested members may wear the full uniform (top button undone); the World Membership Badge, uniform cap and neckerchief come after investiture (Handbook p.26).',
@@ -474,10 +497,11 @@ const STRINGS = {
     'view.right': "Wearer's right",
     'view.reset': 'Reset',
     'view.shot': 'Screenshot',
+    'view.lookFigure': 'Look: Figure',
     'view.lookSmooth': 'Look: Smooth',
     'view.lookDetailed': 'Look: Detailed',
     'view.lookSimple': 'Look: Simple',
-    'view.lookHint': 'Cycle Smooth (rounded figure) → Detailed (rounded blocks) → Simple (pixel blocks); badge positions are the same',
+    'view.lookHint': 'Cycle Smooth (rounded figure) → Simple (pixel blocks); badge positions are identical in both',
     'view.group': 'Views',
     'hint.drag': 'Drag to rotate · scroll or pinch to zoom towards the pointer · use ▲▼ on the right or two-finger drag to move up and down',
     'hint.touch': 'Swipe sideways to rotate · swipe up and down to scroll to the settings · pinch to zoom · ▲▼ on the right moves the figure',
@@ -639,7 +663,25 @@ const STRINGS = {
     'shot.caption.grasshopper': 'Grasshopper dress preview',
     'shot.caption.cub': 'Cub Scout uniform preview',
     'shot.caption.scout': 'Scout uniform preview',
-    'footer.copy': '© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D v1.0',
+    'a11y.skip': 'Skip to the settings panel',
+    'worn.title': 'Badges worn',
+    'worn.count': 'total',
+    'worn.empty': 'No badges selected yet. Turn on the ones you have earned in the Badges tab and this list updates itself.',
+    'worn.uniform': 'Uniform',
+    'worn.pos': 'Position',
+    'worn.part.torso': 'Torso (chest / pockets)',
+    'worn.part.sleeve': 'Sleeves',
+    'worn.part.shoulder': 'Shoulder / sash',
+    'worn.part.neck': 'Neck (hung)',
+    'worn.part.other': 'Other',
+    'worn.note': 'This list contains only what the 3D model is wearing right now; the position text comes from the rules data (see Sources for handbook pages).',
+    'rules.loading': 'Loading badge rules…',
+    'rules.loadFailed': 'Could not load the badge rules.',
+    'rules.retry': 'Try again',
+    'rules.loadingSources': 'Loading the list of source documents…',
+    'rules.print': 'Print',
+    'rules.printHint': 'Only the text on the “Rules” tab is printed (the 3D view is not).',
+    'footer.copy': `© SCOUT SYSTEM · COPYRIGHT SCOUT SYSTEM · SCOUT3D ${APP_VERSION}`,
     'loading': 'Loading the 3D model…',
     'nowebgl': 'WebGL is not available on this device or browser, so the 3D model cannot be shown. The text information below still works.',
     'shot.caption.leader': 'Leader uniform preview',
@@ -752,20 +794,11 @@ const STRINGS = {
 };
 
 function readLang() {
-  try {
-    const v = window.localStorage.getItem(LANG_KEY);
-    return v === 'en' ? 'en' : 'zh';
-  } catch {
-    return 'zh';
-  }
+  return safeGet(LANG_KEY) === 'en' ? 'en' : 'zh';
 }
 
 function saveLang(lang) {
-  try {
-    window.localStorage.setItem(LANG_KEY, lang);
-  } catch {
-    /* 私隱模式：唔記得都照用 */
-  }
+  safeSet(LANG_KEY, lang);
 }
 
 /** 揀語言版本；英文缺就 fall back 中文 */
@@ -790,7 +823,7 @@ export function LangProvider({ children }) {
     const el = document.documentElement;
     el.setAttribute('data-lang', lang);
     el.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant-HK');
-    document.title = `${STRINGS[lang]['app.title'] ?? STRINGS.zh['app.title']} v1.0`;
+    document.title = `${STRINGS[lang]['app.title'] ?? STRINGS.zh['app.title']} ${APP_VERSION}`;
   }, [lang]);
 
   const toggle = useCallback(() => {

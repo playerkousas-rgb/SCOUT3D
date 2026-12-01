@@ -1717,7 +1717,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/world_membership.png",
+        "file": "/badges/world_membership.webp",
         "ref": "UH",
         "page": "92",
         "example": false
@@ -1772,7 +1772,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/hong_kong_badge.png",
+        "file": "/badges/hong_kong_badge.webp",
         "ref": "UH",
         "page": "93",
         "example": false
@@ -1828,7 +1828,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/hong_kong_shoulder_title.png",
+        "file": "/badges/leader/hong_kong_shoulder_title.webp",
         "ref": "UH",
         "page": "94",
         "example": false
@@ -1889,7 +1889,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_troop.png",
+        "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -1950,7 +1950,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/ahq_badge.png",
+        "file": "/badges/leader/ahq_badge.webp",
         "ref": "UH",
         "page": "95",
         "example": false
@@ -2011,7 +2011,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_region.png",
+        "file": "/badges/handbook_example_region.webp",
         "ref": "UH",
         "page": "168",
         "example": true
@@ -2075,7 +2075,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_district.png",
+        "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -2134,7 +2134,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/epaulette_sl.png",
+        "file": "/badges/leader/epaulette_sl.webp",
         "ref": "UH",
         "page": "104",
         "example": false
@@ -2148,13 +2148,13 @@
             "deputyChiefScout"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_chief.png",
+            "file": "/badges/leader/epaulette_chief.webp",
             "ref": "UH",
             "page": "103",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2174,13 +2174,13 @@
             "chiefCommissioner"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_cc.png",
+            "file": "/badges/leader/epaulette_cc.webp",
             "ref": "UH",
             "page": "103",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2200,13 +2200,13 @@
             "deputyChiefCommissioner"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_deputy_cc.png",
+            "file": "/badges/leader/epaulette_deputy_cc.webp",
             "ref": "UH",
             "page": "103",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2227,13 +2227,13 @@
             "regionalCommissioner"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_asst_cc.png",
+            "file": "/badges/leader/epaulette_asst_cc.webp",
             "ref": "UH",
             "page": "103",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2254,13 +2254,13 @@
             "deputyRegionalCommissioner"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_deputy.png",
+            "file": "/badges/leader/epaulette_deputy.webp",
             "ref": "UH",
             "page": "103",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2283,13 +2283,13 @@
             "leaderTrainerInCharge"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_asst_deputy.png",
+            "file": "/badges/leader/epaulette_asst_deputy.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2312,13 +2312,13 @@
             "assistantLeaderTrainerInCharge"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_hq_comm.png",
+            "file": "/badges/leader/epaulette_hq_comm.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2340,13 +2340,13 @@
             "assistantDistrictCommissioner"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_asst_hq_comm.png",
+            "file": "/badges/leader/epaulette_asst_hq_comm.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_purple.png",
+            "file": "/badges/leader/cap_purple.webp",
             "ref": "UH",
             "page": "103",
             "example": false,
@@ -2367,13 +2367,13 @@
             "leaderTrainer"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_district_chief.png",
+            "file": "/badges/leader/epaulette_district_chief.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_darkblue.png",
+            "file": "/badges/leader/cap_darkblue.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2395,13 +2395,13 @@
             "districtScouter"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_hq_leader.png",
+            "file": "/badges/leader/epaulette_hq_leader.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_grey.png",
+            "file": "/badges/leader/cap_grey.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2422,13 +2422,13 @@
             "assistantGroupScoutLeader"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_gsl.png",
+            "file": "/badges/leader/epaulette_gsl.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_blue.png",
+            "file": "/badges/leader/cap_blue.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2448,13 +2448,13 @@
             "sectionLeader"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_sl.png",
+            "file": "/badges/leader/epaulette_sl.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_green.png",
+            "file": "/badges/leader/cap_green.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2474,13 +2474,13 @@
             "assistantSectionLeader"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_asl.png",
+            "file": "/badges/leader/epaulette_asl.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_red.png",
+            "file": "/badges/leader/cap_red.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2503,13 +2503,13 @@
             "instructor"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_asst_leader.png",
+            "file": "/badges/leader/epaulette_asst_leader.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_yellow.png",
+            "file": "/badges/leader/cap_yellow.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2529,13 +2529,13 @@
             "layMember"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_committee.png",
+            "file": "/badges/leader/epaulette_committee.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_brown.png",
+            "file": "/badges/leader/cap_brown.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2556,13 +2556,13 @@
             "salariedStaff"
           ],
           "art": {
-            "file": "/badges/leader/epaulette_professional.png",
+            "file": "/badges/leader/epaulette_professional.webp",
             "ref": "UH",
             "page": "104",
             "example": false
           },
           "cap": {
-            "file": "/badges/leader/cap_greenwhite.png",
+            "file": "/badges/leader/cap_greenwhite.webp",
             "ref": "UH",
             "page": "104",
             "example": false,
@@ -2628,7 +2628,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/retired_r_pin.png",
+        "file": "/badges/leader/retired_r_pin.webp",
         "ref": "UH",
         "page": "105",
         "example": false
@@ -2684,7 +2684,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/meritorious_base_blue.png",
+        "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
         "example": false
@@ -2722,13 +2722,13 @@
           "cap": "LM01",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_lay_summer.png",
+              "file": "/badges/leader/metal_lay_summer.webp",
               "ref": "UH",
               "page": "209",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_lay_winter.png",
+              "file": "/badges/leader/metal_lay_winter.webp",
               "ref": "UH",
               "page": "209",
               "example": false
@@ -2749,13 +2749,13 @@
           "cap": "UM01",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_cc_summer.png",
+              "file": "/badges/leader/metal_cc_summer.webp",
               "ref": "UH",
               "page": "206",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_cc_winter.png",
+              "file": "/badges/leader/metal_cc_winter.webp",
               "ref": "UH",
               "page": "206",
               "example": false
@@ -2776,13 +2776,13 @@
           "cap": "UM01",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_deputy_cc_summer.png",
+              "file": "/badges/leader/metal_deputy_cc_summer.webp",
               "ref": "UH",
               "page": "206",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_deputy_cc_winter.png",
+              "file": "/badges/leader/metal_deputy_cc_winter.webp",
               "ref": "UH",
               "page": "206",
               "example": false
@@ -2804,13 +2804,13 @@
           "cap": "UM02",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_asst_cc_summer.png",
+              "file": "/badges/leader/metal_asst_cc_summer.webp",
               "ref": "UH",
               "page": "206",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_asst_cc_winter.png",
+              "file": "/badges/leader/metal_asst_cc_winter.webp",
               "ref": "UH",
               "page": "206",
               "example": false
@@ -2832,13 +2832,13 @@
           "cap": "UM03",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_deputy_summer.png",
+              "file": "/badges/leader/metal_deputy_summer.webp",
               "ref": "UH",
               "page": "207",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_deputy_winter.png",
+              "file": "/badges/leader/metal_deputy_winter.webp",
               "ref": "UH",
               "page": "207",
               "example": false
@@ -2862,13 +2862,13 @@
           "cap": "UM03",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_asst_deputy_summer.png",
+              "file": "/badges/leader/metal_asst_deputy_summer.webp",
               "ref": "UH",
               "page": "207",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_asst_deputy_winter.png",
+              "file": "/badges/leader/metal_asst_deputy_winter.webp",
               "ref": "UH",
               "page": "207",
               "example": false
@@ -2892,13 +2892,13 @@
           "cap": "UM04",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_hq_comm_summer.png",
+              "file": "/badges/leader/metal_hq_comm_summer.webp",
               "ref": "UH",
               "page": "207",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_hq_comm_winter.png",
+              "file": "/badges/leader/metal_hq_comm_winter.webp",
               "ref": "UH",
               "page": "207",
               "example": false
@@ -2921,13 +2921,13 @@
           "cap": "UM04",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_asst_hq_comm_summer.png",
+              "file": "/badges/leader/metal_asst_hq_comm_summer.webp",
               "ref": "UH",
               "page": "207",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_asst_hq_comm_winter.png",
+              "file": "/badges/leader/metal_asst_hq_comm_winter.webp",
               "ref": "UH",
               "page": "207",
               "example": false
@@ -2949,13 +2949,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_district_chief_summer.png",
+              "file": "/badges/leader/metal_district_chief_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_district_chief_winter.png",
+              "file": "/badges/leader/metal_district_chief_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -2978,13 +2978,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_hq_leader_summer.png",
+              "file": "/badges/leader/metal_hq_leader_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_hq_leader_winter.png",
+              "file": "/badges/leader/metal_hq_leader_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -3006,13 +3006,13 @@
           "cap": "UM04",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_gsl_summer.png",
+              "file": "/badges/leader/metal_gsl_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_gsl_winter.png",
+              "file": "/badges/leader/metal_gsl_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -3033,13 +3033,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_sl_summer.png",
+              "file": "/badges/leader/metal_sl_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_sl_winter.png",
+              "file": "/badges/leader/metal_sl_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -3060,13 +3060,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_asl_summer.png",
+              "file": "/badges/leader/metal_asl_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_asl_winter.png",
+              "file": "/badges/leader/metal_asl_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -3090,13 +3090,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_asst_leader_summer.png",
+              "file": "/badges/leader/metal_asst_leader_summer.webp",
               "ref": "UH",
               "page": "208",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_asst_leader_winter.png",
+              "file": "/badges/leader/metal_asst_leader_winter.webp",
               "ref": "UH",
               "page": "208",
               "example": false
@@ -3117,13 +3117,13 @@
           "cap": "UM05",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_lay_summer.png",
+              "file": "/badges/leader/metal_lay_summer.webp",
               "ref": "UH",
               "page": "210",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_lay_winter.png",
+              "file": "/badges/leader/metal_lay_winter.webp",
               "ref": "UH",
               "page": "210",
               "example": false
@@ -3145,13 +3145,13 @@
           "cap": "UM04",
           "art": {
             "summer": {
-              "file": "/badges/leader/metal_executive_summer.png",
+              "file": "/badges/leader/metal_executive_summer.webp",
               "ref": "UH",
               "page": "211",
               "example": false
             },
             "winter": {
-              "file": "/badges/leader/metal_executive_winter.png",
+              "file": "/badges/leader/metal_executive_winter.webp",
               "ref": "UH",
               "page": "211",
               "example": false
@@ -3200,7 +3200,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/metal_sl_winter.png",
+        "file": "/badges/leader/metal_sl_winter.webp",
         "ref": "UH",
         "page": "208",
         "example": false
@@ -3256,7 +3256,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/name_tag_example.png",
+        "file": "/badges/leader/name_tag_example.webp",
         "ref": "UH",
         "page": "128",
         "example": true
@@ -3308,7 +3308,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/leader/mourning_band.png",
+        "file": "/badges/leader/mourning_band.webp",
         "ref": "UH",
         "page": "162",
         "example": false
@@ -3386,7 +3386,7 @@
             "name": "Bronze Lion"
           },
           "art": {
-            "file": "/badges/awards/lionBronze.png",
+            "file": "/badges/awards/lionBronze.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3397,7 +3397,7 @@
           },
           "order": 6,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_bronzeLion.png",
+            "file": "/badges/ribbons/neckMedal_bronzeLion.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3415,7 +3415,7 @@
             "name": "Silver Lion"
           },
           "art": {
-            "file": "/badges/awards/lionSilver.png",
+            "file": "/badges/awards/lionSilver.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3426,7 +3426,7 @@
           },
           "order": 5,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_silverLion.png",
+            "file": "/badges/ribbons/neckMedal_silverLion.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3444,7 +3444,7 @@
             "name": "Gold Lion"
           },
           "art": {
-            "file": "/badges/awards/lionGold.png",
+            "file": "/badges/awards/lionGold.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3455,7 +3455,7 @@
           },
           "order": 3,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_goldLion.png",
+            "file": "/badges/ribbons/neckMedal_goldLion.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3473,7 +3473,7 @@
             "name": "Green Dragon"
           },
           "art": {
-            "file": "/badges/awards/dragonGreen.png",
+            "file": "/badges/awards/dragonGreen.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3484,7 +3484,7 @@
           },
           "order": 6,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_greenDragon.png",
+            "file": "/badges/ribbons/neckMedal_greenDragon.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3502,7 +3502,7 @@
             "name": "Silver Dragon"
           },
           "art": {
-            "file": "/badges/awards/dragonSilver.png",
+            "file": "/badges/awards/dragonSilver.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3513,7 +3513,7 @@
           },
           "order": 5,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_silverDragon.png",
+            "file": "/badges/ribbons/neckMedal_silverDragon.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3531,7 +3531,7 @@
             "name": "Gold Dragon"
           },
           "art": {
-            "file": "/badges/awards/dragonGold.png",
+            "file": "/badges/awards/dragonGold.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3542,7 +3542,7 @@
           },
           "order": 3,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_goldDragon.png",
+            "file": "/badges/ribbons/neckMedal_goldDragon.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3560,7 +3560,7 @@
             "name": "Bronze Wolf"
           },
           "art": {
-            "file": "/badges/awards/bronzeWolf.png",
+            "file": "/badges/awards/bronzeWolf.webp",
             "ref": "WOSM",
             "page": "—",
             "example": false,
@@ -3572,7 +3572,7 @@
           },
           "order": 2,
           "ribbon": {
-            "file": "/badges/ribbons/neckMedal_bronzeWolf.png",
+            "file": "/badges/ribbons/neckMedal_bronzeWolf.webp",
             "ref": "WOSM",
             "page": "—",
             "px": [
@@ -3585,7 +3585,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/lionBronze.png",
+        "file": "/badges/awards/lionBronze.webp",
         "ref": "UH",
         "page": "178",
         "example": false,
@@ -3674,7 +3674,7 @@
             "name": "Gallantry Cross (bronze)"
           },
           "art": {
-            "file": "/badges/awards/gallantryBronze.png",
+            "file": "/badges/awards/gallantryBronze.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3685,7 +3685,7 @@
           },
           "order": 1,
           "ribbon": {
-            "file": "/badges/ribbons/gallantry_bronze.png",
+            "file": "/badges/ribbons/gallantry_bronze.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3703,7 +3703,7 @@
             "name": "Gallantry Cross (silver)"
           },
           "art": {
-            "file": "/badges/awards/gallantrySilver.png",
+            "file": "/badges/awards/gallantrySilver.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3714,7 +3714,7 @@
           },
           "order": 1,
           "ribbon": {
-            "file": "/badges/ribbons/gallantry_silver.png",
+            "file": "/badges/ribbons/gallantry_silver.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3732,7 +3732,7 @@
             "name": "Gallantry Cross (gold)"
           },
           "art": {
-            "file": "/badges/awards/gallantryGold.png",
+            "file": "/badges/awards/gallantryGold.webp",
             "ref": "UH",
             "page": "178",
             "example": false,
@@ -3743,7 +3743,7 @@
           },
           "order": 1,
           "ribbon": {
-            "file": "/badges/ribbons/gallantry_gold.png",
+            "file": "/badges/ribbons/gallantry_gold.webp",
             "ref": "UH",
             "page": "178",
             "px": [
@@ -3755,7 +3755,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/gallantryBronze.png",
+        "file": "/badges/awards/gallantryBronze.webp",
         "ref": "UH",
         "page": "178",
         "example": false,
@@ -3843,7 +3843,7 @@
             "name": "Good Service Medal"
           },
           "art": {
-            "file": "/badges/awards/goodService.png",
+            "file": "/badges/awards/goodService.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3854,7 +3854,7 @@
           },
           "order": 14,
           "ribbon": {
-            "file": "/badges/ribbons/meritAward_goodService.png",
+            "file": "/badges/ribbons/meritAward_goodService.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3872,7 +3872,7 @@
             "name": "Distinguished Service Medal"
           },
           "art": {
-            "file": "/badges/awards/distinguishedService.png",
+            "file": "/badges/awards/distinguishedService.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3883,7 +3883,7 @@
           },
           "order": 13,
           "ribbon": {
-            "file": "/badges/ribbons/meritAward_distinguishedService.png",
+            "file": "/badges/ribbons/meritAward_distinguishedService.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3901,7 +3901,7 @@
             "name": "Medal of Merit"
           },
           "art": {
-            "file": "/badges/awards/meritMedal.png",
+            "file": "/badges/awards/meritMedal.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3912,7 +3912,7 @@
           },
           "order": 11,
           "ribbon": {
-            "file": "/badges/ribbons/meritAward_meritMedal.png",
+            "file": "/badges/ribbons/meritAward_meritMedal.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3930,7 +3930,7 @@
             "name": "Cross of Merit"
           },
           "art": {
-            "file": "/badges/awards/meritCross.png",
+            "file": "/badges/awards/meritCross.webp",
             "ref": "UH",
             "page": "179",
             "example": false,
@@ -3941,7 +3941,7 @@
           },
           "order": 9,
           "ribbon": {
-            "file": "/badges/ribbons/meritAward_meritCross.png",
+            "file": "/badges/ribbons/meritAward_meritCross.webp",
             "ref": "UH",
             "page": "179",
             "px": [
@@ -3953,7 +3953,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/goodService.png",
+        "file": "/badges/awards/goodService.webp",
         "ref": "UH",
         "page": "179",
         "example": false,
@@ -4023,7 +4023,7 @@
       },
       "fit": true,
       "art": {
-        "file": "/badges/awards/diamondJubilee.png",
+        "file": "/badges/awards/diamondJubilee.webp",
         "ref": "UH",
         "page": "180",
         "example": false,
@@ -4038,7 +4038,7 @@
         "en": "Dress jacket and shirts (Nos. 1, 3–6): medals hang centred above the right chest-pocket flap, from the inside (centre line) outward in the pp.191–192 order of precedence; two or three side by side (swing mount), four or more joined by a metal brooch and overlapped with the highest on top, all bottoms level (p.193). The model takes the medal disc as 3.6 cm tall: the medal bottoms sit 3.6 cm below the top of the flap (disc top against the flap top). Evening dress: miniatures above the Scout emblem on the right lapel (taken as half size; no size in the Handbook). Medal photos from Handbook pp.178–185 (background removed)."
       },
       "ribbon": {
-        "file": "/badges/ribbons/diamondJubilee.png",
+        "file": "/badges/ribbons/diamondJubilee.webp",
         "ref": "UH",
         "page": "180",
         "px": [
@@ -4121,7 +4121,7 @@
             "name": "Medal"
           },
           "art": {
-            "file": "/badges/awards/millenniumMedal.png",
+            "file": "/badges/awards/millenniumMedal.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4132,7 +4132,7 @@
           },
           "order": 17,
           "ribbon": {
-            "file": "/badges/ribbons/millennium_medal.png",
+            "file": "/badges/ribbons/millennium_medal.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4150,7 +4150,7 @@
             "name": "Star"
           },
           "art": {
-            "file": "/badges/awards/millenniumStar.png",
+            "file": "/badges/awards/millenniumStar.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4161,7 +4161,7 @@
           },
           "order": 17,
           "ribbon": {
-            "file": "/badges/ribbons/millennium_star.png",
+            "file": "/badges/ribbons/millennium_star.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4173,7 +4173,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/millenniumMedal.png",
+        "file": "/badges/awards/millenniumMedal.webp",
         "ref": "UH",
         "page": "180",
         "example": false,
@@ -4261,7 +4261,7 @@
             "name": "Bronze"
           },
           "art": {
-            "file": "/badges/awards/metroBronze.png",
+            "file": "/badges/awards/metroBronze.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4272,7 +4272,7 @@
           },
           "order": 18,
           "ribbon": {
-            "file": "/badges/ribbons/metroCamp_bronze.png",
+            "file": "/badges/ribbons/metroCamp_bronze.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4290,7 +4290,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/awards/metroSilver.png",
+            "file": "/badges/awards/metroSilver.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4301,7 +4301,7 @@
           },
           "order": 18,
           "ribbon": {
-            "file": "/badges/ribbons/metroCamp_silver.png",
+            "file": "/badges/ribbons/metroCamp_silver.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4313,7 +4313,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/metroBronze.png",
+        "file": "/badges/awards/metroBronze.webp",
         "ref": "UH",
         "page": "180",
         "example": false,
@@ -4401,7 +4401,7 @@
             "name": "Bronze"
           },
           "art": {
-            "file": "/badges/awards/centenaryBronze.png",
+            "file": "/badges/awards/centenaryBronze.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4412,7 +4412,7 @@
           },
           "order": 19,
           "ribbon": {
-            "file": "/badges/ribbons/centenary_bronze.png",
+            "file": "/badges/ribbons/centenary_bronze.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4430,7 +4430,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/awards/centenarySilver.png",
+            "file": "/badges/awards/centenarySilver.webp",
             "ref": "UH",
             "page": "180",
             "example": false,
@@ -4441,7 +4441,7 @@
           },
           "order": 19,
           "ribbon": {
-            "file": "/badges/ribbons/centenary_silver.png",
+            "file": "/badges/ribbons/centenary_silver.webp",
             "ref": "UH",
             "page": "180",
             "px": [
@@ -4453,7 +4453,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/centenaryBronze.png",
+        "file": "/badges/awards/centenaryBronze.webp",
         "ref": "UH",
         "page": "180",
         "example": false,
@@ -4545,7 +4545,7 @@
             "name": "Bronze"
           },
           "art": {
-            "file": "/badges/awards/anniv110Bronze.png",
+            "file": "/badges/awards/anniv110Bronze.webp",
             "ref": "ACR",
             "page": "—",
             "example": false,
@@ -4557,7 +4557,7 @@
           },
           "order": 30,
           "ribbon": {
-            "file": "/badges/ribbons/anniv110_bronze.png",
+            "file": "/badges/ribbons/anniv110_bronze.webp",
             "ref": "ACR",
             "page": "—",
             "px": [
@@ -4576,7 +4576,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/awards/anniv110Silver.png",
+            "file": "/badges/awards/anniv110Silver.webp",
             "ref": "ACR",
             "page": "—",
             "example": false,
@@ -4588,7 +4588,7 @@
           },
           "order": 20,
           "ribbon": {
-            "file": "/badges/ribbons/anniv110_silver.png",
+            "file": "/badges/ribbons/anniv110_silver.webp",
             "ref": "ACR",
             "page": "—",
             "px": [
@@ -4601,7 +4601,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/anniv110Bronze.png",
+        "file": "/badges/awards/anniv110Bronze.webp",
         "ref": "ACR",
         "page": "—",
         "example": false,
@@ -4676,7 +4676,7 @@
       },
       "fit": true,
       "art": {
-        "file": "/badges/awards/healthGuard.png",
+        "file": "/badges/awards/healthGuard.webp",
         "ref": "ACR",
         "page": "—",
         "example": false,
@@ -4692,7 +4692,7 @@
         "en": "Dress jacket and shirts (Nos. 1, 3–6): medals hang centred above the right chest-pocket flap, from the inside (centre line) outward in the pp.191–192 order of precedence; two or three side by side (swing mount), four or more joined by a metal brooch and overlapped with the highest on top, all bottoms level (p.193). The model takes the medal disc as 3.6 cm tall: the medal bottoms sit 3.6 cm below the top of the flap (disc top against the flap top). Evening dress: miniatures above the Scout emblem on the right lapel (taken as half size; no size in the Handbook). Medal photos from Handbook pp.178–185 (background removed); the 110th Anniversary, Scout Health Guard and Walk Together images were supplied by the user (official reference sheet, background removed), with ribbon bars built from the ribbon colours in those images."
       },
       "ribbon": {
-        "file": "/badges/ribbons/healthGuard.png",
+        "file": "/badges/ribbons/healthGuard.webp",
         "ref": "ACR",
         "page": "—",
         "px": [
@@ -4762,7 +4762,7 @@
       },
       "fit": true,
       "art": {
-        "file": "/badges/awards/walkTogether.png",
+        "file": "/badges/awards/walkTogether.webp",
         "ref": "ACR",
         "page": "—",
         "example": false,
@@ -4778,7 +4778,7 @@
         "en": "Dress jacket and shirts (Nos. 1, 3–6): medals hang centred above the right chest-pocket flap, from the inside (centre line) outward in the pp.191–192 order of precedence; two or three side by side (swing mount), four or more joined by a metal brooch and overlapped with the highest on top, all bottoms level (p.193). The model takes the medal disc as 3.6 cm tall: the medal bottoms sit 3.6 cm below the top of the flap (disc top against the flap top). Evening dress: miniatures above the Scout emblem on the right lapel (taken as half size; no size in the Handbook). Medal photos from Handbook pp.178–185 (background removed); the 110th Anniversary, Scout Health Guard and Walk Together images were supplied by the user (official reference sheet, background removed), with ribbon bars built from the ribbon colours in those images."
       },
       "ribbon": {
-        "file": "/badges/ribbons/walkTogether.png",
+        "file": "/badges/ribbons/walkTogether.webp",
         "ref": "ACR",
         "page": "—",
         "px": [
@@ -4844,7 +4844,7 @@
       },
       "fit": true,
       "art": {
-        "file": "/badges/awards/scoutCentre.png",
+        "file": "/badges/awards/scoutCentre.webp",
         "ref": "UH",
         "page": "181",
         "example": false,
@@ -4859,7 +4859,7 @@
         "en": "Dress jacket and shirts (Nos. 1, 3–6): medals hang centred above the right chest-pocket flap, from the inside (centre line) outward in the pp.191–192 order of precedence; two or three side by side (swing mount), four or more joined by a metal brooch and overlapped with the highest on top, all bottoms level (p.193). The model takes the medal disc as 3.6 cm tall: the medal bottoms sit 3.6 cm below the top of the flap (disc top against the flap top). Evening dress: miniatures above the Scout emblem on the right lapel (taken as half size; no size in the Handbook). Medal photos from Handbook pp.178–185 (background removed)."
       },
       "ribbon": {
-        "file": "/badges/ribbons/scoutCentre.png",
+        "file": "/badges/ribbons/scoutCentre.webp",
         "ref": "UH",
         "page": "181",
         "px": [
@@ -4942,7 +4942,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/awards/sp95Silver.png",
+            "file": "/badges/awards/sp95Silver.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -4953,7 +4953,7 @@
           },
           "order": 24,
           "ribbon": {
-            "file": "/badges/ribbons/sp95_silver.png",
+            "file": "/badges/ribbons/sp95_silver.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -4971,7 +4971,7 @@
             "name": "Gold"
           },
           "art": {
-            "file": "/badges/awards/sp95Gold.png",
+            "file": "/badges/awards/sp95Gold.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -4982,7 +4982,7 @@
           },
           "order": 24,
           "ribbon": {
-            "file": "/badges/ribbons/sp95_gold.png",
+            "file": "/badges/ribbons/sp95_gold.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -4994,7 +4994,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/sp95Silver.png",
+        "file": "/badges/awards/sp95Silver.webp",
         "ref": "UH",
         "page": "181",
         "example": false,
@@ -5082,7 +5082,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/awards/sp100Silver.png",
+            "file": "/badges/awards/sp100Silver.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -5093,7 +5093,7 @@
           },
           "order": 25,
           "ribbon": {
-            "file": "/badges/ribbons/sp100_silver.png",
+            "file": "/badges/ribbons/sp100_silver.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -5111,7 +5111,7 @@
             "name": "Gold, one star"
           },
           "art": {
-            "file": "/badges/awards/sp100Gold1.png",
+            "file": "/badges/awards/sp100Gold1.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -5122,7 +5122,7 @@
           },
           "order": 25,
           "ribbon": {
-            "file": "/badges/ribbons/sp100_goldone.png",
+            "file": "/badges/ribbons/sp100_goldone.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -5140,7 +5140,7 @@
             "name": "Gold, two stars"
           },
           "art": {
-            "file": "/badges/awards/sp100Gold2.png",
+            "file": "/badges/awards/sp100Gold2.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -5151,7 +5151,7 @@
           },
           "order": 25,
           "ribbon": {
-            "file": "/badges/ribbons/sp100_goldtwo.png",
+            "file": "/badges/ribbons/sp100_goldtwo.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -5169,7 +5169,7 @@
             "name": "Gold, three stars"
           },
           "art": {
-            "file": "/badges/awards/sp100Gold3.png",
+            "file": "/badges/awards/sp100Gold3.webp",
             "ref": "UH",
             "page": "181",
             "example": false,
@@ -5180,7 +5180,7 @@
           },
           "order": 25,
           "ribbon": {
-            "file": "/badges/ribbons/sp100_goldthree.png",
+            "file": "/badges/ribbons/sp100_goldthree.webp",
             "ref": "UH",
             "page": "181",
             "px": [
@@ -5192,7 +5192,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/sp100Silver.png",
+        "file": "/badges/awards/sp100Silver.webp",
         "ref": "UH",
         "page": "181",
         "example": false,
@@ -5266,7 +5266,7 @@
       },
       "fit": true,
       "art": {
-        "file": "/badges/awards/anniv110Special.png",
+        "file": "/badges/awards/anniv110Special.webp",
         "ref": "ACR",
         "page": "—",
         "example": false,
@@ -5282,7 +5282,7 @@
         "en": "Dress jacket and shirts (Nos. 1, 3–6): medals hang centred above the right chest-pocket flap, from the inside (centre line) outward in the pp.191–192 order of precedence; two or three side by side (swing mount), four or more joined by a metal brooch and overlapped with the highest on top, all bottoms level (p.193). The model takes the medal disc as 3.6 cm tall: the medal bottoms sit 3.6 cm below the top of the flap (disc top against the flap top). Evening dress: miniatures above the Scout emblem on the right lapel (taken as half size; no size in the Handbook). Medal photos from Handbook pp.178–185 (background removed); the 110th Anniversary, Scout Health Guard and Walk Together images were supplied by the user (official reference sheet, background removed), with ribbon bars built from the ribbon colours in those images."
       },
       "ribbon": {
-        "file": "/badges/ribbons/sp110.png",
+        "file": "/badges/ribbons/sp110.webp",
         "ref": "ACR",
         "page": "—",
         "px": [
@@ -5366,7 +5366,7 @@
             "name": "1st donation"
           },
           "art": {
-            "file": "/badges/awards/special1.png",
+            "file": "/badges/awards/special1.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5377,7 +5377,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_one.png",
+            "file": "/badges/ribbons/specialContribution_one.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5395,7 +5395,7 @@
             "name": "2nd donation"
           },
           "art": {
-            "file": "/badges/awards/special2.png",
+            "file": "/badges/awards/special2.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5406,7 +5406,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_two.png",
+            "file": "/badges/ribbons/specialContribution_two.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5424,7 +5424,7 @@
             "name": "3rd donation"
           },
           "art": {
-            "file": "/badges/awards/special3.png",
+            "file": "/badges/awards/special3.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5435,7 +5435,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_three.png",
+            "file": "/badges/ribbons/specialContribution_three.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5453,7 +5453,7 @@
             "name": "4th donation"
           },
           "art": {
-            "file": "/badges/awards/special4.png",
+            "file": "/badges/awards/special4.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5464,7 +5464,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_four.png",
+            "file": "/badges/ribbons/specialContribution_four.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5482,7 +5482,7 @@
             "name": "5th donation"
           },
           "art": {
-            "file": "/badges/awards/special5.png",
+            "file": "/badges/awards/special5.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5493,7 +5493,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_five.png",
+            "file": "/badges/ribbons/specialContribution_five.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5511,7 +5511,7 @@
             "name": "6th donation"
           },
           "art": {
-            "file": "/badges/awards/special6.png",
+            "file": "/badges/awards/special6.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5522,7 +5522,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_six.png",
+            "file": "/badges/ribbons/specialContribution_six.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5540,7 +5540,7 @@
             "name": "7th donation"
           },
           "art": {
-            "file": "/badges/awards/special7.png",
+            "file": "/badges/awards/special7.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5551,7 +5551,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_seven.png",
+            "file": "/badges/ribbons/specialContribution_seven.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5569,7 +5569,7 @@
             "name": "8th donation"
           },
           "art": {
-            "file": "/badges/awards/special8.png",
+            "file": "/badges/awards/special8.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5580,7 +5580,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_eight.png",
+            "file": "/badges/ribbons/specialContribution_eight.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5598,7 +5598,7 @@
             "name": "9th donation"
           },
           "art": {
-            "file": "/badges/awards/special9.png",
+            "file": "/badges/awards/special9.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5609,7 +5609,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_nine.png",
+            "file": "/badges/ribbons/specialContribution_nine.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5627,7 +5627,7 @@
             "name": "10th donation"
           },
           "art": {
-            "file": "/badges/awards/special10.png",
+            "file": "/badges/awards/special10.webp",
             "ref": "UH",
             "page": "182",
             "example": false,
@@ -5638,7 +5638,7 @@
           },
           "order": 28,
           "ribbon": {
-            "file": "/badges/ribbons/specialContribution_ten.png",
+            "file": "/badges/ribbons/specialContribution_ten.webp",
             "ref": "UH",
             "page": "182",
             "px": [
@@ -5650,7 +5650,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/special1.png",
+        "file": "/badges/awards/special1.webp",
         "ref": "UH",
         "page": "182",
         "example": false,
@@ -5744,7 +5744,7 @@
             "name": "11th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar11.png",
+            "file": "/badges/awards/specialStar11.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5755,7 +5755,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_eleven.png",
+            "file": "/badges/ribbons/specialStar_eleven.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5773,7 +5773,7 @@
             "name": "12th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar12.png",
+            "file": "/badges/awards/specialStar12.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5784,7 +5784,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_twelve.png",
+            "file": "/badges/ribbons/specialStar_twelve.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5802,7 +5802,7 @@
             "name": "13th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar13.png",
+            "file": "/badges/awards/specialStar13.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5813,7 +5813,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_thirteen.png",
+            "file": "/badges/ribbons/specialStar_thirteen.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5831,7 +5831,7 @@
             "name": "14th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar14.png",
+            "file": "/badges/awards/specialStar14.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5842,7 +5842,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_fourteen.png",
+            "file": "/badges/ribbons/specialStar_fourteen.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5860,7 +5860,7 @@
             "name": "15th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar15.png",
+            "file": "/badges/awards/specialStar15.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5871,7 +5871,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_fifteen.png",
+            "file": "/badges/ribbons/specialStar_fifteen.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5889,7 +5889,7 @@
             "name": "16th donation"
           },
           "art": {
-            "file": "/badges/awards/specialStar16.png",
+            "file": "/badges/awards/specialStar16.webp",
             "ref": "UH",
             "page": "183",
             "example": false,
@@ -5900,7 +5900,7 @@
           },
           "order": 27,
           "ribbon": {
-            "file": "/badges/ribbons/specialStar_sixteen.png",
+            "file": "/badges/ribbons/specialStar_sixteen.webp",
             "ref": "UH",
             "page": "183",
             "px": [
@@ -5912,7 +5912,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/specialStar11.png",
+        "file": "/badges/awards/specialStar11.webp",
         "ref": "UH",
         "page": "183",
         "example": false,
@@ -5973,7 +5973,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/awards/serviceBar1.png",
+        "file": "/badges/awards/serviceBar1.webp",
         "ref": "UH",
         "page": "184",
         "example": false,
@@ -6005,7 +6005,7 @@
           },
           "count": 1,
           "art": {
-            "file": "/badges/awards/serviceBar1.png",
+            "file": "/badges/awards/serviceBar1.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6025,7 +6025,7 @@
           },
           "count": 2,
           "art": {
-            "file": "/badges/awards/serviceBar2.png",
+            "file": "/badges/awards/serviceBar2.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6045,7 +6045,7 @@
           },
           "count": 3,
           "art": {
-            "file": "/badges/awards/serviceBar3.png",
+            "file": "/badges/awards/serviceBar3.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6065,7 +6065,7 @@
           },
           "count": 4,
           "art": {
-            "file": "/badges/awards/serviceBar4.png",
+            "file": "/badges/awards/serviceBar4.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6157,7 +6157,7 @@
             "name": "Long Service Medal (15 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService.png",
+            "file": "/badges/awards/longService.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6169,7 +6169,7 @@
           "order": 31,
           "years": 15,
           "ribbon": {
-            "file": "/badges/ribbons/longService_medal.png",
+            "file": "/badges/ribbons/longService_medal.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6187,7 +6187,7 @@
             "name": "One star (25 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService1.png",
+            "file": "/badges/awards/longService1.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6199,7 +6199,7 @@
           "order": 31,
           "years": 25,
           "ribbon": {
-            "file": "/badges/ribbons/longService_one.png",
+            "file": "/badges/ribbons/longService_one.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6217,7 +6217,7 @@
             "name": "Two stars (35 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService2.png",
+            "file": "/badges/awards/longService2.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6229,7 +6229,7 @@
           "order": 31,
           "years": 35,
           "ribbon": {
-            "file": "/badges/ribbons/longService_two.png",
+            "file": "/badges/ribbons/longService_two.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6247,7 +6247,7 @@
             "name": "Three stars (45 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService3.png",
+            "file": "/badges/awards/longService3.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6259,7 +6259,7 @@
           "order": 31,
           "years": 45,
           "ribbon": {
-            "file": "/badges/ribbons/longService_three.png",
+            "file": "/badges/ribbons/longService_three.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6277,7 +6277,7 @@
             "name": "Four stars (55 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService4.png",
+            "file": "/badges/awards/longService4.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6289,7 +6289,7 @@
           "order": 31,
           "years": 55,
           "ribbon": {
-            "file": "/badges/ribbons/longService_four.png",
+            "file": "/badges/ribbons/longService_four.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6307,7 +6307,7 @@
             "name": "Five stars (65 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService5.png",
+            "file": "/badges/awards/longService5.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6319,7 +6319,7 @@
           "order": 31,
           "years": 65,
           "ribbon": {
-            "file": "/badges/ribbons/longService_five.png",
+            "file": "/badges/ribbons/longService_five.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6337,7 +6337,7 @@
             "name": "Six stars (75 yrs)"
           },
           "art": {
-            "file": "/badges/awards/longService6.png",
+            "file": "/badges/awards/longService6.webp",
             "ref": "UH",
             "page": "185",
             "example": false,
@@ -6349,7 +6349,7 @@
           "order": 31,
           "years": 75,
           "ribbon": {
-            "file": "/badges/ribbons/longService_six.png",
+            "file": "/badges/ribbons/longService_six.webp",
             "ref": "UH",
             "page": "185",
             "px": [
@@ -6361,7 +6361,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/longService.png",
+        "file": "/badges/awards/longService.webp",
         "ref": "UH",
         "page": "185",
         "example": false,
@@ -6440,7 +6440,7 @@
             "name": "Commendation"
           },
           "art": {
-            "file": "/badges/awards/lanyard_commendation.png",
+            "file": "/badges/awards/lanyard_commendation.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6459,7 +6459,7 @@
             "name": "High Commendation"
           },
           "art": {
-            "file": "/badges/awards/lanyard_high_commendation.png",
+            "file": "/badges/awards/lanyard_high_commendation.webp",
             "ref": "UH",
             "page": "184",
             "example": false,
@@ -6472,7 +6472,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/lanyard_commendation.png",
+        "file": "/badges/awards/lanyard_commendation.webp",
         "ref": "UH",
         "page": "184",
         "example": false,
@@ -6544,7 +6544,7 @@
             "name": "Model Scout Lanyard"
           },
           "art": {
-            "file": "/badges/awards/lanyard_model_scout.png",
+            "file": "/badges/awards/lanyard_model_scout.webp",
             "ref": "UH",
             "page": "158",
             "example": false,
@@ -6557,7 +6557,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/lanyard_model_scout.png",
+        "file": "/badges/awards/lanyard_model_scout.webp",
         "ref": "UH",
         "page": "158",
         "example": false,
@@ -6637,7 +6637,7 @@
         }
       },
       "art": {
-        "file": "/badges/awards/thanks_badge.png",
+        "file": "/badges/awards/thanks_badge.webp",
         "ref": "UH",
         "page": "177",
         "example": false,
@@ -6728,7 +6728,7 @@
             "name": "Youth volunteer leader (silver)"
           },
           "art": {
-            "file": "/badges/awards/shaYouth.png",
+            "file": "/badges/awards/shaYouth.webp",
             "ref": "UH",
             "page": "198",
             "example": false,
@@ -6747,7 +6747,7 @@
             "name": "Volunteer leader (gold)"
           },
           "art": {
-            "file": "/badges/awards/shaAdult.png",
+            "file": "/badges/awards/shaAdult.webp",
             "ref": "UH",
             "page": "198",
             "example": false,
@@ -6759,7 +6759,7 @@
         }
       ],
       "art": {
-        "file": "/badges/awards/shaAdult.png",
+        "file": "/badges/awards/shaAdult.webp",
         "ref": "UH",
         "page": "198",
         "example": false,
@@ -6833,7 +6833,7 @@
             "name": "Hong Kong Scout Award Leader Emblem"
           },
           "art": {
-            "file": "/badges/extra/leader_scoutAward.png",
+            "file": "/badges/extra/leader_scoutAward.webp",
             "ref": "UH",
             "page": "135",
             "example": false,
@@ -6852,7 +6852,7 @@
             "name": "B.-P. Award Leader Emblem"
           },
           "art": {
-            "file": "/badges/extra/leader_bp.png",
+            "file": "/badges/extra/leader_bp.webp",
             "ref": "UH",
             "page": "135",
             "example": false,
@@ -6865,7 +6865,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/leader_scoutAward.png",
+        "file": "/badges/extra/leader_scoutAward.webp",
         "ref": "UH",
         "page": "135",
         "example": false,
@@ -6926,7 +6926,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/catholicAdult.png",
+        "file": "/badges/extra/catholicAdult.webp",
         "ref": "UH",
         "page": "140",
         "example": false,
@@ -6987,7 +6987,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/peace.png",
+        "file": "/badges/extra/peace.webp",
         "ref": "UH",
         "page": "155",
         "example": false,
@@ -7044,7 +7044,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_commemorative.png",
+        "file": "/badges/handbook_example_commemorative.webp",
         "ref": "UH",
         "page": "25",
         "example": true,
@@ -7123,7 +7123,7 @@
             "name": "Flying Badge"
           },
           "art": {
-            "file": "/badges/extra/flying.png",
+            "file": "/badges/extra/flying.webp",
             "ref": "RTS",
             "page": "36",
             "example": false,
@@ -7142,7 +7142,7 @@
             "name": "Parachute Badge"
           },
           "art": {
-            "file": "/badges/extra/parachute.png",
+            "file": "/badges/extra/parachute.webp",
             "ref": "RTS",
             "page": "36",
             "example": false,
@@ -7157,7 +7157,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/flying.png",
+        "file": "/badges/extra/flying.webp",
         "ref": "RTS",
         "page": "36",
         "example": false,
@@ -7222,7 +7222,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/world_scout.png",
+        "file": "/badges/extra/world_scout.webp",
         "ref": "RTS",
         "page": "29",
         "example": false,
@@ -7287,7 +7287,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/hkayp_gold.png",
+        "file": "/badges/extra/hkayp_gold.webp",
         "ref": "RTS",
         "page": "47",
         "example": false,
@@ -7352,7 +7352,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/lifesaving.png",
+        "file": "/badges/extra/lifesaving.webp",
         "ref": "RTS",
         "page": "34",
         "example": false,
@@ -7408,7 +7408,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/atas.png",
+        "file": "/badges/extra/atas.webp",
         "ref": "UH",
         "page": "137",
         "example": false,

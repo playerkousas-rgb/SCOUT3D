@@ -1,0 +1,10 @@
+# Prettier 唔好掂 generated／第三方檔
+dist/
+node_modules/
+package-lock.json
+index.html
+public/store_gate_v1.0.js
+public/badges/
+public/icons/
+tools/drawscout_decoder_v1.0.html
+.arena/

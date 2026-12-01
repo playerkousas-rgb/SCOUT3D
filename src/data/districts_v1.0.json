@@ -19,7 +19,7 @@
       "en": "Hong Kong Island Region",
       "badge": {
         "src": "HKIR.jpg",
-        "file": "/badges/districts/region_hkir.png"
+        "file": "/badges/districts/region_hkir.webp"
       },
       "districts": [
         {
@@ -27,49 +27,49 @@
           "zh": "柴灣區",
           "en": "Chai Wan District",
           "src": "Chai_Wan.JPG",
-          "file": "/badges/districts/chai_wan.png"
+          "file": "/badges/districts/chai_wan.webp"
         },
         {
           "id": "hk_north",
           "zh": "港島北區",
           "en": "Northern District",
           "src": "HK_North.JPG",
-          "file": "/badges/districts/hk_north.png"
+          "file": "/badges/districts/hk_north.webp"
         },
         {
           "id": "hk_south",
           "zh": "港島南區",
           "en": "Southern District",
           "src": "HK_South.JPG",
-          "file": "/badges/districts/hk_south.png"
+          "file": "/badges/districts/hk_south.webp"
         },
         {
           "id": "hk_west",
           "zh": "港島西區",
           "en": "Western District",
           "src": "HK_West.JPG",
-          "file": "/badges/districts/hk_west.png"
+          "file": "/badges/districts/hk_west.webp"
         },
         {
           "id": "shau_kei_wan",
           "zh": "筲箕灣區",
           "en": "Shau Kei Wan District",
           "src": "Shau_Kei_Wan.JPG",
-          "file": "/badges/districts/shau_kei_wan.png"
+          "file": "/badges/districts/shau_kei_wan.webp"
         },
         {
           "id": "vic2",
           "zh": "維多利亞城區",
           "en": "Victoria City District",
           "src": "vic2.jpg",
-          "file": "/badges/districts/vic2.png"
+          "file": "/badges/districts/vic2.webp"
         },
         {
           "id": "wan_chai",
           "zh": "灣仔區",
           "en": "Wan Chai District",
           "src": "Wan_Chai.JPG",
-          "file": "/badges/districts/wan_chai.png"
+          "file": "/badges/districts/wan_chai.webp"
         }
       ]
     },
@@ -79,7 +79,7 @@
       "en": "Kowloon Region",
       "badge": {
         "src": "KR.jpg",
-        "file": "/badges/districts/region_kr.png"
+        "file": "/badges/districts/region_kr.webp"
       },
       "districts": [
         {
@@ -87,63 +87,63 @@
           "zh": "紅磡區",
           "en": "Hung Hom District",
           "src": "Hung_Hom.gif",
-          "file": "/badges/districts/hung_hom.png"
+          "file": "/badges/districts/hung_hom.webp"
         },
         {
           "id": "ho_man_tin",
           "zh": "何文田區",
           "en": "Ho Man Tin District",
           "src": "Ho_Man_Tin.gif",
-          "file": "/badges/districts/ho_man_tin.png"
+          "file": "/badges/districts/ho_man_tin.webp"
         },
         {
           "id": "kr_district_08",
           "zh": "九龍城區",
           "en": "Kowloon City District",
           "src": "KR_District-08.png",
-          "file": "/badges/districts/kr_district_08.png"
+          "file": "/badges/districts/kr_district_08.webp"
         },
         {
           "id": "kr_district_03",
           "zh": "九龍塘區",
           "en": "Kowloon Tong District",
           "src": "KR_District-03.png",
-          "file": "/badges/districts/kr_district_03.png"
+          "file": "/badges/districts/kr_district_03.webp"
         },
         {
           "id": "mong_kok",
           "zh": "旺角區",
           "en": "Mong Kok District",
           "src": "Mong_Kok.gif",
-          "file": "/badges/districts/mong_kok.png"
+          "file": "/badges/districts/mong_kok.webp"
         },
         {
           "id": "sam_mong",
           "zh": "深旺區",
           "en": "Sham Mong District",
           "src": "Sam_Mong.gif",
-          "file": "/badges/districts/sam_mong.png"
+          "file": "/badges/districts/sam_mong.webp"
         },
         {
           "id": "sham_shui_po_east",
           "zh": "深水埗東區",
           "en": "Sham Shui Po East District",
           "src": "Sham_Shui_Po_East.gif",
-          "file": "/badges/districts/sham_shui_po_east.png"
+          "file": "/badges/districts/sham_shui_po_east.webp"
         },
         {
           "id": "sham_shui_po_west",
           "zh": "深水埗西區",
           "en": "Sham Shui Po West District",
           "src": "Sham_Shui_Po_West.gif",
-          "file": "/badges/districts/sham_shui_po_west.png"
+          "file": "/badges/districts/sham_shui_po_west.webp"
         },
         {
           "id": "yau_tsim",
           "zh": "油尖區",
           "en": "Yau Tsim District",
           "src": "Yau_Tsim.png",
-          "file": "/badges/districts/yau_tsim.png"
+          "file": "/badges/districts/yau_tsim.webp"
         }
       ]
     },
@@ -153,7 +153,7 @@
       "en": "East Kowloon Region",
       "badge": {
         "src": "EKR.jpg",
-        "file": "/badges/districts/region_ekr.png"
+        "file": "/badges/districts/region_ekr.webp"
       },
       "districts": [
         {
@@ -161,56 +161,56 @@
           "zh": "西貢區",
           "en": "Sai Kung District",
           "src": "Sai_Kung.jpg",
-          "file": "/badges/districts/sai_kung.png"
+          "file": "/badges/districts/sai_kung.webp"
         },
         {
           "id": "tws",
           "zh": "慈雲山區",
           "en": "Tsz Wan Shan District",
           "src": "TWS.jpg",
-          "file": "/badges/districts/tws.png"
+          "file": "/badges/districts/tws.webp"
         },
         {
           "id": "wts",
           "zh": "黃大仙區",
           "en": "Wong Tai Sin District",
           "src": "WTS.JPG",
-          "file": "/badges/districts/wts.png"
+          "file": "/badges/districts/wts.webp"
         },
         {
           "id": "kln_bay",
           "zh": "九龍灣區",
           "en": "Kowloon Bay District",
           "src": "Kln_Bay.jpg",
-          "file": "/badges/districts/kln_bay.png"
+          "file": "/badges/districts/kln_bay.webp"
         },
         {
           "id": "smp",
           "zh": "秀茂坪區",
           "en": "Sau Mau Ping District",
           "src": "SMP.jpg",
-          "file": "/badges/districts/smp.png"
+          "file": "/badges/districts/smp.webp"
         },
         {
           "id": "tko",
           "zh": "將軍澳區",
           "en": "Tseung Kwan O District",
           "src": "TKO.JPG",
-          "file": "/badges/districts/tko.png"
+          "file": "/badges/districts/tko.webp"
         },
         {
           "id": "ktd",
           "zh": "觀塘區",
           "en": "Kwun Tong District",
           "src": "KTD.jpg",
-          "file": "/badges/districts/ktd.png"
+          "file": "/badges/districts/ktd.webp"
         },
         {
           "id": "lei_yue_mun",
           "zh": "鯉魚門區",
           "en": "Lei Yue Mun District",
           "src": "Lei_Yue_Mun.jpg",
-          "file": "/badges/districts/lei_yue_mun.png"
+          "file": "/badges/districts/lei_yue_mun.webp"
         }
       ]
     },
@@ -220,7 +220,7 @@
       "en": "New Territories Region",
       "badge": {
         "src": "NT.jpg",
-        "file": "/badges/districts/region_ntr.png"
+        "file": "/badges/districts/region_ntr.webp"
       },
       "districts": [
         {
@@ -228,77 +228,77 @@
           "zh": "元朗東區",
           "en": "Yuen Long East District",
           "src": "YLE.JPG",
-          "file": "/badges/districts/yle.png"
+          "file": "/badges/districts/yle.webp"
         },
         {
           "id": "ylw",
           "zh": "元朗西區",
           "en": "Yuen Long West District",
           "src": "YLW.JPG",
-          "file": "/badges/districts/ylw.png"
+          "file": "/badges/districts/ylw.webp"
         },
         {
           "id": "shap_pat_heung",
           "zh": "十八鄉區",
           "en": "Shap Pat Heung District",
           "src": "Shap_Pat_Heung.jpg",
-          "file": "/badges/districts/shap_pat_heung.png"
+          "file": "/badges/districts/shap_pat_heung.webp"
         },
         {
           "id": "tmw",
           "zh": "屯門西區",
           "en": "Tuen Mun West District",
           "src": "TMW.JPG",
-          "file": "/badges/districts/tmw.png"
+          "file": "/badges/districts/tmw.webp"
         },
         {
           "id": "north_kwai_chung",
           "zh": "北葵涌區",
           "en": "North Kwai Chung District",
           "src": "North_Kwai_Chung.JPG",
-          "file": "/badges/districts/north_kwai_chung.png"
+          "file": "/badges/districts/north_kwai_chung.webp"
         },
         {
           "id": "tme",
           "zh": "屯門東區",
           "en": "Tuen Mun East District",
           "src": "TME.JPG",
-          "file": "/badges/districts/tme.png"
+          "file": "/badges/districts/tme.webp"
         },
         {
           "id": "tsuen_wan",
           "zh": "荃灣區",
           "en": "Tsuen Wan District",
           "src": "Tsuen_Wan.jpg",
-          "file": "/badges/districts/tsuen_wan.png"
+          "file": "/badges/districts/tsuen_wan.webp"
         },
         {
           "id": "south_kwai_chung",
           "zh": "南葵涌區",
           "en": "South Kwai Chung District",
           "src": "South_Kwai_Chung.JPG",
-          "file": "/badges/districts/south_kwai_chung.png"
+          "file": "/badges/districts/south_kwai_chung.webp"
         },
         {
           "id": "ty",
           "zh": "青衣區",
           "en": "Tsing Yi District",
           "src": "TY.JPG",
-          "file": "/badges/districts/ty.png"
+          "file": "/badges/districts/ty.webp"
         },
         {
           "id": "island",
           "zh": "離島區",
           "en": "Islands District",
           "src": "Island.jpg",
-          "file": "/badges/districts/island.png"
+          "file": "/badges/districts/island.webp"
         },
         {
           "id": "lantau",
           "zh": "大嶼山區",
           "en": "Lantau District",
           "src": "Lantau.jpg",
-          "file": "/badges/districts/lantau.png"
+          "file": "/badges/districts/lantau.webp"
         }
       ]
     },
@@ -308,7 +308,7 @@
       "en": "New Territories East Region",
       "badge": {
         "src": "NTE.jpg",
-        "file": "/badges/districts/region_nter.png"
+        "file": "/badges/districts/region_nter.webp"
       },
       "districts": [
         {
@@ -316,56 +316,56 @@
           "zh": "雙魚區",
           "en": "Sheung Yue District",
           "src": "Sheung_Yue.jpg",
-          "file": "/badges/districts/sheung_yue.png"
+          "file": "/badges/districts/sheung_yue.webp"
         },
         {
           "id": "pik_fung",
           "zh": "璧峰區",
           "en": "Pik Fung District",
           "src": "Pik_Fung.jpg",
-          "file": "/badges/districts/pik_fung.png"
+          "file": "/badges/districts/pik_fung.webp"
         },
         {
           "id": "tai_po_north",
           "zh": "大埔北區",
           "en": "Tai Po North District",
           "src": "Tai_Po_North.jpg",
-          "file": "/badges/districts/tai_po_north.png"
+          "file": "/badges/districts/tai_po_north.webp"
         },
         {
           "id": "tai_po_south",
           "zh": "大埔南區",
           "en": "Tai Po South District",
           "src": "Tai_Po_South.jpg",
-          "file": "/badges/districts/tai_po_south.png"
+          "file": "/badges/districts/tai_po_south.webp"
         },
         {
           "id": "stw",
           "zh": "沙田西區",
           "en": "Shatin West District",
           "src": "STW.jpg",
-          "file": "/badges/districts/stw.png"
+          "file": "/badges/districts/stw.webp"
         },
         {
           "id": "sha_tin_south",
           "zh": "沙田南區",
           "en": "Shatin South District",
           "src": "Sha_Tin_South.jpg",
-          "file": "/badges/districts/sha_tin_south.png"
+          "file": "/badges/districts/sha_tin_south.webp"
         },
         {
           "id": "sha_tin_east",
           "zh": "沙田東區",
           "en": "Shatin East District",
           "src": "Sha_Tin_East.jpg",
-          "file": "/badges/districts/sha_tin_east.png"
+          "file": "/badges/districts/sha_tin_east.webp"
         },
         {
           "id": "sha_tin_north",
           "zh": "沙田北區",
           "en": "Shatin North District",
           "src": "Sha_Tin_North.jpg",
-          "file": "/badges/districts/sha_tin_north.png"
+          "file": "/badges/districts/sha_tin_north.webp"
         }
       ]
     },
@@ -380,7 +380,7 @@
           "zh": "銀禧區",
           "en": "Silver Jubilee District",
           "src": "Silver_Jubilee_District.jpg",
-          "file": "/badges/districts/silver_jubilee_district.png"
+          "file": "/badges/districts/silver_jubilee_district.webp"
         }
       ]
     }

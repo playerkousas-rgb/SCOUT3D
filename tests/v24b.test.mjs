@@ -1,5 +1,6 @@
 // v24b：各支部先修章、深資童軍議會最新附圖（和平使者章、左右袖）、童軍左袖排滿、幼童軍維持 11 個同三級制度章
 import test from 'node:test';
+import { imageSize } from './_image_size.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -14,7 +15,7 @@ const badge = (r, id) => r.badges.find((b) => b.id === id);
 const OUTFIT = { gender: 'boy', invested: true };
 const BASE = { membership: true, hongKong: true, troop: true, region: true, district: true };
 const show = (r, state, outfit = OUTFIT) => visible(placeFor(r, outfit), { ...BASE, ...state }, { invested: true });
-const pngSize = (buf) => [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+const pngSize = (buf) => imageSize(buf);
 
 test('v24b 規則資料通過驗證', () => {
   for (const [k, r] of Object.entries(R)) assert.deepEqual(validateRules(r), [], k);
@@ -33,9 +34,9 @@ test('先修章：幼童軍 → 童軍先修章；童軍 → 童軍＋深資童�
     }
   }
   assert.equal(badge(R.scout, 'scoutLink').art.file, badge(R.cub, 'scoutLink').art.file, '童軍先修章同幼童軍用同一個圖案');
-  assert.equal(badge(R.venture, 'roverLink').art.file, '/badges/extra/rover_link.png');
-  assert.equal(badge(R.rover, 'roverLink').art.file, '/badges/extra/rover_link.png');
-  const f = pub('/badges/extra/rover_link.png');
+  assert.equal(badge(R.venture, 'roverLink').art.file, '/badges/extra/rover_link.webp');
+  assert.equal(badge(R.rover, 'roverLink').art.file, '/badges/extra/rover_link.webp');
+  const f = pub('/badges/extra/rover_link.webp');
   assert.ok(existsSync(f) && statSync(f).size < 20_000);
   assert.deepEqual(pngSize(readFileSync(f)), badge(R.venture, 'roverLink').art.px);
   assert.ok(badge(R.scout, 'scoutLink').sources.some((x) => x.ref === 'UH' && x.page === '142'), '手冊 P.142');

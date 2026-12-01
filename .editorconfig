@@ -1,0 +1,17 @@
+# 編輯器基本一致性 — SCOUT3D
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+# Markdown 用兩個空格換行係有意嘅寫法，唔好自動 trim
+trim_trailing_whitespace = false
+
+[*.{json,json5}]
+indent_size = 2

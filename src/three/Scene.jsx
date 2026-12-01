@@ -195,7 +195,7 @@ function StudioLights() {
   );
 }
 
-const Scene = forwardRef(function Scene({ section = 'grasshopper', look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight }, ref) {
+const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight }, ref) {
   const rig = useRef();
   const lift = LIFT[section] ?? 0;
   const zoom = ZOOM[section] ?? 1;
@@ -293,7 +293,7 @@ const Scene = forwardRef(function Scene({ section = 'grasshopper', look = DEFAUL
         <Suspense fallback={null}>
           <LookContext.Provider value={look}>
             <group ref={figure} name="SCOUT3D figure" userData={{ copyright: '© SCOUT SYSTEM · SCOUT3D v1.0' }}>
-              <Blocky section={section} outfit={outfit} badges={badges} picks={picks} selected={selected} onSelect={onSelect} registry={registry} />
+              <Blocky section={section} rules={rules} outfit={outfit} badges={badges} picks={picks} selected={selected} onSelect={onSelect} registry={registry} />
             </group>
           </LookContext.Provider>
         </Suspense>

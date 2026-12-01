@@ -760,6 +760,11 @@ a {
   white-space: nowrap;
 }
 
+/* 切去未下載嘅支部：規則仲落緊（畫面照用舊支部，唔會閃白），用少少透明度講「忙緊」 */
+.sectionswitch.is-busy {
+  opacity: 0.6;
+}
+
 @media (max-width: 599px) {
   .top {
     flex-wrap: wrap;
@@ -918,13 +923,123 @@ a {
   }
 }
 
-/* 列印：唔印語言掣同 3D 控制 */
+/* 跳過 3D 舞台（鍵盤 tab 第一格；平時收埋，focus 到才出現） */
+.skiplink {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skiplink:focus-visible,
+.skiplink:focus {
+  top: 8px;
+}
+
+/* 已佩戴徽章清單（列印用） */
+.wornlist {
+  margin: 18px 0 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+}
+
+.wornlist__meta {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.wornlist__group {
+  margin: 0 0 10px;
+}
+
+.wornlist__head {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wornlist__items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.wornlist__items li {
+  margin: 2px 0;
+}
+
+.wornlist__where {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.wornlist__note {
+  font-size: 12px;
+}
+
+.printrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.printrow__hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* 列印：只出「規定」文字；3D 舞台、掣、分頁列、頁尾以外嘅雜項全部唔印。
+   以前只隱藏 4 個 class，實際上會連 3D canvas、整個設定面板都印埋出嚟（浪費紙）。 */
 @media print {
   .chipbtn--lang,
   .support-btn,
   .views,
-  .hint {
+  .hint,
+  .printrow,
+  .tabs,
+  .sectionswitch,
+  .stage,
+  .foot__meta,
+  .toast {
     display: none !important;
+  }
+
+  /* 列印時aside 唔再係「右邊固定闊度」嘅滾動區，要完整排出全部內容 */
+  .main {
+    display: block !important;
+  }
+
+  .panel {
+    overflow: visible !important;
+    max-height: none !important;
+    width: auto !important;
+    border: 0 !important;
+  }
+
+  .app {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* 唔好將一段文字切開兩頁 */
+  .panel li,
+  .rulesguide li {
+    break-inside: avoid;
   }
 }
 
@@ -1346,4 +1461,59 @@ a {
     overflow-y: auto;
     min-height: 0;
   }
+}
+
+/* ---- 錯誤邊界（ERROR BOUNDARY）：局部壞唔好變白屏 ---- */
+.boundary {
+  margin: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pending-bg);
+  color: var(--ink);
+  text-align: left;
+}
+
+.boundary--full {
+  max-width: 520px;
+  margin: 12vh auto 0;
+}
+
+.boundary .boundary__title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.boundary .boundary__body {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 局部失敗（例如規則 chunk 下載失敗）：同邊界同一套觀感，唔會突然跳出未樣式化嘅字 */
+.loadingcard {
+  margin: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--pending-bg);
+  color: var(--ink);
+}
+
+.loadingcard p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 3D 舞台入面嘅邊界：填滿舞台、置中，唔會將面板推到下面 */
+.stage__msg.boundary--stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }

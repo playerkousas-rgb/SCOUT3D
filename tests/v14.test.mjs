@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { STRIPE_W, stripeIndex } from '../src/lib/necker.js';
 import { RULES_GUIDE, guideFor, guideKeys, itemFor } from '../src/rulesGuide.js';
+import { uiSource } from './_source.mjs';
 
 const text = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(text(p));
-const app = text('src/App.jsx');
+const app = uiSource(); // App 已拆成幾個檔（第 3 項），所以讀晒全部 UI 原始碼
 const i18n = text('src/i18n.jsx');
 const zh = i18n.slice(i18n.indexOf('  zh: {'), i18n.indexOf('  en: {'));
 const en = i18n.slice(i18n.indexOf('  en: {'));
@@ -40,7 +41,7 @@ test('服裝、徽章分頁：唔再顯示小備註（note 段落、Switch note�
 
 test('規定分頁：分頁列有「規定」，中英都有字', () => {
   assert.ok(app.includes("['rules', t('tab.rules')]"));
-  assert.ok(app.includes("tab === 'rules' && <RulesTab"));
+  assert.ok(app.includes("tab === 'rules' &&") && app.includes('<RulesTab section={section}'), '規定分頁要 render RulesTab');
   assert.ok(zh.includes("'tab.rules': '規定'"));
   assert.ok(en.includes("'tab.rules': 'Rules'"));
 });
@@ -102,7 +103,7 @@ test('規定文字：木章說明唔再靠職級 {n}，冇「用戶確認」字�
 
 test('來源分頁：只列制服手冊、小童軍活動指引同各支部訓練綱要', () => {
   const body = fnBody('SourcesTab');
-  const m = app.match(/const DOCUMENTS = \[([\s\S]*?)\]\.map/);
+  const m = app.match(/const DOC_REFS = \[([\s\S]*?)\];/);
   assert.ok(m);
   const ids = [...m[1].matchAll(/\['(\w+)', '(\w+)'\]/g)].map((x) => x[1]);
   assert.deepEqual(ids, ['UH', 'GSG', 'CTS', 'STS', 'VTS', 'RTS']);

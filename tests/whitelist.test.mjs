@@ -1,6 +1,7 @@
 // SCOUT3D 準入白名單（store_gate v1.0 / SG1–SG19）— © SCOUT SYSTEM
 // 真理倉 playerkousas-rgb/readme docs/50、docs/51；閘門檔由 templates/vercel/store_gate_v1.0.js 原封不動抄入 public/。
 import test from 'node:test';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -10,7 +11,7 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const gateSrc = read('../public/store_gate_v1.0.js');
 const shell = read('../shell/index_v1.0.html');
 const generated = read('../index.html');
-const app = read('../src/App.jsx');
+const app = uiSource();
 const i18n = read('../src/i18n.jsx');
 const css = read('../src/styles.css');
 const manifest = JSON.parse(read('../public/manifest.webmanifest'));

@@ -1,0 +1,47 @@
+# 建議／改善 — 分開「要改咩」同「為咩」，避免做完先知方向唔同
+name: 建議（Idea）
+description: 想加／想改嘅嘢
+title: '[idea] '
+labels: ['enhancement']
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 邊一部分？
+      options:
+        - 3D 公仔／服裝
+        - 徽章／佩戴規則
+        - 匯出／分享
+        - 語言／字眼
+        - 效能／載入
+        - 文件／開發流程
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 而家有咩唔順手？
+      description: 講情況，唔一定要講解法
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 想點改
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依據（手冊頁數、綱要頁數、用戶指示日期）
+      description: 制服／徽章規則嘅改動一定要有依據；冇依據嘅會當「設計選擇」另議
+    validations:
+      required: false
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 影響範圍
+      options:
+        - label: 會影響現有嘅徽章擺位／匯出結果
+        - label: 只影響文字／介面，唔影響 3D
+        - label: 我願意幫忙測試

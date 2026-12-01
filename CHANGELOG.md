@@ -1,21 +1,308 @@
+# 變更紀錄
+
+## 2026-12-01 — 135 個徽章由全黑修返正常；帽頂十字消除
+
+用戶：「帽章和會員章還是全黑」＋「中間那十字紋還是在」。兩個獨立 bug，之前都排查錯方向。
+
+### ① 135 個徽章全黑 —— 解碼失敗，唔係圖黑
+
+135 個 `assets/art/*.png` 嘅 chunk 次序係 `IHDR → IDAT → PLTE`，但 PNG spec 規定
+`PLTE` 必須喺第一個 `IDAT` 之前。Pillow 寬鬆解得返（所以 ADR-0029 當年嘅「逐像素驗證」係真話），
+但瀏覽器嚴守 spec → 當成「索引色但冇調色板」→ 渲染成純黑。
+
+世界童軍會員章、香港章、帽章、地域章、區章全部受影響。之前三輪改帽章幾何（位置、深度、遮擋）
+都唔關事 —— 圖本身喺瀏覽器度根本冇解碼成功。
+
+- 新增 `scripts/fix_png_chunk_order_v1.0.py`（只搬 chunk 位置，CRC 原封不動）+ 重寫對應無損 WebP
+- 修正 ADR-0029，記低「驗證用嘅解碼器同實際跑嘅解碼器唔一樣」呢個教訓
+- `public/badges` 而家冇任何全黑／全透明圖
+
+### ② 帽頂十字 —— 唔係幾何，係貼圖
+
+上一輪已經實測帽冠退化三角 0、繞向全向外，但用戶仍然見到十字。
+因為十字喺 `hatFaces()` 嘅**帽頂貼圖**度：原本畫「十字車線」模擬方塊帽四塊布接縫，
+帽冠由 v30 起已經係放樣曲面，`planarUV` 就會把呢個十字投影落帽頂正中。
+
+- 帽冠貼圖唔再畫六面車線，只保留帽口膠邊
+
+### 驗證
+- tests 399 → **401 全綠**（新增 2 條 PNG 測試，兩條都做過 mutation test）
+- guard 29 PASS、`npm run lint` 0 error
+- 預覽：`public/preview/hat-cross-fix.png`、`public/preview/badges-fixed.png`
+
 # Changelog — SCOUT3D
 
 > 格式跟 [Keep a Changelog](https://keepachangelog.com/)；每次交付檔改版號要同步加一行（V 規則）。
 
 ## [Unreleased]
 
+### 撤回：3D 徽章定位點（pin）（2026-11-30，用戶回報）
+
+用戶：「那一點其實很奇怪，反而原本沒有點好看很多」
+→ `git revert 7a3ed7e`，`src/three/BadgePins.jsx` 已刪、Scene／App／CSS 還原。
+**唔會再有白點。**
+
+### 修：小童軍帽（CubHat）帽冠蓋唔住髮腳（2026-11-30，用戶第二次回報）
+
+用戶：「現在更奇怪，是整個頭穿了出來」
+
+第一次修錯地方：改咗 `ScoutBeret`，但**小童軍用嘅係 `CubHat`**（Blocky.jsx 第 971 行）。
+CubHat 實測（cub boy）：
+- 帽冠 8.4 高 → 帽冠底 129.20
+- 戴帽時頭髮最低 128.83
+- **只差 0.37 cm** → 帽冠一圓角、一斜就穿（就係圖中帽前嗰條黑邊）
+
+修法：帽冠 8.4 → 10 cm（女 10.5），底面下移到 `headTop − 6.5` = 127.50。
+- 帽底 127.50 vs 髮最低 128.83 → **餘量 1.33 cm**
+- 帽頂離頭頂 3.5 cm → 唔會變高帽
+
+新增測試 2 條（CubHat 髮腳餘量 ≥ 1 cm、帽頂唔高過頭頂 5 cm）。
+
+### 修：戴帽時頭髮穿出帽冠（2026-11-30，用戶回報）
+
+用戶：「我覺得其中一個好重要的點是帽子，現在戴帽子頭頂會有頭髮穿出來」
+
+成因（實測數字，cub boy）：
+- 帽冠底面 = 眉上面 0.6 cm = **127.10**
+- 前額頭髮最低 = 眉下面 2 cm = **124.47**
+- 中間 **2.63 cm** 嘅碎髮由帽冠下面露出 → 見到黑色頭髮
+
+修法：`hairDrop()` 加 `hat` 參數，戴帽時髮腳收短至
+`Math.min(drop, h/2 − 6.0)`（= 眉上面 1.5 cm）。**唔係加長帽冠**——
+第一版試過把帽冠坐到 123.9，結果會遮住眉同眼。
+
+改動：
+- `src/three/anatomy.js`：`hairDrop(theta, style, h, hat)` + 收短；`hairGeometry` 傳 hat
+- `src/three/Blocky.jsx`：帽冠 9 → 9.5 cm，底面明確定義為 `browY + 0.6`
+- `tests/hat_hair.test.mjs`（新，4 條）：鎖住「頭髮藏帽內／帽唔遮眉／帽唔變高帽／冇帽髮腳正常」
+
+四個支部（cub / scout / venture / rover / leader）全部驗過：帽底 127.10、
+髮最低 128.83 → 全藏；帽底 127.10 > 眉 126.50 → 唔遮眼。
+
+
+### Added（2026-11-30 直接出 OpenSCAD，貼上 MakerWorld 就印）
+
+- **`tools/emit_openscad.mjs`**：由 app 自己嘅厘米徽章座標（`badgeLayout.placeAll()` +
+  `body.js`）生成自足 `.scad`，**整段貼入 MakerWorld Parametric Model Maker** 即出
+  可打印 3MF/STL。12 個支部×性別組合全部支援。
+- **徽章按「位置」分組**：`placeAll()` 151 個章其實只有 16 個位置，每格一個 dropdown
+  （`0` = 唔戴）。按 id 分會喺 `profL` 疊 111 個章。
+- **`tools/scad_lint.mjs`**：沙盒冇 openscad binary，用呢個捉括號／NaN／參數名／
+  `include`／module 撞名——貼之前嘅唯一語法防線。
+- **`tools/scad_preview.mjs`**：讀同一組 cm 參數、重用 `proto_body` 光栅化器出
+  front/side PNG，用眼捉穿崩。
+- **`tests/emit_openscad.test.mjs`**（8 個）：12 組合語法、無 NaN、程式碼區無 CJK、
+  參數名合法、徽章分組、袖章喺外側面、帽唔浮空、手臂用絕對 Y。
+- **面部／頭髮／多色**（2026-11-30 晚）：蛋形頭 + 耳仔、眼白凸 + 凹瞳孔（用 `difference`
+  做，先至唔會瞳孔埋喺眼白入面）、眉、鼻、口；`show_hair` 摘帽用；
+  `face_cut` 改為真正喺 `head()` 挖凹；七個 `// color` 參數俾 PMM 出多色（AMS）揀色器；
+  徽章凸字（`rank_text`，用 `Liberation Sans:style=Bold`，太細嘅章唔出字）。
+- **風格重做（2026-11-30 晚，回應「太硬綁綁又唔似 Minecraft」）**：
+  - 新增 `tools/figure_plan.mjs` —— **單一幾何來源**。`.scad` 同預覽 PNG 讀同一份，
+    唔會再出現「改咗 .scad、預覽冇改」。
+  - 兩種風格 `--style cute|blocky`：cute 用圓角盒／蛋形 + chibi 大頭（身高 1/4–1/5）、
+    腮紅、圓眼、微笑；blocky 用 0.06 圓角直落。
+  - 刪 `tools/scad_preview.mjs`（自己抄參數，係唔同步嘅根源）。
+  - 修：眉毛繞 y=0 轉飛到膊頭外、膊頭「護甲」、頭部尺寸跳。
+- **對住 app logo 重做 `cute` 風（2026-11-30 深夜）**：用戶指出 `public/icons/icon-512.png`
+  就係想要嘅風格（3D 玩具公仔）。照住改：大黑眼珠冇眼白 + 高光、淡腮紅、
+  髮帽 + 額前碎髮（之前係爆炸頭遮住塊面）、單一扁橢圓細嘴（之前微笑變一粒粒）、
+  前臂縮短 38%、手臂貼身、腿加粗、短褲落到近膝、袖高與恤衫頂齊（修膊頭兩隻「翼」）。
+- **外觀減至兩款（2026-11-30）**：用戶要減輕負擔，只留 **流線型（`smooth`，預設）**
+  同 **像素方塊（`simple`，Minecraft 感）**。v29 嘅「人物」`figure` 同
+  「精緻」`detailed` 唔再由 UI 揀得到；`three/` 入面嘅幾何程式仍然保留
+  （`useFigure`／`useDetailed`），舊有用戶已儲存嘅設定唔會爆。
+- **減輕負擔：清走一次性原型腳本（2026-11-30）**：用戶指「章準確的 A 想先減輕負擔」。
+  A（`src/three/` 嘅 app 3D 預覽）**冇改動**——佢本身已經正確。
+  只刪走 `tools/` 入面 5 個用完嘅原型腳本（`proto_body2`、`proto_closeup`、
+  `proto_shots`、`proto_compare`、`measure_figure`，共 543 行），
+  佢哋只係「人物」外觀嘅探索用，而「人物」已經收起。
+  保留嘅 11 個：`emit_openscad`、`figure_plan`、`scad_lint`、`plan_preview`
+  （PMM 線核心）＋ `glb_check`、`sheets`（GLB／B 線）＋ `compare_figure`、
+  `render_app_geometry`（驗證用）。
+- **Scout World 3D 角色（B 線）第一版（2026-11-30）**：用戶確認 B = 成員喺
+  Scout World 裡面嘅 **3D 虛擬身份**（唔係 2D SVG，亦唔關徽章事）。
+  新增 `tools/world_char.mjs`：用 three.js 曲面（sphere／capsule／lathe）
+  砌 Q 版角色，16.7k 三角、約 70 cm 高，大黑眼珠＋高光、腮紅、細嘴、
+  髮帽＋後腦髮團＋額前碎髮、橙衫、棗紅領巾、深藍短褲、白襪黑鞋。
+  零件全部可以用 `palette`／`proportions` 覆寫，方便之後換膚色、髮型、制服。
+  預覽：`node tools/world_char_preview.mjs` → `tools/out/char.png`（正面｜側面｜頭部）。
+  **未做**：骨架、動畫、名牌、GLB 匯出實測。
+- **Preview 圖改放 `public/preview/`（2026-11-30）**：用戶反映「上面張圖我睇唔到」。
+  原因：vite 只服務 `public/`，之前放 `tools/out/` 嘅 PNG 喺預覽網址開唔到。
+  之後所有要畀用戶睇嘅圖一律放 `public/preview/`，唔再叫用戶去 `tools/out/` 搵。
+- **角色加實體徽章（B 線，2026-11-30）**：用戶講清楚架構 —— BOOK 就係未來嘅
+  個人化 SCOUT3D，考到章就同步出新 3D 公仔（同一個瀏覽器內），登入 WORLD 才同步出去。
+  而且「放大睇得清 ≠ 縮細變冇」，因為公仔係真實存在嘅 —— 所以徽章**一定要實體幾何**，
+  唔可以係 billboard 貼圖（貼圖遠處會被 mipmap 糊成一片）。
+  `tools/world_char.mjs` 新增 `addBadges(char, items)`：直接食 app `badgeLayout` 嘅
+  輸出（`mount/u/v/x/y/w/h`），座標系同 A 一致，但按角色比例換算：
+  袖長比 `v × armLen/22`、章尺寸 `× 0.42`、袖章貼膠囊表面 `x = 中軸 + 半徑 + 0.1`。
+  預覽：`node tools/world_char_preview.mjs` → `public/preview/char.png`。
+- **B 版展示圖（2026-11-30）**：用戶指 B 才是重點，之後其他 App 會照佢做藍本。
+  新增 `tools/world_char_sheet.mjs` → `public/preview/char-sheet.png`，四格：
+  未考到章｜考到加章（實體徽章）｜側面（睇厚度）｜頭部特寫。
+  同時調比例（衫身 19.5 闊、手 18 長、腳 14 長）同相機距離，之前角色太細。
+- 文件：`docs/openscad-pmm.md`、[ADR-0033](docs/adr/0033-openscad-pmm.md)。
+
+> **用 CPU 渲染器捉到並修好嘅穿崩**：帽浮空 7 cm、前臂同手斷開 5 cm、腿係空心筒、
+> 襪喺膝頭、膊頭似兩塊板、手插住褲、領巾側面唔見、徽章出 NaN 圓。
+> **仍未證實**：沙盒冇 OpenSCAD，所以未 render 過真正嘅 `.scad`；要你貼入 PMM 先知。
+
+### Added（2026-11-28 外來 3D 模型接收管線）
+
+- **`tools/glb_check.mjs`**：驗證外來 GLB 符唔符合合約（單位 cm、Y-up／+Z 前／+X 左、
+  腳底 y=0、分件命名、無相機燈光動畫、貼圖 ≤2048、<3 MB、無徽章）。
+  會直接講「應該點改」（例如「單位係米 → 要 ×100」），唔止報錯。
+- **`tools/sheets.mjs`**：由 app 真正幾何出四視角正投影圖（前／左／後／右 + 2×2 拼版），
+  用嚟對照手冊或餵 Image-to-3D。
+- **`tests/glb_check.test.mjs`**（10 個）：合約齊全→pass、米／毫米→FAIL 並講明倍數、
+  腳底偏移、全部併成一個 mesh、有相機／動畫、Z-up 偵測、爛檔唔 throw、PNG／JPEG header 讀尺寸。
+- 文件：`docs/glb-pipeline.md`（Blender 匯出設定、拓竹路線用法、循環問題）、
+  [ADR-0032](docs/adr/0032-glb-ingest-contract.md)。
+
+> **老實講**：拓竹 MakerLab 冇公開 API（瀏覽器工具 + 帳號，免費約 2 次），我寫唔到程式直接叫佢出 3D；
+> 而且 AI mesh 冇分件、冇乾淨 UV、背面靠估、STL 冇色，**唔可以取代現有制服模型**（會失去換章／換色／關件／cm 精度）。
+> 真正可行嘅係「用 Blender 自建著制服 GLB」，用上面嘅合約同驗證器收貨。
+
+### Changed（2026-11-28 帽唔再「扁扁一嚿」）
+
+- **五種帽冠改用立體放樣**（`src/three/hatShape.js`），唔再係 `Box` 砌：
+  軟帽帽冠 **3.6 cm → 9 cm**、漁夫帽／幼童軍帽冠 6–7 cm → 8.4–9 cm、硬帽 7 → 9.5 cm、海童軍帽帶跟帽形。
+  帽冠有腰位（最闊喺中段）、頂部收圓，唔再係一條直筒方塊。
+- **軟帽加側塌**（`squish 0.55`）：帽頂向穿著者左邊倒，同真人戴貝雷帽一樣，唔再左右對稱。
+- **帽簷／帽舌有圓邊**（`brimGeometry`）：以前係 0.8 cm 刀切平板，而家上下邊收窄、中間最闊。
+- **帽膠邊貼住頭骨**（`skullAt()`）：以前膠邊係直筒方塊，喺帽口高度已經闊過頭 2 cm，所以永遠「浮」喺頭上面；
+  而家按頭骨半闊計，帽真係坐得落。
+- 帽章位置、尺寸、來源頁碼全部冇改（帽章本身係獨立 plane，唔受帽形影響）。
+
+> 呢個改動喺**所有外觀**（流線／人物／精緻／簡約）都生效，唔限「人物」模式——因為「帽扁」係最早提出、最直接睇得見嘅問題。
+> 測試：`tests/hat_shape.test.mjs`（5 個）鎖住帽冠高度、group 數、側塌方向、帽簷圓邊、頭骨夠闊。
+
+### Added（2026-11-28 第四個外觀：「人物」＝真人比例曲面，試作）
+
+- **新外觀 `figure`「人物」**（`src/three/sculpt.js`）：以前每個部件都係「同一個橫切面由頭伸到尾」
+  （所以永遠似箱），而家沿高度換橫切面——腰窄、胸厚、膊頭前後收、頭骨蛋形、四肢有肌腹。
+  撳「外觀」掣次序變成：流線 → **人物** → 精緻 → 簡約（**預設仍然係流線**）。
+- **徽章精度唔受影響（0.00 cm）**：`sculptBox()` 出幾何、`sculptSurface()` 出徽章貼合表面，
+  兩者用**同一組輪廓表**；而上身徽章帶（t 0.42–0.97：胸袋、旅章、區章、專長帶、名牌）
+  直接委派返流線模式嘅公式。實測位移 **0.00 cm**（測試要求 ≤ 0.05 cm）。
+- 「人物」模式共用流線嘅立體細節：立體頭髮、耳仔、鼻、有手指嘅手、關節冇坑、手臂小腿收窄。
+- 工具：`tools/render_app_geometry.mjs`（用 app 真正幾何函數出圖，唔再自己另砌一套）、
+  `tools/compare_figure.mjs`（流線／人物／簡約三欄對比）、`tools/measure_figure.mjs`（徽章位移量度）。
+- `guard.mjs` **P4**：幾何同徽章唔准分家（`sculpt.js` 要有兩個出口、共用 `profilePart`、
+  `Blocky.jsx` 每個 `surfaceOf` 要接 `figure`）；已做突變測試確認會擋。
+- `tests/figure_look.test.mjs`（6 個測試）：含「徽章佩戴帶 < 0.5 cm」呢個出貨條件。
+
+> **老實講**：呢個係第 1 步，唔係「人靚」終點。皮膚、布料、頭髮、五官、眼球材質全部未做；
+> 帽仍然係 `Box` 砌（「扁扁」喺人物模式仍然存在）。取捨同限制詳見 [ADR-0031](docs/adr/0031-figure-look-surfaces.md)。
+
+### Added（2026-11-28 預覽唔再俾白名單卡冚住）
+
+- **本機 dev／preview 自動注入「同分頁通行證」**（`scripts/preview_gate_pass.mjs`，只喺 `apply: 'serve'` 生效）：
+  以前開 `localhost:5173` 或者沙盒預覽網址，只會見到白名單卡，要自己喺 console 打
+  `sessionStorage.setItem('scout3d.store_pass','1')` 兼每次新分頁再打一次。而家一開就係 3D 畫面，
+  review 唔使再開 console（手機／內嵌預覽開唔到 console 都用得到）。
+  決定同取捨：[ADR-0030](docs/adr/0030-preview-gate-pass.md)。
+- **`guard.mjs` P3**：① 預覽通行證碼／標記出現喺 `shell/`、`public/`、`src/`、`index.html`、`dist/index.html` → FAIL；
+  ② `shell/index_v1.0.html` 嘅白名單設定被改鬆（`mode: 'open'`、`allowedOrigins`、寫死 `e2b.app` 等）→ FAIL。
+  即係「為咗睇畫面而削弱出貨閘門」呢條路正式封咗（已做 4 種變異測試確認會響）。
+- `tests/preview_gate_pass.test.mjs`（6 個測試）：插入位置、冪等、單行唔截斷 HTML、非 HTML 原樣返還、出貨檔乾淨。
+
+> 白名單本身冇改：`entry-gate`、`portalIds: ['appstore']`、`silentPortalIds: ['library']`、`allowStandalone: true` 照舊；
+> `public/store_gate_v1.0.js` 仍然同真理倉模板一字不差（SHA-256 由測試鎖住）。預覽通行證只係行閘門自己嘅 session-pass 路徑。
+
+### Changed（2026-11-28 防呆加固，唔影響現有畫面）
+
+- **規則資料逐個支部接需載入**（ADR-0027）：入口 chunk **858 kB → 201 kB**（gzip 197 → 63 kB），
+  `src/data/rules.js` 改成 `loadRules(id)` + `import()`；`App` 分「外層載入／內層畫面」，
+  切支部時有「載入中」而**唔會**用半份資料畫。新增 `guard.mjs` S12（三條約定防入口再肥返）。
+- **`App.jsx` 2,096 行拆開**：`src/OutfitTabs.jsx`（服裝／來源／規定分頁）、`src/ExportPanel.jsx`（匯出）、
+  `src/ui/controls.jsx`（Segmented／Swatches／Switch／Sources）。行為冇改，只係搬位。
+- **測試改成真 render**：`tests/render.test.mjs` 用 esbuild + `react-dom/server` 真 render 六個支部、
+  兩種語言、詳情卡、匯出面板，捉漏翻譯／`undefined`／`aria-labelledby` 斷鏈（以前用正則搵原文捉唔到）。
+- **工具鏈**：新增 `eslint.config.mjs`（react-hooks、jsx-a11y、`react/jsx-no-undef`、`react/jsx-key`）、
+  `.prettierrc.json`、`.editorconfig`、`npm run lint`；CI 加 ESLint step（Prettier 只做新改檔案嘅約定，
+  因為有測試會 match 原文空白）。修正 ESLint 捉到嘅 5 個真問題（漏 prop、未用 import、regex escape）。
+- **GitHub 流程**：新增 `.github/ISSUE_TEMPLATE/{bug,idea}.yml` + `CODEOWNERS`（資料／擺位／匯出／閘門自動 tag 負責人）。
+
+### Fixed（同一次加固發現嘅細節）
+
+- **切去未下載嘅支部時，切換掣會全部熄**：外層 `App` 而家分開「用戶想要嘅支部（want）」同
+  「畫面顯示緊嘅支部（section）」——載入期間舊支部照亮、掣加 `aria-busy` + 淡色，載入完先跳；
+  失敗亦唔會卡死，切換掣照用。
+- **「載入中」係未樣式化嘅字**：加 `.loadingcard`（同錯誤邊界同一套觀感）同 `role="status" aria-live="polite"`；
+  守門畫面補返語言切換掣（同主畫面同一條 `t('app.title')`）。
+- 新增 `public/robots.txt`（原本 404）。
+
+### Added（2026-11-28 第二批：用起上嚟更順手）
+
+> 設計取捨（點解只記 3 個 key、點解列印用 CSS 而唔另開視窗）：[ADR-0028](docs/adr/0028-remember-prefs-and-print.md)。
+
+- **記住上次睇緊邊個支部**（`scout3d.section`）：由幼童軍撳入嚟，下次開返就係幼童軍，唔使每次由小童軍撳落去。
+- **記住你填嘅資料**（`scout3d.picks`：區、旅號、小隊、職級、名牌）：只留喺你部機，唔會上載；換衫／轉支部都唔會冇咗。
+  舊版或手改壞咗嘅值一律當冇（唔會令 app 起唔到）。
+- **「規定」分頁加「列印」掣**：只印第嗰頁文字（3D 舞台、掣、分頁列、頁尾版本資料全部唔印）——
+  以前列印會連 3D 畫面都印埋，嘥紙又睇唔清。規定段落亦唔會俾分頁切開一半。
+- **鍵盤／讀屏用家可以跳過 3D 舞台**：畫面第一格 tab 係「跳到設定分頁」，唔使逐個 3D 掣撳過去。
+
+### Fixed（同批）
+
+- **私隱模式安全儲存**（`src/lib/safeStorage.js`）：全 app 嘅 localStorage 讀寫集中一個地方；
+  Safari 私隱模式／企業政策一存取就 throw 嘅情況，以前每個呼叫點各自 try/catch、漏一個就白屏。
+  順手修好 i18n 檢查器報嘅 1 個 `L3/store-throw` FAIL。
+- **驗證錯誤訊息唔再中英夾雜**（`src/data/validate.js` 29 條）：例如「袖要有 fromShoulderCm、belowBadge 或 honeycomb」
+  →「袖位要指定『離肩幾多厘米』、『喺邊個章之下』或者六角形排法（honeycomb）」。
+  技術名保留喺括號，出錯照樣查得到；`i18n_check` 嘅 `L4/mixed` 警告由 32 條降到 **0**。
+- **支部名／深資判斷只有一份**：`sectionZhOf` 改用規則 JSON 嘅 `section.zh`（唔再硬寫 6 個名）；
+  `SENIOR` 重複定義兩次 → 兩處都用 `isSenior()`。防止日後改支部名時兩邊唔同。
+- **`App` 切支部時記住載入過嘅規則**（`rulesBySection`）：之前切返已下載嘅支部會即刻變「載入中」再閃一下。
+
+- **「規定」分頁尾加「已佩戴徽章清單」**（`src/WornList.jsx`）：按佩戴位置（上身／衣袖／肩／頸）
+  逐項列出而家有戴嘅章同規則入面嘅位置文字。清單由畫面開關即場計，冇第二份資料，
+  所以撳完任何開關即刻一致；同「列印」掣一齊用，就係一張可以交嘅記錄紙。
+
+### Changed（體積：徽章圖改無損 WebP）
+
+- **549 個徽章 PNG → 無損 WebP**：`public/badges/` 2.55 MB → **1.57 MB**（-1.01 MB），
+  `dist` 4.98 MB → **3.99 MB**，`guard` S7「只剩 20 KB 餘裕」警告消失，餘裕約 **1 MB**。
+  逐像素驗證：549 個全部同原 PNG **完全一樣**（RGB + alpha 零差異）。
+- **原始 PNG 搬去 `assets/art/`**（唔部署，留 git 做來源）；新圖加入時跑 `scripts/convert_webp_v1.0.py`。
+- 唔採用有損 WebP：q92 平均色差 1.0 級但最差個案 14.6 級、>8 級像素佔 73% —— 徽章係細金線，
+  有損等於改圖（[ADR-0029](docs/adr/0029-webp-badge-art.md)）。
+- 防反彈：`guard.mjs` **P2**（public 唔准有 PNG／每個 webp 要有原始 PNG／引用唔可以係 .png）＋
+  `tests/webp_art.test.mjs`（4 個）；舊測試嘅圖尺寸讀取統一改經 `tests/_image_size.mjs`（PNG + WebP）。
+
+### 文件
+
+- **[docs/my-figure-plan.md](docs/my-figure-plan.md) §10：真人曲面 + 立體帽原型出圖** ——
+  用純 three.js 幾何砌咗三個版本（現時方塊／只換立體帽／真人比例曲面）出 PNG 對比，
+  原型碼喺 `tools/proto_*.mjs`（本機用，唔部署）。老實結論：係「卡通真人」唔會似相片；
+  帽由「0.8 cm 平板」改成 6 段放樣帽冠（側 7.5°、前傾 3°）＋1.2 cm 黑膠邊＋帽章。
+  成本重估 3 週（帽同 UV 要重做）。
+- **[docs/my-figure-plan.md](docs/my-figure-plan.md)**：「見到自己」嘅方案評估（膚色／髮型、身高體型、相片取色、
+  自動辨識、AR 試身、真人模型）——逐項列出工作量、風險，同**點解自動辨識／AR 建議唔做**（5 MB 額度、人臉屬生物特徵資料、卡通人疊真人反而怪）。
+
+### 開發體驗
+
+- `npm run test:watch`；`.nvmrc` + `engines.node >= 20`（實際開發用 Node 22）。
+- 新增測試：`tests/app_prefs.test.mjs`（安全儲存、壞值、私隱模式）、`tests/wornlist.test.mjs`（清單同步／位置分組／成年成員制服）、`tests/render.test.mjs` 加「列印掣」「skip link」。
+
 ### Added
+
 - **準入白名單**（SG1–SG19，ADR-0026）：`public/store_gate_v1.0.js` 由真理倉模板原封不動抄入；APP STORE 撳入正常使用、圖書館靜默放行、直打網址見「需經由 SCOUT APP STORE 開啟」提示卡（只出 1 粒掣）、已加主畫面照入；唔用 `iframe-only`、唔加後端簽票。
 - **SG18 讚好／收藏掣**：頂欄 ❤️ 一鍵開新分頁返 `https://scoutappstore.vercel.app/?app=scout3d`，網址由 `ScoutStoreGate.getAppStoreUrl()` 計，唔直連主站 Supabase；中英同步，列印隱藏，未載入閘門就唔出死連。交接六題同本機／真機驗收寫喺 [docs/whitelist.md](docs/whitelist.md)；測試加到 243 個（`tests/whitelist.test.mjs`）。
 - **流線細節**（ADR-0025）：立體頭髮（男仔短陰一撮撮、鬢角；女仔齊陰、長啲，孖辮有梳紋同髮圈；戴帽會壓薄）、四隻手指＋拇指、立體耳仔同鼻、下巴圓啲。章位冇改。
 
 ### Fixed
+
 - **進度性胸章漏項／難搵**：補童軍探索、標準、高級、總領袖獎章（官方綱要 P.25、28、33、39 原圖，位置按 P.12–14）；幼童軍、童軍、深資、樂行胸章獨立常駐顯示。保留既有設定 ID；新童軍資料及估算尺寸標待領袖核對。
 - **香港童軍百周年紀念章冇退乾淨**：銅章、銀章由手冊 P.180 原圖重新退底 —— 冇紅邊、冇殘留背景角位，銅章圓牌崩口同掛環補返，銀章掛環中間透返空（`centenaryBronze.png` 71×186、`centenarySilver.png` 70×186，JSON px 同步）。
 - **透明底章（勳章等）揀中／hover 時變咗一大塊長方形**：外框改為跟圖案輪廓（向外擴 0.35／0.55 cm），曲面位嘅外框都跟表面屈，唔會再遮住勳章下半。普通布章照舊長方形外框。測試加到 292 個（`tests/v28.test.mjs`）。
 - **手機睇唔到設定面板**（ADR-0025）：3D 區以前食晒手勢，捲唔到落去；而家上下掃 = 捲頁、左右拖 = 轉身。手機打橫時公仔喺左、面板喺右。測試加到 287 個（`tests/v27.test.mjs`）。
 
 ### Added
+
 - **「流線」外觀**（ADR-0024）：外觀掣變三個（流線 → 精緻 → 簡約），預設流線。程式砌嘅圓滑公仔（似 Hero Forge）：圓角橫切面、頭同膊頭收圓、胸口闊腰收窄、手腳收窄、關節冇罅；章、專章帶、笛繩照舊用厘米計位置，再貼返落圓滑表面（平面位唔郁，圓角位屈返貼住）。規則 JSON 同 badgeLayout 冇改。測試加到 280 個（`tests/v26.test.mjs`）。
 - **「精緻」外觀**（ADR-0023）：檢視列加「外觀：精緻／簡約」掣（預設精緻，記喺瀏覽器）。精緻 = 圓角方塊（UV 平面投影，貼圖同章位置唔變）、長褲收窄／短褲同半截裙放闊少少、像素貼圖 Scale2x 放大（斜邊順滑）、布紋法線同纖維雜色、邊位 AO、皮膚／頭髮／鞋唔同質感、刺繡布章（針步＋0.15 cm 厚）、金屬章反光、Lightformer 影樓環境光（唔使 HDR 檔）同軟陰影。簡約 = 原本樣。徽章位置、規則 JSON 冇改。測試加到 271 個（`tests/v25.test.mjs`）。
 - **右袖圓形章固定四個格位、專章帶要 12 個先戴**（ADR-0022）：幼童軍、童軍、深資、樂行右袖世界童軍組織／積極公民嗰行改為四個固定格位，由前面排起，得一個都唔置中（用戶指示）；專章帶跟綱要 P.15 第 4.1 項，揀咗 12 個專科徽章先戴，位置 1–16 固定（12 個用頭 12 格）。測試加到 261 個。
@@ -47,6 +334,7 @@
 - 測試加到 125 個（`tests/v12.test.mjs`）。
 
 ### Fixed
+
 - **嘉許笛繩後面一段**（用戶 v20：「你畫左前面無畫後面」，ADR-0015）：笛繩而家係一個圈套住左膊，後面一段由職級肩章下面向後、沿袖窿後面落到腋下，同前面一段接埋；晚禮服小型笛繩一樣。
 - **高級嘉許笛繩顏色**（用戶 v20：「高級是紫色的」）：由深藍夾黃綠改做紫色主繩夾幼米白扭紋（P.184 相片）。
 - **香港總監嘉許／高級嘉許笛繩路線**（用戶 v19 附相，ADR-0014）：由左肩職級肩章下面穿出，兜過膊頭沿袖窿前面落到胸袋下面，再兜返上左胸袋口；以前由肩帶衣領嗰頭斜過心口。繩每段改用 3D 方向。
@@ -55,6 +343,7 @@
 - 禮服／晚禮服提示改正：童軍禮服同晚禮服只有一款，海童軍、空童軍領袖都著同一款（用戶確認），唔係「陸上款」。
 
 ### Changed
+
 - **掛頸勳章掛低啲**（用戶 v17）：獅／龍／銅狼勳章向下移 7 cm（晚禮服 4 cm），綬帶由衣領拉落嚟（用相片顏色）。
 - 「文件之間嘅分別」：刪走「勳條未做」；`medalPrecedenceGaps` 寫明已逐頁睇過 P.177–200，110 周年、童心抗疫、同行未來、亞太區童軍基金手冊冇相所以唔加。
 - **勳章及獎勵細則覆核**（ADR-0012，手冊 P.175–200、第 24/2025 號通告）：長期服務選項寫明年資（15–75 年）；特殊貢獻星章只可以同第十次特殊貢獻徽章一齊戴；銅狼改名「銅狼勳章」；勳章排、感謝章位置字眼包埋恤衫；「勳章及獎勵」摘要列出英勇、功績榮譽、長期服務等；「文件之間嘅分別」更新（勳條、政府勳章未做）。
@@ -86,6 +375,7 @@
 - 用戶確認樂行童軍四項（帽章跟手冊、樂行海／空童軍深藍毛衣、領帶宣誓後先戴、身形 168 cm），由「待確認」移入用戶核對紀錄。
 
 ### Fixed
+
 - 透明底徽章圖案（勳章、感謝章）唔再見到底色：章嘅材質加 `alphaTest`。
 - 笛繩、喪禮黑紗圖案去走相底色。
 - 半截裙中間有線似短褲：改用冇中線嘅 `skirtFaces()`，皮帶下面都唔畫褲頭中線（深資、樂行）。
@@ -104,9 +394,11 @@
 - 測試加到 76 個（`tests/venture.test.mjs`：肩章位置同方向、選項、宣誓、身形、三款制服、下身、領帶、制服毛衣）。
 
 ### Fixed
+
 - 幼童軍帽只喺幼童軍顯示（之前條件寫 `cub && !scout`，新支部會誤用）。
 
 ### Added (v5 及之前)
+
 - **海童軍、空童軍**（ADR-0005）：童軍分頁加「制服款式」切換：童軍／海童軍／空童軍。必備徽章同擺位三款一樣，包括小隊章（手冊 P.30–35；綱要 P.12–14）。
   - 海童軍（手冊 P.32–33、P.100、P.102；綱要 P.13）：白色恤衫、深藍色短褲／裙褲、深藍色長襪；戴白頂帽。帽帶「SEA SCOUTS」放喺帽前中央，帽子左邊中央綁蝴蝶結（蝴蝶結同帽帶尾各長 3 cm）。帽帶圖案取自手冊 P.102（`public/badges/sea_scout_cap_tally.png`，約 10 KB）。
   - 空童軍（手冊 P.34–35、P.99、P.102；綱要 P.14）：淺藍色恤衫、深藍色短褲／裙褲、深藍色長襪；戴灰藍色軟帽，帽章同童軍一樣。
@@ -139,6 +431,7 @@
 - 測試：學校運動上衣兩種排法（唔疊、唔出領巾尖／巾尾）、背心、唔顯示原因（共 32 個）。
 
 ### Changed
+
 - 來源分頁「服裝規則」標題跟支部／款式（之前童軍、幼童軍都寫「小童軍」）。
 - 鏡頭：轉支部時正確升高同企遠（童軍 155 cm 見到全身；之前幼童軍嘅升高冇生效）。
 - 旅巾顏色標籤：英文唔再用「・」，改為「Neckerchief colours: Main」。
@@ -158,13 +451,20 @@
 - 試過 MakeHuman 寫實公仔，效果唔理想，已擱置（保留喺 git 歷史 commit 8a653c3）。
 
 ### Fixed
+
 - （未有）
 
 ---
 
+### 待人手實測（本機冇瀏覽器，靜態檢查代替唔到）
+
+- [ ] 慢 3G 下切支部：「載入徽章規則中…」嘅觀感同秒數（[ADR-0027](docs/adr/0027-lazy-rule-chunks.md)）
+- [ ] 離線 PWA 第一次切去未下載過嘅支部：要見「載入唔到徽章規則資料。」+ 重試掣，唔好白畫面；上線後重試要成功
+
 ## [v1.0] - 2026-11-13
 
 ### Added
+
 - 初始版本：小童軍服裝 3D 預覽（Vite + React + React Three Fiber）。
 - 程序生成男孩／女孩公仔；服裝選項：上衣款式、袖長、褲、襪、帽、背心、旅巾顏色、顏色巾圈、未宣誓、學校運動上衣。
 - 7 種徽章貼花（團員章、進步獎章 0–4 步、小草蜢獎章、旅章、區章、優異旅團章、活動紀念章），撳就見位置、原文摘要、條件、尺寸、來源頁碼，可聚焦。

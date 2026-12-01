@@ -122,10 +122,13 @@ export function audit(html, filename = 'app.html', bytes = Buffer.byteLength(htm
     fn = [null, generated[2]];
     info('V4', `部署拷貝 ${path.basename(filename)} 由 ${generated[1]} sync 產生 — 版本化源檔先係 Git 真理`);
   }
-  const appVer = (html.match(/APP_VERSION\s*=\s*['"]v?(\d+\.\d+(?:\.\d+)?)['"]/) || [])[1];
+  // 內文版號常數：接受 APP_VERSION 或者 SCOUT3D_VERSION。
+  // （SCOUT3D 嘅 Vite app 用 src/version.js，靜態 HTML 只要公開 window.SCOUT3D_VERSION；
+  //   以前呢度認死 APP_VERSION，改名之後就靜靜地 FAIL，係兩把尺嘅老問題。）
+  const appVer = (html.match(/(?:APP_VERSION|SCOUT3D_VERSION)\s*=\s*['"]v?(\d+\.\d+(?:\.\d+)?)['"]/) || [])[1];
   if (!fn) fail('V1', `檔名 ${path.basename(filename)} 無 _vX.Y 版號 — 每次更新檔名＋內文要同步改`);
   else pass('V1', `檔名／部署拷貝版號 v${fn[1]}`);
-  if (!appVer) fail('V2', '無 APP_VERSION 常數 — 內文版號無單一真理');
+  if (!appVer) fail('V2', '無 APP_VERSION／SCOUT3D_VERSION 常數 — 內文版號無單一真理');
   else info('V2', `APP_VERSION = v${appVer}`);
   if (!/<meta\s+name=["']app-version["']/i.test(html)) fail('V2', '無 <meta name="app-version"> — 至少要 meta／title／檔頭／常數／頁尾四處');
   else pass('V2', '有 app-version meta');

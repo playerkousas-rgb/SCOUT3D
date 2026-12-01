@@ -721,7 +721,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/world_membership.png",
+        "file": "/badges/world_membership.webp",
         "ref": "UH",
         "page": "92",
         "example": false
@@ -780,7 +780,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/hong_kong_badge.png",
+        "file": "/badges/hong_kong_badge.webp",
         "ref": "UH",
         "page": "93",
         "example": false,
@@ -838,7 +838,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_troop.png",
+        "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -897,7 +897,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_region.png",
+        "file": "/badges/handbook_example_region.webp",
         "ref": "UH",
         "page": "168",
         "example": true
@@ -955,7 +955,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_district.png",
+        "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
         "example": true
@@ -1008,7 +1008,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/rover_epaulette.png",
+        "file": "/badges/rover_epaulette.webp",
         "ref": "UH",
         "page": "145",
         "example": false
@@ -1037,7 +1037,7 @@
             "name": "Rover Scout Epaulettes"
           },
           "art": {
-            "file": "/badges/rover_epaulette.png",
+            "file": "/badges/rover_epaulette.webp",
             "ref": "UH",
             "page": "145",
             "example": false
@@ -1087,7 +1087,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/meritorious_base_blue.png",
+        "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
         "example": false
@@ -1159,7 +1159,7 @@
             "name": "Rover Scout Award"
           },
           "art": {
-            "file": "/badges/extra/rover_award.png",
+            "file": "/badges/extra/rover_award.webp",
             "ref": "RTS",
             "page": "13",
             "example": false,
@@ -1178,7 +1178,7 @@
             "name": "B.-P. Award"
           },
           "art": {
-            "file": "/badges/extra/bp_award.png",
+            "file": "/badges/extra/bp_award.webp",
             "ref": "RTS",
             "page": "13",
             "example": false,
@@ -1191,7 +1191,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/rover_award.png",
+        "file": "/badges/extra/rover_award.webp",
         "ref": "RTS",
         "page": "13",
         "example": false,
@@ -1270,7 +1270,7 @@
             "name": "Rover Scout Religious Badge"
           },
           "art": {
-            "file": "/badges/extra/rover_religious.png",
+            "file": "/badges/extra/rover_religious.webp",
             "ref": "RTS",
             "page": "40",
             "example": false,
@@ -1289,7 +1289,7 @@
             "name": "Catholic Badge stage 1"
           },
           "art": {
-            "file": "/badges/extra/catholic1.png",
+            "file": "/badges/extra/catholic1.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1308,7 +1308,7 @@
             "name": "Catholic Badge stage 2"
           },
           "art": {
-            "file": "/badges/extra/catholic2.png",
+            "file": "/badges/extra/catholic2.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1327,7 +1327,7 @@
             "name": "Catholic Badge stage 3"
           },
           "art": {
-            "file": "/badges/extra/catholic3.png",
+            "file": "/badges/extra/catholic3.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1346,7 +1346,7 @@
             "name": "Catholic Badge stage 4"
           },
           "art": {
-            "file": "/badges/extra/catholic4.png",
+            "file": "/badges/extra/catholic4.webp",
             "ref": "UH",
             "page": "138",
             "example": false,
@@ -1359,7 +1359,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/rover_religious.png",
+        "file": "/badges/extra/rover_religious.webp",
         "ref": "RTS",
         "page": "40",
         "example": false,
@@ -1419,7 +1419,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/handbook_example_commemorative.png",
+        "file": "/badges/handbook_example_commemorative.webp",
         "ref": "UH",
         "page": "25",
         "example": true,
@@ -1479,7 +1479,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/emblem_bauhinia.png",
+        "file": "/badges/extra/emblem_bauhinia.webp",
         "ref": "UH",
         "page": "134",
         "example": false,
@@ -1539,7 +1539,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/emblem_chief.png",
+        "file": "/badges/extra/emblem_chief.webp",
         "ref": "UH",
         "page": "134",
         "example": false,
@@ -1599,7 +1599,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/emblem_scoutAward.png",
+        "file": "/badges/extra/emblem_scoutAward.webp",
         "ref": "UH",
         "page": "134",
         "example": false,
@@ -1659,7 +1659,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/rover_link.png",
+        "file": "/badges/extra/rover_link.webp",
         "ref": "VTS",
         "page": "57",
         "example": false,
@@ -1737,7 +1737,7 @@
             "name": "Flying Badge"
           },
           "art": {
-            "file": "/badges/extra/flying.png",
+            "file": "/badges/extra/flying.webp",
             "ref": "RTS",
             "page": "36",
             "example": false,
@@ -1756,7 +1756,7 @@
             "name": "Parachute Badge"
           },
           "art": {
-            "file": "/badges/extra/parachute.png",
+            "file": "/badges/extra/parachute.webp",
             "ref": "RTS",
             "page": "36",
             "example": false,
@@ -1769,7 +1769,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/flying.png",
+        "file": "/badges/extra/flying.webp",
         "ref": "RTS",
         "page": "36",
         "example": false,
@@ -1847,7 +1847,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_1.png",
+            "file": "/badges/extra/service_star_rover_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1866,7 +1866,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_2.png",
+            "file": "/badges/extra/service_star_rover_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1885,7 +1885,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_3.png",
+            "file": "/badges/extra/service_star_rover_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1904,7 +1904,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_4.png",
+            "file": "/badges/extra/service_star_rover_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1923,7 +1923,7 @@
             "name": "5 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_5.png",
+            "file": "/badges/extra/service_star_rover_5.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1942,7 +1942,7 @@
             "name": "6 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_6.png",
+            "file": "/badges/extra/service_star_rover_6.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1961,7 +1961,7 @@
             "name": "7 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_rover_7.png",
+            "file": "/badges/extra/service_star_rover_7.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -1974,7 +1974,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/service_star_rover_1.png",
+        "file": "/badges/extra/service_star_rover_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -2049,7 +2049,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_1.png",
+            "file": "/badges/extra/service_star_venture_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2068,7 +2068,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_2.png",
+            "file": "/badges/extra/service_star_venture_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2087,7 +2087,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_3.png",
+            "file": "/badges/extra/service_star_venture_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2106,7 +2106,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_4.png",
+            "file": "/badges/extra/service_star_venture_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2125,7 +2125,7 @@
             "name": "5 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_5.png",
+            "file": "/badges/extra/service_star_venture_5.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2144,7 +2144,7 @@
             "name": "6 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_venture_6.png",
+            "file": "/badges/extra/service_star_venture_6.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2156,7 +2156,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_rover_1.png",
+        "file": "/badges/extra/service_star_rover_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -2231,7 +2231,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_1.png",
+            "file": "/badges/extra/service_star_scout_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2250,7 +2250,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_2.png",
+            "file": "/badges/extra/service_star_scout_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2269,7 +2269,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_3.png",
+            "file": "/badges/extra/service_star_scout_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2288,7 +2288,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_4.png",
+            "file": "/badges/extra/service_star_scout_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2307,7 +2307,7 @@
             "name": "5 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_scout_5.png",
+            "file": "/badges/extra/service_star_scout_5.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2319,7 +2319,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_rover_1.png",
+        "file": "/badges/extra/service_star_rover_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -2394,7 +2394,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_1.png",
+            "file": "/badges/extra/service_star_cub_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2413,7 +2413,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_2.png",
+            "file": "/badges/extra/service_star_cub_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2432,7 +2432,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_3.png",
+            "file": "/badges/extra/service_star_cub_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2451,7 +2451,7 @@
             "name": "4 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_cub_4.png",
+            "file": "/badges/extra/service_star_cub_4.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2463,7 +2463,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_rover_1.png",
+        "file": "/badges/extra/service_star_rover_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -2538,7 +2538,7 @@
             "name": "1 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_1.png",
+            "file": "/badges/extra/service_star_grasshopper_1.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2557,7 +2557,7 @@
             "name": "2 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_2.png",
+            "file": "/badges/extra/service_star_grasshopper_2.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2576,7 +2576,7 @@
             "name": "3 yr"
           },
           "art": {
-            "file": "/badges/extra/service_star_grasshopper_3.png",
+            "file": "/badges/extra/service_star_grasshopper_3.webp",
             "ref": "UH",
             "page": "129",
             "example": false,
@@ -2588,7 +2588,7 @@
         }
       ],
       "art": {
-        "file": "/badges/extra/service_star_rover_1.png",
+        "file": "/badges/extra/service_star_rover_1.webp",
         "ref": "UH",
         "page": "129",
         "example": false,
@@ -2646,7 +2646,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/peace.png",
+        "file": "/badges/extra/peace.webp",
         "ref": "UH",
         "page": "155",
         "example": false,
@@ -2703,7 +2703,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/world_scout.png",
+        "file": "/badges/extra/world_scout.webp",
         "ref": "RTS",
         "page": "29",
         "example": false,
@@ -2759,7 +2759,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/earth_tribe.png",
+        "file": "/badges/extra/earth_tribe.webp",
         "ref": "RTS",
         "page": "30",
         "example": false,
@@ -2811,7 +2811,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/plastic_tide.png",
+        "file": "/badges/extra/plastic_tide.webp",
         "ref": "RTS",
         "page": "30",
         "example": false,
@@ -2863,7 +2863,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/nature_champions.png",
+        "file": "/badges/extra/nature_champions.webp",
         "ref": "RTS",
         "page": "30",
         "example": false,
@@ -2915,7 +2915,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/go_solar.png",
+        "file": "/badges/extra/go_solar.webp",
         "ref": "RTS",
         "page": "30",
         "example": false,
@@ -2967,7 +2967,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/heritage.png",
+        "file": "/badges/extra/heritage.webp",
         "ref": "RTS",
         "page": "31",
         "example": false,
@@ -3019,7 +3019,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_scam.png",
+        "file": "/badges/extra/citizen_scam.webp",
         "ref": "RTS",
         "page": "37",
         "example": false,
@@ -3071,7 +3071,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_child.png",
+        "file": "/badges/extra/citizen_child.webp",
         "ref": "RTS",
         "page": "37",
         "example": false,
@@ -3123,7 +3123,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_drug.png",
+        "file": "/badges/extra/citizen_drug.webp",
         "ref": "RTS",
         "page": "37",
         "example": false,
@@ -3175,7 +3175,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_emergency.png",
+        "file": "/badges/extra/citizen_emergency.webp",
         "ref": "RTS",
         "page": "37",
         "example": false,
@@ -3227,7 +3227,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_green.png",
+        "file": "/badges/extra/citizen_green.webp",
         "ref": "RTS",
         "page": "37",
         "example": false,
@@ -3279,7 +3279,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/air_crew.png",
+        "file": "/badges/extra/air_crew.webp",
         "ref": "RTS",
         "page": "35",
         "example": false,
@@ -3353,7 +3353,7 @@
             "name": "Silver"
           },
           "art": {
-            "file": "/badges/extra/hkayp_silver.png",
+            "file": "/badges/extra/hkayp_silver.webp",
             "ref": "RTS",
             "page": "47",
             "example": false,
@@ -3372,7 +3372,7 @@
             "name": "Gold"
           },
           "art": {
-            "file": "/badges/extra/hkayp_gold.png",
+            "file": "/badges/extra/hkayp_gold.webp",
             "ref": "RTS",
             "page": "47",
             "example": false,
@@ -3385,7 +3385,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/extra/hkayp_silver.png",
+        "file": "/badges/extra/hkayp_silver.webp",
         "ref": "RTS",
         "page": "47",
         "example": false,
@@ -3437,7 +3437,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/helmsman.png",
+        "file": "/badges/extra/helmsman.webp",
         "ref": "RTS",
         "page": "35",
         "example": false,
@@ -3493,7 +3493,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/rover_first_aid.png",
+        "file": "/badges/extra/rover_first_aid.webp",
         "ref": "RTS",
         "page": "33",
         "example": false,
@@ -3553,7 +3553,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/lifesaving.png",
+        "file": "/badges/extra/lifesaving.webp",
         "ref": "RTS",
         "page": "34",
         "example": false,
@@ -3609,7 +3609,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/rover_community.png",
+        "file": "/badges/extra/rover_community.webp",
         "ref": "RTS",
         "page": "38",
         "example": false,
@@ -3668,7 +3668,7 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/atas.png",
+        "file": "/badges/extra/atas.webp",
         "ref": "UH",
         "page": "137",
         "example": false,
@@ -3741,7 +3741,7 @@
             "name": "Model Scout Lanyard"
           },
           "art": {
-            "file": "/badges/awards/lanyard_model_scout.png",
+            "file": "/badges/awards/lanyard_model_scout.webp",
             "ref": "UH",
             "page": "158",
             "example": false,
@@ -3754,7 +3754,7 @@
       ],
       "default": "none",
       "art": {
-        "file": "/badges/awards/lanyard_model_scout.png",
+        "file": "/badges/awards/lanyard_model_scout.webp",
         "ref": "UH",
         "page": "158",
         "example": false,

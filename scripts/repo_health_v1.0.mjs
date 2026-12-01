@@ -38,7 +38,6 @@ const textFiles = all.filter((f) => {
   return TEXT_EXT.has(ext) && f.size < 2 * 1024 * 1024;
 });
 const names = new Set(all.map((f) => path.basename(f.p).toLowerCase()));
-const has = (n) => names.has(n.toLowerCase());
 
 function git(...args) {
   try { return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }

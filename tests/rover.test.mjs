@@ -22,8 +22,10 @@ test('樂行童軍規則資料通過驗證，喺支部切換排喺成年成員�
   assert.equal(rover.fileVersion, 'v1.0');
   // rules.js 用 vite 嘅 JSON import，node 直接 import 唔到：睇原始碼
   const src = readFileSync(new URL('../src/data/rules.js', import.meta.url), 'utf8');
-  assert.match(src, /import ROVER from '\.\/rover_rules_v1\.0\.json'/);
-  assert.match(src, /venture: VENTURE, rover: ROVER, leader: LEADER \}/, '樂行童軍喺成年成員前面');
+  // 第 13 項：接需載入 → loader 表（次序喺 rulesMeta.js 嘅 SECTION_IDS）
+  assert.match(src, /rover: \(\) => import\('\.\/rover_rules_v1\.0\.json'\)/);
+  const meta = readFileSync(new URL('../src/data/rulesMeta.js', import.meta.url), 'utf8');
+  assert.match(meta, /'grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader'/, '樂行童軍喺成年成員前面');
   assert.match(readFileSync(new URL('../scripts/check_rules_v1.0.mjs', import.meta.url), 'utf8'), /'venture', 'rover', 'leader'\]/);
   assert.equal(rover.section.zh, '樂行童軍');
   assert.ok(isSenior('rover') && isSenior('venture') && !isSenior('scout'));
@@ -44,8 +46,8 @@ test('肩章有選項：未考獲（冇章）＋樂行童軍肩章（手冊 P.14
   const b = badge('epaulette');
   assert.deepEqual(b.choices.map((c) => c.id), ['none', 'rover']);
   assert.equal(b.choices[0].art, null);
-  assert.equal(b.choices[1].art.file, '/badges/rover_epaulette.png');
-  assert.equal(b.art.file, '/badges/rover_epaulette.png');
+  assert.equal(b.choices[1].art.file, '/badges/rover_epaulette.webp');
+  assert.equal(b.art.file, '/badges/rover_epaulette.webp');
   assert.equal(b.choices[1].art.page, '145');
   assert.ok(pub(b.choices[1].art.file));
   assert.equal(b.default, 'rover');
@@ -82,7 +84,7 @@ for (const gender of ['boy', 'girl']) {
     for (const p of eps) {
       assert.equal(p.facing, 'up');
       assert.equal(p.choice, 'rover');
-      assert.equal(p.art, '/badges/rover_epaulette.png');
+      assert.equal(p.art, '/badges/rover_epaulette.webp');
       assert.ok(Math.abs(p.y - (L.top + S.t)) < 1e-9, '喺肩帶面');
       assert.ok(Math.abs(p.x) + p.w / 2 <= S.outer + 1e-9, '唔可以出咗膊頭');
       assert.ok(Math.abs(p.x) - p.w / 2 >= S.inner - 1e-9, '唔可以入咗衣領');
@@ -109,10 +111,14 @@ for (const gender of ['boy', 'girl']) {
     // 同深資童軍（手冊 P.170）擺位一樣，只係肩章圖案唔同
     // v21：香港章改用 slot（飛行章喺下面時要上移）、會員章俾和平使者章取代（hiddenBy），比較時唔理呢啲資料；非基本章（group: 'extra'）深資童軍冇
     const basic = new Set(rover.badges.filter((b) => !b.group).map((b) => b.id));
-    const strip = (list) => list.map(({ art, choice, key, slot, hiddenBy, fit, ...p }) => ({ ...p, key: key.replace(/-(venture|rover)-/, '-') }));
+    // 只比較擺位：圖案／選項／slot／隱藏原因／fit 一律唔理，所以要喺 destructure 丟棄（唔係漏用）
+    const strip = (list) => list.map(({ art, choice, key, slot, hiddenBy, fit, ...p }) => {
+      void art; void choice; void slot; void hiddenBy; void fit; // 故意丟棄
+      return { ...p, key: key.replace(/-(venture|rover)-/, '-') };
+    });
     // v22：深資童軍都有非基本章，地域章／區章改用 slot（要經 visible 排並排位置）——兩邊都只比較基本章嘅擺位
     const st = { ...ALL_ON, epaulette: 'none' };
-    const pick = (list) => strip(visible(list, st, { invested: true }).filter((p) => basic.has(p.id))).map(({ centred, ...p }) => p);
+    const pick = (list) => strip(visible(list, st, { invested: true }).filter((p) => basic.has(p.id))).map(({ centred, ...p }) => { void centred; return p; });
     assert.deepEqual(pick(all), pick(placeAll(venture, gender)));
   });
 }

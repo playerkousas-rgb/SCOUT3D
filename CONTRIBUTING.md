@@ -23,12 +23,33 @@
 ## PR 最低要求
 
 ```
+[ ] npm ci --include=dev   # 唯一安裝指令（漏咗 --include=dev 會裝少 dependencies）
+[ ] npm test 全綠         # = node --test；pretest 會驗依賴
+[ ] npm run lint 全綠   # ESLint（react-hooks／jsx-a11y／正確性）
 [ ] node scripts/guard.mjs 全綠
 [ ] node scripts/final_check_v1.0.mjs --json -> ok: true
 [ ] CHANGELOG.md 加咗一行
 [ ] 難逆轉決定有 ADR（docs/adr/）
 [ ] 無真 key / .env / 大檔入 Git
 ```
+
+## 規則資料唔可以靜態 import（S12）
+
+六個支部嘅規則 JSON 而家係 **接需載入**（`src/data/rules.js` 嘅 `loadRules(id)`，見 [ADR-0027](docs/adr/0027-lazy-rule-chunks.md)）。
+加新支部或者改資料時：
+
+- **唔好**喺 `src/data/rules.js` 寫 `import X from './x_rules_v1.0.json'` —— 咁樣會令入口 chunk 一次過食晒所有支部
+  （之前就係咁：858 kB）。用 `LOADERS` 入面嘅 `() => import(...)`。
+- 新支部要同時加落 `src/data/rulesMeta.js`（`SECTION_IDS` + 中文／英文名），
+  名字要同 JSON 嘅 `section.zh`／`section.en` **完全一樣**，`guard.mjs` S12 會對。
+- 畫面要規則時，**由 `App` 傳落去**（`rules={RULES}`），唔好喺子組件自己讀 `SECTIONS[section]`（可能未載入）。
+- 要跨支部資料（例如來源分頁），自己 `await loadRules(id)`，未到之前顯示「載入中」。
+
+## 格式（Prettier）
+
+`.prettierrc.json` 係新檔嘅格式標準；舊檔逐個搬，**唔好**一次過 `format` 晒全 repo
+（有測試會 match 原文空白，一次過重排會無謂地整爆一堆測試）。
+改到邊個檔就順手 `npx prettier --write <該檔>`。
 
 ## 授權
 

@@ -7,7 +7,7 @@ const SHAPES = new Set(['circle', 'square', 'rect']);
 const PARTS = new Set(['torso', 'sleeve', 'shoulder', 'neck']); // shoulder = 套喺肩帶上；neck = 掛頸（卓越服務勳章）
 // rank = 成年成員職級肩章（跟所揀職級）；metalRank = 晚禮服金屬職級肩章（跟職級 + 夏季／冬季）；nameTag = 布質名牌（用戶輸入姓名）
 const DYNAMIC = new Set(['district', 'region', 'meritorious', 'patrol', 'rank', 'metalRank', 'nameTag', 'troop']);
-const ART_FILE = /^\/badges\/((districts|patrols|leader|awards|ribbons|extra|cub|scout_prof)\/)?[\w-]+\.png$/;
+const ART_FILE = /^\/badges\/((districts|patrols|leader|awards|ribbons|extra|cub|scout_prof)\/)?[\w-]+\.(webp|png)$/;
 /** 勳條圖：官方相下面嗰條（或者用戶提供），要有來源、頁碼同 px 尺寸 */
 const ribbonOkWith = (sources) => (r) => !!r && ART_FILE.test(r.file || '') && !!sources[r.ref] && !!r.page && r.px?.[0] > 0 && r.px?.[1] > 0;
 const POCKET = new Set(['centre', 'aboveFlap', 'flap', 'bottom']); // flap = 袋蓋中央（布質名牌、感謝章）；bottom = 袋身底上面 gapCm（v23 隊長章）
@@ -71,13 +71,13 @@ export function validateRules(rules) {
     if (!Array.isArray(v.garments)) errors.push(`${w}: garments 要係陣列`);
     for (const g of v.garments || []) {
       const wg = `${w} garment ${g.id}`;
-      if (!garmentIds.has(g.id)) errors.push(`${wg}: 只可以換走基本衣物入面已有嘅 id`);
+      if (!garmentIds.has(g.id)) errors.push(`${wg}：唔可以換走基本衣物入面冇嘅衣物`);
       bilingual(g, ['name', 'rule'], wg, errors);
       checkSources(g.sources, sources, wg, errors);
       if (!STATUSES.has(g.status)) errors.push(`${wg}: status 錯`);
     }
   }
-  if (rules.variants && rules.variants[0]?.garments?.length) errors.push('第一個 variant 要係基本款（garments 空白）');
+  if (rules.variants && rules.variants[0]?.garments?.length) errors.push('第一個款式（variant）要係基本款（garments 空白）');
 
   // 成年成員：單位層級、職級、制服編號
   const levelIds = new Set((rules.levels || []).map((l) => l.id));
@@ -102,8 +102,8 @@ export function validateRules(rules) {
     bilingual(u, ['name', 'note'], w, errors);
     checkSources(u.sources, sources, w, errors);
     if (!Array.isArray(u.genders) || !u.genders.length) errors.push(`${w}: genders 空白`);
-    for (const g of u.genders || []) if (!u.legwear?.[g]) errors.push(`${w}: 冇 ${g} 嘅 legwear`);
-    if (u.seasons != null && (!Array.isArray(u.seasons) || u.seasons.some((x) => !SEASONS.includes(x)))) errors.push(`${w}: seasons 只可以係 summer／winter`);
+    for (const g of u.genders || []) if (!u.legwear?.[g]) errors.push(`${w}：冇 ${g} 嘅褲／裙設定`);
+    if (u.seasons != null && (!Array.isArray(u.seasons) || u.seasons.some((x) => !SEASONS.includes(x)))) errors.push(`${w}：季節只可以係夏季（summer）或冬季（winter）`);
   }
   const uniformIds = new Set((rules.uniforms || []).map((u) => u.id));
   // 晚禮服黑色硬帽編號（手冊 P.206–211）
@@ -123,7 +123,7 @@ export function validateRules(rules) {
   for (const [k, d] of Object.entries(rules.slots || {})) {
     const w = `slot ${k}`;
     if (!['torso', 'sleeve'].includes(d.part) || !['left', 'right'].includes(d.side)) errors.push(`${w}: part／side 錯`);
-    if (!Array.isArray(d.layers) || !d.layers.length) errors.push(`${w}: 冇 layers`);
+    if (!Array.isArray(d.layers) || !d.layers.length) errors.push(`${w}：冇層數（layers）`);
     const seen = new Set();
     for (const l of d.layers || []) {
       if (!l.id || seen.has(l.id)) errors.push(`${w}: layer id 錯或重複`);
@@ -134,11 +134,11 @@ export function validateRules(rules) {
       if ((l.liftCm != null && !(l.liftCm >= 0)) || (l.marginCm != null && !(l.marginCm >= 0)) || (l.pos != null && (typeof l.pos !== 'object' || Object.values(l.pos).some((v) => !Number.isFinite(v))))) errors.push(`${w}: layer ${l.id} liftCm／marginCm／pos 設定錯`);
       if (!(l.gapCm >= 0) || (l.max != null && !(Number.isInteger(l.max) && l.max > 0)) || (l.from != null && !FROM.has(l.from))) errors.push(`${w}: layer ${l.id} 設定錯`);
     }
-    if (d.part === 'sleeve' && d.fromShoulderCm == null && !badgeIds.has(d.belowBadge) && !d.honeycomb) errors.push(`${w}: 袖要有 fromShoulderCm、belowBadge 或 honeycomb`);
+    if (d.part === 'sleeve' && d.fromShoulderCm == null && !badgeIds.has(d.belowBadge) && !d.honeycomb) errors.push(`${w}：袖位要指定「離肩幾多厘米」、「喺邊個章之下」或者六角形排法（honeycomb）`);
     // v23 honeycomb（六角形活動徽章）：袖口縫線上面幾多 cm、每行數目（正整數）、只可以一層
-    if (d.honeycomb && (d.part !== 'sleeve' || !(d.honeycomb.aboveCuffSeamCm >= 0) || !Array.isArray(d.honeycomb.rows) || !d.honeycomb.rows.length || d.honeycomb.rows.some((n) => !(Number.isInteger(n) && n > 0)) || d.layers?.length !== 1)) errors.push(`${w}: honeycomb 設定錯`);
+    if (d.honeycomb && (d.part !== 'sleeve' || !(d.honeycomb.aboveCuffSeamCm >= 0) || !Array.isArray(d.honeycomb.rows) || !d.honeycomb.rows.length || d.honeycomb.rows.some((n) => !(Number.isInteger(n) && n > 0)) || d.layers?.length !== 1)) errors.push(`${w}：六角形排法（honeycomb）設定錯`);
     // v24：菱形咬合（pitch = 行距 / 章高，0–1）、topFirst（排先嘅章喺最上）；sash = 專章帶（max 正整數）
-    if (d.honeycomb && ((d.honeycomb.pitch != null && !(d.honeycomb.pitch > 0 && d.honeycomb.pitch <= 1)) || (d.honeycomb.topFirst != null && typeof d.honeycomb.topFirst !== 'boolean'))) errors.push(`${w}: honeycomb pitch／topFirst 設定錯`);
+    if (d.honeycomb && ((d.honeycomb.pitch != null && !(d.honeycomb.pitch > 0 && d.honeycomb.pitch <= 1)) || (d.honeycomb.topFirst != null && typeof d.honeycomb.topFirst !== 'boolean'))) errors.push(`${w}：六角形排法（honeycomb）嘅距離／起排方向設定錯`);
     if (d.sash && (d.part !== 'sleeve' || !(Number.isInteger(d.sash.max) && d.sash.max > 0) || (d.sash.min != null && !(Number.isInteger(d.sash.min) && d.sash.min > 0 && d.sash.min <= d.sash.max)))) errors.push(`${w}: sash 設定錯`);
     if (!d.zh || !d.en) errors.push(`${w}: 缺中英說明`);
     checkSources(d.sources, sources, w, errors);
@@ -150,31 +150,31 @@ export function validateRules(rules) {
     const checkAnchor = (x, where) => {
       if (!PARTS.has(x.part)) errors.push(`${where}: anchor.part 錯`);
       if (x.part === 'torso' && x.pocket == null && x.rack == null && !x.lanyard && x.lapel == null && x.slot == null && !(Number.isFinite(x.xCm) && Number.isFinite(x.fromTopCm))) {
-        errors.push(`${where}: 上身位置要有 xCm + fromTopCm、pocket、rack、lanyard、lapel 或 slot`);
+        errors.push(`${where}：上身位置要指定 xCm + fromTopCm、袋（pocket）、勳章架（rack）、笛繩（lanyard）、西裝領（lapel）或者佩戴行（slot）`);
       }
       // v21 slot（佩戴位置「行」）：要已登記、層要存在、要有 rank；圖案要有 px（並排要知闊度）
       if (x.slot != null) {
         const def = (rules.slots || {})[x.slot];
         if (!def) errors.push(`${where}: slot ${x.slot} 未登記`);
         else {
-          if (def.part !== x.part || def.side !== x.side) errors.push(`${where}: slot ${x.slot} 嘅 part／side 唔一致`);
+          if (def.part !== x.part || def.side !== x.side) errors.push(`${where}：佩戴行 ${x.slot} 嘅位置／左右唔一致`);
           const layers = new Set(def.layers.map((l) => l.id));
           const ls = b.choices ? b.choices.filter((c) => c.art).map((c) => c.layer ?? x.layer) : [x.layer];
           if (ls.some((l) => !layers.has(l))) errors.push(`${where}: slot 層唔存在`);
           const rk = b.choices ? b.choices.filter((c) => c.art).map((c) => c.rank ?? x.rank) : [x.rank];
-          if (rk.some((r) => !Number.isInteger(r))) errors.push(`${where}: slot 要有 rank（整數）`);
+          if (rk.some((r) => !Number.isInteger(r))) errors.push(`${where}：佩戴行要有職級次序（整數）`);
           const arts = b.choices ? b.choices.filter((c) => c.art).map((c) => c.art) : [b.art];
-          if (arts.some((ar) => !(ar?.px?.[0] > 0 && ar?.px?.[1] > 0))) errors.push(`${where}: slot 章嘅圖案要有 px 尺寸`);
+          if (arts.some((ar) => !(ar?.px?.[0] > 0 && ar?.px?.[1] > 0))) errors.push(`${where}：佩戴行嘅章要有圖案尺寸（px）`);
         }
       }
       if (x.pocket != null && !POCKET.has(x.pocket)) errors.push(`${where}: anchor.pocket 錯`);
-      if (x.pocket === 'bottom' && !(x.gapCm >= 0)) errors.push(`${where}: pocket bottom 要有 gapCm`);
-      if (x.fitArt && !(b.choices || []).filter((c) => c.art).every((c) => c.art.px?.[0] > 0 && c.art.px?.[1] > 0)) errors.push(`${where}: fitArt 要每個選項都有 px`);
-      if (x.flapInnerCm != null && (x.pocket !== 'flap' || !(x.flapInnerCm >= 0))) errors.push(`${where}: anchor.flapInnerCm 只可以配 pocket: flap（cm ≥ 0）`);
-      if (x.rack != null && (!RACKS.has(x.rack) || !b.choices && !b.art?.px)) errors.push(`${where}: anchor.rack 錯（勳章要有 px 尺寸）`);
-      if (x.lapel != null && (x.lapel !== 'belowFleur' || !(x.gapCm >= 0))) errors.push(`${where}: anchor.lapel 只可以係 belowFleur（要有 gapCm）`);
-      if (x.band && (x.part !== 'sleeve' || !Number.isFinite(x.aboveElbowCm))) errors.push(`${where}: band（袖圈）要喺袖上兼有 aboveElbowCm`);
-      if (x.part === 'neck' && x.side !== 'centre') errors.push(`${where}: 掛頸要 side centre`);
+      if (x.pocket === 'bottom' && !(x.gapCm >= 0)) errors.push(`${where}：袋底位置要有距離（gapCm）`);
+      if (x.fitArt && !(b.choices || []).filter((c) => c.art).every((c) => c.art.px?.[0] > 0 && c.art.px?.[1] > 0)) errors.push(`${where}：跟圖案尺寸嘅選項，每個都要有像素尺寸`);
+      if (x.flapInnerCm != null && (x.pocket !== 'flap' || !(x.flapInnerCm >= 0))) errors.push(`${where}：袋蓋內側距離只可以配「袋蓋」位置（厘米 ≥ 0）`);
+      if (x.rack != null && (!RACKS.has(x.rack) || !b.choices && !b.art?.px)) errors.push(`${where}：勳章架設定錯（勳章要有像素尺寸）`);
+      if (x.lapel != null && (x.lapel !== 'belowFleur' || !(x.gapCm >= 0))) errors.push(`${where}：西裝領只可以係「百合花之下」（要有距離）`);
+      if (x.band && (x.part !== 'sleeve' || !Number.isFinite(x.aboveElbowCm))) errors.push(`${where}：袖圈要喺袖上，兼要有「離手肘幾多厘米」`);
+      if (x.part === 'neck' && x.side !== 'centre') errors.push(`${where}：掛頸嘅章要喺正中央`);
     };
     if (ids.has(b.id)) errors.push(`${w}: id 重複`);
     ids.add(b.id);
@@ -198,21 +198,21 @@ export function validateRules(rules) {
     checkAnchor(a, w);
     // v22：alsoAnchor = 同一個章第二個位置（例：深資童軍急救章兩隻袖都戴）；lanyardEnd = 笛繩／肩帶末端
     if (b.alsoAnchor != null) checkAnchor(b.alsoAnchor, `${w} alsoAnchor`);
-    if (a.lanyardEnd != null && (!a.lanyard || !['pocketMouth', 'flapInner'].includes(a.lanyardEnd))) errors.push(`${w}: lanyardEnd 只可以係 pocketMouth／flapInner（要配 lanyard）`);
+    if (a.lanyardEnd != null && (!a.lanyard || !['pocketMouth', 'flapInner'].includes(a.lanyardEnd))) errors.push(`${w}：笛繩末端只可以係袋口或袋蓋內側（要配笛繩）`);
     if (b.requires != null && !badgeIds.has(b.requires)) errors.push(`${w}: requires 指向不存在嘅章`);
     if (a.side !== b.side) errors.push(`${w}: anchor.side 同「side」唔一致`);
-    if (a.rack && !b.choices && !(Number.isInteger(b.rackOrder) && b.rackOrder > 0)) errors.push(`${w}: 單一勳章要有 rackOrder`);
+    if (a.rack && !b.choices && !(Number.isInteger(b.rackOrder) && b.rackOrder > 0)) errors.push(`${w}：單一勳章要有排列次序（rackOrder）`);
     if (a.belowBadge && !badgeIds.has(a.belowBadge)) errors.push(`${w}: belowBadge 指向不存在嘅章`);
     if (a.aboveBadge && !badgeIds.has(a.aboveBadge)) errors.push(`${w}: aboveBadge 指向不存在嘅章`);
-    if ((a.part === 'shoulder') !== (b.side === 'both')) errors.push(`${w}: 雙肩（side both）同 part shoulder 要一齊用`);
-    if (a.towards != null && (!TOWARDS.has(a.towards) || !(a.offsetCm > 0))) errors.push(`${w}: anchor.towards 要係 front/back 兼有 offsetCm`);
+    if ((a.part === 'shoulder') !== (b.side === 'both')) errors.push(`${w}：雙肩佩戴同肩部位置（shoulder）要一齊用`);
+    if (a.towards != null && (!TOWARDS.has(a.towards) || !(a.offsetCm > 0))) errors.push(`${w}：方向要係前／後，兼要有偏移距離（offsetCm）`);
     if (b.dynamic != null && !DYNAMIC.has(b.dynamic)) errors.push(`${w}: dynamic 錯`);
     if (b.levels != null && (!Array.isArray(b.levels) || !b.levels.length || b.levels.some((x) => !levelIds.has(x)))) errors.push(`${w}: levels 要係已登記嘅層級`);
-    if (a.onBadge != null && (!badgeIds.has(a.onBadge) || a.part !== 'shoulder' || !Number.isFinite(a.alongCm))) errors.push(`${w}: onBadge 要指向肩上嘅章兼有 alongCm`);
-    if (a.upTowards != null && a.upTowards !== 'collar') errors.push(`${w}: upTowards 只可以係 collar`);
+    if (a.onBadge != null && (!badgeIds.has(a.onBadge) || a.part !== 'shoulder' || !Number.isFinite(a.alongCm))) errors.push(`${w}：要指向肩上嘅章，兼要有沿肩距離（alongCm）`);
+    if (a.upTowards != null && a.upTowards !== 'collar') errors.push(`${w}：向上方向只可以係衣領`);
     // 職級肩章：每個職級要喺其中一行（一個肩章 + 一個帽章），兩個圖案都要有官方來源
     if (b.dynamic === 'rank') {
-      if (!Array.isArray(b.rows) || !b.rows.length) errors.push(`${w}: rank 要有 rows`);
+      if (!Array.isArray(b.rows) || !b.rows.length) errors.push(`${w}：職級要指定行數（rows）`);
       const seen = new Map();
       for (const row of b.rows || []) {
         for (const x of [row.art, row.cap]) {
@@ -245,7 +245,7 @@ export function validateRules(rules) {
       for (const r of rankIds) if (!seen.has(r)) errors.push(`${w}: 職級 ${r} 冇金屬肩章`);
     }
     // 制服毛衣（手冊 P.122）：有毛衣嘅支部，每個章都要講明戴唔戴得喺毛衣上
-    if (hasSweaterGarment && typeof b.sweater !== 'boolean') errors.push(`${w}: 有制服毛衣嘅支部要寫 sweater（true/false）`);
+    if (hasSweaterGarment && typeof b.sweater !== 'boolean') errors.push(`${w}：有制服毛衣嘅支部要寫明用唔用毛衣（sweater）`);
     // 選項（例：深資童軍肩章「未考獲／深資童軍肩章」）：每個選項要有中英名；有圖案就要有官方來源；預設要係其中一個
     if (b.choices != null) {
       if (!Array.isArray(b.choices) || b.choices.length < 2) errors.push(`${w}: choices 最少要兩個`);
@@ -255,13 +255,13 @@ export function validateRules(rules) {
         cids.add(c.id);
         if (!c.zh?.name || !c.en?.name) errors.push(`${w}: choice ${c.id} 缺中英名`);
         if (c.art && (!ART_FILE.test(c.art.file || '') || !sources[c.art.ref] || !c.art.page)) errors.push(`${w}: choice ${c.id} 圖案要寫官方文件來源同頁碼`);
-        if (c.art && (b.anchor?.rack || b.anchor?.part === 'neck') && !(c.art.px?.[0] > 0 && c.art.px?.[1] > 0)) errors.push(`${w}: choice ${c.id} 要有 px 尺寸（排勳章用）`);
-        if (c.art && b.anchor?.rack && !(Number.isInteger(c.order) && c.order > 0)) errors.push(`${w}: choice ${c.id} 要有 P.191–192 等級 order`);
+        if (c.art && (b.anchor?.rack || b.anchor?.part === 'neck') && !(c.art.px?.[0] > 0 && c.art.px?.[1] > 0)) errors.push(`${w}：選項 ${c.id} 要有像素尺寸（排勳章用）`);
+        if (c.art && b.anchor?.rack && !(Number.isInteger(c.order) && c.order > 0)) errors.push(`${w}：選項 ${c.id} 要有等級次序（手冊 P.191–192）`);
         // 一般場合勳條（手冊 P.190、P.194）：有 ribbons 設定嘅支部，每個勳章選項都要有勳條圖（官方相下面嗰條）
         if (c.art && rules.ribbons && (b.anchor?.rack || b.anchor?.part === 'neck') && !ribbonOk(c.ribbon)) errors.push(`${w}: choice ${c.id} 要有勳條圖（ribbon：來源、頁碼、px）`);
       }
-      if (!cids.has(b.default)) errors.push(`${w}: default 要係 choices 其中一個`);
-      if (!(b.choices || []).some((c) => !c.art)) errors.push(`${w}: choices 要有一個「冇章」選項`);
+      if (!cids.has(b.default)) errors.push(`${w}：預設值（default）要係選項之一`);
+      if (!(b.choices || []).some((c) => !c.art)) errors.push(`${w}：選項要有一個「冇章」嘅選擇`);
     }
     if (rules.ribbons && b.anchor?.rack && !b.choices && !ribbonOk(b.ribbon)) errors.push(`${w}: 要有勳條圖（ribbon：來源、頁碼、px）`);
     // 圖案一定要來自官方文件（唔可以自己設計）

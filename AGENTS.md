@@ -13,8 +13,10 @@
    > ⚠️ **呢個係要你（AGENT）主動讀，唔係自動彈出嚟**：無 Skill tool／plugin harness。PREFLIGHT 只驗呢幾份 `SKILL.md` 存在、frontmatter 合格同**入咗 [`skills/CATALOG.md`](skills/CATALOG.md)**，**唔會代你執行**。做完要自己寫低三份證據：PREFLIGHT JSON、兩軸 review（Standards／Spec 分開）、有 UI 再加 `ROUND n` 望圖紀錄（無瀏覽器就寫明做唔到）。
 2. 讀 [README.md](README.md)（5 分鐘入口）→ [SCOPE.md](SCOPE.md)（做乜／唔做乜）→ [GLOSSARY.md](GLOSSARY.md)（共用語言）。
 3. 對 [docs/quickcard.md](docs/quickcard.md) 嘅一頁紙 checklist。
-4. 通用規則去真理倉 [README](https://github.com/playerkousas-rgb/readme) 同 [PLAYBOOK](https://github.com/playerkousas-rgb/readme/blob/main/PLAYBOOK.md)；**唔好喺本 repo 複製第二份**。
+4. 通用規則去真理倉 [README](https://github.com/playerkousas-rgb/readme) 同 [PLAYBOOK](https://github.com/playerkousas-rgb/readme/blob/main/PLAYBOOK.md)；**唔好喺本 repo 複製第二份**。程式碼／文件提到嘅 `docs/NN-*.md` 如果本 repo 冇，去 [`docs/TRUTH-REPO.md`](docs/TRUTH-REPO.md) 搵對應連結（`guard.mjs` G10 會驗，唔登記就 FAIL）。
 5. 改動前後各跑一次 `node scripts/guard.mjs`；交付前 `node scripts/final_check_v1.0.mjs --json`。
+   **安裝只用一句**：`npm ci --include=dev`（three／react／react-dom 係 dependencies，但鎖檔要 `--include=dev` 才齊；
+   漏咗嘅話 `npm test` 會由 `scripts/test_preflight.mjs` 直接講清楚，唔會出一堆 module 錯誤）。
 
 ## 本 repo 專屬（SCOUT3D）
 

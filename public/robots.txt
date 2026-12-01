@@ -1,0 +1,5 @@
+<User-agent: *
+Allow: /
+
+# 入口由 SCOUT APP STORE 派發；直打網址會見提示卡（見 docs/whitelist.md）
+

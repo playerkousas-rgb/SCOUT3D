@@ -1,5 +1,7 @@
 // 一般場合勳條模式（手冊 P.190、P.194–195）同掛頸勳章掛低啲 — SCOUT3D v1.0 · © SCOUT SYSTEM
 import test from 'node:test';
+import { imageSize } from './_image_size.mjs';
+import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
@@ -12,15 +14,12 @@ const rules = JSON.parse(text('src/data/leader_rules_v1.0.json'));
 const i18n = text('src/i18n.jsx');
 const zh = i18n.slice(i18n.indexOf('  zh: {'), i18n.indexOf('  en: {'));
 const en = i18n.slice(i18n.indexOf('  en: {'));
-const app = text('src/App.jsx');
+const app = uiSource();
 const badge = (id) => rules.badges.find((b) => b.id === id);
 const outfit = (u, extra = {}) => ({ gender: 'boy', uniform: `u${u}`, invested: true, ...extra });
 const shown = (u, state, extra) => visible(placeFor(rules, outfit(u, extra)), state, { invested: true, level: 'group' });
 const general = { occasion: 'general' };
-const pngSize = (file) => {
-  const buf = readFileSync(new URL(`../public${file}`, import.meta.url));
-  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
-};
+const pngSize = (file) => imageSize(readFileSync(new URL(`../public${file}`, import.meta.url)));
 const awardBadges = rules.badges.filter((b) => b.anchor.rack || b.anchor.part === 'neck');
 
 test('規則資料仍然通過驗證（勳條圖要有來源、頁碼、px）', () => {
@@ -141,7 +140,7 @@ test('P.195 例子四：銅獅勳章（掛頸）都有勳條，喺最上面一�
   assert.equal(lion.row, 0);
   assert.equal(cross.row, 0);
   assert.ok(lion.x > cross.x, '銅獅（6）喺內側，功績榮譽十字章（9）喺外側');
-  assert.equal(lion.art, '/badges/ribbons/neckMedal_bronzeLion.png');
+  assert.equal(lion.art, '/badges/ribbons/neckMedal_bronzeLion.webp');
   // 長期服務只戴最高年資（一個選項）
   assert.equal(v.filter((p) => p.id === 'longService').length, 1);
 });
@@ -211,7 +210,7 @@ test('民政及青年事務局局長嘉許（P.198）：銀＝青年義務領袖
   const { B } = layout('boy', 'leader');
   for (const u of [1, 3, 4, 5, 6]) {
     const p = shown(u, { shaCommendation: 'youth' }).find((x) => x.id === 'shaCommendation');
-    assert.equal(p.art, '/badges/awards/shaYouth.png');
+    assert.equal(p.art, '/badges/awards/shaYouth.webp');
     assert.ok(p.x > 0, '佩戴者左胸袋');
     assert.ok(p.x < B.pocket.x, '袋蓋右方 = 近中線');
     assert.ok(p.x - p.w / 2 >= B.pocket.x - B.pocket.w / 2 - 0.01, '仲喺袋蓋入面');
@@ -222,17 +221,31 @@ test('民政及青年事務局局長嘉許（P.198）：銀＝青年義務領袖
   // 冇勳條：一般場合照戴原本個章
   const g = shown(3, { shaCommendation: 'adult' }, general).find((x) => x.id === 'shaCommendation');
   assert.equal(g.kind, undefined);
-  assert.equal(g.art, '/badges/awards/shaAdult.png');
+  assert.equal(g.art, '/badges/awards/shaAdult.webp');
   assert.equal(b.ribbon, undefined);
 });
 
 test('軟帽帽章戴喺帽身上（用戶 v17：以前低到好似戴喺頭髮上）', () => {
   const blocky = text('src/three/Blocky.jsx');
   const beret = blocky.slice(blocky.indexOf('function ScoutBeret'), blocky.indexOf('function RankCapBadge'));
-  // 帽章喺帽身 group 入面（跟帽身一齊側），底邊喺帽身底（膠邊頂）上面
-  assert.ok(beret.includes('<group position={CROWN} rotation={[-0.06, 0, 0.16]}>'));
+  // 帽章喺帽身 group 入面（跟帽身一齊側）
+  assert.ok(beret.includes('<group position={CROWN} rotation={[-0.05, 0, 0.14]}>'));
   assert.ok(beret.indexOf('<RankCapBadge') > beret.indexOf('<group position={CROWN}'));
-  assert.ok(beret.includes('bottom: -crown[1] / 2 + 0.15'));
+  /*
+   * v43（用戶：「帽章要上移一點點，現在貼在帽的底邊」）
+   *
+   * 以前呢度寫死 assert 'bottom: -crown[1] / 2 + 0.15' —— 即係把一個
+   * **錯嘅數字**當成規格鎖住：帽冠底 147.10 但黑色膠邊頂 150.60，
+   * 帽章底放喺 147.25 = 比膠邊頂低 3.35 cm，成個章都戴喺膠邊上面。
+   *
+   * 呢個 test 原本想保障嘅係「帽章要喺帽身上面，唔可以低到似戴喺頭髮上」。
+   * 所以而家驗真正嘅意圖：帽章要喺帽冠中段（見 BADGE_CENTER_AT_CROWN）。
+   */
+  const m = blocky.match(/const BADGE_CENTER_AT_CROWN = ([\d.]+);/);
+  assert.ok(m, '要有 BADGE_CENTER_AT_CROWN 常數（帽章中心喺帽冠高度嘅比例）');
+  const frac = parseFloat(m[1]);
+  assert.ok(frac > 0.2 && frac < 0.85, `帽章中心比例 ${frac} 要喺帽冠中段（唔可以貼帽底或帽頂）`);
+  assert.ok(beret.includes('crownBottomWorld + crown[1] * BADGE_CENTER_AT_CROWN'), '帽章位置要用帽冠高度比例計');
   assert.ok(!beret.includes('bandY - 1.2'), '舊位置（膠邊下面）已拎走');
   assert.ok(!/position=\{\[eyeX, bandY, /.test(beret), '童軍帽章唔再喺膠邊中間');
 });
