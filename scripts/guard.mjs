@@ -31,7 +31,7 @@ const STRICT_ICONS = ARGS.has('--strict-icons');
 
 const SKIP_DIRS = new Set([
   '.git', '.github', 'node_modules', 'dist', 'build', 'out', '.vercel', '.cache',
-  'coverage', '.nyc_output', '.arena', '.venv', '__pycache__', 'Unselected files',
+  'coverage', '.nyc_output', '.arena', '.venv', '.venv-webp', '__pycache__', 'Unselected files',
 ]);
 const TEXT_EXT = new Set([
   '.md', '.txt', '.json', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx',
