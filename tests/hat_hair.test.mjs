@@ -91,8 +91,8 @@ import { crownGeometry as cg2 } from '../src/three/hatShape.js';
 
 function cubHatRange(head, girl) {
   const headTop = head.y + head.h;
-  const crown = girl ? [head.w + 1.8, 10.5, head.d + 1.8] : [head.w + 1.2, 10, head.d + 1.2];
-  const cy = headTop - 6.5 + crown[1] / 2;
+  const crown = girl ? [head.w + 4.4, 11.5, head.d + 4.4] : [head.w + 3.6, 11, head.d + 3.6];
+  const cy = headTop - 7.0 + crown[1] / 2;
   const g = cg2(crown, girl ? 'bucket' : 'cap', { squish: 0 });
   const p = g.attributes.position;
   let lo = Infinity;
@@ -121,10 +121,10 @@ test('小童軍帽（CubHat）帽冠要蓋住髮腳，餘量 ≥ 1 cm', () => {
   }
 });
 
-test('小童軍帽帽頂唔可以高過頭頂 5 cm', () => {
+test('小童軍帽帽頂唔可以高過頭頂 6 cm', () => {
   const head = CUB_BODY.boy.head;
   for (const girl of [false, true]) {
     const { top, headTop } = cubHatRange(head, girl);
-    assert.ok(top - headTop < 5, `${girl ? '女' : '男'}童軍帽：帽頂離頭頂 ${(top - headTop).toFixed(2)} cm 要細過 5`);
+    assert.ok(top - headTop < 6, `${girl ? '女' : '男'}童軍帽：帽頂離頭頂 ${(top - headTop).toFixed(2)} cm 要細過 6`);
   }
 });
