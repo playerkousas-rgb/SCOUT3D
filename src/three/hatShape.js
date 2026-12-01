@@ -117,12 +117,58 @@ export function crownGeometry([w, h, d], kind = 'cap', { segs = 32, rings = 12, 
   }
   const botC = pos.length / 3;
   pos.push(0, -h / 2, 0);
-  const topC = botC + 1;
-  pos.push(0, h / 2, 0);
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
     idx.push(botC, i2, i);
-    idx.push(topC, (rings - 1) * N + i, (rings - 1) * N + i2);
+  }
+
+  /*
+   * 頂封：**唔可以一片平蓋**。
+   *
+   * 帽冠最高一圈半徑仍然有 7.09 cm（cap profile t=1 係 a=0.60）。
+   * 如果直接由邊緣拉去中心點，就變成一個「大平碟」，
+   * 望落係空心漏斗、帽內側透出嚟。
+   * 用戶原話（v33）：「帽是高過的但你沒有填滿變成透視了」。
+   *
+   * 正解：由最高一圈開始，加 CAP_RINGS 層穹頂，
+   * 半徑按 cos 由 r0 收到 0、高度按 sin 由 0 升到 domeH。
+   */
+  const CAP_RINGS = 4;
+  const lastRing = rings * N; // 迴圈 0..rings（含），最高一圈 = rings
+  let r0 = 0;
+  for (let i = 0; i < N; i++) {
+    const vi = lastRing + i;
+    r0 = Math.max(r0, Math.hypot(pos[vi * 3], pos[vi * 3 + 2]));
+  }
+  const yTop = h / 2;
+  const domeH = Math.min(r0 * 0.55, h * 0.25);
+  const ringStart = pos.length / 3;
+  // 穹頂都要跟 squish 側塌，否則帽頂會變返正中央（測試會 fail、望落亦唔似軟帽）
+  const shift = (k) => (squish ? squish * Math.pow(k, 0.7) * (w / 2) * 0.34 : 0);
+  for (let k = 1; k <= CAP_RINGS; k++) {
+    const a = (k / (CAP_RINGS + 1)) * (Math.PI / 2);
+    const rr = r0 * Math.cos(a);
+    const yy = yTop + domeH * Math.sin(a);
+    const sx = shift((yy + h / 2) / h); // 用實際高度比例計側塌量
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2;
+      pos.push(Math.cos(th) * rr + sx, yy, Math.sin(th) * rr);
+    }
+  }
+  const apex = pos.length / 3;
+  pos.push(shift(1), yTop + domeH, 0);
+  const link = (ra, rb) => {
+    for (let i = 0; i < N; i++) {
+      const i2 = (i + 1) % N;
+      idx.push(ra + i, rb + i, ra + i2, ra + i2, rb + i, rb + i2);
+    }
+  };
+  link(lastRing, ringStart);
+  for (let k = 1; k < CAP_RINGS; k++) link(ringStart + (k - 1) * N, ringStart + k * N);
+  const topRing = ringStart + (CAP_RINGS - 1) * N;
+  for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N;
+    idx.push(topRing + i, apex, topRing + i2);
   }
 
   const g = build(pos, idx, w, h, d);

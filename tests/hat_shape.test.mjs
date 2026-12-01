@@ -36,13 +36,17 @@ test('帽冠唔會超出外框（唔可以肥到蓋過耳仔）', () => {
 test('軟帽側塌：帽頂偏向一邊（唔係對稱箱）', () => {
   const flat = crownGeometry([22, 9, 24], 'beret', { squish: 0 });
   const tilted = crownGeometry([22, 9, 24], 'beret', { squish: 1 });
+  // 帽冠 y 範圍由 −h/2 到 h/2 + 穹頂（v33 加咗穹頂，最高點約 4.5）。
+  // 所以取最高 1 cm 嘅頂點嚟比較左右偏移（唔可以固定 y > 4，因為穹頂點係對稱嘅）。
   const topX = (g) => {
     const P = g.attributes.position;
+    let maxY = -Infinity;
+    for (let i = 0; i < P.count; i++) maxY = Math.max(maxY, P.getY(i));
     let sum = 0, n = 0;
-    for (let i = 0; i < P.count; i++) if (P.getY(i) > 4) { sum += P.getX(i); n++; }
+    for (let i = 0; i < P.count; i++) if (P.getY(i) > maxY - 1) { sum += P.getX(i); n++; }
     return sum / n;
   };
-  assert.ok(Math.abs(topX(flat)) < 0.5, '冇側塌應該左右對稱');
+  assert.ok(Math.abs(topX(flat)) < 0.5, `冇側塌應該左右對稱（實際 ${topX(flat).toFixed(2)}）`);
   assert.ok(topX(tilted) > 1.5, `側塌要令帽頂偏向 +x（實際 ${topX(tilted).toFixed(2)}）`);
 });
 
