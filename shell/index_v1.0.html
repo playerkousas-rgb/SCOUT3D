@@ -7,12 +7,16 @@
 <html lang="zh-Hant-HK" data-lang="zh">
   <head>
     <meta charset="UTF-8" />
-    <!-- 準入白名單（真理倉 docs/50 SG1–SG19）：原封不動由 templates/vercel/store_gate_v1.0.js 抄入 public/ -->
+    <!-- 準入白名單（真理倉 docs/50 SG1–SG19）：原封不動由 templates/vercel/store_gate_v1.0.js 抄入 public/
+         ⚠️ 2026-12-06 事急從權（用戶指示）：制服改革影響太多人，暫時開放直連，公眾可以直接打網址睇。
+            mode 由 'entry-gate' 改成 'open' —— 閘門程式本身（store_gate_v1.0.js）冇改過一個字，SHA-256 照樣對得上。
+            收入嚟嘅做法：刪咗呢個獨立 Vercel 項目，或者將 mode 改返 'entry-gate'。 -->
     <script src="/store_gate_v1.0.js"></script>
     <script>
       initStoreGate({
         appKey: 'scout3d',
-        mode: 'entry-gate',
+        // 臨時開放：任何來源直打網址都入得（唔再只認 APP STORE 派發）
+        mode: 'open',
         portalIds: ['appstore'],
         silentPortalIds: ['library'],
         allowStandalone: true,

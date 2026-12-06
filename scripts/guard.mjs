@@ -988,15 +988,33 @@ export function checkPreviewGatePass() {
   }
 
   // 閘門設定唔准為咗預覽而改鬆
+  // 2026-12-06：加咗正式開關（tools/gate_switch.mjs）。`mode: 'open'` 由**開關工具**寫入係合法嘅
+  // （用戶指示：制服改革期間暫時開放直連），但一定要有 gate.state.json 記錄，唔准自己手改。
   const shellPath = path.join(ROOT, 'shell', 'index_v1.0.html');
   if (!existsSync(shellPath)) { warn('P3：搵唔到 shell/index_v1.0.html（跳過閘門設定檢查）'); return; }
   const shell = readFileSync(shellPath, 'utf8');
+  const gateMode = (shell.match(/mode:\s*'([a-z-]+)'/) ?? [])[1];
   const problems = [];
-  if (!/mode:\s*'entry-gate'/.test(shell)) problems.push('mode 唔係 entry-gate');
-  if (/mode:\s*'open'/.test(shell)) problems.push('有人開咗 open');
+  if (!['entry-gate', 'open'].includes(gateMode)) problems.push(`mode 唔係 entry-gate／open（而家：${gateMode}）`);
   if (/allowedOrigins\s*:/.test(shell)) problems.push('加咗 allowedOrigins（等於自己開後門）');
   if (/e2b\.app|ngrok|localhost:4173/.test(shell)) problems.push('寫死咗預覽網址');
-  if (problems.length) err(`P3：白名單設定被改鬆 — ${problems.join('、')}；預覽要用 scripts/preview_gate_pass.mjs，唔好改 shell 設定`);
+  // open 嘅話一定要有開關工具寫嘅狀態檔；冇就當有人手改
+  let gateState = null;
+  if (gateMode === 'open') {
+    const statePath = path.join(ROOT, 'gate.state.json');
+    if (!existsSync(statePath)) problems.push("mode 開咗 open 但冇 gate.state.json（要經 node tools/gate_switch.mjs open）");
+    else {
+      try {
+        gateState = JSON.parse(readFileSync(statePath, 'utf8'));
+        if (gateState.mode !== 'open') problems.push(`gate.state.json 講 ${gateState.mode} 但 shell 係 open（唔一致）`);
+      } catch {
+        problems.push('gate.state.json 損壞');
+      }
+    }
+  }
+  if (problems.length) err(`P3：白名單設定被改鬆 — ${problems.join('、')}；預覽要用 scripts/preview_gate_pass.mjs，開放要用 node tools/gate_switch.mjs open`);
+  else if (gateMode === 'open')
+    ok(`P3：白名單**臨時開放**中（mode: 'open'，經 tools/gate_switch.mjs；${gateState?.changedAt ?? ''}）— 收返：node tools/gate_switch.mjs close`);
   else ok('P3：預覽通行證只喺 serve 階段注入，shell 閘門設定維持 entry-gate（冇 allowedOrigins／open／寫死預覽網址）');
 }
 

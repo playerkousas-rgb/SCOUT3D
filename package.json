@@ -23,7 +23,8 @@
     "format": "prettier --write \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,mjs}\" \"api/**/*.js\" \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
     "lint:fix": "eslint src api scripts tests --fix",
-    "test:watch": "node --test --watch"
+    "test:watch": "node --test --watch",
+    "gate": "node tools/gate_switch.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
