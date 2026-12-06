@@ -5792,13 +5792,13 @@
         "name": "工蜂章",
         "place": "佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131；簡報 p13「右胸袋蓋：成員：工蜂章（藍色）」）。",
         "quote": "佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置。2018 年杏色背景款式工蜂章只供成年成員佩戴。2018 年藍色背景款式工蜂章只供青少年成員佩戴。童軍成員假若同時持有 2018 年工蜂章及 1994／2000 年工蜂章，可自由選擇佩戴其中一個。",
-        "conditions": "曾持有手冊 P.130–131 所列其中一項工蜂章資格（1994／2000 年協助籌募經費或推展童軍計劃；2018 年協助籌募百周年紀念大樓經費，或完成社會服務小時及付款項）。"
+        "conditions": "2018 年完成所需社會服務小時及支付款項（手冊 P.131 第 3 點：2018 年藍色背景款式只供青少年成員）。1994／2000 年工蜂章嘅持有人今日最年輕都接近 40 歲，唔可能係青少年成員，所以青少年只有藍色一款。"
       },
       "en": {
         "name": "Bee Badge",
         "place": "Worn centred on the right chest-pocket flap above the button (Handbook p.131; slide p13 “right pocket flap: members: Bee badge (blue)”).",
         "quote": "Worn centred on the right chest-pocket flap above the button. The 2018 beige-ground Bee Badge is for adult members only; the 2018 blue-ground one for youth members only. A Scout holding both a 2018 and a 1994/2000 Bee Badge may wear either.",
-        "conditions": "Has held any one of the Bee Badge qualifications on Handbook pp.130–131."
+        "conditions": "Completed the required social-service hours and payment in 2018 (Handbook p.131 §3: the 2018 blue-ground version is for youth members only). Holders of the 1994/2000 Bee Badge are close to 40 today, so they cannot be youth members: youth get the blue version only."
       },
       "size": {
         "shape": "rect",
@@ -5840,25 +5840,6 @@
           }
         },
         {
-          "id": "beeOld",
-          "zh": {
-            "name": "1994／2000 年工蜂章（杏色底彩色蜂巢）"
-          },
-          "en": {
-            "name": "1994 / 2000 Bee Badge (tan ground, colour honeycomb)"
-          },
-          "art": {
-            "file": "/badges/extra/leader_bee_1994.webp",
-            "ref": "UH",
-            "page": "130",
-            "example": false,
-            "px": [
-              656,
-              240
-            ]
-          }
-        },
-        {
           "id": "beeBlue",
           "zh": {
             "name": "2018 年工蜂章（藍色背景，青少年成員）"
@@ -5890,8 +5871,8 @@
         ]
       },
       "modelNote": {
-        "zh": "工蜂章係橫長六角形（長寬比 ≈ 2.7:1），唔係正六角。青少年成員版只有 2018 藍色底（手冊 P.131 第 3 點）；1994／2000 版冇分年齡。框 4 × 2 cm，按 art.px 比例縮入。",
-        "en": "The Bee Badge is an elongated hexagon (aspect ≈ 2.7:1), not a regular hexagon. Youth members get only the 2018 blue-ground version (Handbook p.131 §3); the 1994/2000 version has no age restriction. The 4 × 2 cm box is fitted by art.px aspect."
+        "zh": "青少年成員只有 2018 藍色底一款（手冊 P.131 第 3 點）。1994／2000 版同 2018 杏色底版都係成年成員（杏色版 P.131 第 2 點明文只供成年成員；1994／2000 版持有人今日已經接近 40 歲以上）。工蜂章係橫長六角形，長寬比 ≈ 2.7:1。",
+        "en": "Youth members have only the 2018 blue-ground version (Handbook p.131 §3). The 1994/2000 and 2018 beige versions are for adults (p.131 §2 states beige is adult-only; 1994/2000 holders are close to 40+ today). The badge is an elongated hexagon, aspect ≈ 2.7:1."
       },
       "occludedBy": [
         "medals",

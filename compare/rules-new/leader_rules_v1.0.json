@@ -6745,8 +6745,7 @@
         "leaderEmblem:scoutAward",
         "leaderEmblem:bp",
         "leaderEmblem:beeOld",
-        "leaderEmblem:beeTan",
-        "leaderEmblem:beeBlue"
+        "leaderEmblem:beeTan"
       ]
     },
     {
@@ -6884,13 +6883,13 @@
         "name": "獎章領袖標誌（榮譽童軍獎章／貝登堡獎章）",
         "place": "三選一，戴喺穿著者右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131、簡報 p8）；同勳章或勳條一齊戴都唔會被蓋住。同和平使者章／紀念章並排時喺左（內側），同公教章並排時喺右（外側）。",
         "quote": "工蜂章：佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131）。獎章領袖標誌：曾考獲榮譽童軍獎章／貝登堡獎章的成年成員可佩戴；兩者不能同時佩戴，同時考獲兩個獎章者，只能佩戴榮譽童軍獎章領袖標誌。",
-        "conditions": "領袖（成年成員）三選一：工蜂章、榮譽童軍獎章領袖標誌、貝登堡獎章領袖標誌（簡報 p6）。成年成員只可戴 2018 年杏色背景款工蜂章或 1994／2000 年工蜂章（手冊 P.131 第 2 點：杏色只供成年成員）。兩個獎章領袖標誌都有就只戴榮譽童軍獎章領袖標誌。"
+        "conditions": "領袖（成年成員）三選一：工蜂章、榮譽童軍獎章領袖標誌、貝登堡獎章領袖標誌（簡報 p6）。成年成員只可戴 2018 年杏色背景款工蜂章或 1994／2000 年工蜂章（手冊 P.131 第 2 點：杏色只供成年成員；藍色只供青少年成員，所以領袖冇藍色）。兩個獎章領袖標誌都有就只戴榮譽童軍獎章領袖標誌。"
       },
       "en": {
         "name": "Award Leader Emblem (Hong Kong Scout Award / B.-P. Award)",
         "place": "One of three, worn centred on the right chest-pocket flap above the button (Handbook p.131, slide p8); medals and ribbons do not cover it there. Left (inner) of the Messengers of Peace / Commemorative Badge, right (outer) of the Catholic Badge.",
         "quote": "Bee badge: worn centred on the right chest-pocket flap above the button (Handbook p.131). Award leader emblem: adults who earned the Hong Kong Scout Award / B.-P. Award may wear it; the two may not be worn together, and holders of both wear only the Hong Kong Scout Award emblem.",
-        "conditions": "Leader (adult) one-of-three: Bee Badge, Hong Kong Scout Award Leader Emblem, B.-P. Award Leader Emblem (slide p6). Adults may wear only the 2018 beige-ground Bee Badge or the 1994/2000 one (Handbook p.131 §2: beige is for adults). Holders of both award emblems wear only the Hong Kong Scout Award emblem."
+        "conditions": "Leader (adult) one-of-three: Bee Badge, Hong Kong Scout Award Leader Emblem, B.-P. Award Leader Emblem (slide p6). Adults may wear only the 2018 beige-ground or the 1994/2000 Bee Badge (Handbook p.131 §2: beige is adult-only; blue is youth-only, so leaders get no blue). Holders of both award emblems wear only the Hong Kong Scout Award emblem."
       },
       "size": {
         "shape": "rect",
@@ -7011,25 +7010,6 @@
               240
             ]
           }
-        },
-        {
-          "id": "beeBlue",
-          "zh": {
-            "name": "2018 年工蜂章（藍色背景，青少年成員）"
-          },
-          "en": {
-            "name": "2018 Bee Badge (blue ground, youth members)"
-          },
-          "art": {
-            "file": "/badges/extra/leader_bee_2018_blue.webp",
-            "ref": "UH",
-            "page": "130",
-            "example": false,
-            "px": [
-              648,
-              240
-            ]
-          }
         }
       ],
       "default": "none",
@@ -7044,8 +7024,8 @@
         ]
       },
       "modelNote": {
-        "zh": "工蜂章三款（1994／2000、2018 杏色底＝成年成員、2018 藍色底＝青少年成員）長寬比 ≈ 2.7:1，係橫長六角形；獎章領袖標誌 4 × 2 cm（手冊 P.135 圖案比例）。所有選項按 art.px 比例縮入 4 × 2 cm 框。",
-        "en": "The three Bee badges (1994/2000, 2018 beige = adults, 2018 blue = youth) are elongated hexagons with aspect ratio ≈ 2.7:1; the award leader emblems are 4 × 2 cm (p.135 artwork proportions). Every choice is fitted into the 4 × 2 cm box by art.px aspect."
+        "zh": "領袖用成年成員版本：1994／2000 或 2018 杏色底（手冊 P.131 第 2 點）。2018 藍色底係青少年成員專用（第 3 點），所以唔喺領袖選項入面。工蜂章長寬比 ≈ 2.7:1；獎章領袖標誌 4 × 2 cm（P.135 圖案比例）。",
+        "en": "Leaders use the adult versions: 1994/2000 or 2018 beige (Handbook p.131 §2). The 2018 blue-ground version is youth-only (§3), so it is not a leader choice. Bee badge aspect ≈ 2.7:1; award leader emblems are 4 × 2 cm (p.135 artwork proportions)."
       },
       "uniforms": [
         "u3",
