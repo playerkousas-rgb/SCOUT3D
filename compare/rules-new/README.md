@@ -4,6 +4,7 @@
 → 完整文字、紅字清單、頁面對照：`SOURCE-PPT_CCC_R2_20261202_V3.md`
 
 **重建圖**：`docs/ref/ppt/p01–p28.jpg`（每頁）／`docs/ref/ppt-overview.jpg`（總覽）
+**新制公仔**：`docs/ref/new-all6-figures.jpg`（6 個支部，上排 小童軍／幼童軍／童軍；下排 深資／樂行／領袖）
 
 ## 檔案
 
