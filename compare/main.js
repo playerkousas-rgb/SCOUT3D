@@ -31,7 +31,7 @@ const state = {
 async function loadLocked() {
   if (state.locked) return state.locked;
   try {
-    const r = await fetch('./locked-old.json', { cache: 'force-cache' });
+    const r = await fetch('./locked-old.json', { cache: 'no-cache' });
     state.locked = r.ok ? await r.json() : null;
   } catch {
     state.locked = null;

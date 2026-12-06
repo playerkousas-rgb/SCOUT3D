@@ -1323,6 +1323,11 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           {lang === 'en' ? ' · ' : '・'}
           {t('lr.note')}
         </p>
+        <p className="foot__meta">
+          <a className="foot__link" href="/compare/index.html">
+            {t('foot.compare')} →
+          </a>
+        </p>
         <p className="foot__copy">{t('footer.copy')}</p>
       </footer>
 

@@ -35,7 +35,9 @@ export async function loadRulesOf(set, section) {
   const url = set === 'old' ? `../src/data/${section}_rules_v1.0.json` : `./rules-new/${section}_rules_v1.0.json`;
   let out = null;
   try {
-    const r = await fetch(url, { cache: 'force-cache' });
+    // no-cache：每次問伺服器驗證（dev server 會 304／200），確保睇到最新嘅新建議規則。
+    // 之前用 force-cache 會令改完 JSON 之後比對頁仍然顯示舊建議（快取唔會失效）。
+    const r = await fetch(url, { cache: 'no-cache' });
     if (r.ok) out = await r.json();
   } catch {
     out = null;
