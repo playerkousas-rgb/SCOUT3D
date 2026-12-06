@@ -3,7 +3,7 @@
 // 人物面向 +z；穿著者左 = +x。
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { layout, neckerLayout, strapLayout, dressLayout, lanyardPoints, lanyardBackPoints, tasselPoints, LANYARD_COLOURS, ALT_CM, strandOffsets, VEST_T, SWEATER_TOP, PX, sashLayout, sashMesh, SASH, scoutVariant, SCOUT_VARIANTS, ventureVariant, roverVariant, leaderVariant, isSenior, ventureLegwear, leaderLegwear, pumpParts } from './body.js';
+import { layout, neckerLayout, strapLayout, dressLayout, lanyardPoints, lanyardBackPoints, tasselPoints, LANYARD_COLOURS, ALT_CM, strandOffsets, VEST_T, SWEATER_TOP, PX, sashLayout, sashMesh, sashBottom, shirtBox, SASH, scoutVariant, SCOUT_VARIANTS, ventureVariant, roverVariant, leaderVariant, isSenior, ventureLegwear, leaderLegwear, pumpParts } from './body.js';
 import { useTexture } from '@react-three/drei';
 import { SECTIONS, DISTRICTS, PATROLS } from '../data/rules.js';
 import { resolveArt, rankCap, leaderNeckwear, messCapOf } from '../lib/picks.js';
@@ -1019,7 +1019,8 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   const shirt = useMemo(() => {
     const cuffSize = [B.lowerArm.w + 1, B.lowerArm.h, B.lowerArm.d + 1.4];
     return {
-      torso: cub ? cubTorsoFaces(B, { legColour, shirt: topColour, skirt }) : torsoFaces(B, top, topColour),
+      // 恤衫盒（SB）矮過 B.torso = 件衫摺入褲；裙／長褲色要傳入去畫衫腳
+      torso: cub ? cubTorsoFaces(B, { legColour, shirt: topColour, skirt, torso: SB }) : torsoFaces(B, top, topColour, SB, legColour),
       sleeve: sleeveFaces(body.sl, B.sleeve.band, top, topColour, false),
       // 著毛衣：長袖同前臂袖改做毛衣（坑紋、膊布、袖口坑紋）
       // 禮服／晚禮服：外套長袖（同外套同色）
@@ -1028,7 +1029,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
       // 禮服：外套衣領（草青色）；晚禮服：白恤衫領
       collar: [1, 1, 1, 1, 1, 1].map(() => plain(2, 2, dress === 'jacket' ? shade(jacketColour, 1.06) : shirtPalette(top, topColour).collar)),
     };
-  }, [B, body, top, topColour, cub, legColour, sweater, sweaterColour, skirt, jacketColour, dress]);
+  }, [B, body, top, topColour, cub, legColour, sweater, sweaterColour, skirt, jacketColour, dress, SB]);
   // 禮服／晚禮服外套殼
   const dressF = useMemo(() => {
     if (!D) return null;
@@ -1037,35 +1038,44 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   }, [D, dress, B, jacketColour, U.shirt, U.tie, legColour]);
   const armFaces = useMemo(() => ({ ...body.arm, ...shirt }), [body, shirt]);
 
+  // 衫腳摺入褲／裙（用戶 2026-12-06）：恤衫盒底 = 褲／裙腰。
+  // 童軍專章帶最低點喺褲腰下面（貼住右褲袋口），所以嗰陣連褲腰一齊落低包住條帶尾。
+  const waistLow = L.top - B.leg.top;
+  const sashLow = scout && sashOn ? L.top - sashBottom(L) : 0;
+  const waistTop = Math.min(B.leg.top, B.leg.top - Math.max(0, sashLow - waistLow)); // 褲／裙腰
+
   // 褲、襪
   const legs = useMemo(() => {
     const shinH = shortsBottom - B.leg.y;
     const grow = culottes ? 1.8 : 0.6; // 裙褲闊啲
-    const shortsSize = [B.leg.w + grow, B.leg.top - shortsBottom, B.leg.d + grow];
+    const shortsSize = [B.leg.w + grow, waistTop - shortsBottom, B.leg.d + grow];
     const shinSize = [B.leg.w - 1.4, shinH, B.leg.d - 1.4];
     return {
-      trousers: VL?.stripe ? messTrouserFaces([B.leg.w, body.legH, B.leg.d], legColour, C.purple) : legFaces([B.leg.w, body.legH, B.leg.d], legColour),
+      trousers: VL?.stripe ? messTrouserFaces([B.leg.w, waistTop - B.leg.y, B.leg.d], legColour, C.purple) : legFaces([B.leg.w, waistTop - B.leg.y, B.leg.d], legColour),
       shorts: shortsFaces(shortsSize, legColour),
       shortsSize,
       shin: cub ? cubShinFaces(shinSize, (B.longSockTop ?? BEIGE_SOCK_H[section]) - B.leg.y, U.sock) : shinFaces(shinSize, SOCK_H[outfit.socks] ?? SOCK_H.short, outfit.sockColour ?? '#ffffff'),
       shinSize,
       shinH,
       // 深資童軍半截裙：一件過包住兩隻腳，及膝；下面肉色襪褲
-      skirtSize: [L.legX * 2 + B.leg.w + 2.4, B.leg.top - shortsBottom, B.leg.d + 2.4],
-      skirtF: venture ? skirtFaces([L.legX * 2 + B.leg.w + 2.4, B.leg.top - shortsBottom, B.leg.d + 2.4], legColour) : null,
+      skirtSize: [L.legX * 2 + B.leg.w + 2.4, waistTop - shortsBottom, B.leg.d + 2.4],
+      skirtF: venture ? skirtFaces([L.legX * 2 + B.leg.w + 2.4, waistTop - shortsBottom, B.leg.d + 2.4], legColour) : null,
       tightsF: venture ? [0, 1, 2, 3, 4, 5].map(() => plain(2, 2, C.tights)) : null,
     };
-  }, [B, L, body.legH, legColour, outfit.socks, outfit.sockColour, shortsBottom, culottes, cub, venture, section, U.sock, VL?.stripe]);
+  }, [B, L, legColour, outfit.socks, outfit.sockColour, shortsBottom, culottes, cub, venture, section, U.sock, VL?.stripe, waistTop]);
 
   // 背心
   const t = B.torso, h = B.head;
+  // 恤衫盒（用戶 2026-12-06：衣服摺入褲／裙）：盒底 = 褲／裙腰，唔會露腰。
+  // 幼童軍皮帶畫喺上身盒本身（cubTorsoFaces）；T 恤唔摺入褲。
+  const SB = shirtBox(L, { tucked: top !== 'tee', keepBottom: Math.max(0, sashLow - waistLow) });
   const vestBox = [t.w + VEST_T * 2, t.h + 1.5, t.d + VEST_T * 2];
   // v26 流線：最外面嗰件上衣（禮服／毛衣／背心／恤衫）嘅圓滑表面，章、專章帶、笛繩貼返落去；衫袖表面喺手臂座標
   const torsoSurf = useMemo(() => {
     if (D && dressF) return surfaceOf('torso', [D.w, D.h, D.d], [0, D.bottom + D.h / 2, 0], figure);
     if (sweater || vest) return surfaceOf('torso', vestBox, [0, t.y - 1 + vestBox[1] / 2, 0], figure);
-    return surfaceOf('torso', [t.w, t.h, t.d], [0, t.y + t.h / 2, 0], figure);
-  }, [D, dressF, sweater, vest, t.w, t.h, t.d, t.y, figure]); // eslint-disable-line react-hooks/exhaustive-deps
+    return surfaceOf('torso', [SB.w, SB.h, SB.d], [0, SB.y + SB.h / 2, 0], figure);
+  }, [D, dressF, sweater, vest, SB.w, SB.h, SB.d, SB.y, figure]); // eslint-disable-line react-hooks/exhaustive-deps
   const sleeveSurf = useMemo(() => {
     const seam = L.top - L.shoulderY;
     const len = long ? seam + B.upperArm.h : B.sleeve.len;
@@ -1160,7 +1170,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
         {leader && outfit.hat && hatInfo.kind === 'mess' && <MessCap B={B} girl={gender === 'girl'} painted={painted} cap={hatInfo.cap} />}
         <Box part="neck" size={[B.neck.w, B.neck.h, B.neck.d]} faces={body.neck} painted={painted} position={[0, B.neck.y + B.neck.h / 2, 0]} />
         {/* 上身 */}
-        <Box part="torso" size={[t.w, t.h, t.d]} faces={shirt.torso} painted={painted} position={[0, t.y + t.h / 2, 0]} />
+        <Box part="torso" size={[SB.w, SB.h, SB.d]} faces={shirt.torso} painted={painted} position={[0, SB.y + SB.h / 2, 0]} />
         {strap &&
           [1, -1].map((s) => <Box key={`strap${s}`} size={[strap.len, strap.boxT, strap.w]} faces={strapF} painted={painted} position={[s * strap.cx, strap.boxY, 0]} />)}
         {sweater && <Box part="torso" size={vestBox} faces={sweaterF} painted={painted} alpha position={[0, t.y - 1 + vestBox[1] / 2, 0]} />}
@@ -1198,11 +1208,11 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
               <Box part="limb" size={[B.leg.w - 1, legs.shinH + 2, B.leg.d - 1]} faces={legs.tightsF} painted={painted} position={[s * L.legX, B.leg.y + (legs.shinH + 2) / 2, 0]} />
             ) : shorts ? (
               <>
-                <Box part="limb" size={legs.shortsSize} faces={legs.shorts} painted={painted} taper={1.05} position={[s * (L.legX + (culottes ? 0.4 : 0)), (shortsBottom + B.leg.top) / 2, 0]} />
+                <Box part="limb" size={legs.shortsSize} faces={legs.shorts} painted={painted} taper={1.05} position={[s * (L.legX + (culottes ? 0.4 : 0)), (shortsBottom + waistTop) / 2, 0]} />
                 <Box part="limb" size={smooth ? [legs.shinSize[0], legs.shinSize[1] + 2, legs.shinSize[2]] : legs.shinSize} faces={legs.shin} painted={painted} position={[s * L.legX, B.leg.y + legs.shinH / 2 + (smooth ? 1 : 0), 0]} taper={soft ? 0.86 : 1} />
               </>
             ) : (
-              <Box part="limb" size={[B.leg.w, body.legH, B.leg.d]} faces={legs.trousers} painted={painted} taper={0.9} position={[s * L.legX, (B.leg.y + B.leg.top) / 2, 0]} />
+              <Box part="limb" size={[B.leg.w, waistTop - B.leg.y, B.leg.d]} faces={legs.trousers} painted={painted} taper={0.9} position={[s * L.legX, (B.leg.y + waistTop) / 2, 0]} />
             )}
             {body.pump ? (
               <group position={[s * L.legX, 0, B.shoe.z]}>
@@ -1215,7 +1225,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
             )}
           </group>
         ))}
-        {venture && skirt && <Box part="skirt" size={legs.skirtSize} faces={legs.skirtF} painted={painted} taper={1.08} position={[0, (shortsBottom + B.leg.top) / 2, 0]} />}
+        {venture && skirt && <Box part="skirt" size={legs.skirtSize} faces={legs.skirtF} painted={painted} taper={1.08} position={[0, (shortsBottom + waistTop) / 2, 0]} />}
         {/* 旅巾 + 巾圈（宣誓後先戴；戴喺衣領／背心外面） */}
         {invested && tie && (
           <group>

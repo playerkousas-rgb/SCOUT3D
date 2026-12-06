@@ -481,7 +481,37 @@ export function pumpParts({ w, h, d }) {
   ];
 }
 
-/** 計出每個部件嘅大細同位置（cm）。 */
+/**
+ * 恤衫盒底離地幾高（cm）：正常 = 褲／裙腰（件衫摺入褲，手冊一致），
+ * 需要載住伸到腰下面嘅嘢（童軍專章帶尾貼住右褲袋口）就用 keepBottom 放低幾 cm。
+ */
+function shirtBottom(L, { keepBottom = 0 } = {}) {
+  return L.B.leg.top - Math.max(0, keepBottom);
+}
+
+/**
+ * 腰位佔用：由膊頭量落幾多 cm 係褲／裙腰。恤衫盒唔會伸到腰下面，
+ * 所以件衫**摺入褲／裙**——同手冊一致（恤衫塞入褲頭，皮帶紮喺外面；女裝半截裙同樣）。
+ * @returns {number} 由膊頭落到腰線嘅高度（cm）
+ */
+export function waistCover(L, { keepBottom = 0 } = {}) {
+  const B = L.B;
+  return Math.max(0, Math.min(B.torso.h, L.top - shirtBottom(L, { keepBottom })));
+}
+
+/**
+ * 恤衫盒尺寸（cm）：盒底收到褲／裙腰，唔會露出腰下面。h 由膊頭落到腰線。
+ * 制服恤衫（兩胸袋、有領）一定要用呢個，先算「衫腳摺入褲」；
+ * T 恤（tee）唔摺入褲，用返原本盒。
+ */
+export function shirtBox(L, { tucked = true, keepBottom = 0 } = {}) {
+  const T = L.B.torso;
+  if (!tucked) return { w: T.w, h: T.h, d: T.d, y: L.top - T.h };
+  const h = waistCover(L, { keepBottom });
+  return { w: T.w, h, d: T.d, y: shirtBottom(L, { keepBottom }) };
+}
+
+/** 計出每個部件嘅大細同位置（cm），同腰線（褲／裙腰）嘅關係見上面 shirtBox。 */
 export function layout(gender, section = 'grasshopper') {
   const set = BODIES[section] ?? BODY;
   const B = set[gender] ?? set.boy;
@@ -537,6 +567,20 @@ export function neckerLayout(L, { vest = false } = {}) {
  * 章嘅方向：附圖（一）帶直放時菱形頂角指向左上（45°）；帶斜咗 θ 之後，章轉 45° − θ（逆時針）。
  */
 export const SASH = { widthCm: 13, edgeCm: 0.75, t: 0.15, endY: 88, topHalfFromEdge: 4.85, rampCm: 10, badgeSide: 3.54, firstCm: 10, rowGap: 0.4, blockGap: 0.6, colGap: 0.4, max: 16 };
+
+/**
+ * 專章帶最低點離地幾高（cm）。帶尾伸到腰下面、貼住右褲袋口，
+ * 所以恤衫盒一定要包得住呢個高度（見 shirtBox 嘅 keepBottom）。
+ */
+export function sashBottom(L) {
+  const T = L.B.torso;
+  const hw = T.w / 2;
+  const cTop = hw - SASH.topHalfFromEdge;
+  const k = (cTop + hw) / (L.top - SASH.endY);
+  const cos = 1 / Math.sqrt(1 + k * k);
+  const full = SASH.widthCm / 2 / cos;
+  return L.top - (cTop + full + (hw + SASH.t)) / k;
+}
 
 export function sashLayout(L) {
   const T = L.B.torso;

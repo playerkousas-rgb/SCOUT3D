@@ -208,6 +208,15 @@
         "en": "19 May 2026 edition; pp.10–11 Rover Scout uniforms, p.13 progress award sequence, p.18 Rover Scout Epaulettes"
       },
       "url": null
+    },
+    "PC04/2024": {
+      "zh": "香港童軍總會《政策通告 第 04/2024 號：香港特別行政區區旗布章》",
+      "en": "SAHK Policy Circular No. 04/2024: HKSAR Regional Flag Badge",
+      "edition": {
+        "zh": "2024-05-01；香港特區章 7.5 × 5 厘米、左胸袋上方、章頂高於制服正面所有徽章",
+        "en": "1 May 2024; HKSAR Region Badge 7.5 × 5 cm, above the left chest pocket, top higher than every badge on the front"
+      },
+      "url": "https://www.scout.org.hk/uploads/tc/circulars/16350/policycircular_042024_c_v2.pdf"
     }
   },
   "levels": [
@@ -3209,6 +3218,68 @@
         "zh": "手冊冇寫尺寸；模型用 4.6 cm 闊（橫跨肩帶）× 11.6 cm（P.206–211 圖案比例），由膊頭向衣領蓋住肩帶。圖案取自手冊 P.206–211。手冊冇列「受薪職員」嘅金屬肩章，模型暫用專業領袖（執行幹事）款，待確認。總幹事、副總幹事、助理總幹事戴 UM06 硬帽，模型嘅「專業領袖」用 UM04（執行幹事）。",
         "en": "No size in the Handbook; the model uses 4.6 cm wide (across the strap) × 11.6 cm (pp.206–211 artwork proportions), covering the strap from the shoulder toward the collar. Artwork from pp.206–211. The Handbook lists no metal epaulette for salaried staff; the model uses the professional (executive officer) one for now, pending confirmation. The Chief / Deputy / Assistant Executive Commissioners wear the UM06 hat; the model's “professional scouter” uses UM04 (executive officers)."
       }
+    },
+    {
+      "id": "hktRegion",
+      "required": false,
+      "side": "left",
+      "occasion": "approvedActivity",
+      "zh": {
+        "name": "香港特區章",
+        "place": "左胸袋上方，章頂高於制服正面所有徽章及勳章。",
+        "quote": "香港特別行政區區旗布章（下稱「香港特區章」）尺寸為 7.5 厘米乘 5 厘米，佩戴於童軍制服左胸袋上方，章頂必須高於制服正面所有徽章及勳章。制服正面其他徽章必須細於 7.5 厘米乘 5 厘米。",
+        "conditions": "只限獲批准之「指定活動」佩戴；須獲本會及香港特別行政區政府批准；佩戴時須遵守《區旗及區徽條例》（第 260 章）。經助理香港總監向國際總監申請。"
+      },
+      "en": {
+        "name": "Hong Kong SAR Region Badge",
+        "place": "Above the left chest pocket; the top of the badge must sit higher than every other badge and award on the front of the uniform.",
+        "quote": "The Hong Kong Special Administrative Region flag badge (the \"HKSAR Region Badge\") measures 7.5 cm by 5 cm and is worn above the left chest pocket of the Scout uniform. The top of the badge must be higher than every other badge and award on the front of the uniform. Every other badge on the front of the uniform must be smaller than 7.5 cm by 5 cm.",
+        "conditions": "Worn only at approved \"designated activities\"; requires approval from the Association and the HKSAR Government; must comply with the Regional Flag and Regional Emblem Ordinance (Cap. 260). Apply through the Assistant Hong Kong Director to the International Director."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 7.5,
+        "hCm": 5,
+        "measured": true,
+        "ref": "PC04/2024",
+        "page": "1",
+        "note": {
+          "zh": "政府批准尺寸，7.5 × 5 厘米。",
+          "en": "Government-approved size: 7.5 × 5 cm."
+        }
+      },
+      "anchor": {
+        "part": "torso",
+        "side": "left",
+        "xCm": 8.6,
+        "fromTopCm": 5,
+        "topPriority": true,
+        "measured": true,
+        "note": {
+          "zh": "章頂高於制服正面所有徽章（政策通告 04/2024），而且章底喺左胸袋蓋頂上方（簡報 p.5）；實際 cm 由 placeRegionBadge 按當時戴咗幾多章計。",
+          "en": "Top edge above every badge on the front (PC 04/2024), bottom edge above the left chest-pocket flap (slide p.5); the exact cm is computed by placeRegionBadge from what is actually worn."
+        },
+        "pocketHug": 0.5
+      },
+      "sources": [
+        {
+          "ref": "PC04/2024",
+          "page": "1"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/hksar_region_flag.webp",
+        "ref": "PC04/2024",
+        "page": "1"
+      },
+      "rules": [
+        {
+          "zh": "制服正面其他徽章必須細於 7.5 × 5 厘米（本頁上方）",
+          "en": "Every other badge on the front of the uniform must be smaller than 7.5 × 5 cm (see above)."
+        }
+      ],
+      "sweater": false
     },
     {
       "id": "nameTag",

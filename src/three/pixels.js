@@ -178,11 +178,20 @@ export function shirtPalette(top, colour) {
 
 /* ---------------- 上身 ---------------- */
 /** top：'orange' 橙色活動服（翻領）／'polo' 單色有領／'tee' 單色圓領 */
-export function torsoFaces(B, top = 'orange', colour = C.shirt) {
-  const { w, h, d } = B.torso;
+/**
+ * 制服恤衫面（torso = 恤衫盒尺寸，可以矮過 B.torso：件衫摺入褲，見 body.js shirtBox）。
+ * 盒底就係「衫腳入褲」嗰條線——底邊一截用褲色，令方盒睇落仍然係長過褲頭嘅制服。
+ */
+export function torsoFaces(B, top = 'orange', colour = C.shirt, torso = B.torso, legColour = C.trousers) {
+  const { w, h, d } = torso;
+  const tuckBand = Math.max(0, Math.min(3, h * 0.1)); // 衫腳摺入褲嗰截（褲色）
   const P = shirtPalette(top, colour);
   const nw = B.neck.w, cx = w / 2;
-  const hem = (ww) => (g) => g.rect(0, h - 1, ww, 1, P.dark);
+  // 衫腳：最底係「摺入褲」嗰截（褲色），上面一條深色摺線
+  const hem = (ww) => (g) => {
+    if (tuckBand > 0) g.rect(0, h - tuckBand, ww, tuckBand, legColour);
+    g.rect(0, h - tuckBand - 0.5, ww, 0.5, P.dark);
+  };
   const collarFlaps = (g, fill) => {
     // 兩片尖領
     const inside = (x, y, grow = 0) => {
@@ -415,12 +424,13 @@ function drawCollar(g, cx, nw, fill, outline) {
  * 幼童軍恤衫（塞入褲）：杏色、兩胸袋、肩帶、門襟鈕；
  * 上身方塊最底嗰截畫做短褲 + 棕色皮帶（belt = 皮帶中心離衫腳幾高，cm）。
  */
-export function cubTorsoFaces(B, { legColour = C.cubGreen, shirt = C.cubShirt, skirt = false } = {}) {
-  const { w, h, d } = B.torso;
+export function cubTorsoFaces(B, { legColour = C.cubGreen, shirt = C.cubShirt, skirt = false, torso = B.torso } = {}) {
+  const { w, h, d } = torso;
   const P = shirtPalette('cub', shirt);
   const nw = B.neck.w, cx = w / 2;
-  const beltMid = h - (B.waist - B.torso.y); // 由頂量
+  // 恤衫盒底 = 褲腰線（body.js shirtBox）：最底 3 cm 畫皮帶，再落就係褲
   const beltH = 3;
+  const beltMid = h - beltH / 2; // 由頂量：皮帶貼住盒底
   const lower = (ww, front = false) => (g) => {
     g.rect(0, beltMid + beltH / 2, ww, h - beltMid - beltH / 2, legColour);
     g.rect(0, beltMid - beltH / 2, ww, beltH, C.belt);
@@ -444,9 +454,10 @@ export function cubTorsoFaces(B, { legColour = C.cubGreen, shirt = C.cubShirt, s
     g.rect(px - 0.75, Q.top + Q.flap - 0.5, 1.5, 1.5, '#d9d2bf'); // 鈕
   };
   const front = (g) => {
-    g.rect(cx - 1.25, 4, 2.5, beltMid - 4, P.main); // 門襟
-    g.rect(cx - 1.25, 4, 0.5, beltMid - 4, P.dark);
-    for (let y = 9; y < beltMid - 3; y += 6.5) g.rect(cx - 0.5, y, 1, 1, '#d9d2bf');
+    const slit = beltMid - beltH / 2 - 2; // 門襟停喺皮帶上面（衫腳已入褲）
+    g.rect(cx - 1.25, 4, 2.5, slit - 4, P.main);
+    g.rect(cx - 1.25, 4, 0.5, slit - 4, P.dark);
+    for (let y = 9; y < slit - 2; y += 6.5) g.rect(cx - 0.5, y, 1, 1, '#d9d2bf');
     pocket(g, cx + B.pocket.x); // 穿著者左（望落去右手邊）
     pocket(g, cx - B.pocket.x);
     drawCollar(g, cx, nw, P.collar, P.dark);

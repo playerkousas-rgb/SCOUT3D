@@ -57,9 +57,14 @@ export default [
     },
   },
   {
-    files: ['tests/**/*.mjs', 'scripts/**/*.mjs', 'api/**/*.js', 'src/**/*.mjs'],
+    files: ['tests/**/*.mjs', 'scripts/**/*.mjs', 'api/**/*.js', 'src/**/*.mjs', 'tools/lock_old.js', 'tools/tuck_preview.mjs', 'tools/build_new_rules.mjs'],
     languageOptions: { globals: { ...globals.node } },
     rules: { 'no-empty': ['warn', { allowEmptyCatch: true }] },
+  },
+  {
+    // 比對頁（瀏覽器 ES module；唔經 Vite bundle）
+    files: ['compare/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
   },
   {
     files: ['src/lib/scout_watermark_codec_v1.0.mjs'],
