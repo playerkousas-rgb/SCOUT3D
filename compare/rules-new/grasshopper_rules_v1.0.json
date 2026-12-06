@@ -281,16 +281,16 @@
       "id": "membership",
       "required": true,
       "needsInvestiture": true,
-      "side": "right",
+      "side": "left",
       "zh": {
         "name": "小童軍團員章",
-        "place": "穿著者左胸前。穿背心／風褸時，戴在背心／風褸左胸前。",
+        "place": "穿著者左胸（簡報 p14 附圖右邊嘅大圓形）。如小童軍團設有活動服，團員章戴活動服；冇活動服就只可戴喺旅巾上（簡報 p14–15）。",
         "quote": "小童軍團員章佩戴在上衣左胸前位置。",
         "conditions": "參加 4 次集會並完成入團要求後，宣誓時由團長佩戴；未宣誓不可佩戴。"
       },
       "en": {
         "name": "Grasshopper Membership Badge",
-        "place": "Wearer's left chest. With a vest or windbreaker, on its left chest.",
+        "place": "Wearer’s left chest (the large circle on the right of the deck p14 figure). Where the pack has an activity uniform the membership badge goes on it; otherwise it may be worn on the neckerchief only (deck pp.14–15).",
         "quote": "Worn on the left chest of the top.",
         "conditions": "Awarded at investiture after 4 meetings and the joining requirements; not worn before investiture."
       },
@@ -304,7 +304,7 @@
       },
       "anchor": {
         "part": "torso",
-        "side": "right",
+        "side": "left",
         "xCm": 7,
         "fromTopCm": 10.5,
         "measured": false
@@ -349,13 +349,13 @@
       "side": "left",
       "zh": {
         "name": "進步獎章（第 1–4 步）",
-        "place": "穿著者左袖，袖口縫線上方中央；四枚排成正方形：下行紅（第 1 步）、啡（第 2 步），上行藍（第 3 步）、綠（第 4 步），同一行相連。長袖上衣戴在相同位置。手冊 P.25 附圖顯示四枚章緊貼白色袖口上方。",
+        "place": "左袖袖口縫線上方 0.4 cm，2×2 方格（簡報 p14 附圖）。",
         "quote": "進步章佩戴在短袖上衣左袖縫線上方中央位置或長袖上衣相同位置。／以正方形排列：左下方為紅色進步獎、右下方為啡色進步獎、左上方為藍色進步獎、右上方為綠色進步獎，紅色及啡色進步獎要相連成一行，藍色及綠色進步獎章要相連成一行，以示一步一步前進。",
         "conditions": "按參與時間頒發：第 1 步約 5–6 個月、第 2 步 11–12 個月、第 3 步 16–18 個月、第 4 步滿 22 個月。"
       },
       "en": {
         "name": "Progress Awards (Steps 1–4)",
-        "place": "Wearer's left sleeve, centred above the cuff seam. The four sit in a square: bottom row red (Step 1) and brown (Step 2), top row blue (Step 3) and green (Step 4); badges in a row touch. Same position on long sleeves. The handbook p.25 figure shows them just above the white cuff.",
+        "place": "Left sleeve, 0.4 cm above the cuff seam, in a 2×2 grid (deck p14 figure).",
         "quote": "Worn centred above the left sleeve seam of a short-sleeved top, or the same position on a long-sleeved top. Square layout: red bottom-left, brown bottom-right, blue top-left, green top-right; each row joined.",
         "conditions": "Given by attendance time: Step 1 about 5–6 months, Step 2 11–12, Step 3 16–18, Step 4 after 22 months."
       },
@@ -370,7 +370,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "aboveCuffSeamCm": 2.5,
+        "aboveCuffSeamCm": 0.4,
         "grid": true,
         "measured": false
       },
@@ -444,13 +444,13 @@
       "side": "left",
       "zh": {
         "name": "小草蜢獎章",
-        "place": "穿著者左袖，進步獎章上方（第三版指引 P.9 附圖）。",
+        "place": "左袖：進步獎章（2×2 方格）上面（簡報 p14 附圖）。如小童軍團設有活動服，全部章戴活動服；冇活動服（例如用校服）就只可戴喺旅巾上（簡報 p14–15）。",
         "quote": "小草蜢獎章及進步獎章－左手袖（個別位置詳見上圖）。",
         "conditions": "完成 4 個進步章或年滿 6 歲可參與小草蜢歷險，七大範疇體驗完成後頒發，不早於 7 歲。"
       },
       "en": {
         "name": "Grasshopper Award",
-        "place": "Wearer's left sleeve, above the Progress Awards (3rd-edition guide, figure on P.9).",
+        "place": "Left sleeve, above the Progress Award grid (deck p14 figure). Where the pack has an activity uniform all badges go on it; where it has none (e.g. school uniform) they may be worn on the neckerchief only (deck pp.14–15).",
         "quote": "Grasshopper Award and Progress Awards – left sleeve (see figure for exact positions).",
         "conditions": "Open after 4 Progress Awards or from age 6; awarded after the seven experience areas, not before age 7."
       },
@@ -465,8 +465,8 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 3,
-        "edge": "top",
+        "aboveBadge": "progress",
+        "gapCm": 1.2,
         "measured": false
       },
       "sources": [

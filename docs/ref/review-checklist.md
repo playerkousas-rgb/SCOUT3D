@@ -262,6 +262,63 @@
 
 ---
 
+## ✅ 已完成：左袖咬合排列（2026-12-06）
+
+### 問題
+
+`compare/rules-new` 嘅左袖 slot 冇設 `honeycomb`，所有專業／活動章塞晒單一 layer：
+
+| 支部 | 修正前 | 修正後 |
+|---|---|---|
+| 童軍 | 111 個章擠 1 行（`row2` max 10）| **18 個排 7 行**（3+2+3+2+3+2+3）|
+| 幼童軍 | `row3b` 29 個章擠 1 格（max 4）| **15 個排 4 行**（4+3+4+4）|
+| 小童軍 | 進步獎章 2×2 同小草蜢章未跟 p14 | **3 行**（2+2+1）|
+
+### 修法
+
+跟 `src/data` 嘅正確格式（`profL`／`activityL`）：
+
+**童軍**（菱形咬合，`pitch 0.5`）：
+```json
+"honeycomb": { "aboveCuffSeamCm": 0.4, "rows": [3,2], "spacingCm": 0.1, "pitch": 0.5, "topFirst": true },
+"layers": [{ "id": "diamond", "gapCm": 0, "max": 18, "from": "front" }],
+"sash": { "max": 16, "min": 12 }
+```
+- 章 rank 按組分：教導組 1–26、服務組 101–117、技能組 201–235、興趣組 301–333（同 `src/data` 一致）
+- 排法：教導 → 服務 → 技能 → 興趣（`topFirst` 令細 rank 喺最上）
+
+**幼童軍**（六角咬合，`rows [4,3]`）：
+```json
+"honeycomb": { "aboveCuffSeamCm": 0.5, "rows": [4,3], "spacingCm": 0.12 },
+"layers": [{ "id": "hex", "gapCm": 0, "max": 11, "from": "front" }]
+```
+- 核心範疇 4 個章改用直接 anchor（`fromShoulderCm`），因為 `honeycomb` 規矩只准一層
+- 21 個活動章嘅 `choices[].layer` 由 `row3b`／`row2`／`row3` 改 `hex`
+
+**小童軍**（PPT p14 附圖）：
+- 進步獎章 2×2 由袖口 0.4cm 起（原本 2.5cm）
+- 小草蜢章改 `aboveBadge: 'progress'`（原本 `fromShoulderCm: 3`，錯位）
+
+### 同時修正嘅重疊
+
+| 支部 | 問題 | 修法 |
+|---|---|---|
+| 小童軍 | `membership` 同 `commemorative` **完全疊埋**（兩個 5×5 章同喺 x=7）| `membership` 改 `side:'left'`（跟 PPT p14 附圖：團員章喺穿著者左胸大圓形）|
+
+### 驗證
+
+```
+grasshopper  左袖  5 個 → 3 行 [2+2+1]
+cub          左袖 15 個 → 4 行 [4+3+4+4]
+scout        左袖 18 個 → 7 行 [3+2+3+2+3+2+3]
+```
+
+**注意**：`placeAll()` 對每個章逐個呼叫 `arrangeSlot([單一個章])`，所以 `max` 截斷唔會喺 `placeAll` 見到。要 call `visible()` 先見到真實分組排版。
+
+---
+
+## 統計
+
 ## 統計
 
 ## 統計

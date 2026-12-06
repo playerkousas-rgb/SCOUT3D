@@ -872,10 +872,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row1",
-        "rank": 50,
         "side": "left",
+        "fromShoulderCm": 3,
+        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1012,10 +1011,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row1",
-        "rank": 50,
         "side": "left",
+        "fromShoulderCm": 3.01,
+        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1152,10 +1150,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row1",
-        "rank": 50,
         "side": "left",
+        "fromShoulderCm": 3.02,
+        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1292,10 +1289,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row1",
-        "rank": 50,
         "side": "left",
+        "fromShoulderCm": 3.03,
+        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -2901,8 +2897,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row2",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 0,
         "side": "left",
         "measured": false
       },
@@ -2966,8 +2962,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row2",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -3031,8 +3027,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row2",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -3096,8 +3092,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row2",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -3161,8 +3157,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -3226,8 +3222,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 5,
         "side": "left",
         "measured": false
       },
@@ -3291,8 +3287,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 6,
         "side": "left",
         "measured": false
       },
@@ -3356,8 +3352,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 7,
         "side": "left",
         "measured": false
       },
@@ -3421,8 +3417,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 8,
         "side": "left",
         "measured": false
       },
@@ -3486,8 +3482,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 9,
         "side": "left",
         "measured": false
       },
@@ -3551,8 +3547,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 10,
         "side": "left",
         "measured": false
       },
@@ -3616,8 +3612,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 11,
         "side": "left",
         "measured": false
       },
@@ -3681,8 +3677,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 12,
         "side": "left",
         "measured": false
       },
@@ -3746,8 +3742,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 13,
         "side": "left",
         "measured": false
       },
@@ -3811,8 +3807,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 14,
         "side": "left",
         "measured": false
       },
@@ -3876,8 +3872,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 15,
         "side": "left",
         "measured": false
       },
@@ -3924,7 +3920,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -3944,7 +3940,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -3964,7 +3960,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -4013,8 +4009,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 16,
         "side": "left",
         "measured": false
       },
@@ -4078,8 +4074,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 17,
         "side": "left",
         "measured": false
       },
@@ -4143,8 +4139,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 18,
         "side": "left",
         "measured": false
       },
@@ -4208,8 +4204,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 19,
         "side": "left",
         "measured": false
       },
@@ -4273,8 +4269,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 20,
         "side": "left",
         "measured": false
       },
@@ -4338,8 +4334,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 21,
         "side": "left",
         "measured": false
       },
@@ -4403,8 +4399,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 22,
         "side": "left",
         "measured": false
       },
@@ -4451,7 +4447,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -4471,7 +4467,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -4491,7 +4487,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -4540,8 +4536,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 23,
         "side": "left",
         "measured": false
       },
@@ -4588,7 +4584,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -4608,7 +4604,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -4628,7 +4624,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -4677,8 +4673,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 24,
         "side": "left",
         "measured": false
       },
@@ -4742,8 +4738,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 25,
         "side": "left",
         "measured": false
       },
@@ -4790,7 +4786,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -4810,7 +4806,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -4830,7 +4826,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -4879,8 +4875,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 26,
         "side": "left",
         "measured": false
       },
@@ -4944,8 +4940,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 27,
         "side": "left",
         "measured": false
       },
@@ -5009,8 +5005,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 28,
         "side": "left",
         "measured": false
       },
@@ -5074,8 +5070,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 29,
         "side": "left",
         "measured": false
       },
@@ -5122,7 +5118,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -5142,7 +5138,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -5162,7 +5158,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -5211,8 +5207,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 30,
         "side": "left",
         "measured": false
       },
@@ -5276,8 +5272,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 31,
         "side": "left",
         "measured": false
       },
@@ -5324,7 +5320,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -5344,7 +5340,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -5364,7 +5360,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -5413,8 +5409,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 32,
         "side": "left",
         "measured": false
       },
@@ -5478,8 +5474,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 33,
         "side": "left",
         "measured": false
       },
@@ -5543,8 +5539,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 34,
         "side": "left",
         "measured": false
       },
@@ -5608,8 +5604,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 35,
         "side": "left",
         "measured": false
       },
@@ -5656,7 +5652,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "silver",
@@ -5676,7 +5672,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         },
         {
           "id": "gold",
@@ -5696,7 +5692,7 @@
               96
             ]
           },
-          "layer": "row3b"
+          "layer": "hex"
         }
       ],
       "default": "none",
@@ -5745,8 +5741,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3b",
-        "rank": 50,
+        "layer": "hex",
+        "rank": 36,
         "side": "left",
         "measured": false
       },
@@ -6012,50 +6008,14 @@
       "fromShoulderCm": 2,
       "layers": [
         {
-          "id": "row1",
+          "id": "hex",
           "gapCm": 0,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "核心範疇徽章"
-        },
-        {
-          "id": "row2",
-          "gapCm": 0.5,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "興趣範疇徽章（第一行）"
-        },
-        {
-          "id": "row3",
-          "gapCm": 0.5,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "興趣範疇徽章（第二行）"
-        },
-        {
-          "id": "row3b",
-          "gapCm": 0.5,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "興趣範疇徽章（第三行）"
-        },
-        {
-          "id": "row4",
-          "gapCm": 0.5,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "世界童軍組織推行的獎章"
-        },
-        {
-          "id": "row5",
-          "gapCm": 0.5,
-          "max": 4,
-          "spacingCm": 0.15,
-          "label": "積極公民系列徽章"
+          "max": 11,
+          "from": "front"
         }
       ],
-      "zh": "穿著者左袖，由上而下五行、每行最多四個（簡報第 17–19 頁，12 吋領最小尺寸童軍衫）：第一行核心範疇徽章；第二及三行興趣範疇徽章；第四行世界童軍組織推行的獎章；第五行積極公民系列徽章。按 8 月 15 日推出的綱要共有超過 50 個徽章；其餘放黃邊章帶（第 20 頁）。",
-      "en": "Wearer’s left sleeve, five rows of up to four (deck pp.17–19, 12-inch minimum collar shirt): row 1 core area; rows 2–3 interest areas; row 4 WOSM awards; row 5 Active Citizen series. Over 50 badges under the 15 August syllabus; the rest go on a yellow-edged sash (p.20).",
+      "zh": "穿著者左袖：第一行核心範疇徽章（最多 4 個）；核心以下係活動徽章（六角形），由袖口縫線上面排起，一行四個、上一行三個咬合排列（綱要 P.7 附圖），模型最多 11 個（三行）——世界童軍組織獎章同積極公民系列唔喺呢個袖排位。",
+      "en": "Wearer’s left sleeve: core-skills badges on the first row (max 4); activity badges (hexagons) below, starting above the cuff seam, four in a row and three in the row above, interlocking (Training Scheme p.7), the model fits up to 11 (three rows) — WOSM and Active Citizen badges are not placed here.",
       "sash": {
         "max": 16,
         "edge": "yellow"
@@ -6066,23 +6026,23 @@
       },
       "sources": [
         {
-          "ref": "PPT",
-          "page": "17"
-        },
-        {
-          "ref": "PPT",
+          "ref": "UH",
           "page": "18"
         },
         {
           "ref": "PPT",
-          "page": "19"
-        },
-        {
-          "ref": "PPT",
-          "page": "20"
+          "page": "18"
         }
       ],
-      "proposalRows": 5
+      "proposalRows": 5,
+      "honeycomb": {
+        "aboveCuffSeamCm": 0.5,
+        "rows": [
+          4,
+          3
+        ],
+        "spacingCm": 0.12
+      }
     }
   },
   "areas": [
