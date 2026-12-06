@@ -4195,10 +4195,28 @@
     ],
     "changed": [
       {
-        "zh": "左袖改為五行：飛行／跳傘、海空／HKAYP、急救／拯溺、世界、積極公民",
-        "en": "Left sleeve becomes five rows",
+        "zh": "左胸上方加香港特區章（7.5 × 5 cm），喺香港章上面；章頂高於正面所有章",
+        "en": "HKSAR Region Badge (7.5 × 5 cm) above the left chest, above the Hong Kong Badge; top higher than every badge on the front",
         "pages": [
-          27
+          12,
+          26
+        ],
+        "red": true
+      },
+      {
+        "zh": "左袖改五行：第一行飛行／跳傘章（或取消佩戴於制服上）、第二行海空及香港青年獎勵計劃、第三行急救、拯溺、第四行世界童軍、第五行積極公民",
+        "en": "Left sleeve becomes five rows: 1 flight/parachute (or removed), 2 sea/air/HKYA, 3 first aid + lifesaving, 4 WOSM, 5 Active Citizen",
+        "pages": [
+          11,
+          26
+        ],
+        "red": true
+      },
+      {
+        "zh": "備註：現時榮譽童軍獎章持有人可於樂行童軍制服佩戴 ATAS 標誌；惟從相片可見手袖已經沒有位置（跳傘章比飛行章高）",
+        "en": "Note: current Queen’s Scout Award holders may wear the ATAS emblem on the Rover uniform, but the photos show there is no room left on the sleeve (the parachute badge sits above the flight badge)",
+        "pages": [
+          28
         ],
         "red": false
       }

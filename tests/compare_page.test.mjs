@@ -119,7 +119,7 @@ test('比對頁：「新」頁有新建議（2026-12-01 工作小組簡報）', 
   assert.equal(doc.getElementById('cv-new-one-wrap').dataset.empty ?? 'false', 'false', '新頁要有圖');
   const txt = doc.getElementById('new-status').textContent;
   assert.match(txt, /童軍 · 新建議/);
-  assert.match(txt, /左袖 1 行/);
+  assert.match(txt, /左袖 6 行/);
   assert.match(txt, /紅字/);
   assert.match(doc.getElementById('chip-meta-new').textContent, /新建議/);
   // 6 個支部全部出得圖（真實 fetch 讀檔）

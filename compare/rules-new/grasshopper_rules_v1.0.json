@@ -67,6 +67,15 @@
         "zh": "PPT_CCC_R2_20261202 V3（Google Drive 1BhzIU4c5ApOgqYLQor4glDsvx6M8NuYh）；第 4–6 頁領袖準則、第 7–9 頁領袖建議、第 10–13 頁成員準則、第 14–15 頁小童軍、第 16–20 頁幼童軍、第 21–23 頁童軍、第 24–25 頁深資童軍、第 26–28 頁樂行童軍",
         "en": "PPT_CCC_R2_20261202 V3 (Google Drive 1BhzIU4c5ApogqYLQor4glDsvx6M8NuYh): pp.4–6 leader principles, pp.7–9 leader proposal, pp.10–13 member principles, pp.14–15 Grasshopper, pp.16–20 Cub, pp.21–23 Scout, pp.24–25 Venture, pp.26–28 Rover"
       }
+    },
+    "PC04/2024": {
+      "zh": "香港童軍總會《政策通告 第 04/2024 號：香港特別行政區區旗布章》",
+      "en": "SAHK Policy Circular No. 04/2024: HKSAR Regional Flag Badge",
+      "edition": {
+        "zh": "2024-05-01；香港特區章 7.5 × 5 厘米、左胸上方、章頂高於制服正面所有徽章",
+        "en": "1 May 2024; HKSAR Region Badge 7.5 × 5 cm, above the left chest, top higher than every badge on the front"
+      },
+      "url": "https://www.scout.org.hk/uploads/tc/circulars/16350/policycircular_042024_c_v2.pdf"
     }
   },
   "garments": [
@@ -428,6 +437,61 @@
           "brown"
         ]
       }
+    },
+    {
+      "id": "hktRegion",
+      "required": false,
+      "side": "left",
+      "occasion": "approvedActivity",
+      "zh": {
+        "name": "香港特區章",
+        "place": "左胸上方（小童軍冇胸袋，用絕對位置）。章頂高於正面所有章。",
+        "quote": "香港特別行政區區旗布章尺寸為 7.5 厘米乘 5 厘米，佩戴於童軍制服左胸袋上方，章頂必須高於制服正面所有徽章及勳章。",
+        "conditions": "只限獲批准之「指定活動」佩戴；須獲本會及香港特別行政區政府批准；遵守《區旗及區徽條例》（第 260 章）。"
+      },
+      "en": {
+        "name": "Hong Kong SAR Region Badge",
+        "place": "Upper left chest (Grasshoppers have no chest pocket, so an absolute position is used). Top above every badge on the front.",
+        "quote": "The HKSAR flag badge measures 7.5 cm by 5 cm and is worn above the left chest pocket; the top must be higher than every badge and award on the front.",
+        "conditions": "Worn only at approved designated activities; requires Association and HKSAR Government approval; comply with the Regional Flag and Regional Emblem Ordinance (Cap. 260)."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 7.5,
+        "hCm": 5,
+        "measured": true,
+        "ref": "PC04/2024",
+        "page": "1"
+      },
+      "anchor": {
+        "part": "torso",
+        "side": "left",
+        "xCm": 6,
+        "fromTopCm": 5,
+        "measured": true,
+        "pocketHug": 0.5,
+        "note": {
+          "zh": "章頂高於正面所有章（政策通告 04/2024）；小童軍冇胸袋，所以用絕對位置（離肩 5 厘米）。",
+          "en": "Top above every badge on the front (PC 04/2024); no chest pocket for Grasshoppers, so an absolute position (5 cm below the shoulder) is used."
+        }
+      },
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "14"
+        },
+        {
+          "ref": "PC04/2024",
+          "page": "1"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/hksar_region_flag.webp",
+        "ref": "PC04/2024",
+        "page": "1"
+      },
+      "sweater": false
     },
     {
       "id": "grasshopperAward",
@@ -864,14 +928,56 @@
       "en": "Working Group proposal, 1 Dec 2026"
     },
     "source": "PPT_CCC_R2_20261202 V3",
-    "rows": [],
+    "rows": [
+      {
+        "id": "sleeveL",
+        "zh": "左袖：小草蜢章＋進步獎章（2×2）",
+        "en": "Left sleeve: Grasshopper + progress badges (2×2)",
+        "pages": [
+          14
+        ]
+      },
+      {
+        "id": "chestL",
+        "zh": "左胸上方：香港特區章；左胸：團員章",
+        "en": "Above left chest: HKSAR Region Badge; left chest: membership badge",
+        "pages": [
+          14,
+          27
+        ]
+      },
+      {
+        "id": "necker",
+        "zh": "旅巾（冇活動服時）：團員章、小草蜢章、進步獎章",
+        "en": "Neckerchief (when there is no activity uniform): membership, Grasshopper and progress badges",
+        "pages": [
+          15
+        ]
+      }
+    ],
     "changed": [
       {
-        "zh": "活動服：團員章、小草蜢章、進步獎章戴喺活動服；冇活動服就只戴旅巾",
-        "en": "Activity uniform: membership, Grasshopper and Progress badges on the activity uniform; otherwise neckerchief only",
+        "zh": "左胸上方加香港特區章（7.5 × 5 cm），章頂高於正面所有章",
+        "en": "HKSAR Region Badge (7.5 × 5 cm) added above the left chest, top above every badge on the front",
+        "pages": [
+          27
+        ],
+        "red": true
+      },
+      {
+        "zh": "穿著活動服時：團員章、小草蜢章、進步獎章全部戴活動服（冇活動服就戴旅巾）",
+        "en": "In activity uniform: membership, Grasshopper and progress badges all go on the uniform (on the neckerchief if there is none)",
         "pages": [
           14,
           15
+        ],
+        "red": false
+      },
+      {
+        "zh": "左袖：小草蜢章＋進步獎章（2×2）",
+        "en": "Left sleeve: Grasshopper badge + progress badges (2×2)",
+        "pages": [
+          14
         ],
         "red": false
       }

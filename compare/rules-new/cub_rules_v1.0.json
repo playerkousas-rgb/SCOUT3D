@@ -6001,19 +6001,35 @@
     ],
     "changed": [
       {
-        "zh": "左袖改為五行、每行最多四個",
-        "en": "Left sleeve becomes five rows of up to four",
+        "zh": "右袖加幼童軍隊長章、優異旅團章",
+        "en": "Right sleeve gains the Sixer and Meritorious Group badges",
         "pages": [
-          17,
-          18
+          10
         ],
-        "red": false
+        "red": true
       },
       {
-        "zh": "新增黃邊章帶放其餘徽章",
-        "en": "New yellow-edged sash for the remaining badges",
+        "zh": "左袖改五行：第一行核心範疇徽章、第二至三行興趣範疇徽章、第四行世界童軍組織推行嘅獎章、第五行積極公民系列徽章",
+        "en": "Left sleeve becomes five rows: 1 core-area badges, 2–3 interest-area badges, 4 WOSM badges, 5 Active Citizen series",
+        "pages": [
+          10,
+          18
+        ],
+        "red": true
+      },
+      {
+        "zh": "建議加設章帶（如童軍專章帶），以黃色邊取代紅色邊以示支部特色；其餘興趣範疇徽章、世界童軍組織獎章及積極公民系列放專章帶",
+        "en": "Add a badge sash (like the Scout proficiency sash) with a yellow instead of red border; remaining interest-area, WOSM and Active Citizen badges go on the sash",
         "pages": [
           20
+        ],
+        "red": true
+      },
+      {
+        "zh": "左袖每行最多 4 個活動徽章",
+        "en": "Max 4 activity badges per row on the left sleeve",
+        "pages": [
+          17
         ],
         "red": false
       }

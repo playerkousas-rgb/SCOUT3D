@@ -10592,28 +10592,59 @@
     "source": "PPT_CCC_R2_20261202 V3",
     "rows": [
       {
+        "id": "row1",
+        "max": 10,
+        "zh": "第一行：海、空及香港青年獎勵計劃徽章",
+        "en": "Row 1: Sea, Air and HKYA badges",
+        "pages": [
+          22
+        ]
+      },
+      {
         "id": "row2",
         "max": 10,
-        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章（合共最多 10 個）"
+        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章（合共最多 10 個）",
+        "en": "Rows 2–5: instructional / service / skill / interest proficiency badges (max 10 in total)",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "id": "row6",
+        "max": 4,
+        "zh": "第六行：世界童軍組織推行嘅獎章（最多 4 個）",
+        "en": "Row 6: WOSM badges (max 4)",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "id": "row7",
+        "max": 4,
+        "zh": "第七行：積極公民系列徽章（最多 4 個）",
+        "en": "Row 7: Active Citizen series badges (max 4)",
+        "pages": [
+          22
+        ]
+      },
+      {
+        "id": "sash",
+        "zh": "放唔落嘅專章放專章帶",
+        "en": "Proficiency badges that do not fit go on the sash",
+        "pages": [
+          23
+        ]
+      },
+      {
+        "id": "rightSleeve",
+        "zh": "右袖：旅章、區章、地域章、小隊章、隊長章、優異旅團章",
+        "en": "Right sleeve: troop, district, region, patrol, Patrol Leader, Meritorious Group badges",
+        "pages": [
+          10
+        ]
       }
     ],
     "changed": [
-      {
-        "zh": "左袖改為七行，第二至五行最多 10 個、世界章最多 4 個、積極公民最多 4 個",
-        "en": "Left sleeve becomes seven rows; max 10 across rows 2–5, max 4 WOSM, max 4 Active Citizen",
-        "pages": [
-          22
-        ],
-        "red": false
-      },
-      {
-        "zh": "其餘專章放專章帶",
-        "en": "Remaining proficiency badges go on the sash",
-        "pages": [
-          23
-        ],
-        "red": false
-      },
       {
         "zh": "右袖加隊長章、優異旅團章",
         "en": "Right sleeve gains the Patrol Leader and Meritorious Group badges",
@@ -10621,6 +10652,30 @@
           10
         ],
         "red": true
+      },
+      {
+        "zh": "左袖改為七行，第二至五行最多 10 個、世界章最多 4 個、積極公民最多 4 個",
+        "en": "Left sleeve becomes seven rows; max 10 across rows 2–5, max 4 WOSM, max 4 Active Citizen",
+        "pages": [
+          22
+        ],
+        "red": true
+      },
+      {
+        "zh": "其餘專章放專章帶",
+        "en": "Remaining proficiency badges go on the sash",
+        "pages": [
+          23
+        ],
+        "red": true
+      },
+      {
+        "zh": "左袖第一行：海、空及香港青年獎勵計劃徽章；第二行教導組；第三行服務組；第四行技能組；第五行興趣組",
+        "en": "Left sleeve row 1: Sea, Air and HKYA badges; row 2 instructional; row 3 service; row 4 skill; row 5 interest",
+        "pages": [
+          22
+        ],
+        "red": false
       }
     ],
     "sash": {

@@ -8050,22 +8050,55 @@
     ],
     "changed": [
       {
-        "zh": "左袖改為五行：飛行／跳傘、急救、拯溺、服務段章、ATAS",
-        "en": "Left sleeve becomes five rows: Flying/Parachute, First Aid, Lifesaving, Service Bars, ATAS",
+        "zh": "左胸上方加香港特區章（7.5 × 5 cm）；香港章喺右胸袋中間（維持不變）",
+        "en": "HKSAR Region Badge (7.5 × 5 cm) above the left chest; the Hong Kong Badge stays centred on the right chest pocket",
         "pages": [
-          4,
+          8,
+          12
+        ],
+        "red": true
+      },
+      {
+        "zh": "左袖第一行飛行／跳傘章（或取消佩戴於制服上）、第二行急救、第三行拯溺、第四行服務段章、第五行 ATAS 標誌",
+        "en": "Left sleeve row 1 flight/parachute (or removed), row 2 first aid, row 3 lifesaving, row 4 service bars, row 5 ATAS emblem",
+        "pages": [
           9
         ],
         "red": true
       },
       {
-        "zh": "右胸袋蓋：工蜂章／榮譽童軍／貝登堡「三選一」，放袋蓋中央",
-        "en": "Right pocket flap: Bee / Queen’s Scout / Baden-Powell (choose one), centred on the flap",
+        "zh": "右袖加總會總部章",
+        "en": "Right sleeve gains the HQ badge",
+        "pages": [
+          4
+        ],
+        "red": true
+      },
+      {
+        "zh": "右胸袋蓋：榮譽童軍獎章領袖標誌／貝登堡獎章領袖標誌／工蜂章（三選一），放右胸袋蓋中央",
+        "en": "Right pocket flap: Queen’s Scout Leader emblem / Baden-Powell Award Leader emblem / Bee badge (choose one), centred on the right pocket flap",
         "pages": [
           6,
           8
         ],
         "red": true
+      },
+      {
+        "zh": "右胸袋：香港章",
+        "en": "Right chest pocket: Hong Kong Badge",
+        "pages": [
+          6,
+          8
+        ],
+        "red": false
+      },
+      {
+        "zh": "左胸袋蓋：布質名牌、民政及青少年事務局局長嘉許",
+        "en": "Left pocket flap: cloth name tag, Secretary for Home and Youth Affairs commendation",
+        "pages": [
+          5
+        ],
+        "red": false
       }
     ]
   }

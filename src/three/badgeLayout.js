@@ -277,10 +277,10 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         // 香港特區章：y 稍後由 placeRegionBadge 重算（要同時滿足「章頂高過所有章」同「喺左胸袋上方」）
         // capY = 上限（唔可以高過 anchor.fromTopCm 嘅位置）；minCenterY = 下限（章底要喺袋蓋頂之上）
         const capY = b.id === 'hktRegion' && a.fromTopCm != null ? top - a.fromTopCm + h2 / 2 : undefined;
-        const minCenterY = b.id === 'hktRegion' && a.pocketHug != null ? top - B.pocket.top + a.pocketHug + h2 / 2 : undefined;
-        const pocketTopY = b.id === 'hktRegion' ? top - B.pocket.top : undefined;
+        const minCenterY = b.id === 'hktRegion' && a.pocketHug != null && B.pocket ? top - B.pocket.top + a.pocketHug + h2 / 2 : undefined;
+        const pocketTopY = b.id === 'hktRegion' && B.pocket ? top - B.pocket.top : undefined;
         // 同一個「左胸直行」嘅章（香港章、服務年星…）：同特區章由上至下疊（簡報 p24 相片）
-        const stackCol = b.id !== 'hktRegion' && a.pocket === 'aboveFlap' && a.side === 'left' ? true : undefined;
+        const stackCol = b.id !== 'hktRegion' && ((a.pocket === 'aboveFlap' && a.side === 'left') || (a.side === 'left' && !a.pocket && a.xCm != null && a.fromTopCm != null && a.part === 'torso')) ? true : undefined;
         out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...(minCenterY != null ? { minCenterY } : {}), ...(pocketTopY != null ? { pocketTopY } : {}), ...(stackCol ? { stackCol } : {}), ...extra });
       }
       continue;

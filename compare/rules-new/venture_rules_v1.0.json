@@ -4933,12 +4933,31 @@
     ],
     "changed": [
       {
-        "zh": "左袖改為六行：飛行／跳傘、海空／HKAYP、段章、金帶、中間急救／拯溺／世界／積極公民、世界／積極公民",
-        "en": "Left sleeve becomes six rows",
+        "zh": "左胸上方加香港特區章（7.5 × 5 cm），喺香港章上面；章頂高於正面所有章",
+        "en": "HKSAR Region Badge (7.5 × 5 cm) above the left chest, above the Hong Kong Badge; top higher than every badge on the front",
         "pages": [
+          12,
+          24
+        ],
+        "red": true
+      },
+      {
+        "zh": "左袖改六行：第一行飛行／跳傘章（或取消佩戴於制服上）、第二行海空及香港青年獎勵計劃、第三行段章、第四行金帶、第五至六行中間：急救、拯溺、世界童軍、積極公民",
+        "en": "Left sleeve becomes six rows: 1 flight/parachute (or removed from uniform), 2 sea/air/HKYA, 3 stage badges, 4 gold bars, 5–6 first aid, lifesaving, WOSM, Active Citizen",
+        "pages": [
+          11,
           25
         ],
-        "red": false
+        "red": true
+      },
+      {
+        "zh": "飛行章／跳傘章可以取消佩戴於制服上",
+        "en": "The flight/parachute badge may be removed from the uniform",
+        "pages": [
+          11,
+          25
+        ],
+        "red": true
       }
     ],
     "stageVariants": {
