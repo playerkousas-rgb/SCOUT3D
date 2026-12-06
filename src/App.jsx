@@ -8,6 +8,8 @@ import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
 import { isProgressAward } from './lib/progressAwards.js';
 import ErrorBoundary from './ui/ErrorBoundary.jsx';
+import CompareThree from './ui/CompareThree.jsx';
+import { loadNewRules } from './data/newRules.js';
 import { safeGet, safeSet } from './lib/safeStorage.js';
 import ExportPanel from './ExportPanel.jsx';
 import { Segmented, Switch, Sources } from './ui/controls.jsx';
@@ -1136,6 +1138,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   const tabs = [
     ['outfit', t('tab.outfit')],
     ['badges', t('tab.badges')],
+    ['compare', t('tab.compare')],
     ['rules', t('tab.rules')],
     ['sources', t('tab.sources')],
   ];
@@ -1305,6 +1308,9 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 <RulesTab section={section} rules={RULES} variant={outfit.variant} outfit={outfit} badges={badges} picks={artPicks} />
               </>
             )}
+            {tab === 'compare' && (
+              <CompareTab section={section} gender={outfit.gender} rules={RULES} lang={lang} />
+            )}
             {tab === 'sources' && <SourcesTab />}
           </div>
         </aside>
@@ -1336,6 +1342,50 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           {toast}
         </div>
       )}
+    </div>
+  );
+}
+
+/* ---------- 比較分頁：現有 · 新建議 · 比較（v30） ---------- */
+/**
+ * 用戶 2026-12-06：「我就係要比較新建議同現有既分別」「直接出三格 現有 新建議 比較，好似D人買IPHONE甘」
+ *
+ * 之前個比對頁係 `compare/index.html`（dev-only 靜態頁），Vercel 生產環境根本冇嗰個目錄
+ * （`compare/` 唔會入 dist、`tools/` 喺 .vercelignore 被排除）→ 用戶喺正式網址只見到白畫面。
+ * 而家做成 app 內一個正式分頁，用 CPU 光柵化出圖（唔靠 WebGL，手機都出得到）。
+ */
+function CompareTab({ section, gender = 'boy', rules, lang }) {
+  const { t } = useLang();
+  const [newRules, setNewRules] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    setFailed(false);
+    setNewRules(null);
+    loadNewRules(section)
+      .then((r) => live && setNewRules(r))
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [section]);
+
+  return (
+    <div className="cmpanel">
+      <div className="cmpanel__head">
+        <h2 className="cmpanel__title">{t('cmp.title')}</h2>
+        <p className="cmpanel__sub">{t('cmp.sub')}</p>
+      </div>
+      <ErrorBoundary lang={lang} className="boundary boundary--full">
+        {failed ? (
+          <p className="cmpanel__msg">{t('cmp.nonew')}</p>
+        ) : newRules ? (
+          <CompareThree section={section} gender={gender} lang={lang} oldRules={rules} newRules={newRules} />
+        ) : (
+          <p className="cmpanel__msg">{t('cmp.loading')}</p>
+        )}
+      </ErrorBoundary>
     </div>
   );
 }

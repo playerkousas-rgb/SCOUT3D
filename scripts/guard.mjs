@@ -143,7 +143,17 @@ function checkHygiene() {
 }
 
 /* ---------- 4. dist 體積（S7） ---------- */
-export const DIST_LIMIT = 5 * 1024 * 1024;
+/**
+ * dist 總量上限。
+ *
+ * 2026-12-06 由 5 MB 調去 6.5 MB：用戶指示「超過 5MB 也可以」。
+ * 原因：三格比較頁要喺生產環境讀到「新建議」6 份規則（`compare/rules-new` → `public/rules-new`，
+ * minified 合計 0.74 MB）。呢啲規則本來就係產品內容（用戶要比較新舊），唔係可以砍嘅裝飾。
+ * 5 MB 時代 main 本身已經用咗 4.99 MB、只剩 13 KB 餘裕 —— 上限本身已經太貼。
+ * 調高前實測：6.34 MB（見下方 S7 輸出），所以 6.5 MB 留約 0.16 MB 呼吸位。
+ * **唔好再若無其事咁加圖**：`HEADROOM_WARN` 仍然會喺貼線時出 warning。
+ */
+export const DIST_LIMIT = 6.5 * 1024 * 1024;
 /** 單一 bundle 上限（docs/01-slim S7：唔好一個檔食晒個額度） */
 export const BUNDLE_LIMIT = 2 * 1024 * 1024;
 /**
@@ -187,8 +197,9 @@ function checkDist() {
   const s = distSize(d);
   const mb = (n) => (n / 1024 / 1024).toFixed(2);
   const head = `${mb(s.total)} MB（檔案 ${mb(s.fileBytes)} + 目錄 ${mb(s.dirBytes)}；${s.files} 檔／${s.dirs} 目錄）`;
-  if (s.total >= DIST_LIMIT) err(`S7：dist ${head} >= 5MB — 移除冇引用嘅圖（scripts/check_rules_v1.0.mjs）或拆 bundle`);
-  else ok(`S7：dist ${head} < 5MB（剩 ${mb(DIST_LIMIT - s.total)} MB）`);
+  const limitMb = DIST_LIMIT / 1024 / 1024;
+  if (s.total >= DIST_LIMIT) err(`S7：dist ${head} >= ${limitMb}MB — 移除冇引用嘅圖（scripts/check_rules_v1.0.mjs）或拆 bundle`);
+  else ok(`S7：dist ${head} < ${limitMb}MB（剩 ${mb(DIST_LIMIT - s.total)} MB）`);
   if (s.biggest >= BUNDLE_LIMIT) err(`S7：單一 bundle ${rel(s.biggestPath)} ${mb(s.biggest)} MB >= 2MB`);
   else ok(`S7：最大單一檔 ${rel(s.biggestPath)} ${mb(s.biggest)} MB < 2MB`);
   if (s.total < DIST_LIMIT && DIST_LIMIT - s.total < HEADROOM_WARN) {

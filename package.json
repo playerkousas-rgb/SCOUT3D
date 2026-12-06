@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "node scripts/sync_index_v1.0.mjs && vite --host 0.0.0.0 --port 5173",
-    "build": "node scripts/sync_index_v1.0.mjs --check && node scripts/check_rules_v1.0.mjs && vite build",
+    "build": "node scripts/sync_index_v1.0.mjs --check && node scripts/sync_new_rules.mjs && node scripts/check_rules_v1.0.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "check": "node scripts/check_rules_v1.0.mjs",
     "test": "node --test",
