@@ -274,9 +274,11 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         const px = a.fitArt && b.choices?.find((c) => c.id === o.choice)?.art?.px;
         const { w: w2, h: h2 } = px ? fitPx(px, w, h) : { w, h };
         const y2 = a.pocket === 'bottom' ? y + h2 / 2 : y;
-        // 香港特區章：y 稍後由 placeRegionBadge 按「最高章」重算；capY 係上限（唔可以高過 fromTopCm 嗰個位置）
+        // 香港特區章：y 稍後由 placeRegionBadge 重算（要同時滿足「章頂高過所有章」同「喺左胸袋上方」）
+        // capY = 上限（唔可以高過 anchor.fromTopCm 嘅位置）；minCenterY = 下限（章底要喺袋蓋頂之上）
         const capY = b.id === 'hktRegion' && a.fromTopCm != null ? top - a.fromTopCm + h2 / 2 : undefined;
-        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...extra });
+        const minCenterY = b.id === 'hktRegion' && a.pocketHug != null ? top - B.pocket.top + a.pocketHug + h2 / 2 : undefined;
+        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...(minCenterY != null ? { minCenterY } : {}), ...extra });
       }
       continue;
     }
@@ -473,12 +475,17 @@ export function visible(placements, state, { invested, school = false, unavailab
 /**
  * 香港特區章（《政策通告》04/2024）：「章頂必須高於制服正面所有徽章及勳章」。
  *
+ * 留意守則講嘅係**章頂**（top edge），唔係章底 ——
+ *   要求：特區章頂 ≥ 其他所有章嘅頂（可以同下面啲章有重疊，因為
+ *         特區章喺左胸、勳章排喺右胸，橫向根本唔會撞）。
+ *   唔係：特區章底 ≥ 最高章頂（咁會令個章浮喺胸口半空，太高太怪）。
+ *
  * 一定要喺 arrangeRacks 之後才定位 —— 因為右胸勳章排（用戶叫「PAN PAN」：
  * 優良服務、大露營紀念、長期服務…）係「每行 3 條、多過 3 條就向上開新行」，
  * 戴幾多條決定咗排頂有幾高。左胸又係由袋蓋向上疊（會員章、和平使者章、名牌）。
  *
- * 做法：搵晒兩邊最高嗰個章頂，特區章貼喺佢上面（gap 1 厘米）；
- * 再用 anchor.fromTopCm 做上限（唔可以高過肩線嗰個位置，否則穿頸／壓領巾）。
+ * 做法：搵晒兩邊最高嗰個章頂 H，令特區章頂 = H + 1 厘米間隙。
+ * 再用 anchor.fromTopCm 做上限（唔可以高過，否則穿頸／壓領巾）。
  * → 勳章排越多行，特區章就自動推得越高（用戶講嘅「推高」概念）。
  */
 export function placeRegionBadge(list) {
@@ -486,11 +493,15 @@ export function placeRegionBadge(list) {
   if (!region) return list;
   const others = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
   if (!others.length) return list;
-  const gap = 1.0; // 特區章底同下面最高章之間留 1 厘米
-  const highest = others.reduce((m, p) => Math.max(m, p.y + p.h / 2), -Infinity);
-  const want = highest + gap + region.h / 2;
+  const gap = 1.0; // 特區章**頂**要比最高章**頂**高 1 厘米
+  const highestTop = others.reduce((m, p) => Math.max(m, p.y + p.h / 2), -Infinity);
+  // 條件一（政策通告）：章頂 ≥ 其他章頂 + gap
+  let y = highestTop + gap - region.h / 2;
+  // 條件二（簡報 p.5）：特區章喺「左胸袋上方」——章底唔可以跌入袋身
+  if (region.minCenterY != null) y = Math.max(y, region.minCenterY);
+  // 上限：唔可以高過 fromTopCm 定義嘅位置（穿頸／壓領巾）
   const cap = region.capY; // 由 placeAll 傳入（見 anchor.fromTopCm）
-  const y = Number.isFinite(cap) ? Math.min(want, cap) : want;
+  if (Number.isFinite(cap)) y = Math.min(y, cap);
   return list.map((p) => (p === region ? { ...p, y } : p));
 }
 

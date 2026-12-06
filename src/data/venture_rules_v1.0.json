@@ -1125,9 +1125,10 @@
         "topPriority": true,
         "measured": true,
         "note": {
-          "zh": "由肩線量至章頂 2.5 厘米（章中心 5.0 厘米）；比制服正面所有徽章高，故香港章喺指定活動期間讓位。",
-          "en": "Top edge 2.5 cm below the shoulder line (centre 5.0 cm) — higher than every badge on the front, so the Hong Kong Badge gives way during designated activities."
-        }
+          "zh": "章頂高於制服正面所有徽章（政策通告 04/2024），而且章底喺左胸袋蓋頂上方（簡報 p.5）；實際 cm 由 placeRegionBadge 按當時戴咗幾多章計。",
+          "en": "Top edge above every badge on the front (PC 04/2024), bottom edge above the left chest-pocket flap (slide p.5); the exact cm is computed by placeRegionBadge from what is actually worn."
+        },
+        "pocketHug": 0.5
       },
       "sources": [
         {
