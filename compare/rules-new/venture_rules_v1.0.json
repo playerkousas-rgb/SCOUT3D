@@ -1241,6 +1241,38 @@
       "anchorNote": {
         "zh": "簡報將此章放喺左袖第 3 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 3 of the left sleeve."
+      },
+      "alternates": [
+        {
+          "id": "legacy2x2",
+          "zh": "舊式 2×2（段章前／後，金帶喺下面）",
+          "en": "Legacy 2×2 (stage badges front/back, gold bars beneath)",
+          "anchor": {
+            "part": "sleeve",
+            "side": "left",
+            "aboveCuffSeamCm": 8.3,
+            "towards": "front",
+            "offsetCm": 4.6,
+            "edge": "bottom",
+            "measured": true
+          },
+          "when": {
+            "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就用呢個",
+            "en": "Use when there are no Active Citizen / WOSM / First Aid / Lifesaving badges"
+          },
+          "sources": [
+            {
+              "ref": "PPT",
+              "page": "25"
+            }
+          ]
+        }
+      ],
+      "variantNote": {
+        "zh": "簡報第 25 頁用一行四個（1×4）；但段章係進度性獎章（唔似專科章「考咗唔聯」），如果冇第 5、6 行嘅章，跟返舊制 2×2 一樣可以。最終著嘅係成員，兩種釘法都留低。",
+        "en": "The deck (p.25) shows one row of four; but stage badges are progressive, not proficiency badges that vanish when not renewed — with rows 5–6 empty the legacy 2×2 still works. Both layouts are kept because the members choose.",
+        "deckPage": 25,
+        "userRaised": "2026-12-06（朋友喺簡介會提出）"
       }
     },
     {
@@ -1310,6 +1342,38 @@
       "anchorNote": {
         "zh": "簡報將此章放喺左袖第 4 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 4 of the left sleeve."
+      },
+      "alternates": [
+        {
+          "id": "legacy2x2",
+          "zh": "舊式 2×2（段章前／後，金帶喺下面）",
+          "en": "Legacy 2×2 (stage badges front/back, gold bars beneath)",
+          "anchor": {
+            "part": "sleeve",
+            "side": "left",
+            "aboveCuffSeamCm": 6.4,
+            "towards": "front",
+            "offsetCm": 4.6,
+            "edge": "bottom",
+            "measured": true
+          },
+          "when": {
+            "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就用呢個",
+            "en": "Use when there are no Active Citizen / WOSM / First Aid / Lifesaving badges"
+          },
+          "sources": [
+            {
+              "ref": "PPT",
+              "page": "25"
+            }
+          ]
+        }
+      ],
+      "variantNote": {
+        "zh": "簡報第 25 頁用一行四個（1×4）；但段章係進度性獎章（唔似專科章「考咗唔聯」），如果冇第 5、6 行嘅章，跟返舊制 2×2 一樣可以。最終著嘅係成員，兩種釘法都留低。",
+        "en": "The deck (p.25) shows one row of four; but stage badges are progressive, not proficiency badges that vanish when not renewed — with rows 5–6 empty the legacy 2×2 still works. Both layouts are kept because the members choose.",
+        "deckPage": 25,
+        "userRaised": "2026-12-06（朋友喺簡介會提出）"
       }
     },
     {
@@ -1375,6 +1439,38 @@
       "anchorNote": {
         "zh": "簡報將此章放喺左袖第 3 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 3 of the left sleeve."
+      },
+      "alternates": [
+        {
+          "id": "legacy2x2",
+          "zh": "舊式 2×2（段章前／後，金帶喺下面）",
+          "en": "Legacy 2×2 (stage badges front/back, gold bars beneath)",
+          "anchor": {
+            "part": "sleeve",
+            "side": "left",
+            "aboveCuffSeamCm": 8.3,
+            "towards": "back",
+            "offsetCm": 4.6,
+            "edge": "bottom",
+            "measured": true
+          },
+          "when": {
+            "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就用呢個",
+            "en": "Use when there are no Active Citizen / WOSM / First Aid / Lifesaving badges"
+          },
+          "sources": [
+            {
+              "ref": "PPT",
+              "page": "25"
+            }
+          ]
+        }
+      ],
+      "variantNote": {
+        "zh": "簡報第 25 頁用一行四個（1×4）；但段章係進度性獎章（唔似專科章「考咗唔聯」），如果冇第 5、6 行嘅章，跟返舊制 2×2 一樣可以。最終著嘅係成員，兩種釘法都留低。",
+        "en": "The deck (p.25) shows one row of four; but stage badges are progressive, not proficiency badges that vanish when not renewed — with rows 5–6 empty the legacy 2×2 still works. Both layouts are kept because the members choose.",
+        "deckPage": 25,
+        "userRaised": "2026-12-06（朋友喺簡介會提出）"
       }
     },
     {
@@ -1440,6 +1536,38 @@
       "anchorNote": {
         "zh": "簡報將此章放喺左袖第 4 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 4 of the left sleeve."
+      },
+      "alternates": [
+        {
+          "id": "legacy2x2",
+          "zh": "舊式 2×2（段章前／後，金帶喺下面）",
+          "en": "Legacy 2×2 (stage badges front/back, gold bars beneath)",
+          "anchor": {
+            "part": "sleeve",
+            "side": "left",
+            "aboveCuffSeamCm": 6.4,
+            "towards": "back",
+            "offsetCm": 4.6,
+            "edge": "bottom",
+            "measured": true
+          },
+          "when": {
+            "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就用呢個",
+            "en": "Use when there are no Active Citizen / WOSM / First Aid / Lifesaving badges"
+          },
+          "sources": [
+            {
+              "ref": "PPT",
+              "page": "25"
+            }
+          ]
+        }
+      ],
+      "variantNote": {
+        "zh": "簡報第 25 頁用一行四個（1×4）；但段章係進度性獎章（唔似專科章「考咗唔聯」），如果冇第 5、6 行嘅章，跟返舊制 2×2 一樣可以。最終著嘅係成員，兩種釘法都留低。",
+        "en": "The deck (p.25) shows one row of four; but stage badges are progressive, not proficiency badges that vanish when not renewed — with rows 5–6 empty the legacy 2×2 still works. Both layouts are kept because the members choose.",
+        "deckPage": 25,
+        "userRaised": "2026-12-06（朋友喺簡介會提出）"
       }
     },
     {
@@ -4667,6 +4795,20 @@
       ],
       "zh": "穿著者左袖，由上而下六行（簡報第 25 頁，14 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行段章；第四行金帶；第五行中間急救章、拯溺章、世界童軍組織推行的獎章／積極公民系列徽章；第六行世界童軍組織推行的獎章／積極公民系列徽章。",
       "en": "Wearer’s left sleeve, six rows from the shoulder (deck p.25, 14-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 Stage badges; row 4 Gold bars; row 5 First Aid/Lifesaving/WOSM/Active Citizen in the middle; row 6 WOSM/Active Citizen.",
+      "stageVariants": {
+        "A": {
+          "zh": "新式 1×4：段章一行、金帶一行",
+          "en": "New 1×4: one row of stage badges, one row of gold bars"
+        },
+        "B": {
+          "zh": "舊式 2×2：段章前／後、金帶喺下面",
+          "en": "Legacy 2×2: stage badges front/back, gold bars beneath"
+        },
+        "whenB": {
+          "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就自動用 2×2",
+          "en": "Use 2×2 when there are no Active Citizen / WOSM / First Aid / Lifesaving badges (rows 5–6 empty)"
+        }
+      },
       "sources": [
         {
           "ref": "PPT",
@@ -4723,6 +4865,20 @@
         ],
         "red": false
       }
-    ]
+    ],
+    "stageVariants": {
+      "A": {
+        "zh": "新式 1×4：段章一行、金帶一行",
+        "en": "New 1×4: one row of stage badges, one row of gold bars"
+      },
+      "B": {
+        "zh": "舊式 2×2：段章前／後、金帶喺下面",
+        "en": "Legacy 2×2: stage badges front/back, gold bars beneath"
+      },
+      "whenB": {
+        "zh": "冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就自動用 2×2",
+        "en": "Use 2×2 when there are no Active Citizen / WOSM / First Aid / Lifesaving badges (rows 5–6 empty)"
+      }
+    }
   }
 }

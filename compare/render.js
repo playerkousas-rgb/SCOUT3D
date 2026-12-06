@@ -8,7 +8,7 @@
 // 所以「舊制」頁就係 app 而家嘅結果，鎖定之後新規則可以逐個對。
 import * as THREE from 'three';
 import { BODIES } from '../src/three/body.js';
-import { placeAll } from '../src/three/badgeLayout.js';
+import { placeAll, visible } from '../src/three/badgeLayout.js';
 import { planFigure } from '../tools/figure_plan.mjs';
 
 /* ---------------- 顏色（同 emit_openscad 一致） ---------------- */
@@ -150,7 +150,7 @@ function addTaperBox(out, colour, x, y, w0, w1, d0, d1, h, round = 0.2, taper = 
 }
 
 /** 一塊貼面（徽章）：面向 +z 嘅薄盒（t = 厚度；加 0.02 避免同恤衫面 z-fighting） */
-function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z') {
+function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z', faceOut = null) {
   if (axis === 'x') {
     // 面向 ±x（袖章）：喺 y–z 平面，向 +x 凸
     const sg = Math.sign(x) || 1;
@@ -161,6 +161,13 @@ function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z
     const P = (X, Y, Z) => new THREE.Vector3(X, Y, Z);
     tri(out, colour, P(x + sg * t, y0, z0), P(x + sg * t, y0, z1), P(x + sg * t, y1, z1));
     tri(out, colour, P(x + sg * t, y0, z0), P(x + sg * t, y1, z1), P(x + sg * t, y1, z0));
+    // 面向 ±x：u 軸 = −z（徽章 u 0 喺近鏡頭側），所以底左 → 底右 = z0 → z1
+    // 但要跟 sg：右袖（sg=−1）望 −x，z 方向左右相反
+    if (faceOut) {
+      const zL = sg > 0 ? z1 : z0;
+      const zR = sg > 0 ? z0 : z1;
+      faceOut.push({ p: [P(x + sg * t, y0, zL), P(x + sg * t, y0, zR), P(x + sg * t, y1, zR), P(x + sg * t, y1, zL)], kind: 'rect' });
+    }
     const side = (p) => {
       tri(out, colour, p[0], p[1], p[2]);
       tri(out, colour, p[0], p[2], p[3]);
@@ -172,6 +179,16 @@ function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z
     return;
   }
   if (kind === 'circle') {
+    // 圓形用外接正方形做貼圖框（多邊形之外唔會著色，因為 alpha 測試）
+    if (faceOut) {
+      const rr = Math.min(w, h) / 2;
+      const P = (X, Y) => new THREE.Vector3(X, Y, z + t);
+      faceOut.push({
+        p: [P(x - rr, y - rr), P(x + rr, y - rr), P(x + rr, y + rr), P(x - rr, y + rr)],
+        kind: 'circle',
+        c: [x, y, rr],
+      });
+    }
     const r = Math.min(w, h) / 2;
     const segs = 24;
     for (let j = 0; j < segs; j++) {
@@ -192,6 +209,7 @@ function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z
   // 前面
   tri(out, colour, A(x0, y0, z + t), A(x1, y0, z + t), A(x1, y1, z + t));
   tri(out, colour, A(x0, y0, z + t), A(x1, y1, z + t), A(x0, y1, z + t));
+  if (faceOut) faceOut.push({ p: [A(x0, y0, z + t), A(x1, y0, z + t), A(x1, y1, z + t), A(x0, y1, z + t)], kind: 'rect' });
   // 四邊
   const side = (p) => {
     tri(out, colour, p[0], p[1], p[2]);
@@ -210,6 +228,8 @@ function addPlate(out, colour, x, y, z, w, h, kind = 'rect', t = 0.34, axis = 'z
  */
 export function buildFigure(plan, { section = 'scout', sleeveBadges = [] } = {}) {
   const out = [];
+  const faces = [];
+  out.faces = faces;
   const st = SECTION_STYLE[section] ?? SECTION_STYLE.scout;
   const C = (k) => {
     if (k === 'shirt') return st.shirt;
@@ -293,8 +313,9 @@ export function buildFigure(plan, { section = 'scout', sleeveBadges = [] } = {})
         const zb = p.z ?? 0;
         // 底層：深色邊（大 6%），令徽章喺米色恤衫上面有輪廓
         addPlate(out, [0.32, 0.25, 0.1], p.x, p.y, zb, p.w * 1.06, p.h * 1.06, shape, 0.2);
-        // 面層：徽章色
-        addPlate(out, C('badge'), p.x, p.y, zb + 0.2, p.w, p.h, shape, 0.22);
+        // 面層：徽章色／官方圖案
+        addPlate(out, C('badge'), p.x, p.y, zb + 0.2, p.w, p.h, shape, 0.22, 'z', faces);
+        if (faces.length) faces[faces.length - 1].art = p.art ?? null;
         break;
       }
       default:
@@ -314,7 +335,8 @@ export function buildFigure(plan, { section = 'scout', sleeveBadges = [] } = {})
     const y = dims2.top - b.v;
     const xs = side * (ARM_X + SR);
     addPlate(out, [0.32, 0.25, 0.1], xs, y, b.u, b.w * 1.06, b.h * 1.06, 'rect', 0.2, 'x');
-    addPlate(out, C('badge'), side * (ARM_X + SR + 0.2), y, b.u, b.w, b.h, 'rect', 0.22, 'x');
+    addPlate(out, C('badge'), side * (ARM_X + SR + 0.2), y, b.u, b.w, b.h, 'rect', 0.22, 'x', faces);
+    if (faces.length) faces[faces.length - 1].art = b.art ?? null;
   }
   return out;
 }
@@ -327,7 +349,7 @@ export function buildFigure(plan, { section = 'scout', sleeveBadges = [] } = {})
  * @param {number} H 高（px）
  * @param {object} opt { yaw, height, target, zoom }
  */
-export function renderFigure(tris, W, H, { yaw = 0, height = 155, target = null, zoom = 1 } = {}) {
+export function renderFigure(tris, W, H, { yaw = 0, height = 155, target = null, zoom = 1, atlas = null } = {}) {
   const img = new Uint8ClampedArray(W * H * 4);
   img.fill(0);
   const depth = new Float32Array(W * H).fill(-Infinity); // 越大越近
@@ -390,14 +412,117 @@ export function renderFigure(tris, W, H, { yaw = 0, height = 155, target = null,
       }
     }
   }
+
+  /* ---------- 貼圖 pass：徽章面用官方圖案 ---------- */
+  if (atlas && Array.isArray(tris.faces)) {
+    for (const f of tris.faces) {
+      const tex = f.art ? atlas(f.art) : null;
+      if (!tex) continue;
+      const p = f.p.map(proj);
+      // 只用前面四角做仿射映射（正交投影下平面四邊形必然係平行四邊形）
+      let [p00, p10, p11] = [p[0], p[1], p[2]]; // 底左、底右、頂右
+      let ux = p10[0] - p00[0],
+        uy = p10[1] - p00[1];
+      let vx = p11[0] - p10[0],
+        vy = p11[1] - p10[1];
+      let det = ux * vy - uy * vx;
+      if (Math.abs(det) < 1e-6) continue;
+      // 四角次序投影後可能左右翻轉（尤其袖章面向 ±x）。
+      // 統一成 det > 0：交換底邊兩端，頂邊用 p[3]（唔可以留 p[2]），
+      // 再將 s 鏡像（s → 1−s），否則圖案會左右反。
+      let mirror = false;
+      if (det < 0) {
+        mirror = true;
+        p00 = p[1];
+        p10 = p[0];
+        p11 = p[3];
+        ux = p10[0] - p00[0];
+        uy = p10[1] - p00[1];
+        vx = p11[0] - p10[0];
+        vy = p11[1] - p10[1];
+        det = ux * vy - uy * vx;
+        if (Math.abs(det) < 1e-6) continue;
+      }
+      const minX = Math.max(0, Math.floor(Math.min(...p.map((q) => q[0]))));
+      const maxX = Math.min(W - 1, Math.ceil(Math.max(...p.map((q) => q[0]))));
+      const minY = Math.max(0, Math.floor(Math.min(...p.map((q) => q[1]))));
+      const maxY = Math.min(H - 1, Math.ceil(Math.max(...p.map((q) => q[1]))));
+      const zc = (f.p[0].z + f.p[1].z + f.p[2].z + f.p[3].z) / 4;
+      let inCircle = null;
+      if (f.kind === 'circle') {
+        // 圓形面：用投影後四角嘅中心 + 橢圓半徑（yaw 旋轉下圓會變橢圓）
+        const cxp = (minX + maxX) / 2;
+        const cyp = (minY + maxY) / 2;
+        const rx = Math.max((maxX - minX) / 2, 1e-6);
+        const ry = Math.max((maxY - minY) / 2, 1e-6);
+        inCircle = (x, y) => ((x - cxp) / rx) ** 2 + ((y - cyp) / ry) ** 2 <= 1;
+      }
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          if (inCircle && !inCircle(x + 0.5, y + 0.5)) continue;
+          const dx = x + 0.5 - p00[0],
+            dy = y + 0.5 - p00[1];
+          const s = (dx * vy - dy * vx) / det;
+          const t = (ux * dy - uy * dx) / det;
+          if (s < 0 || s > 1 || t < 0 || t > 1) continue;
+          const i = y * W + x;
+          if (depth[i] === -Infinity) continue;
+          // 前面有嘢擋住（離面超過 0.6 cm）→ 唔貼，否則徽章會蓋過恤衫／手臂
+          if (depth[i] > zc + 0.6) continue;
+          const us = mirror ? 1 - s : s;
+          const sx = Math.min(tex.w - 1, Math.max(0, Math.round(us * (tex.w - 1))));
+          const sy = Math.min(tex.h - 1, Math.max(0, Math.round((1 - t) * (tex.h - 1))));
+          const o = (sy * tex.w + sx) * 4;
+          const a = tex.d[o + 3] / 255;
+          if (a < 0.06) continue; // 透明底（像素圖章圓外）
+          // 光源：同面法線，略暗少少，保留原色
+          const k = 0.82;
+          img[i * 4] = tex.d[o] * k + img[i * 4] * (1 - k);
+          img[i * 4 + 1] = tex.d[o + 1] * k + img[i * 4 + 1] * (1 - k);
+          img[i * 4 + 2] = tex.d[o + 2] * k + img[i * 4 + 2] * (1 - k);
+        }
+      }
+    }
+  }
   return img;
 }
 
 /** 一次過砌好一個「舊制」公仔（俾比對頁重用） */
-export function figureFor({ rules, section, gender = 'boy', uniform = null, occasion = 'formal', style = 'cute' }) {
+/**
+ * @param {object} o
+ * @param {object} [o.picks] 成員「已考獲／揀咗」嘅章（同主 app 一樣嘅 picks 物件）。
+ *   唔傳 = 全開（顯示所有可能位置，包括三選一全部選項）——只用嚟睇排法，唔當成一個真成員。
+ * @param {boolean} [o.invested=true] 已宣誓
+ */
+export function figureFor({
+  rules,
+  section,
+  gender = 'boy',
+  uniform = null,
+  occasion = 'formal',
+  style = 'cute',
+  picks = null,
+  invested = true,
+}) {
   const B = BODIES[section]?.[gender];
   if (!B) throw new Error(`唔認識 ${section}/${gender}`);
-  const badges = placeAll(rules, gender, { uniform, occasion });
+  let badges = placeAll(rules, gender, { uniform, occasion });
+  if (picks) {
+    // 只有成員真係有嘅章先戴；三選一／多選一按 picks 揀邊個
+    const state = {};
+    for (const b of rules.badges) {
+      const pid = b.id;
+      if (!pid) continue;
+      if (b.choices?.length) {
+        const want = picks[pid];
+        const hit = b.choices.find((c) => c.id === want);
+        if (hit) state[pid] = hit.id;
+      } else if (picks[pid]) state[pid] = 1;
+    }
+    for (const [k, v] of Object.entries(picks)) if (typeof v === 'number' || v === true) state[k] = state[k] ?? v;
+    const sash = badges.some((p) => p.onSash);
+    badges = visible(badges, state, { invested, sash });
+  }
   const plan = planFigure(section, gender, { style, badges });
   const torso = badges.filter((b) => b.mount === 'torso' && b.x !== undefined);
   const sleeves = badges.filter((b) => (b.mount === 'l' || b.mount === 'r') && b.u !== undefined);

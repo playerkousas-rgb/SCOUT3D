@@ -130,8 +130,34 @@
 
       <!-- ============ 新 ============ -->
       <section class="panel" id="panel-new" role="tabpanel" aria-labelledby="tab-new">
-        <div class="empty">
-          <div id="new-status"></div>
+        <div class="cmp">
+          <aside class="ctl" style="width:240px;flex:0 0 240px;border-right:1px solid var(--line)">
+            <h2>支部</h2>
+            <div class="row" id="ctl-section-new"></div>
+            <h2>人物</h2>
+            <div class="row tight" id="ctl-gender-new"></div>
+            <h2>角度</h2>
+            <div class="row tight" id="ctl-view-new"></div>
+            <div class="row tight" id="row-uniform-new" hidden><div id="ctl-uniform-new" style="display:flex;gap:6px;flex-wrap:wrap;width:100%"></div></div>
+            <h2>顯示</h2>
+            <div class="row tight" id="ctl-mode-new"></div>
+            <div id="row-variant" hidden>
+              <h2>釘法</h2>
+              <div class="row tight" id="ctl-variant"></div>
+            </div>
+            <p class="hint" id="new-hint">2026-12-01 工作小組簡報。尺寸沿用已審核規則；位置按簡報「第 N 行」。</p>
+          </aside>
+          <div class="cmp-stages" style="grid-template-columns:1fr">
+            <div class="cmp-side" id="cv-new-one-wrap">
+              <span class="tagline">新建議 · 2026-12-01</span>
+              <canvas id="cv-new-one" aria-label="3D 公仔（新建議）"></canvas>
+              <span class="chip new" id="chip-meta-new" style="position:absolute;right:12px;top:10px"></span>
+            </div>
+          </div>
+          <div style="padding:14px 18px 4px">
+            <div id="new-status"></div>
+            <div id="new-changes"></div>
+          </div>
         </div>
       </section>
 
@@ -143,6 +169,8 @@
             <div class="row" id="ctl-section-cmp"></div>
             <h2>人物</h2>
             <div class="row tight" id="ctl-gender-cmp"></div>
+            <h2>顯示</h2>
+            <div class="row tight" id="ctl-mode-cmp"></div>
             <h2>角度</h2>
             <div class="row tight" id="ctl-view-cmp"></div>
             <div class="row tight" id="row-uniform-cmp" hidden><div id="ctl-uniform-cmp" style="display:flex;gap:6px;flex-wrap:wrap;width:100%"></div></div>

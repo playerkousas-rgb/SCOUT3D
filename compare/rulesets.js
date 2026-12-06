@@ -55,11 +55,48 @@ export async function newSetStatus() {
  * 出一隻公仔（同 app 一樣嘅幾何＋徽章位）。
  * @returns {{ status: 'ok'|'missing', fig?, label }}
  */
-export async function figureOf(set, section, gender, { uniform = null } = {}) {
+export async function figureOf(set, section, gender, { uniform = null, variant = 'default', picks = null } = {}) {
   const rules = await loadRulesOf(set, section);
   if (!rules) return { status: 'missing', label: set === 'new' ? '新建議未提供' : '規則檔缺失' };
-  const fig = figureFor({ rules, section, gender, uniform, occasion: 'formal' });
-  return { status: 'ok', fig, label: set === 'new' ? '新建議' : '舊制（鎖定）' };
+  const r = variant === 'default' ? rules : applyVariant(rules, variant);
+  const fig = figureFor({ rules: r, section, gender, uniform, occasion: 'formal', picks });
+  const suffix = variant === 'default' ? '' : `（${variantLabel(rules, variant)}）`;
+  return { status: 'ok', fig, label: (set === 'new' ? '新建議' : '舊制（鎖定）') + suffix };
+}
+
+/**
+ * 換釘法：把 badge.alternates 入面同名嘅 anchor 換上去。
+ * 例：深資童軍段章／金帶 2×2 ↔ 1×4（簡報第 25 頁 vs 現行排法）。
+ * @param {object} rules
+ * @param {string} variant  alternates[].id
+ */
+export function applyVariant(rules, variant) {
+  const out = structuredClone(rules);
+  for (const b of out.badges) {
+    const alt = (b.alternates ?? []).find((x) => x.id === variant);
+    if (alt?.anchor) {
+      b.anchor = alt.anchor;
+      if (alt.anchor.side) b.side = alt.anchor.side;
+    }
+  }
+  return out;
+}
+
+/** 呢個支部有邊啲釘法揀（由 badge.alternates 收集） */
+export function variantsOf(rules) {
+  const seen = new Map();
+  for (const b of rules?.badges ?? []) {
+    for (const a of b.alternates ?? []) {
+      if (!seen.has(a.id)) seen.set(a.id, { id: a.id, zh: a.zh, en: a.en, when: a.when, count: 0 });
+      seen.get(a.id).count += 1;
+    }
+  }
+  return [...seen.values()];
+}
+
+export function variantLabel(rules, variant) {
+  const v = variantsOf(rules).find((x) => x.id === variant);
+  return v?.zh ?? variant;
 }
 
 /** 一章一位嘅可比對鍵（同一章可能左右袖都有：用 key） */

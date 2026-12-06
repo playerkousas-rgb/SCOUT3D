@@ -315,6 +315,7 @@ export function planFigure(section, gender = 'boy', opts = {}) {
         h: b.h,
         colour: 'badge',
         key: b.id,
+        art: b.art ?? null,
       });
     }
   }

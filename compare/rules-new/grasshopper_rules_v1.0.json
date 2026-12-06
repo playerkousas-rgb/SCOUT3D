@@ -272,7 +272,7 @@
       "id": "membership",
       "required": true,
       "needsInvestiture": true,
-      "side": "left",
+      "side": "right",
       "zh": {
         "name": "小童軍團員章",
         "place": "穿著者左胸前。穿背心／風褸時，戴在背心／風褸左胸前。",
@@ -295,7 +295,7 @@
       },
       "anchor": {
         "part": "torso",
-        "side": "left",
+        "side": "right",
         "xCm": 7,
         "fromTopCm": 10.5,
         "measured": false
@@ -312,6 +312,10 @@
         {
           "ref": "PPT",
           "page": "14"
+        },
+        {
+          "ref": "PPT",
+          "page": "14"
         }
       ],
       "status": "verified",
@@ -324,6 +328,10 @@
       "modelNote": {
         "zh": "手冊只寫「左胸前」；模型按手冊 P.25 附圖，放喺旅巾旁邊、膊頭下約 10 cm。",
         "en": "The handbook only says left chest; the model follows the p.25 figure, beside the neckerchief about 10 cm below the shoulder."
+      },
+      "anchorNote": {
+        "zh": "簡報第 14 頁活動服：小童軍團員章喺右胸（大圓章）。運動上衣（第 15 頁）改為戴喺旅巾巾尖，同小草蜢章並排。",
+        "en": "Deck p.14 activity uniform: the Grasshopper membership badge sits on the right chest. On the PE shirt (p.15) it moves onto the neckerchief point, beside the Grasshopper Award."
       }
     },
     {
@@ -353,7 +361,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "aboveCuffSeamCm": 0.3,
+        "aboveCuffSeamCm": 2.5,
         "grid": true,
         "measured": false
       },
@@ -365,6 +373,10 @@
         {
           "ref": "GSG",
           "page": "P.11–12"
+        },
+        {
+          "ref": "PPT",
+          "page": "14"
         },
         {
           "ref": "PPT",
@@ -401,6 +413,20 @@
       "modelNote": {
         "zh": "「左下／右下」係衣服除下後、望住左袖外側嘅角度（即手冊插圖嘅睇法），所以紅、藍靠穿著者前方（用戶 2026-11-14 確認）。「縫線上方」冇寫距離；手冊 P.25 附圖幾乎貼住白袖口，模型留 0.3 cm。長袖上衣戴喺同一位置。",
         "en": "Bottom-left/right is as seen looking at the outside of the left sleeve with the shirt taken off (how the handbook figures are drawn), so red and blue sit toward the wearer's front (confirmed by the user, 2026-11-14). No gap above the seam is given; the handbook p.25 figure shows them almost on the white cuff, so the model leaves 0.3 cm. Same position on long sleeves."
+      },
+      "anchorNote": {
+        "zh": "簡報第 14 頁活動服：進步獎章 2×2 方陣喺左袖下方 —— 上行藍色、綠色；下行紅色、啡色（同 app 嘅 PROGRESS_GRID 一致）。",
+        "en": "Deck p.14 activity uniform: progress badges in a 2×2 block at the bottom of the left sleeve — blue/green on top, red/brown below."
+      },
+      "gridLayout": {
+        "top": [
+          "blue",
+          "green"
+        ],
+        "bottom": [
+          "red",
+          "brown"
+        ]
       }
     },
     {
@@ -430,14 +456,18 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "aboveBadge": "progress",
-        "gapCm": 1,
+        "fromShoulderCm": 3,
+        "edge": "top",
         "measured": false
       },
       "sources": [
         {
           "ref": "GSG",
           "page": "P.9, P.12"
+        },
+        {
+          "ref": "PPT",
+          "page": "14"
         },
         {
           "ref": "PPT",
@@ -454,6 +484,10 @@
         "ref": "GSG",
         "page": "P.12",
         "example": false
+      },
+      "anchorNote": {
+        "zh": "簡報第 14 頁活動服：小草蜢章喺左手袖最上（小圓章）。",
+        "en": "Deck p.14 activity uniform: the Grasshopper Award sits at the top of the left sleeve."
       }
     },
     {
@@ -841,6 +875,16 @@
         ],
         "red": false
       }
-    ]
+    ],
+    "neckerLayout": {
+      "zh": "穿著學校運動上衣（第 15 頁）：小童軍團員章同小草蜢章並排戴喺旅巾巾尖；進步獎章依位置排 2×2（藍色、綠色／紅色、啡色）。",
+      "en": "PE shirt (deck p.15): the membership badge and Grasshopper Award sit side by side on the neckerchief point; progress badges follow positions in a 2×2 block.",
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "15"
+        }
+      ]
+    }
   }
 }

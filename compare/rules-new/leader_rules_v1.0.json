@@ -6820,11 +6820,10 @@
       },
       "anchor": {
         "part": "torso",
-        "slot": "pocketR",
-        "layer": "upper",
-        "rank": 2,
         "side": "right",
-        "measured": true
+        "pocket": "flap",
+        "flapCentre": true,
+        "measured": false
       },
       "sources": [
         {
@@ -6834,6 +6833,10 @@
         {
           "ref": "PPT",
           "page": "6"
+        },
+        {
+          "ref": "PPT",
+          "page": "8"
         }
       ],
       "status": "verified",
@@ -6906,7 +6909,20 @@
         "u4",
         "u5",
         "u6"
-      ]
+      ],
+      "occludedBy": [
+        "ribbons",
+        "medals"
+      ],
+      "occlusion": {
+        "zh": "放喺右胸袋袋蓋上方 3 cm 嘅話，一掛勳章或勳條（袋蓋上方 0.2 cm 起）就會由下而上蓋住。所以簡報第 8 頁把「工蜂章／榮譽童軍獎章領袖標誌／貝登堡獎章領袖標誌（三選一）」改放**袋蓋中央**。",
+        "en": "At 3 cm above the right pocket flap, any medals or ribbons (which start 0.2 cm above the flap) cover it. The deck (p.8) therefore moves the one-of-three emblem onto the centre of the flap.",
+        "deckPage": 8
+      },
+      "anchorNote": {
+        "zh": "簡報第 8 頁：「放在右胸袋袋蓋中央」。有勳章／勳條時唔會被蓋住。",
+        "en": "Deck p.8: centred on the right pocket flap, so medals and ribbons do not cover it."
+      }
     },
     {
       "id": "catholic",
@@ -7975,6 +7991,22 @@
           8
         ],
         "red": true
+      }
+    ],
+    "missing": [
+      {
+        "id": "hktRegion",
+        "zh": "香港特區章",
+        "en": "Hong Kong SAR Badge",
+        "where": {
+          "zh": "左胸袋上方（第 5、7 頁）",
+          "en": "Above the left chest pocket (pp.5, 7)"
+        },
+        "status": "pending",
+        "pendingReason": {
+          "zh": "app 冇呢個章嘅官方圖案同尺寸。AGENTS.md 規定唔可以用自己設計嘅圖，所以要等官方圖。",
+          "en": "The app has no official artwork or size for this badge. AGENTS.md forbids self-designed artwork, so it waits for the official image."
+        }
       }
     ]
   }

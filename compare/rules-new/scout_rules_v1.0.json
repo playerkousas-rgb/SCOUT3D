@@ -10609,6 +10609,13 @@
         ],
         "red": true
       }
-    ]
+    ],
+    "sash": {
+      "max": 16
+    },
+    "overflowNote": {
+      "zh": "超出第二至五行合共十個上限嘅專章，以及第六、七行超過四個嘅章，改放專章帶（第 23 頁）。",
+      "en": "Proficiency badges beyond the ten across rows 2–5, and any beyond four in rows 6–7, go on the proficiency sash (p.23)."
+    }
   }
 }

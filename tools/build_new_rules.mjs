@@ -113,7 +113,16 @@ const CUB_ROWS = {
   proposalRows: 5,
 };
 
-/** 深資童軍左袖 6 行（PPT 第 25 頁，14 吋領） */
+/**
+ * 深資童軍左袖 6 行（PPT 第 25 頁，14 吋領）
+ *
+ * ⚠️ 段章／金帶有兩個版本（用戶 2026-12-06，朋友喺簡介會提出）：
+ *   A 新式 1×4：段章一行四個、金帶一行四個（第 25 頁相片）
+ *   B 舊式 2×2：段章前／後各一，金帶喺下面（現行 app 排法）
+ *   條件：冇積極公民／世界童軍／急救／拯溺（即第 5、6 行冇章）→ 用 B。
+ *   理由：段章係進度性，唔似專科章「考咗唔聯」；而最終著嘅係 member，
+ *   冇理由唔問佢哋。用戶：「可以有唔同版本釘法，好 freestyle」
+ */
 const VENTURE_ROWS = {
   part: 'sleeve',
   side: 'left',
@@ -128,6 +137,15 @@ const VENTURE_ROWS = {
   ],
   zh: '穿著者左袖，由上而下六行（簡報第 25 頁，14 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行段章；第四行金帶；第五行中間急救章、拯溺章、世界童軍組織推行的獎章／積極公民系列徽章；第六行世界童軍組織推行的獎章／積極公民系列徽章。',
   en: 'Wearer’s left sleeve, six rows from the shoulder (deck p.25, 14-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 Stage badges; row 4 Gold bars; row 5 First Aid/Lifesaving/WOSM/Active Citizen in the middle; row 6 WOSM/Active Citizen.',
+  // 段章／金帶雙版本（見上面註解）
+  stageVariants: {
+    A: { zh: '新式 1×4：段章一行、金帶一行', en: 'New 1×4: one row of stage badges, one row of gold bars' },
+    B: { zh: '舊式 2×2：段章前／後、金帶喺下面', en: 'Legacy 2×2: stage badges front/back, gold bars beneath' },
+    whenB: {
+      zh: '冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就自動用 2×2',
+      en: 'Use 2×2 when there are no Active Citizen / WOSM / First Aid / Lifesaving badges (rows 5–6 empty)',
+    },
+  },
   sources: [PPT(25)],
   proposalRows: 6,
 };
@@ -401,7 +419,123 @@ function build(sec) {
     source: 'PPT_CCC_R2_20261202 V3',
     rows: plan.rows?.layers.map((L) => ({ id: L.id, max: L.max, zh: L.label })) ?? [],
     changed: CHANGED[sec] ?? [],
+    ...(plan.rows?.stageVariants ? { stageVariants: plan.rows.stageVariants } : {}),
+    ...(plan.rows?.sash ? { sash: plan.rows.sash } : {}),
+    ...(plan.rows?.overflowNote ? { overflowNote: plan.rows.overflowNote } : {}),
   };
+
+  /* --- 小童軍：活動服（第 14 頁）／旅巾（第 15 頁） --- */
+  if (sec === 'grasshopper') {
+    const byId = Object.fromEntries(out.badges.map((b) => [b.id, b]));
+    // 活動紀念章（第 14 頁左胸長方格）—— app 冇呢個章，記錄但唔加
+    if (byId.membership) {
+      // 團員章：第 14 頁喺右胸（大圓）
+      byId.membership.anchor = { part: 'torso', side: 'right', xCm: 7, fromTopCm: 10.5, measured: false };
+      byId.membership.side = 'right'; // 頂層 side 要同 anchor 一致
+      byId.membership.sources = [...(byId.membership.sources ?? []), PPT(14)];
+      byId.membership.anchorNote = {
+        zh: '簡報第 14 頁活動服：小童軍團員章喺右胸（大圓章）。運動上衣（第 15 頁）改為戴喺旅巾巾尖，同小草蜢章並排。',
+        en: 'Deck p.14 activity uniform: the Grasshopper membership badge sits on the right chest. On the PE shirt (p.15) it moves onto the neckerchief point, beside the Grasshopper Award.',
+      };
+    }
+    if (byId.grasshopperAward) {
+      // 小草蜢章：第 14 頁左手袖小圓（最上）
+      byId.grasshopperAward.anchor = { part: 'sleeve', side: 'left', fromShoulderCm: 3, edge: 'top', measured: false };
+      byId.grasshopperAward.sources = [...(byId.grasshopperAward.sources ?? []), PPT(14)];
+      byId.grasshopperAward.anchorNote = {
+        zh: '簡報第 14 頁活動服：小草蜢章喺左手袖最上（小圓章）。',
+        en: 'Deck p.14 activity uniform: the Grasshopper Award sits at the top of the left sleeve.',
+      };
+    }
+    if (byId.progress) {
+      // 進步獎章：第 14 頁 2×2 方陣（藍綠上、紅啡下）
+      byId.progress.anchor = { part: 'sleeve', side: 'left', aboveCuffSeamCm: 2.5, grid: true, measured: false };
+      byId.progress.sources = [...(byId.progress.sources ?? []), PPT(14)];
+      byId.progress.anchorNote = {
+        zh: '簡報第 14 頁活動服：進步獎章 2×2 方陣喺左袖下方 —— 上行藍色、綠色；下行紅色、啡色（同 app 嘅 PROGRESS_GRID 一致）。',
+        en: 'Deck p.14 activity uniform: progress badges in a 2×2 block at the bottom of the left sleeve — blue/green on top, red/brown below.',
+      };
+      // 明確講格位（同 PROGRESS_GRID 一樣）
+      byId.progress.gridLayout = { top: ['blue', 'green'], bottom: ['red', 'brown'] };
+    }
+    // 第 15 頁旅巾排法
+    out.proposal.neckerLayout = {
+      zh: '穿著學校運動上衣（第 15 頁）：小童軍團員章同小草蜢章並排戴喺旅巾巾尖；進步獎章依位置排 2×2（藍色、綠色／紅色、啡色）。',
+      en: 'PE shirt (deck p.15): the membership badge and Grasshopper Award sit side by side on the neckerchief point; progress badges follow positions in a 2×2 block.',
+      sources: [PPT(15)],
+    };
+    out.proposal.changed = CHANGED.grasshopper;
+  }
+
+
+  /* --- 深資童軍：段章／金帶 兩個釘法（2×2 ↔ 1×4） --- */
+  if (sec === 'venture') {
+    const absPos = {
+      stageProject: { aboveCuffSeamCm: 8.3, towards: 'front', offsetCm: 4.6, edge: 'bottom' },
+      barProject: { aboveCuffSeamCm: 6.4, towards: 'front', offsetCm: 4.6, edge: 'bottom' },
+      stageService: { aboveCuffSeamCm: 8.3, towards: 'back', offsetCm: 4.6, edge: 'bottom' },
+      barService: { aboveCuffSeamCm: 6.4, towards: 'back', offsetCm: 4.6, edge: 'bottom' },
+    };
+    for (const b of out.badges) {
+      const abs = absPos[b.id];
+      if (!abs) continue;
+      // 現時（1×4）anchor 保留喺 slot；2×2 版本存喺 alternate
+      b.alternates = [
+        {
+          id: 'legacy2x2',
+          zh: '舊式 2×2（段章前／後，金帶喺下面）',
+          en: 'Legacy 2×2 (stage badges front/back, gold bars beneath)',
+          anchor: { part: 'sleeve', side: 'left', ...abs, measured: true },
+          when: {
+            zh: '冇積極公民／世界童軍／急救／拯溺（第 5、6 行冇章）就用呢個',
+            en: 'Use when there are no Active Citizen / WOSM / First Aid / Lifesaving badges',
+          },
+          sources: [PPT(25)],
+        },
+      ];
+      b.variantNote = {
+        zh: '簡報第 25 頁用一行四個（1×4）；但段章係進度性獎章（唔似專科章「考咗唔聯」），如果冇第 5、6 行嘅章，跟返舊制 2×2 一樣可以。最終著嘅係成員，兩種釘法都留低。',
+        en: 'The deck (p.25) shows one row of four; but stage badges are progressive, not proficiency badges that vanish when not renewed — with rows 5–6 empty the legacy 2×2 still works. Both layouts are kept because the members choose.',
+        deckPage: 25,
+        userRaised: '2026-12-06（朋友喺簡介會提出）',
+      };
+    }
+  }
+
+  /* --- 遮擋（occlusion）：貝登堡／榮譽童軍／工蜂 三選一 --- */
+  if (sec === 'leader') {
+    const le = out.badges.find((b) => b.id === 'leaderEmblem');
+    if (le) {
+      // 簡報第 8 頁：「放在右胸袋袋蓋中央」
+      le.anchor = { part: 'torso', side: 'right', pocket: 'flap', flapCentre: true, measured: false };
+      le.sources = [...(le.sources ?? []), PPT(8)];
+      // 一齊戴就會遮住：袋蓋上方嘅勳章／勳條由下而上蓋過
+      le.occludedBy = ['ribbons', 'medals'];
+      le.occlusion = {
+        zh: '放喺右胸袋袋蓋上方 3 cm 嘅話，一掛勳章或勳條（袋蓋上方 0.2 cm 起）就會由下而上蓋住。所以簡報第 8 頁把「工蜂章／榮譽童軍獎章領袖標誌／貝登堡獎章領袖標誌（三選一）」改放**袋蓋中央**。',
+        en: 'At 3 cm above the right pocket flap, any medals or ribbons (which start 0.2 cm above the flap) cover it. The deck (p.8) therefore moves the one-of-three emblem onto the centre of the flap.',
+        deckPage: 8,
+      };
+      le.anchorNote = {
+        zh: '簡報第 8 頁：「放在右胸袋袋蓋中央」。有勳章／勳條時唔會被蓋住。',
+        en: 'Deck p.8: centred on the right pocket flap, so medals and ribbons do not cover it.',
+      };
+    }
+    // 香港特區章：簡報第 5 頁（左胸袋上方），app 未有此章
+    out.proposal.missing = [
+      {
+        id: 'hktRegion',
+        zh: '香港特區章',
+        en: 'Hong Kong SAR Badge',
+        where: { zh: '左胸袋上方（第 5、7 頁）', en: 'Above the left chest pocket (pp.5, 7)' },
+        status: 'pending',
+        pendingReason: {
+          zh: 'app 冇呢個章嘅官方圖案同尺寸。AGENTS.md 規定唔可以用自己設計嘅圖，所以要等官方圖。',
+          en: 'The app has no official artwork or size for this badge. AGENTS.md forbids self-designed artwork, so it waits for the official image.',
+        },
+      },
+    ];
+  }
 
   const file = path.join(OUT, `${sec}_rules_v1.0.json`);
   writeFileSync(file, `${JSON.stringify(out, null, 2)}\n`);

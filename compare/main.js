@@ -3,7 +3,7 @@
 // 3 個分頁：舊（已鎖定）／新（等用戶提供）／比對（兩者）
 // 「舊」頁嘅數字 100% 嚟自現有規則 JSON ＋ badgeLayout，冇自己估任何嘢。
 import { renderFigure } from './render.js';
-import { SECTIONS, GENDERS, VIEWS, figureOf, newSetStatus, compareBadges } from './rulesets.js';
+import { SECTIONS, GENDERS, VIEWS, figureOf, compareBadges, loadRulesOf, variantsOf } from './rulesets.js';
 
 const APP_VERSION = 'v1.0';
 const LEADER_UNIFORMS = [
@@ -16,6 +16,8 @@ const LEADER_UNIFORMS = [
 
 const state = {
   tab: 'old',
+  variant: 'default',
+  mode: 'demo', // demo = 示範成員（有考獲嘅章）；all = 全部可能位置
   section: 'scout',
   gender: 'boy',
   view: 'front',
@@ -113,7 +115,7 @@ function segButtons(host, items, current, onPick) {
 }
 
 function syncControls(tab = state.tab) {
-  for (const t of ['old', 'cmp']) {
+  for (const t of ['old', 'new', 'cmp']) {
     const sec = document.getElementById(`ctl-section-${t}`);
     if (!sec) continue;
     segButtons(sec, SECTIONS, state.section, (v) => {
@@ -133,6 +135,21 @@ function syncControls(tab = state.tab) {
         scheduleDraw();
       },
     );
+    const mHost = document.getElementById(`ctl-mode-${t}`);
+    if (mHost) {
+      segButtons(
+        mHost,
+        [
+          ['demo', '示範成員'],
+          ['all', '全部位置'],
+        ],
+        state.mode,
+        (v) => {
+          state.mode = v;
+          void refresh();
+        },
+      );
+    }
     const uHost = document.getElementById(`ctl-uniform-${t}`);
     const row = document.getElementById(`row-uniform-${t}`);
     if (row) row.hidden = state.section !== 'leader';
@@ -171,34 +188,84 @@ function renderStats(fig, locked) {
   }
 }
 
-/* ---------------- 新規則狀態 ---------------- */
-async function renderNewStatus() {
-  const box = document.getElementById('new-status');
-  if (!box) return;
-  const st = await newSetStatus();
-  state.newStatus = st;
-  box.textContent = '';
-  if (!st.present) {
-    box.append(
-      el('div', { class: 'empty-note' }, el('b', { text: '等你的新建議' })),
-      el('p', {
-        text: '呢一頁會用同一副公仔、同一個渲染器，載入「新規則」之後即刻出圖。未收到新規則之前，唔會自己設計或者估任何徽章（AGENTS.md：只可以用官方文件）。',
-      }),
-      el('p', {
-        text: '需要你提供：新規則嘅尺寸／位置／新增或取消嘅章（連文件同頁碼）。放到 compare/rules-new/<支部>_rules_v1.0.json 就會自動出現。',
-      }),
-    );
+/**
+ * 「示範成員」嘅已考獲清單：三選一揀第一個，其餘全部當有。
+ * 目的係出一個「睇落似真人著住」嘅公仔，而唔係將全部可能位置疊埋一齊。
+ */
+function demoPicks(rules) {
+  const out = {};
+  for (const b of rules?.badges ?? []) {
+    if (!b.id) continue;
+    out[b.id] = b.choices?.length ? b.choices[0].id : 1;
+  }
+  return out;
+}
+
+/* ---------------- 新分頁：出圖 ＋ 釘法切換 ---------------- */
+async function refreshNew() {
+  const canvas = document.getElementById('cv-new-one');
+  const chip = document.getElementById('chip-meta-new');
+  const status = document.getElementById('new-status');
+  const changes = document.getElementById('new-changes');
+  const vRow = document.getElementById('row-variant');
+  const vHost = document.getElementById('ctl-variant');
+  if (!canvas) return;
+
+  const rules = await loadRulesOf('new', state.section);
+  // 釘法掣：呢個支部有 alternates 先顯示
+  const alts = variantsOf(rules);
+  if (vRow) vRow.hidden = alts.length === 0;
+  if (vHost && alts.length) {
+    const items = [['default', '簡報建議'], ...alts.map((a) => [a.id, a.zh])];
+    segButtons(vHost, items, state.variant, (v) => {
+      state.variant = v;
+      void refresh();
+    });
+  }
+
+  const uniform = state.section === 'leader' ? state.uniform : null;
+  const picks = state.mode === 'demo' ? demoPicks(rules) : null;
+  const got = await figureOf('new', state.section, state.gender, { uniform, variant: state.variant, picks });
+  if (got.status !== 'ok') {
+    if (status) {
+      status.textContent = '';
+      status.append(el('div', { class: 'empty-note' }, el('b', { text: '等你的新建議' })));
+    }
     return;
   }
-  box.append(el('div', { class: 'empty-note' }, el('b', { text: '新規則已載入' })));
-  const list = el('div');
-  for (const [id, name] of SECTIONS) {
-    const have = st.sections.includes(id);
-    list.append(el('div', { class: 'stat', text: `${have ? '✓' : '—'} ${name}${have ? '' : '（未提供）'}` }));
+  state.fig_new = got.fig;
+  drawOne(canvas, got.fig, state.view);
+  if (chip) chip.textContent = got.label;
+
+  // 摘要：行數、紅字改動、缺件
+  if (status) {
+    status.textContent = '';
+    const rows = rules?.proposal?.rows ?? [];
+    const head = el('div', { class: 'empty-note' }, el('b', { text: `${rules?.section?.zh ?? ''} · 新建議` }));
+    status.append(head);
+    if (rows.length) {
+      status.append(el('div', { class: 'stat', text: `左袖 ${rows.length} 行：${rows.map((r) => `${r.zh}${r.max ? `（最多 ${r.max}）` : ''}`).join('、')}` }));
+    }
+    const v = (rules?.proposal?.changed ?? []).filter((c) => c.red);
+    if (v.length) {
+      const list = el('div');
+      list.append(el('div', { class: 'stat' }, el('b', { text: '紅字（新增或移位）' })));
+      for (const c of v) list.append(el('div', { class: 'stat', text: `· ${c.zh}（第 ${(c.pages ?? []).join('、')} 頁）` }));
+      status.append(list);
+    }
+    const miss = rules?.proposal?.missing ?? [];
+    if (miss.length) {
+      const list = el('div');
+      list.append(el('div', { class: 'stat' }, el('b', { text: '未提供（pending）' })));
+      for (const m of miss) list.append(el('div', { class: 'stat', text: `· ${m.zh} — ${m.pendingReason?.zh ?? ''}` }));
+      status.append(list);
+    }
+    const sv = rules?.proposal?.stageVariants;
+    if (sv) {
+      status.append(el('div', { class: 'stat', text: `釘法：${sv.A.zh} ／ ${sv.B.zh}（${sv.whenB.zh}）` }));
+    }
   }
-  box.append(list);
-  const missing = SECTIONS.filter(([id]) => !st.sections.includes(id)).map(([, n]) => n);
-  if (missing.length) box.append(el('p', { class: 'warn', text: `仲欠：${missing.join('、')}` }));
+  if (changes) changes.textContent = '';
 }
 
 /* ---------------- 比對 ---------------- */
@@ -208,9 +275,12 @@ async function refreshCompare() {
   if (!host) return;
   host.textContent = '';
   const uniform = state.section === 'leader' ? state.uniform : null;
+  // 兩邊用同一個「示範成員」清單，否則舊制 93 個章 vs 新建議 24 個章，比唔到
+  const newRules = await loadRulesOf('new', state.section);
+  const picks = state.mode === 'demo' && newRules ? demoPicks(newRules) : null;
   const [oldR, newR] = await Promise.all([
-    figureOf('old', state.section, state.gender, { uniform }),
-    figureOf('new', state.section, state.gender, { uniform }),
+    figureOf('old', state.section, state.gender, { uniform, picks }),
+    figureOf('new', state.section, state.gender, { uniform, picks }),
   ]);
   state.fig_old = oldR.status === 'ok' ? oldR.fig : null;
   state.fig_new = newR.status === 'ok' ? newR.fig : null;
@@ -303,7 +373,7 @@ async function refresh() {
       }
     }
   } else if (state.tab === 'new') {
-    await renderNewStatus();
+    await refreshNew();
   } else {
     await refreshCompare();
   }

@@ -23,6 +23,22 @@ try {
 const needDom = { skip: JSDOM ? false : '未安裝 jsdom（npm i --no-save jsdom）' };
 
 const ROOT = new URL('..', import.meta.url).pathname;
+
+// 純邏輯測試用：Node 冇相對路徑 fetch，補一個讀本機檔嘅 shim。
+// （只喺未有任何 fetch 或者係 Node 預設 fetch 時才覆蓋，唔影響 jsdom window.fetch。）
+if (!globalThis.__scoutFetchShim) {
+  globalThis.__scoutFetchShim = true;
+  globalThis.fetch = async (url) => {
+    const s = String(url);
+    const p = s.startsWith('../') ? s.slice(3) : s.startsWith('./') ? `compare/${s.slice(2)}` : s;
+    try {
+      const body = readFileSync(ROOT + p, 'utf8');
+      return { ok: true, status: 200, json: async () => JSON.parse(body) };
+    } catch {
+      return { ok: false, status: 404, json: async () => ({}) };
+    }
+  };
+}
 const CACHE = `${ROOT}.cache/cmp-test.js`;
 
 let bundled = false;
@@ -99,13 +115,35 @@ test('比對頁：「新」頁有新建議（2026-12-01 工作小組簡報）', 
   const { doc } = await boot();
   doc.querySelector('[data-tab="new"]').click();
   await new Promise((r) => setTimeout(r, 1600));
+  // 新頁要真係出 3D 圖（唔再係「等提供」靜態字）
+  assert.equal(doc.getElementById('cv-new-one-wrap').dataset.empty ?? 'false', 'false', '新頁要有圖');
   const txt = doc.getElementById('new-status').textContent;
-  assert.match(txt, /新規則已載入/);
-  assert.match(txt, /領袖/, '要列出全部 6 個支部');
-  for (const sec of ['小童軍', '幼童軍', '童軍', '深資童軍', '樂行童軍', '領袖']) {
-    assert.ok(txt.includes(sec), `新規則要有 ${sec}`);
+  assert.match(txt, /童軍 · 新建議/);
+  assert.match(txt, /左袖 1 行/);
+  assert.match(txt, /紅字/);
+  assert.match(doc.getElementById('chip-meta-new').textContent, /新建議/);
+  // 6 個支部全部出得圖（真實 fetch 讀檔）
+  const { figureOf: fo } = await import('../compare/rulesets.js');
+  for (const sec of ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader']) {
+    const r = await fo('new', sec, 'boy');
+    assert.equal(r.status, 'ok', `新規則要有 ${sec}`);
   }
-  assert.match(doc.getElementById('cv-new').dataset.empty ?? 'false', /false|^$/);
+});
+
+test('比對頁：深資可以有兩種釘法（1×4 簡報／2×2 現行）', needDom, async () => {
+  const { doc } = await boot();
+  doc.querySelector('[data-tab="new"]').click();
+  await new Promise((r) => setTimeout(r, 1000));
+  const { loadRulesOf: lr, variantsOf: vo, applyVariant: av } = await import('../compare/rulesets.js');
+  const rules = await lr('new', 'venture');
+  const alts = vo(rules);
+  assert.equal(alts.length, 1, '深資要有一個替代釘法');
+  assert.equal(alts[0].id, 'legacy2x2');
+  assert.equal(alts[0].count, 4, '段章×2（項目／服務）＋金帶×2');
+  const a = av(rules, 'legacy2x2');
+  const st = a.badges.find((b) => b.id === 'stageProject');
+  const ol = rules.badges.find((b) => b.id === 'stageProject');
+  assert.notEqual(JSON.stringify(st.anchor), JSON.stringify(ol.anchor), '2×2 版本 anchor 要唔同');
 });
 
 test('比對頁：「比較」頁新舊兩邊都出圖，並列出差異', needDom, async () => {
