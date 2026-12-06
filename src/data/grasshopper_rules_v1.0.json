@@ -411,57 +411,6 @@
       }
     },
     {
-      "id": "hktRegion",
-      "required": false,
-      "side": "left",
-      "occasion": "approvedActivity",
-      "zh": {
-        "name": "香港特區章",
-        "place": "左胸上方（小童軍冇胸袋，用絕對位置）。章頂高於正面所有章。",
-        "quote": "香港特別行政區區旗布章尺寸為 7.5 厘米乘 5 厘米，佩戴於童軍制服左胸袋上方，章頂必須高於制服正面所有徽章及勳章。",
-        "conditions": "只限獲批准之「指定活動」佩戴；須獲本會及香港特別行政區政府批准；遵守《區旗及區徽條例》（第 260 章）。"
-      },
-      "en": {
-        "name": "Hong Kong SAR Region Badge",
-        "place": "Upper left chest (Grasshoppers have no chest pocket, so an absolute position is used). Top above every badge on the front.",
-        "quote": "The HKSAR flag badge measures 7.5 cm by 5 cm and is worn above the left chest pocket; the top must be higher than every badge and award on the front.",
-        "conditions": "Worn only at approved designated activities; requires Association and HKSAR Government approval; comply with the Regional Flag and Regional Emblem Ordinance (Cap. 260)."
-      },
-      "size": {
-        "shape": "rect",
-        "wCm": 7.5,
-        "hCm": 5,
-        "measured": true,
-        "ref": "PC04/2024",
-        "page": "1"
-      },
-      "anchor": {
-        "part": "torso",
-        "side": "left",
-        "xCm": 6,
-        "fromTopCm": 5,
-        "measured": true,
-        "pocketHug": 0.5,
-        "note": {
-          "zh": "章頂高於正面所有章（政策通告 04/2024）；小童軍冇胸袋，所以用絕對位置（離肩 5 厘米）。",
-          "en": "Top above every badge on the front (PC 04/2024); no chest pocket for Grasshoppers, so an absolute position (5 cm below the shoulder) is used."
-        }
-      },
-      "sources": [
-        {
-          "ref": "PC04/2024",
-          "page": "1"
-        }
-      ],
-      "status": "verified",
-      "art": {
-        "file": "/badges/hksar_region_flag.webp",
-        "ref": "PC04/2024",
-        "page": "1"
-      },
-      "sweater": false
-    },
-    {
       "id": "grasshopperAward",
       "required": false,
       "side": "left",
