@@ -387,9 +387,6 @@
         "en": "No size in the Handbook; the model uses 4 × 5.6 cm (the p.93 artwork's proportions)."
       },
       "sweater": true,
-      "hiddenBy": [
-        "hktRegion"
-      ],
       "note": {
         "zh": "佩戴香港特區章時（指定活動）本位置讓出，香港章唔戴。",
         "en": "Yields this position when the HKSAR Region Badge is worn (designated activities)."
@@ -564,67 +561,6 @@
         "zh": "可以揀全港所有區（香港童軍總會網頁「地域及區」）；未揀區就用手冊示例色塊。只得一個（例如總會總部屬下嘅銀禧區冇地域章，或者熄咗其中一個）就放喺旅章下面中間（用戶指示）。",
         "en": "Every District can be picked (SAHK “Regions and Districts” page); with none picked it uses the handbook example block. When only one of the pair is worn (e.g. Silver Jubilee District under AHQ has no Region Badge, or one is switched off) it goes centred below the Group Badge (user instruction)."
       },
-      "sweater": false
-    },
-    {
-      "id": "hktRegion",
-      "required": false,
-      "side": "left",
-      "occasion": "approvedActivity",
-      "zh": {
-        "name": "香港特區章",
-        "place": "左胸袋上方，章頂高於制服正面所有徽章及勳章。",
-        "quote": "香港特別行政區區旗布章（下稱「香港特區章」）尺寸為 7.5 厘米乘 5 厘米，佩戴於童軍制服左胸袋上方，章頂必須高於制服正面所有徽章及勳章。制服正面其他徽章必須細於 7.5 厘米乘 5 厘米。",
-        "conditions": "只限獲批准之「指定活動」佩戴；須獲本會及香港特別行政區政府批准；佩戴時須遵守《區旗及區徽條例》（第 260 章）。經助理香港總監向國際總監申請。"
-      },
-      "en": {
-        "name": "Hong Kong SAR Region Badge",
-        "place": "Above the left chest pocket; the top of the badge must sit higher than every other badge and award on the front of the uniform.",
-        "quote": "The Hong Kong Special Administrative Region flag badge (the \"HKSAR Region Badge\") measures 7.5 cm by 5 cm and is worn above the left chest pocket of the Scout uniform. The top of the badge must be higher than every other badge and award on the front of the uniform. Every other badge on the front of the uniform must be smaller than 7.5 cm by 5 cm.",
-        "conditions": "Worn only at approved \"designated activities\"; requires approval from the Association and the HKSAR Government; must comply with the Regional Flag and Regional Emblem Ordinance (Cap. 260). Apply through the Assistant Hong Kong Director to the International Director."
-      },
-      "size": {
-        "shape": "rect",
-        "wCm": 7.5,
-        "hCm": 5,
-        "measured": true,
-        "ref": "PC04/2024",
-        "page": "1",
-        "note": {
-          "zh": "政府批准尺寸，7.5 × 5 厘米。",
-          "en": "Government-approved size: 7.5 × 5 cm."
-        }
-      },
-      "anchor": {
-        "part": "torso",
-        "side": "left",
-        "xCm": 8.6,
-        "fromTopCm": 5,
-        "topPriority": true,
-        "measured": true,
-        "note": {
-          "zh": "由肩線量至章頂 2.5 厘米（章中心 5.0 厘米）；比制服正面所有徽章高，故香港章喺指定活動期間讓位。",
-          "en": "Top edge 2.5 cm below the shoulder line (centre 5.0 cm) — higher than every badge on the front, so the Hong Kong Badge gives way during designated activities."
-        }
-      },
-      "sources": [
-        {
-          "ref": "PC04/2024",
-          "page": "1"
-        }
-      ],
-      "status": "verified",
-      "art": {
-        "file": "/badges/hksar_region_flag.webp",
-        "ref": "PC04/2024",
-        "page": "1"
-      },
-      "rules": [
-        {
-          "zh": "制服正面其他徽章必須細於 7.5 × 5 厘米（本頁上方）",
-          "en": "Every other badge on the front of the uniform must be smaller than 7.5 × 5 cm (see above)."
-        }
-      ],
       "sweater": false
     },
     {

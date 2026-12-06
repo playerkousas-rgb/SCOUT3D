@@ -1672,14 +1672,7 @@
         "u4",
         "u5",
         "u6"
-      ],
-      "hiddenBy": [
-        "hktRegion"
-      ],
-      "note": {
-        "zh": "佩戴香港特區章時（指定活動）本位置讓出，香港章唔戴。",
-        "en": "Yields this position when the HKSAR Region Badge is worn (designated activities)."
-      }
+      ]
     },
     {
       "id": "hkTitle",

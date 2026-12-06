@@ -274,7 +274,9 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         const px = a.fitArt && b.choices?.find((c) => c.id === o.choice)?.art?.px;
         const { w: w2, h: h2 } = px ? fitPx(px, w, h) : { w, h };
         const y2 = a.pocket === 'bottom' ? y + h2 / 2 : y;
-        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...extra });
+        // 香港特區章：y 稍後由 placeRegionBadge 按「最高章」重算；capY 係上限（唔可以高過 fromTopCm 嗰個位置）
+        const capY = b.id === 'hktRegion' && a.fromTopCm != null ? top - a.fromTopCm + h2 / 2 : undefined;
+        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...extra });
       }
       continue;
     }
@@ -464,7 +466,32 @@ export function visible(placements, state, { invested, school = false, unavailab
   // 跟住另一個章嘅（「R」字樣別針喺職級肩章上）：嗰個章冇顯示就唔顯示
   const ids = new Set(first.map((p) => p.id));
   const shown = first.filter((p) => !p.requires || ids.has(p.requires));
-  return arrangeSlots(arrangeRacks(centreLonePair(placements, sash ? onSash(shown) : shown)));
+  const laid = arrangeSlots(arrangeRacks(centreLonePair(placements, sash ? onSash(shown) : shown)));
+  return placeRegionBadge(laid);
+}
+
+/**
+ * 香港特區章（《政策通告》04/2024）：「章頂必須高於制服正面所有徽章及勳章」。
+ *
+ * 一定要喺 arrangeRacks 之後才定位 —— 因為右胸勳章排（用戶叫「PAN PAN」：
+ * 優良服務、大露營紀念、長期服務…）係「每行 3 條、多過 3 條就向上開新行」，
+ * 戴幾多條決定咗排頂有幾高。左胸又係由袋蓋向上疊（會員章、和平使者章、名牌）。
+ *
+ * 做法：搵晒兩邊最高嗰個章頂，特區章貼喺佢上面（gap 1 厘米）；
+ * 再用 anchor.fromTopCm 做上限（唔可以高過肩線嗰個位置，否則穿頸／壓領巾）。
+ * → 勳章排越多行，特區章就自動推得越高（用戶講嘅「推高」概念）。
+ */
+export function placeRegionBadge(list) {
+  const region = list.find((p) => p.id === 'hktRegion');
+  if (!region) return list;
+  const others = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
+  if (!others.length) return list;
+  const gap = 1.0; // 特區章底同下面最高章之間留 1 厘米
+  const highest = others.reduce((m, p) => Math.max(m, p.y + p.h / 2), -Infinity);
+  const want = highest + gap + region.h / 2;
+  const cap = region.capY; // 由 placeAll 傳入（見 anchor.fromTopCm）
+  const y = Number.isFinite(cap) ? Math.min(want, cap) : want;
+  return list.map((p) => (p === region ? { ...p, y } : p));
 }
 
 /**
