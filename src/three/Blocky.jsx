@@ -1015,6 +1015,20 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
     };
   }, [B, L, cub, skirt, dress, smooth]);
 
+  // 衫腳摺入褲／裙（用戶 2026-12-06）：恤衫盒底 = 褲／裙腰。
+  // 童軍專章帶最低點喺褲腰下面（貼住右褲袋口），所以嗰陣連褲腰一齊落低包住條帶尾。
+  const waistLow = L.top - B.leg.top;
+  const sashLow = scout && sashOn ? L.top - sashBottom(L) : 0;
+  const waistTop = Math.min(B.leg.top, B.leg.top - Math.max(0, sashLow - waistLow)); // 褲／裙腰
+
+  // 恤衫盒（用戶 2026-12-06：衣服摺入褲／裙）：盒底 = 褲／裙腰，唔會露腰。
+  // 幼童軍皮帶畫喺上身盒本身（cubTorsoFaces）；T 恤唔摺入褲。
+  //
+  // ⚠️ 一定要喺 `shirt` 之前：shirt 個 useMemo 嘅 deps 同 body 都用 SB。
+  //    以前 SB 喺 shirt 之後 50 行才宣告 → deps 陣列即刻求值 → TDZ
+  //    （ReferenceError: Cannot access 'nt' before initialization，成個 3D 死）。
+  const SB = shirtBox(L, { tucked: top !== 'tee', keepBottom: Math.max(0, sashLow - waistLow) });
+
   // 衫（跟款式、顏色、袖長變）
   const shirt = useMemo(() => {
     const cuffSize = [B.lowerArm.w + 1, B.lowerArm.h, B.lowerArm.d + 1.4];
@@ -1038,11 +1052,6 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   }, [D, dress, B, jacketColour, U.shirt, U.tie, legColour]);
   const armFaces = useMemo(() => ({ ...body.arm, ...shirt }), [body, shirt]);
 
-  // 衫腳摺入褲／裙（用戶 2026-12-06）：恤衫盒底 = 褲／裙腰。
-  // 童軍專章帶最低點喺褲腰下面（貼住右褲袋口），所以嗰陣連褲腰一齊落低包住條帶尾。
-  const waistLow = L.top - B.leg.top;
-  const sashLow = scout && sashOn ? L.top - sashBottom(L) : 0;
-  const waistTop = Math.min(B.leg.top, B.leg.top - Math.max(0, sashLow - waistLow)); // 褲／裙腰
 
   // 褲、襪
   const legs = useMemo(() => {
@@ -1066,9 +1075,6 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
 
   // 背心
   const t = B.torso, h = B.head;
-  // 恤衫盒（用戶 2026-12-06：衣服摺入褲／裙）：盒底 = 褲／裙腰，唔會露腰。
-  // 幼童軍皮帶畫喺上身盒本身（cubTorsoFaces）；T 恤唔摺入褲。
-  const SB = shirtBox(L, { tucked: top !== 'tee', keepBottom: Math.max(0, sashLow - waistLow) });
   const vestBox = [t.w + VEST_T * 2, t.h + 1.5, t.d + VEST_T * 2];
   // v26 流線：最外面嗰件上衣（禮服／毛衣／背心／恤衫）嘅圓滑表面，章、專章帶、笛繩貼返落去；衫袖表面喺手臂座標
   const torsoSurf = useMemo(() => {

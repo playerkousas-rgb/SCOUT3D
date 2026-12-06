@@ -1564,52 +1564,55 @@ a {
   border-radius: 0;
 }
 
-/* ---------- 三格比較：現有 · 新建議 · 比較（v30） ---------- */
+/* ---------- 比較頁：現有 / 建議 / 比較（v2） ---------- */
 .cmpanel {
-  padding: 4px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0 10px;
 }
 
-.cmpanel__head {
-  margin-bottom: 10px;
+/* 三個分頁 */
+.cmpanel__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgb(0 0 0 / 12%);
 }
 
-.cmpanel__title {
-  margin: 0 0 4px;
-  font-size: 15px;
-  font-weight: 700;
+.cmpanel__tab {
+  flex: 1 1 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cmpanel__tab:hover,
+.cmpanel__tab:focus-visible {
   color: var(--ink);
 }
 
-.cmpanel__sub {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--muted);
+.cmpanel__tab.is-on {
+  background: var(--accent, #f0b429);
+  color: #16181c;
+  font-weight: 700;
 }
 
-.cmpanel__msg {
-  margin: 12px 0;
-  padding: 14px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-}
-
-.cmpthree {
-  margin-top: 8px;
-}
-
-/* 視角掣列 */
-.cmpthree__angles {
+/* 支部揀選 */
+.cmpick {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-bottom: 8px;
 }
 
-.cmpthree__angle {
+.cmpick__btn {
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1620,213 +1623,80 @@ a {
   cursor: pointer;
 }
 
-.cmpthree__angle:hover,
-.cmpthree__angle:focus-visible {
+.cmpick__btn:hover,
+.cmpick__btn:focus-visible {
   color: var(--ink);
   border-color: var(--accent, #f0b429);
 }
 
-.cmpthree__angle.is-on {
+.cmpick__btn.is-on {
   background: var(--accent, #f0b429);
   border-color: var(--accent, #f0b429);
   color: #16181c;
   font-weight: 700;
 }
 
-/* 三格並排：窄位自動變一行一格（唔會縮到睇唔到） */
-.cmpthree__strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  touch-action: pan-y;
-  user-select: none;
+/* 單個公仔 */
+.cmpane {
+  min-height: 320px;
 }
 
-@media (max-width: 620px) {
-  .cmpthree__strip {
+.cmpfig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmpfig__cap {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.cmpfig__box {
+  position: relative;
+  height: clamp(340px, 58vh, 620px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #dfe5ea;
+}
+
+.cmpfig__box .scene,
+.cmpfig__box canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.cmpfig__msg {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 比較：左現有／右建議 */
+.cmpair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  /* 窄位改上下排，唔好兩個 3D 迫到變豆丁 */
+  .cmpair {
     grid-template-columns: 1fr;
   }
 }
 
-.cmpslot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #e9edf1;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.cmpslot:hover,
-.cmpslot:focus-visible {
-  border-color: var(--accent, #f0b429);
-}
-
-.cmpslot.is-active {
-  border-color: var(--accent, #f0b429);
-  box-shadow: 0 0 0 2px rgb(240 180 41 / 35%);
-}
-
-.cmpslot__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 7px 9px 5px;
-  border-bottom: 1px solid rgb(0 0 0 / 8%);
-}
-
-.cmpslot__name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #1a1f26;
-}
-
-.cmpslot__note {
-  font-size: 10.5px;
-  color: #5b6672;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cmpslot__cv {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 34vh, 400px);
-}
-
-.cmpslot.is-empty .cmpslot__cv {
-  opacity: 0.25;
-}
-
-.cmpslot__miss {
-  position: absolute;
-  inset: auto 0 42% 0;
-  text-align: center;
-  font-size: 12px;
-  color: #5b6672;
-}
-
-.cmpthree__foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.cmpthree__diff {
-  font-variant-numeric: tabular-nums;
-}
-
-.cmpthree__detail {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgb(255 255 255 / 3%);
-}
-
-.cmpthree__groups {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.cmpthree__group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.cmpthree__group b {
-  color: var(--ink);
-}
-
-.cmpthree__group--added b {
-  color: #7fe08a;
-}
-
-.cmpthree__group--moved b {
-  color: #f0c24b;
-}
-
-.cmpthree__group--removed b {
-  color: #f08a8a;
-}
-
-.cmpthree__group span {
-  color: var(--muted);
-  word-break: break-word;
-}
-
-.cmpthree__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: center;
-  margin-top: 8px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.cmpthree__key {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-}
-
-.cmpthree__key::before {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  background: color-mix(in srgb, currentColor 22%, transparent);
-}
-
-.cmpthree__key--added {
-  color: #4ade80;
-}
-
-.cmpthree__key--moved {
-  color: #fbbf24;
-}
-
-.cmpthree__key--removed {
-  color: #f87171;
-}
-
-.cmpthree__keynote {
-  flex: 1 1 200px;
-  color: var(--muted);
-}
-
-/* 列印：三格照出（整份規定可以印出嚟） */
 @media print {
-  .cmpthree__strip {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .cmpslot {
+  .cmpfig__box {
+    height: 300px;
     break-inside: avoid;
   }
 }
