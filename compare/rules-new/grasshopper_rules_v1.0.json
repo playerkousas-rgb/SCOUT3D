@@ -884,11 +884,10 @@
       },
       {
         "id": "chestL",
-        "zh": "左胸上方：左胸：團員章",
-        "en": "Above left chest: left chest: membership badge",
+        "zh": "左胸：團員章",
+        "en": "Left chest: membership badge",
         "pages": [
-          14,
-          27
+          14
         ]
       },
       {

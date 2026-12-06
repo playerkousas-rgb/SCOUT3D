@@ -139,6 +139,11 @@ export function referencedArt() {
   };
   for (const id of SECTIONS) walk(read(`src/data/${id}_rules_v1.0.json`));
   for (const f of ['src/data/districts_v1.0.json', 'src/data/patrols_v1.0.json']) walk(read(f));
+  // 新建議規則（compare 頁會 render 呢啲圖，所以一樣要當「有人用」）
+  for (const id of SECTIONS) {
+    const p = `compare/rules-new/${id}_rules_v1.0.json`;
+    if (existsSync(new URL(`../${p}`, import.meta.url))) walk(read(p));
+  }
   return used;
 }
 

@@ -6740,7 +6740,14 @@
         "zh": "手冊冇寫尺寸；模型用 3 × 3 cm。相片取自手冊 P.184（已去背景）。禮服上同時戴勳章時，勳章圓形牌會蓋住部份感謝章（手冊冇講點避開）。",
         "en": "No size in the Handbook; the model uses 3 × 3 cm. Photo from Handbook p.184 (background removed). When medals are worn on the dress uniform too, the medals partly cover the Thanks Badge (the Handbook does not say how to avoid this)."
       },
-      "fit": true
+      "fit": true,
+      "hiddenBy": [
+        "leaderEmblem:scoutAward",
+        "leaderEmblem:bp",
+        "leaderEmblem:beeOld",
+        "leaderEmblem:beeTan",
+        "leaderEmblem:beeBlue"
+      ]
     },
     {
       "id": "shaCommendation",
@@ -6875,23 +6882,23 @@
       "group": "extra",
       "zh": {
         "name": "獎章領袖標誌（榮譽童軍獎章／貝登堡獎章）",
-        "place": "穿著者右胸袋袋蓋上方 3 cm；同勳章或勳條一齊戴時喺佢哋上面；同和平使者章／紀念章並排時喺左（內側），同公教章並排時喺右（外側）。",
-        "quote": "曾考獲榮譽童軍獎章／貝登堡獎章的成年成員可佩戴在制服上。榮譽童軍獎章領袖標誌與貝登堡獎章領袖標誌不能同時佩戴，同時考獲兩個獎章者，只能佩戴榮譽童軍獎章領袖標誌。佩戴在制服恤衫右胸袋袋蓋上方三釐米中央位置。假若與獎勵獎章或勳條一起佩戴，獎章領袖標誌在其上方位置。",
-        "conditions": "以前做青少年成員時考獲支部最高獎章；兩個都有就只戴榮譽童軍獎章領袖標誌。"
+        "place": "三選一，戴喺穿著者右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131、簡報 p8）；同勳章或勳條一齊戴都唔會被蓋住。同和平使者章／紀念章並排時喺左（內側），同公教章並排時喺右（外側）。",
+        "quote": "工蜂章：佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131）。獎章領袖標誌：曾考獲榮譽童軍獎章／貝登堡獎章的成年成員可佩戴；兩者不能同時佩戴，同時考獲兩個獎章者，只能佩戴榮譽童軍獎章領袖標誌。",
+        "conditions": "領袖（成年成員）三選一：工蜂章、榮譽童軍獎章領袖標誌、貝登堡獎章領袖標誌（簡報 p6）。成年成員只可戴 2018 年杏色背景款工蜂章或 1994／2000 年工蜂章（手冊 P.131 第 2 點：杏色只供成年成員）。兩個獎章領袖標誌都有就只戴榮譽童軍獎章領袖標誌。"
       },
       "en": {
         "name": "Award Leader Emblem (Hong Kong Scout Award / B.-P. Award)",
-        "place": "3 cm above the wearer's right pocket flap; above any medals or ribbons; left (inner side) of the Messengers of Peace / Commemorative Badge, right (outer side) of the Catholic Badge.",
-        "quote": "Adults who earned the Hong Kong Scout Award / B.-P. Award may wear it. The two leader emblems may not be worn together; holders of both wear only the Hong Kong Scout Award Leader Emblem. Worn centred 3 cm above the right pocket flap; with medals or ribbons, the emblem goes above them.",
-        "conditions": "Earned the section's highest award as a youth member; holders of both wear only the Hong Kong Scout Award emblem."
+        "place": "One of three, worn centred on the right chest-pocket flap above the button (Handbook p.131, slide p8); medals and ribbons do not cover it there. Left (inner) of the Messengers of Peace / Commemorative Badge, right (outer) of the Catholic Badge.",
+        "quote": "Bee badge: worn centred on the right chest-pocket flap above the button (Handbook p.131). Award leader emblem: adults who earned the Hong Kong Scout Award / B.-P. Award may wear it; the two may not be worn together, and holders of both wear only the Hong Kong Scout Award emblem.",
+        "conditions": "Leader (adult) one-of-three: Bee Badge, Hong Kong Scout Award Leader Emblem, B.-P. Award Leader Emblem (slide p6). Adults may wear only the 2018 beige-ground Bee Badge or the 1994/2000 one (Handbook p.131 §2: beige is for adults). Holders of both award emblems wear only the Hong Kong Scout Award emblem."
       },
       "size": {
         "shape": "rect",
         "wCm": 4,
         "hCm": 2,
         "measured": false,
-        "ref": null,
-        "page": null
+        "ref": "UH",
+        "page": "130–131, 135"
       },
       "anchor": {
         "part": "torso",
@@ -6901,6 +6908,10 @@
         "measured": false
       },
       "sources": [
+        {
+          "ref": "UH",
+          "page": "130–131"
+        },
         {
           "ref": "UH",
           "page": "135–136, 164–165, 172"
@@ -6962,6 +6973,63 @@
               99
             ]
           }
+        },
+        {
+          "id": "beeOld",
+          "zh": {
+            "name": "1994／2000 年工蜂章（杏色底彩色蜂巢）"
+          },
+          "en": {
+            "name": "1994 / 2000 Bee Badge (tan ground, colour honeycomb)"
+          },
+          "art": {
+            "file": "/badges/extra/leader_bee_1994.webp",
+            "ref": "UH",
+            "page": "130",
+            "example": false,
+            "px": [
+              656,
+              240
+            ]
+          }
+        },
+        {
+          "id": "beeTan",
+          "zh": {
+            "name": "2018 年工蜂章（杏色背景，成年成員）"
+          },
+          "en": {
+            "name": "2018 Bee Badge (beige ground, adult members)"
+          },
+          "art": {
+            "file": "/badges/extra/leader_bee_2018_tan.webp",
+            "ref": "UH",
+            "page": "130",
+            "example": false,
+            "px": [
+              654,
+              240
+            ]
+          }
+        },
+        {
+          "id": "beeBlue",
+          "zh": {
+            "name": "2018 年工蜂章（藍色背景，青少年成員）"
+          },
+          "en": {
+            "name": "2018 Bee Badge (blue ground, youth members)"
+          },
+          "art": {
+            "file": "/badges/extra/leader_bee_2018_blue.webp",
+            "ref": "UH",
+            "page": "130",
+            "example": false,
+            "px": [
+              648,
+              240
+            ]
+          }
         }
       ],
       "default": "none",
@@ -6976,8 +7044,8 @@
         ]
       },
       "modelNote": {
-        "zh": "即係成年成員嘅「支部最高獎章標誌」（手冊 P.134 嘅金紫荊／總領袖／榮譽童軍獎章標誌只為青少年成員而設）。手冊冇寫尺寸；模型用 4 × 2 cm（P.135 圖案比例）。",
-        "en": "This is the adult form of the section highest award emblem (the p.134 Golden Bauhinia / Chief Scout's / Hong Kong Scout Award emblems are for youth members only). No size in the Handbook; the model uses 4 × 2 cm (p.135 artwork proportions)."
+        "zh": "工蜂章三款（1994／2000、2018 杏色底＝成年成員、2018 藍色底＝青少年成員）長寬比 ≈ 2.7:1，係橫長六角形；獎章領袖標誌 4 × 2 cm（手冊 P.135 圖案比例）。所有選項按 art.px 比例縮入 4 × 2 cm 框。",
+        "en": "The three Bee badges (1994/2000, 2018 beige = adults, 2018 blue = youth) are elongated hexagons with aspect ratio ≈ 2.7:1; the award leader emblems are 4 × 2 cm (p.135 artwork proportions). Every choice is fitted into the 4 × 2 cm box by art.px aspect."
       },
       "uniforms": [
         "u3",
@@ -6997,7 +7065,10 @@
       "anchorNote": {
         "zh": "簡報第 8 頁：「放在右胸袋袋蓋中央」。有勳章／勳條時唔會被蓋住。",
         "en": "Deck p.8: centred on the right pocket flap, so medals and ribbons do not cover it."
-      }
+      },
+      "hiddenBy": [
+        "thanksBadge"
+      ]
     },
     {
       "id": "catholic",
@@ -8023,29 +8094,44 @@
     "source": "PPT_CCC_R2_20261202 V3",
     "rows": [
       {
-        "id": "row1",
-        "max": 2,
-        "zh": "飛行章／跳傘章（＋香港青年獎勵計劃金章）"
+        "id": "r1",
+        "zh": "第一行：飛行章／跳傘章（或取消佩戴於制服上）＋香港青年獎勵計劃金章",
+        "en": "Row 1: flight/parachute badge (or removed) + HKYA Gold Award",
+        "pages": [
+          9
+        ]
       },
       {
-        "id": "row2",
-        "max": 1,
-        "zh": "急救章"
+        "id": "r2",
+        "zh": "第二行：急救章",
+        "en": "Row 2: First Aid badge",
+        "pages": [
+          9
+        ]
       },
       {
-        "id": "row3",
-        "max": 1,
-        "zh": "拯溺章"
+        "id": "r3",
+        "zh": "第三行：拯溺章",
+        "en": "Row 3: Lifesaving badge",
+        "pages": [
+          9
+        ]
       },
       {
-        "id": "row4",
-        "max": 1,
-        "zh": "服務段章"
+        "id": "r4",
+        "zh": "第四行：服務段章",
+        "en": "Row 4: service bars",
+        "pages": [
+          9
+        ]
       },
       {
-        "id": "row5",
-        "max": 1,
-        "zh": "ATAS 標誌"
+        "id": "r5",
+        "zh": "第五行：ATAS 標誌",
+        "en": "Row 5: ATAS emblem",
+        "pages": [
+          9
+        ]
       }
     ],
     "changed": [
@@ -8100,6 +8186,7 @@
         ],
         "red": false
       }
-    ]
+    ],
+    "missing": []
   }
 }

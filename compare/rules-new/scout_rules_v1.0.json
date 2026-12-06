@@ -10384,6 +10384,122 @@
         "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 2 of the left sleeve."
       }
+    },
+    {
+      "id": "beeBadge",
+      "required": false,
+      "side": "right",
+      "group": "extra",
+      "sweater": false,
+      "zh": {
+        "name": "工蜂章",
+        "place": "佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置（手冊 P.131；簡報 p13「右胸袋蓋：成員：工蜂章（藍色）」）。",
+        "quote": "佩戴在制服恤衫右胸袋袋蓋中央及鈕扣對上位置。2018 年杏色背景款式工蜂章只供成年成員佩戴。2018 年藍色背景款式工蜂章只供青少年成員佩戴。童軍成員假若同時持有 2018 年工蜂章及 1994／2000 年工蜂章，可自由選擇佩戴其中一個。",
+        "conditions": "曾持有手冊 P.130–131 所列其中一項工蜂章資格（1994／2000 年協助籌募經費或推展童軍計劃；2018 年協助籌募百周年紀念大樓經費，或完成社會服務小時及付款項）。"
+      },
+      "en": {
+        "name": "Bee Badge",
+        "place": "Worn centred on the right chest-pocket flap above the button (Handbook p.131; slide p13 “right pocket flap: members: Bee badge (blue)”).",
+        "quote": "Worn centred on the right chest-pocket flap above the button. The 2018 beige-ground Bee Badge is for adult members only; the 2018 blue-ground one for youth members only. A Scout holding both a 2018 and a 1994/2000 Bee Badge may wear either.",
+        "conditions": "Has held any one of the Bee Badge qualifications on Handbook pp.130–131."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 4,
+        "hCm": 2,
+        "measured": false,
+        "ref": "UH",
+        "page": "130–131"
+      },
+      "anchor": {
+        "part": "torso",
+        "side": "right",
+        "pocket": "flap",
+        "measured": false
+      },
+      "sources": [
+        {
+          "ref": "UH",
+          "page": "130–131"
+        },
+        {
+          "ref": "PPT",
+          "page": "13"
+        },
+        {
+          "ref": "PPT",
+          "page": "6"
+        }
+      ],
+      "status": "verified",
+      "choices": [
+        {
+          "id": "none",
+          "zh": {
+            "name": "冇"
+          },
+          "en": {
+            "name": "None"
+          }
+        },
+        {
+          "id": "beeOld",
+          "zh": {
+            "name": "1994／2000 年工蜂章（杏色底彩色蜂巢）"
+          },
+          "en": {
+            "name": "1994 / 2000 Bee Badge (tan ground, colour honeycomb)"
+          },
+          "art": {
+            "file": "/badges/extra/leader_bee_1994.webp",
+            "ref": "UH",
+            "page": "130",
+            "example": false,
+            "px": [
+              656,
+              240
+            ]
+          }
+        },
+        {
+          "id": "beeBlue",
+          "zh": {
+            "name": "2018 年工蜂章（藍色背景，青少年成員）"
+          },
+          "en": {
+            "name": "2018 Bee Badge (blue ground, youth members)"
+          },
+          "art": {
+            "file": "/badges/extra/leader_bee_2018_blue.webp",
+            "ref": "UH",
+            "page": "130",
+            "example": false,
+            "px": [
+              648,
+              240
+            ]
+          }
+        }
+      ],
+      "default": "none",
+      "art": {
+        "file": "/badges/extra/leader_bee_2018_blue.webp",
+        "ref": "UH",
+        "page": "130",
+        "example": false,
+        "px": [
+          648,
+          240
+        ]
+      },
+      "modelNote": {
+        "zh": "工蜂章係橫長六角形（長寬比 ≈ 2.7:1），唔係正六角。青少年成員版只有 2018 藍色底（手冊 P.131 第 3 點）；1994／2000 版冇分年齡。框 4 × 2 cm，按 art.px 比例縮入。",
+        "en": "The Bee Badge is an elongated hexagon (aspect ≈ 2.7:1), not a regular hexagon. Youth members get only the 2018 blue-ground version (Handbook p.131 §3); the 1994/2000 version has no age restriction. The 4 × 2 cm box is fitted by art.px aspect."
+      },
+      "occludedBy": [
+        "medals",
+        "ribbons"
+      ]
     }
   ],
   "notAllowed": [
@@ -10651,25 +10767,25 @@
     "source": "PPT_CCC_R2_20261202 V3",
     "rows": [
       {
-        "id": "row1",
-        "max": 10,
-        "zh": "第一行：海、空及香港青年獎勵計劃徽章",
-        "en": "Row 1: Sea, Air and HKYA badges",
+        "id": "r1",
+        "max": 3,
+        "zh": "第一行：海、空及香港青年獎勵計劃徽章（每行 2–3 個）",
+        "en": "Row 1: Sea, Air and HKYA badges (2–3 per row)",
         "pages": [
           22
         ]
       },
       {
-        "id": "row2",
+        "id": "r2345",
         "max": 10,
-        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章（合共最多 10 個）",
-        "en": "Rows 2–5: instructional / service / skill / interest proficiency badges (max 10 in total)",
+        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 每行 2、3、2、3 梅花間竹，合共最多 10 個",
+        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 2, 3, 2, 3 per row, 10 in total",
         "pages": [
           22
         ]
       },
       {
-        "id": "row6",
+        "id": "r6",
         "max": 4,
         "zh": "第六行：世界童軍組織推行嘅獎章（最多 4 個）",
         "en": "Row 6: WOSM badges (max 4)",
@@ -10678,7 +10794,7 @@
         ]
       },
       {
-        "id": "row7",
+        "id": "r7",
         "max": 4,
         "zh": "第七行：積極公民系列徽章（最多 4 個）",
         "en": "Row 7: Active Citizen series badges (max 4)",
@@ -10743,6 +10859,11 @@
     "overflowNote": {
       "zh": "超出第二至五行合共十個上限嘅專章，以及第六、七行超過四個嘅章，改放專章帶（第 23 頁）。",
       "en": "Proficiency badges beyond the ten across rows 2–5, and any beyond four in rows 6–7, go on the proficiency sash (p.23)."
-    }
+    },
+    "note": {
+      "zh": "袖面闊 14 cm、專章 2.32 cm、世界童軍／積極公民章 3 cm。第二至五行用 2、3、2、3 梅花間竹（合共 10 個），係因為上下行要錯開、唔好擠埋，唔係「4 × 4 = 16」。",
+      "en": "Sleeve face is 14 cm wide; proficiency badges are 2.32 cm and WOSM/Active Citizen badges 3 cm. Rows 2–5 are staggered 2, 3, 2, 3 (10 in total) so successive rows interlock rather than pack four abreast — not 4 × 4 = 16."
+    },
+    "missing": []
   }
 }
