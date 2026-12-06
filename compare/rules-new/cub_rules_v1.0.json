@@ -420,9 +420,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 1,
         "side": "right",
-        "fromShoulderCm": 2,
-        "edge": "top",
         "measured": true
       },
       "sources": [
@@ -444,7 +445,11 @@
         "file": "/badges/handbook_example_troop.webp",
         "ref": "UH",
         "page": "25",
-        "example": true
+        "example": true,
+        "px": [
+          409,
+          100
+        ]
       },
       "modelNote": {
         "zh": "手冊 P.94：新成立旅嘅旅章不小過 8.5 × 2 cm、不大過 10.5 × 2.5 cm；模型用 9 × 2.2 cm。圖案係手冊示例（2222 旅），各旅實際圖案唔同。",
@@ -480,12 +485,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 2,
         "side": "right",
-        "belowBadge": "troop",
-        "gapCm": 2,
-        "towards": "front",
-        "offsetCm": 2.4,
-        "edge": "top",
         "measured": true
       },
       "sources": [
@@ -507,7 +510,11 @@
         "file": "/badges/handbook_example_region.webp",
         "ref": "UH",
         "page": "168",
-        "example": true
+        "example": true,
+        "px": [
+          95,
+          125
+        ]
       },
       "modelNote": {
         "zh": "圖案跟「區章」揀咗嘅區自動轉做所屬地域；未揀區就用手冊 P.168 示例色塊。總會總部屬下嘅區（例如銀禧區）網頁冇列地域章，模型唔顯示。手冊 P.168 同綱要 P.7 附圖都係前面（望住右袖時右手邊）地域章、後面區章，同 P.95 文字一致。只得一個（例如總會總部屬下嘅銀禧區冇地域章，或者熄咗其中一個）就放喺旅章下面中間（用戶指示）。",
@@ -542,12 +549,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 3,
         "side": "right",
-        "belowBadge": "troop",
-        "gapCm": 2,
-        "towards": "back",
-        "offsetCm": 2.4,
-        "edge": "top",
         "measured": true
       },
       "sources": [
@@ -569,7 +574,11 @@
         "file": "/badges/handbook_example_district.webp",
         "ref": "UH",
         "page": "25",
-        "example": true
+        "example": true,
+        "px": [
+          95,
+          125
+        ]
       },
       "modelNote": {
         "zh": "可以揀全港所有區（香港童軍總會網頁「地域及區」）；未揀區就用手冊示例色塊。只得一個（例如總會總部屬下嘅銀禧區冇地域章，或者熄咗其中一個）就放喺旅章下面中間（用戶指示）。",
@@ -663,10 +672,11 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 6,
         "side": "right",
-        "aboveCuffSeamCm": 0.3,
-        "edge": "bottom",
-        "measured": false
+        "measured": true
       },
       "sources": [
         {
@@ -687,7 +697,11 @@
         "file": "/badges/meritorious_base_blue.webp",
         "ref": "UH",
         "page": "159",
-        "example": false
+        "example": false,
+        "px": [
+          450,
+          100
+        ]
       },
       "modelNote": {
         "zh": "手冊冇寫尺寸；模型用 9 × 2 cm（P.159 圖案比例）。可以輸入年份：圖案底色同文字取自 P.159，只換年份數字；顏色每 3 年輪一次（1999 紅、2000 紫、2001 藍……，P.159 2016 藍、2017 紅、2018 紫吻合）。",
@@ -872,9 +886,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "rowCore",
+        "rank": 10,
         "side": "left",
-        "fromShoulderCm": 3,
-        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -920,7 +935,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "silver",
@@ -940,7 +955,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "gold",
@@ -960,7 +975,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         }
       ],
       "default": "none",
@@ -1011,9 +1026,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "rowCore",
+        "rank": 11,
         "side": "left",
-        "fromShoulderCm": 3.01,
-        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1059,7 +1075,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "silver",
@@ -1079,7 +1095,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "gold",
@@ -1099,7 +1115,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         }
       ],
       "default": "none",
@@ -1150,9 +1166,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "rowCore",
+        "rank": 12,
         "side": "left",
-        "fromShoulderCm": 3.02,
-        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1198,7 +1215,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "silver",
@@ -1218,7 +1235,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "gold",
@@ -1238,7 +1255,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         }
       ],
       "default": "none",
@@ -1289,9 +1306,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "rowCore",
+        "rank": 13,
         "side": "left",
-        "fromShoulderCm": 3.03,
-        "edge": "top",
         "measured": false
       },
       "sources": [
@@ -1337,7 +1355,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "silver",
@@ -1357,7 +1375,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         },
         {
           "id": "gold",
@@ -1377,7 +1395,7 @@
               96
             ]
           },
-          "layer": "row1"
+          "layer": "rowCore"
         }
       ],
       "default": "none",
@@ -2053,17 +2071,17 @@
     {
       "id": "leaderBar",
       "required": false,
-      "side": "left",
+      "side": "right",
       "group": "extra",
       "zh": {
         "name": "隊長／副隊長章",
-        "place": "穿著者左胸袋、會員章下面（綱要 P.7 附圖）。",
+        "place": "穿著者右袖（所屬單位徽章），喺童軍小隊章之後、優異旅團章之前（簡報 p10 次序：旅章、區章、地域章、小隊章、隊長章、優異旅團章）。",
         "quote": "幼童軍副隊長／隊長佩戴相關隊長章在制服恤衫右袖縫線上方三釐米中央位置（手冊 P.132）；2026 年 8 月版綱要 P.7 附圖改為左胸袋會員章下面。",
         "conditions": "由團長委任；副隊長一條黃色橫紋（每邊）、隊長兩條（手冊 P.132）。"
       },
       "en": {
         "name": "Sixer / Second Badge",
-        "place": "Wearer's left chest pocket, below the Membership Badge (Training Scheme p.7 figure).",
+        "place": "Wearer’s right sleeve (unit badges), after the Patrol badge and before the Excellent Troop badge (deck p10 order: Group, District, Region, Patrol, Leader, Excellent Troop).",
         "quote": "Cub Scout Seconds and Sixers wear the badge centred 3 cm above the right sleeve seam (Handbook p.132); the August 2026 Training Scheme p.7 figure moves it below the Membership Badge on the left pocket.",
         "conditions": "Appointed by the Scouter; one yellow bar each side for an assistant, two for a leader (Handbook p.132)."
       },
@@ -2076,11 +2094,11 @@
         "page": null
       },
       "anchor": {
-        "part": "torso",
-        "pocket": "bottom",
-        "gapCm": 0.4,
-        "fitArt": true,
-        "side": "left",
+        "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 5,
+        "side": "right",
         "measured": true
       },
       "sources": [
@@ -2168,7 +2186,7 @@
     {
       "id": "earthTribe",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "地球部落徽章",
@@ -2192,11 +2210,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 1,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowW",
+        "rank": 10,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2232,7 +2250,7 @@
     {
       "id": "plasticTide",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "走塑達人挑戰徽章",
@@ -2256,11 +2274,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 2,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowW",
+        "rank": 11,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2296,7 +2314,7 @@
     {
       "id": "natureChampions",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "自然守護者挑戰徽章",
@@ -2320,11 +2338,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 3,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowW",
+        "rank": 12,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2360,7 +2378,7 @@
     {
       "id": "goSolar",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "日光善用者挑戰徽章",
@@ -2384,11 +2402,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 4,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowW",
+        "rank": 13,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2424,7 +2442,7 @@
     {
       "id": "citizenScam",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "防騙先鋒章",
@@ -2448,11 +2466,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 5,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 10,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2488,7 +2506,7 @@
     {
       "id": "citizenDrug",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "禁毒章",
@@ -2512,11 +2530,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 6,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 11,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2552,7 +2570,7 @@
     {
       "id": "citizenChild",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "保護兒童章",
@@ -2576,11 +2594,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 7,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 12,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2616,7 +2634,7 @@
     {
       "id": "citizenEmergency",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "社區應急先鋒章",
@@ -2640,11 +2658,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 8,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 13,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2680,7 +2698,7 @@
     {
       "id": "citizenGreen",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "環保先鋒章",
@@ -2704,11 +2722,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 9,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 14,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2744,7 +2762,7 @@
     {
       "id": "citizenEm",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "機電先鋒章",
@@ -2768,11 +2786,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 10,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 15,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2808,7 +2826,7 @@
     {
       "id": "citizenNsa",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "國家安全大使章",
@@ -2832,11 +2850,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 11,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "rowC",
+        "rank": 16,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2897,10 +2915,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 0,
+        "layer": "act1",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 0
       },
       "sources": [
         {
@@ -2962,10 +2981,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 1,
+        "layer": "act1",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 1
       },
       "sources": [
         {
@@ -3027,10 +3047,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 2,
+        "layer": "act1",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 2
       },
       "sources": [
         {
@@ -3092,10 +3113,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 3,
+        "layer": "act1",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 3
       },
       "sources": [
         {
@@ -3157,10 +3179,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 4,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 4
       },
       "sources": [
         {
@@ -3222,10 +3245,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 5,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 5
       },
       "sources": [
         {
@@ -3287,10 +3311,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 6,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 6
       },
       "sources": [
         {
@@ -3352,10 +3377,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 7,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 7
       },
       "sources": [
         {
@@ -3417,10 +3443,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 8,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 8
       },
       "sources": [
         {
@@ -3482,10 +3509,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 9,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 9
       },
       "sources": [
         {
@@ -3547,10 +3575,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 10,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 10
       },
       "sources": [
         {
@@ -3612,10 +3641,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 11,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 11
       },
       "sources": [
         {
@@ -3677,10 +3707,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 12,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 12
       },
       "sources": [
         {
@@ -3742,10 +3773,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 13,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 13
       },
       "sources": [
         {
@@ -3807,10 +3839,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 14,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 14
       },
       "sources": [
         {
@@ -3872,10 +3905,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 15,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 15
       },
       "sources": [
         {
@@ -3920,7 +3954,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -3940,7 +3974,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -3960,7 +3994,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -4009,10 +4043,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 16,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 16
       },
       "sources": [
         {
@@ -4074,10 +4109,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 17,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 17
       },
       "sources": [
         {
@@ -4139,10 +4175,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 18,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 18
       },
       "sources": [
         {
@@ -4204,10 +4241,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 19,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 19
       },
       "sources": [
         {
@@ -4269,10 +4307,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 20,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 20
       },
       "sources": [
         {
@@ -4334,10 +4373,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 21,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 21
       },
       "sources": [
         {
@@ -4399,10 +4439,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 22,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 22
       },
       "sources": [
         {
@@ -4447,7 +4488,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -4467,7 +4508,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -4487,7 +4528,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -4536,10 +4577,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 23,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 23
       },
       "sources": [
         {
@@ -4584,7 +4626,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -4604,7 +4646,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -4624,7 +4666,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -4673,10 +4715,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 24,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 24
       },
       "sources": [
         {
@@ -4738,10 +4781,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 25,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 25
       },
       "sources": [
         {
@@ -4786,7 +4830,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -4806,7 +4850,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -4826,7 +4870,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -4875,10 +4919,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 26,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 26
       },
       "sources": [
         {
@@ -4940,10 +4985,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 27,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 27
       },
       "sources": [
         {
@@ -5005,10 +5051,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 28,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 28
       },
       "sources": [
         {
@@ -5070,10 +5117,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 29,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 29
       },
       "sources": [
         {
@@ -5118,7 +5166,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -5138,7 +5186,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -5158,7 +5206,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -5207,10 +5255,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 30,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 30
       },
       "sources": [
         {
@@ -5272,10 +5321,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 31,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 31
       },
       "sources": [
         {
@@ -5320,7 +5370,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -5340,7 +5390,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -5360,7 +5410,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -5409,10 +5459,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 32,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 32
       },
       "sources": [
         {
@@ -5474,10 +5525,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 33,
+        "layer": "act2",
+        "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 33
       },
       "sources": [
         {
@@ -5539,10 +5591,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 34,
+        "layer": "act2",
+        "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 34
       },
       "sources": [
         {
@@ -5604,10 +5657,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 35,
+        "layer": "act2",
+        "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 35
       },
       "sources": [
         {
@@ -5652,7 +5706,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "silver",
@@ -5672,7 +5726,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         },
         {
           "id": "gold",
@@ -5692,7 +5746,7 @@
               96
             ]
           },
-          "layer": "hex"
+          "layer": "act2"
         }
       ],
       "default": "none",
@@ -5741,10 +5795,11 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "hex",
-        "rank": 36,
+        "layer": "act2",
+        "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "tier": 36
       },
       "sources": [
         {
@@ -5978,19 +6033,18 @@
     "sleeveR": {
       "part": "sleeve",
       "side": "right",
-      "belowBadge": "region",
       "layers": [
         {
           "id": "row",
           "gapCm": 0.6,
-          "max": 4,
+          "max": 6,
           "from": "front",
-          "cells": 4,
+          "cells": 6,
           "cellCm": 2.2
         }
       ],
-      "zh": "穿著者右袖、地域章／區章下面一行：世界童軍組織系列同「積極公民」獎章系列，最多合共四個（綱要 P.7 附圖）。四個格位固定（由前面排起），只係放咩同放幾多個唔同，唔會因為得一個就置中（用戶指示）。",
-      "en": "Wearer's right sleeve, one row below the Region/District Badges: WOSM series and Active Citizen series, at most four in total (Training Scheme p.7 figure). The four positions are fixed (filled from the front); only what goes in them and how many change — a single badge is not centred (user instruction).",
+      "zh": "穿著者右袖：旅章、區章、地域章、幼童軍隊長章、優異旅團章（簡報 p18、p20）。",
+      "en": "Wearer’s right sleeve: Group, District, Region, Cub Leader and Excellent Troop badges (deck pp.18, 20).",
       "sources": [
         {
           "ref": "CTS",
@@ -6000,7 +6054,8 @@
           "ref": "CTS",
           "page": "35, 37, 52"
         }
-      ]
+      ],
+      "fromShoulderCm": 2
     },
     "proposalSleeveL": {
       "part": "sleeve",
@@ -6008,14 +6063,53 @@
       "fromShoulderCm": 2,
       "layers": [
         {
-          "id": "hex",
-          "gapCm": 0,
-          "max": 11,
-          "from": "front"
+          "id": "act1",
+          "gapCm": 0.5,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 2.2,
+          "spacingCm": 0.4,
+          "label": "興趣範疇徽章（第一行）"
+        },
+        {
+          "id": "act2",
+          "gapCm": 0.3,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 2.2,
+          "spacingCm": 0.4,
+          "label": "興趣範疇徽章（第二行）"
+        },
+        {
+          "id": "rowC",
+          "gapCm": 0.8,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 3.2,
+          "spacingCm": 0.4,
+          "label": "積極公民系列徽章（最多 4 個）"
+        },
+        {
+          "id": "rowW",
+          "gapCm": 0.8,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 3.2,
+          "spacingCm": 0.4,
+          "label": "世界童軍組織推行嘅獎章（最多 4 個）"
+        },
+        {
+          "id": "rowCore",
+          "gapCm": 1,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 3,
+          "spacingCm": 0.4,
+          "label": "核心範疇徽章"
         }
       ],
-      "zh": "穿著者左袖：第一行核心範疇徽章（最多 4 個）；核心以下係活動徽章（六角形），由袖口縫線上面排起，一行四個、上一行三個咬合排列（綱要 P.7 附圖），模型最多 11 個（三行）——世界童軍組織獎章同積極公民系列唔喺呢個袖排位。",
-      "en": "Wearer’s left sleeve: core-skills badges on the first row (max 4); activity badges (hexagons) below, starting above the cuff seam, four in a row and three in the row above, interlocking (Training Scheme p.7), the model fits up to 11 (three rows) — WOSM and Active Citizen badges are not placed here.",
+      "zh": "穿著者左袖五行：第一行核心範疇徽章（4 個）；第二及三行興趣範疇徽章（六角形，4+4）；第四行世界童軍組織推行嘅獎章（最多 4 個）；第五行積極公民系列徽章（最多 4 個）。放唔落嘅放黃邊專章帶（簡報 p18–p20）。",
+      "en": "Wearer’s left sleeve, five rows: row 1 core-skills badges (4); rows 2–3 interest-area badges (hexagons, 4+4); row 4 WOSM badges (max 4); row 5 Active Citizen badges (max 4). Overflow goes on the yellow-edged sash (deck pp.18–20).",
       "sash": {
         "max": 16,
         "edge": "yellow"
@@ -6034,15 +6128,7 @@
           "page": "18"
         }
       ],
-      "proposalRows": 5,
-      "honeycomb": {
-        "aboveCuffSeamCm": 0.5,
-        "rows": [
-          4,
-          3
-        ],
-        "spacingCm": 0.12
-      }
+      "proposalRows": 5
     }
   },
   "areas": [

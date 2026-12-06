@@ -268,6 +268,9 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         if (a.flapInnerCm != null) x = sx * (P.x - P.w / 2 + a.flapInnerCm);
         const flapTop = top - P.top;
         y = a.pocket === 'centre' ? flapTop - P.flap - (P.h - P.flap) / 2 : a.pocket === 'flap' ? flapTop - P.flap / 2 : a.pocket === 'bottom' ? flapTop - P.h + a.gapCm : flapTop + a.gapCm + h / 2;
+        // v25 flapDropCm：袋蓋上嘅章向下移（例：領袖左胸袋蓋同時有名牌同民政及青年事務局局長嘉許，兩個都要喺袋蓋上唔可以疊；
+        // 手冊 P.198 相片：名牌喺袋蓋中央、局長嘉許喺袋蓋右方，嘉許章比較細所以貼近袋蓋下緣）
+        if (a.flapDropCm) y -= a.flapDropCm;
       }
       for (const o of artOpts(b, art)) {
         // fitArt（v23）：每個選項按相片比例縮入 w × h（例：副隊長章扁啲、隊長章高啲）；pocket bottom 就由底邊計起

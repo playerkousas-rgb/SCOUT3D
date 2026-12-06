@@ -3233,7 +3233,8 @@
         "part": "torso",
         "side": "left",
         "pocket": "flap",
-        "measured": true
+        "measured": true,
+        "flapDropCm": 0.9
       },
       "sources": [
         {
@@ -6047,9 +6048,6 @@
           88
         ]
       },
-      "hiddenBy": [
-        "longService"
-      ],
       "choices": [
         {
           "id": "none",
@@ -6785,7 +6783,7 @@
         "part": "torso",
         "side": "left",
         "pocket": "flap",
-        "flapInnerCm": 1.8,
+        "flapInnerCm": 0.8,
         "measured": true
       },
       "sources": [
@@ -7644,6 +7642,76 @@
         "en": "The deck places this badge in row 5 of the left sleeve."
       },
       "redText": true
+    },
+    {
+      "id": "firstAid",
+      "required": false,
+      "side": "left",
+      "uniforms": [
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "group": "awards",
+      "zh": {
+        "name": "急救章",
+        "place": "穿著者左袖第二行。",
+        "quote": "領袖制服：左袖第二行為急救章（簡報 p.9、p.28）。",
+        "conditions": "持有有效急救證書。"
+      },
+      "en": {
+        "name": "First Aid Badge",
+        "place": "Wearer’s left sleeve, row 2.",
+        "quote": "Leader uniform: row 2 of the left sleeve is the First Aid badge (deck pp.9, 28).",
+        "conditions": "Hold a valid first-aid certificate."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 3,
+        "hCm": 3.6,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "row2",
+        "rank": 1,
+        "side": "left",
+        "measured": false,
+        "stack": false,
+        "edge": "top"
+      },
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "9"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/extra/rover_first_aid.webp",
+        "ref": "RTS",
+        "page": "30",
+        "example": false,
+        "px": [
+          160,
+          200
+        ]
+      },
+      "default": "none",
+      "modelNote": {
+        "zh": "手冊冇寫尺寸；模型每段當 4 × 1.75 cm（P.184 相片比例、P.189 附圖）。相片取自手冊 P.184（已去背景）。",
+        "en": "No size in the Handbook; the model takes each bar as 4 × 1.75 cm (p.184 photo proportions, p.189 figure). Photos from Handbook p.184 (background removed)."
+      },
+      "fit": true,
+      "anchorNote": {
+        "zh": "簡報將此章放喺左袖第 4 行（第 9／25／27 頁）。",
+        "en": "The deck places this badge in row 4 of the left sleeve."
+      },
+      "redText": true
     }
   ],
   "notAllowed": [
@@ -8029,7 +8097,7 @@
         {
           "id": "row2",
           "gapCm": 1,
-          "max": 1,
+          "max": 4,
           "label": "急救章"
         },
         {
@@ -8047,7 +8115,7 @@
         {
           "id": "row5",
           "gapCm": 1,
-          "max": 1,
+          "max": 4,
           "label": "ATAS 標誌"
         }
       ],

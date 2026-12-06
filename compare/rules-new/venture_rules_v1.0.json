@@ -2104,8 +2104,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/earth_tribe.webp",
-        "ref": "RTS",
-        "page": "30",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2172,8 +2172,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/plastic_tide.webp",
-        "ref": "RTS",
-        "page": "30",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2240,8 +2240,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/nature_champions.webp",
-        "ref": "RTS",
-        "page": "30",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2308,8 +2308,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/go_solar.webp",
-        "ref": "RTS",
-        "page": "30",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2508,8 +2508,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/citizen_scam.webp",
-        "ref": "RTS",
-        "page": "37",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2568,8 +2568,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/citizen_child.webp",
-        "ref": "RTS",
-        "page": "37",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -2628,8 +2628,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/citizen_drug.webp",
-        "ref": "RTS",
-        "page": "37",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           196,
@@ -2688,8 +2688,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/citizen_emergency.webp",
-        "ref": "RTS",
-        "page": "37",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           198,
@@ -2748,8 +2748,8 @@
       "status": "verified",
       "art": {
         "file": "/badges/extra/citizen_green.webp",
-        "ref": "RTS",
-        "page": "37",
+        "ref": "VTS",
+        "page": "24",
         "example": false,
         "px": [
           200,
@@ -4728,6 +4728,118 @@
         "medals",
         "ribbons"
       ]
+    },
+    {
+      "id": "citizenEm",
+      "required": false,
+      "side": "left",
+      "group": "extra",
+      "zh": {
+        "name": "關愛共融章",
+        "place": "穿著者左袖，積極公民系列徽章，最多四個。",
+        "conditions": "完成相關積極公民系列活動。",
+        "quote": "積極公民系列 – 關愛共融章（綱要 P.52）。"
+      },
+      "en": {
+        "name": "Empathy & Inclusion Badge",
+        "place": "Wearer’s left sleeve, Active Citizen series, max four.",
+        "conditions": "Complete the relevant Active Citizen activity.",
+        "quote": "Active Citizen series – Empathy & Inclusion (Training Scheme p.52)."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 3,
+        "hCm": 3,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 60,
+        "side": "left",
+        "measured": false
+      },
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "24"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/extra/citizen_em.webp",
+        "ref": "VTS",
+        "page": "24",
+        "example": false,
+        "px": [
+          200,
+          200
+        ]
+      },
+      "sweater": false,
+      "modelNote": {
+        "zh": "綱要冇寫尺寸；模型用 3×3 cm。",
+        "en": "No size in the handbook; 3×3 cm in the model."
+      }
+    },
+    {
+      "id": "citizenNsa",
+      "required": false,
+      "side": "left",
+      "group": "extra",
+      "zh": {
+        "name": "國家安全章",
+        "place": "穿著者左袖，積極公民系列徽章，最多四個。",
+        "conditions": "完成相關積極公民系列活動。",
+        "quote": "積極公民系列 – 國家安全章（綱要 P.52）。"
+      },
+      "en": {
+        "name": "National Security Badge",
+        "place": "Wearer’s left sleeve, Active Citizen series, max four.",
+        "conditions": "Complete the relevant Active Citizen activity.",
+        "quote": "Active Citizen series – National Security (Training Scheme p.52)."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 3,
+        "hCm": 3,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 60,
+        "side": "left",
+        "measured": false
+      },
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "24"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/extra/citizen_nsa.webp",
+        "ref": "VTS",
+        "page": "24",
+        "example": false,
+        "px": [
+          200,
+          200
+        ]
+      },
+      "sweater": false,
+      "modelNote": {
+        "zh": "綱要冇寫尺寸；模型用 3×3 cm。",
+        "en": "No size in the handbook; 3×3 cm in the model."
+      }
     }
   ],
   "notAllowed": [
@@ -4953,7 +5065,7 @@
         {
           "id": "row5",
           "gapCm": 0.8,
-          "max": 3,
+          "max": 2,
           "spacingCm": 0.4,
           "label": "中間：急救／拯溺／世界童軍／積極公民"
         },
