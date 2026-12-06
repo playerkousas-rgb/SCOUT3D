@@ -68,11 +68,16 @@
 
 ## 準入白名單（APP STORE 入口）
 
+> ⚠️ **2026-12-06 臨時開放中**（`mode: 'open'`）：制服改革影響太多人，用戶指示暫停白名單讓公眾直連了解。
+> 開關：`npm run gate` 睇狀態、`npm run gate open` 開放、`npm run gate close` 收返。
+> 詳情 [docs/gate-switch.md](docs/gate-switch.md)。改革期完結後跑 `npm run gate close`，或者直接刪咗個獨立 Vercel 項目。
+
 | 項目           | 設定                                                                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 點入           | 喺 [SCOUT APP STORE](https://scoutappstore.vercel.app/?app=scout3d) 撳「開啟」；由通告圖書館撳入亦自動放行（唔畫成掣）                                 |
-| 直接打網址     | 唔會白屏／404：會出清晰提示卡，得「前往 SCOUT APP STORE」一粒掣（`autoRedirectSeconds: 0`，唔秒彈走）                                                  |
-| 模式           | `entry-gate`（頂層跳板，唔用 `iframe-only`，保住每個瀏覽器嘅語言設定同 PWA「加入主畫面」）；`allowStandalone: true`                                    |
+| 直接打網址     | **而家直接入得**（臨時開放）。收返做 `entry-gate` 之後：會出提示卡，得「前往 SCOUT APP STORE」一粒掣（`autoRedirectSeconds: 0`，唔秒彈走）             |
+| 模式           | `open`（臨時，經 `npm run gate open` 寫入）／`entry-gate`（正式，頂層跳板，唔用 `iframe-only`）；`allowStandalone: true` 任何時候都唔變                |
+| 開關           | `npm run gate`（睇）／`npm run gate open`／`npm run gate close`；只改 `shell` 嘅 `mode` 一行，閘門程式 SHA-256 不變                                  |
 | 設定喺邊       | 根目錄 `index.html`／`shell/index_v1.0.html` 嘅 `initStoreGate`；閘門程式 `public/store_gate_v1.0.js` 由真理倉模板原封不動抄入，唔喺本 repo 改邏輯     |
 | 主站讚好／收藏 | 頂欄 ❤️ 掣（SG18），用 `ScoutStoreGate.getAppStoreUrl('scout3d')` 開新分頁返 App 詳情卡；唔直連主站資料庫                                              |
 | 技術邊界       | 前端閘門只擋一般直入，識改 `Referer` 嘅人仍可繞過；`/api/export-pin` 仍然公開可打，但只驗 4 位 PIN、唔寫資料、唔使外部額度。唔做帳號／後端簽票（SG12） |
