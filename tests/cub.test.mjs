@@ -23,7 +23,7 @@ test('幼童軍規則資料通過驗證', () => {
 
 test('第一版只有制服頁徽章（手冊 P.26–29、P.92–95、P.159）', () => {
   // v23：非基本章（group extra／activity，綱要 P.7）另外喺 v23.test.mjs 測
-  assert.deepEqual(cub.badges.filter((b) => !b.group).map((b) => b.id).sort(), ['district', 'hongKong', 'membership', 'meritorious', 'region', 'troop']);
+  assert.deepEqual(cub.badges.filter((b) => !b.group && b.id !== 'hktRegion').map((b) => b.id).sort(), ['district', 'hongKong', 'membership', 'meritorious', 'region', 'troop']);
   for (const b of cub.badges) assert.ok(b.sources.length, `${b.id} 冇來源`);
 });
 
@@ -74,6 +74,8 @@ for (const gender of ['boy', 'girl']) {
 test('幼童軍未宣誓：冇會員章，其他章照戴', () => {
   const outfit = { gender: 'boy', invested: false };
   const state = Object.fromEntries(cub.badges.map((b) => [b.id, true]));
+  // 香港特區章（指定活動）唔開，香港章才喺度；開咗特區章香港章讓位（PC 04/2024）
+  delete state.hktRegion;
   const shown = visible(placeFor(cub, outfit), state, { invested: false }).map((p) => p.id);
   assert.ok(!shown.includes('membership'));
   for (const id of ['hongKong', 'troop', 'region', 'district']) assert.ok(shown.includes(id), id);

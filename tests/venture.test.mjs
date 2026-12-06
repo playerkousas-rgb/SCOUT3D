@@ -23,7 +23,7 @@ test('深資童軍規則資料通過驗證', () => {
 
 test('必備章 = 制服頁（手冊 P.36：會員章、香港章、地域章、區章、旅章）+ 深資童軍肩章（用戶指示）；冇小隊章', () => {
   // v22：非基本章（group: 'extra'）另外驗（tests/v22.test.mjs）
-  assert.deepEqual(venture.badges.filter((b) => !b.group).map((b) => b.id).sort(), ['district', 'epaulette', 'hongKong', 'membership', 'meritorious', 'region', 'troop']);
+  assert.deepEqual(venture.badges.filter((b) => !b.group && b.id !== 'hktRegion').map((b) => b.id).sort(), ['district', 'epaulette', 'hongKong', 'membership', 'meritorious', 'region', 'troop']);
   for (const id of ['membership', 'hongKong', 'troop', 'region', 'district', 'epaulette']) assert.equal(badge(id).required, true, `${id} 係必備`);
   assert.equal(badge('meritorious').required, false);
   assert.ok(!venture.badges.some((b) => b.dynamic === 'patrol'), '深資童軍冇小隊章');
