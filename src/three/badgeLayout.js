@@ -278,7 +278,10 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         // capY = 上限（唔可以高過 anchor.fromTopCm 嘅位置）；minCenterY = 下限（章底要喺袋蓋頂之上）
         const capY = b.id === 'hktRegion' && a.fromTopCm != null ? top - a.fromTopCm + h2 / 2 : undefined;
         const minCenterY = b.id === 'hktRegion' && a.pocketHug != null ? top - B.pocket.top + a.pocketHug + h2 / 2 : undefined;
-        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...(minCenterY != null ? { minCenterY } : {}), ...extra });
+        const pocketTopY = b.id === 'hktRegion' ? top - B.pocket.top : undefined;
+        // 同一個「左胸直行」嘅章（香港章、服務年星…）：同特區章由上至下疊（簡報 p24 相片）
+        const stackCol = b.id !== 'hktRegion' && a.pocket === 'aboveFlap' && a.side === 'left' ? true : undefined;
+        out.push({ key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), mount: 'torso', shape, w: w2, h: h2, x, y: y2, z: B.torso.d / 2 + (a.flapInnerCm != null ? 0.05 : 0), art: o.art, fit: fit || !!b.fit, ...(capY != null ? { capY } : {}), ...(minCenterY != null ? { minCenterY } : {}), ...(pocketTopY != null ? { pocketTopY } : {}), ...(stackCol ? { stackCol } : {}), ...extra });
       }
       continue;
     }
@@ -491,18 +494,48 @@ export function visible(placements, state, { invested, school = false, unavailab
 export function placeRegionBadge(list) {
   const region = list.find((p) => p.id === 'hktRegion');
   if (!region) return list;
-  const others = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
-  if (!others.length) return list;
-  const gap = 1.0; // 特區章**頂**要比最高章**頂**高 1 厘米
-  const highestTop = others.reduce((m, p) => Math.max(m, p.y + p.h / 2), -Infinity);
-  // 條件一（政策通告）：章頂 ≥ 其他章頂 + gap
-  let y = highestTop + gap - region.h / 2;
-  // 條件二（簡報 p.5）：特區章喺「左胸袋上方」——章底唔可以跌入袋身
+  const TOP_GAP = 1.0;  // 特區章頂 同 最高其他章頂 之間嘅空隙
+  const STACK_GAP = 0.4; // 左胸同行上下疊嘅章之間嘅空隙（特區章 → 香港章 → 服務年星 → 袋蓋）
+
+  // 同一個胸袋（左胸）嘅章：特區章、香港章、服務年星… 簡報 p24 相片係由上至下疊埋一齊
+  // （venture／rover 嘅香港章用 slot:pocketL 嘅 upper 層；咁就成條直行一齊推）
+  const stack = list
+    .filter(
+      (p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up' && (p.stackCol || p.slot?.def?.side === 'left'),
+    )
+    .sort((a, b) => b.y - a.y);
+
+  // 第一步：特區章位置 —— 章頂要高過「所有」章（左右胸都計）
+  const allOthers = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
+  const highestTop = allOthers.length ? allOthers.reduce((m, p) => Math.max(m, p.y + p.h / 2), -Infinity) : -Infinity;
+  let y = Number.isFinite(highestTop) ? highestTop + TOP_GAP - region.h / 2 : region.y;
+  // 特區章底唔可以跌入袋身（簡報 p.5：左胸袋上方）
   if (region.minCenterY != null) y = Math.max(y, region.minCenterY);
   // 上限：唔可以高過 fromTopCm 定義嘅位置（穿頸／壓領巾）
-  const cap = region.capY; // 由 placeAll 傳入（見 anchor.fromTopCm）
-  if (Number.isFinite(cap)) y = Math.min(y, cap);
-  return list.map((p) => (p === region ? { ...p, y } : p));
+  if (Number.isFinite(region.capY)) y = Math.min(y, region.capY);
+
+  // 第二步：左胸同行向下疊（香港章喺特區章下面，服務年星再下面…），最後一個要喺袋蓋頂之上
+  const moved = new Map();
+  let cursor = y - region.h / 2 - STACK_GAP; // 下一個章嘅「頂」
+  for (const p of stack) {
+    const ny = cursor - p.h / 2;
+    moved.set(p.key, ny);
+    cursor = ny - p.h / 2 - STACK_GAP;
+  }
+  // 如果疊完穿咗袋蓋，成組向上推（連特區章）
+  if (stack.length && region.pocketTopY != null) {
+    const lowest = cursor + STACK_GAP; // 最底嗰個章嘅底
+    if (lowest < region.pocketTopY) {
+      const lift = region.pocketTopY - lowest;
+      y += lift;
+      for (const [k, v] of moved) moved.set(k, v + lift);
+    }
+  }
+  return list.map((p) => {
+    if (p === region) return { ...p, y };
+    if (moved.has(p.key)) return { ...p, y: moved.get(p.key) };
+    return p;
+  });
 }
 
 /**

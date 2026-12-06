@@ -802,14 +802,7 @@
         "zh": "手冊冇寫尺寸；模型用 4 × 5.6 cm（跟 P.93 圖案比例）。 同飛行章／跳傘章一齊戴時，飛行章喺袋蓋上方 2 cm、香港章喺佢上面（綱要 P.12 附圖 ②③）。",
         "en": "No size in the Handbook; the model uses 4 × 5.6 cm (the p.93 artwork's proportions). With the Flying/Parachute Badge, the wings go 2 cm above the flap and the Hong Kong Badge above them (Training Scheme p.12 figure ②③)."
       },
-      "sweater": true,
-      "hiddenBy": [
-        "hktRegion"
-      ],
-      "note": {
-        "zh": "佩戴香港特區章時（指定活動）本位置讓出，香港章唔戴。",
-        "en": "Yields this position when the HKSAR Region Badge is worn (designated activities)."
-      }
+      "sweater": true
     },
     {
       "id": "troop",
