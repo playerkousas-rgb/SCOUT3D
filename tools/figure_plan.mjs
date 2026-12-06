@@ -11,7 +11,7 @@
 // 座標約定（同 app 一致，唔可以改）：
 //   Y 向上、腳底 y = 0（cm）；+Z 向前（胸口）；+X 戴者左手邊。
 
-import { BODIES } from '../src/three/body.js';
+import { BODIES, layout, shirtBox } from '../src/three/body.js';
 
 /** 風格：'cute'（圓潤 chibi，預設）| 'blocky'（Minecraft 風，四四方方） */
 export const STYLES = {
@@ -65,7 +65,9 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   /* ---------- 高度分界 ---------- */
   const SHOE_H = B.shoe.h;
   const SHOE_Z = B.shoe.z;
+  // 衫要塞入褲（用戶 2026-12-06）：恤衫盒底 = 褲腰（B.leg.top），由 body.js shirtBox 計（唯一來源）。
   const SHORTS_TOP = B.leg.top;
+  const SB = shirtBox(layout(gender, section), { tucked: true });
   // 短褲底：矮過 app 嘅 leg.y + d*0.55（chibi 短褲要短啲、圓啲）
   // logo 風：短褲長到近膝（腿睇落短粗），露出嘅小腿好短
   const SHORTS_Y = Math.max(B.leg.y + B.leg.d * 0.4, B.height * 0.24);
@@ -187,12 +189,12 @@ export function planFigure(section, gender = 'boy', opts = {}) {
   add({
     kind: 'taperbox',
     x: 0,
-    y: t.y,
+    y: SB.y,
     w0: t.w * 1.02,
     w1: t.w * 1.14,
     d0: t.d * 0.97,
     d1: t.d,
-    h: top - t.y,
+    h: SB.h,
     // 圓角 = min(風格圓角, 0.22)：cute 要圓潤但前面要平（章貼 z = t.d/2），
     // blocky 保持 0.06 嘅方角感。0.22 係「前面仍然平」嘅上限。
     round: Math.min(r, 0.22),
@@ -335,6 +337,7 @@ export function planFigure(section, gender = 'boy', opts = {}) {
       SHOE_H,
       SHORTS_Y,
       SHORTS_TOP,
+      SB,
       SOCK_H,
       LEG_X,
       ARM_X,

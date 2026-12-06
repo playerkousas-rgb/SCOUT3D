@@ -1,5 +1,65 @@
 # 變更紀錄
 
+## 2026-12-06 — 新建議上線：由官方簡報重建「新」規則，比較頁新舊並排
+
+用戶提供官方文件《檢視制服佩戴布章位置工作小組》2026-12-01 簡報
+（`PPT_CCC_R2_20261202 V3`，先 PDF 後轉 HTML 放 Drive）。要求：
+「這是我們要用的鎖定後再加入新的徽章建議的 3D 公仔」＋「同時看到新舊兩個公仔」。
+
+### ① 之前「睇唔到圖」— 今次逐頁重建
+
+第一輪只做 `read_file_text`，抽到文字但**抽唔到擺位圖同紅字顏色**，當時已如實講明。
+用戶其後把 PDF 轉成 pdf2htmlEX 嘅 HTML（19.6 MB），令圖同顏色都可以還原：
+
+- **底圖**：每頁一張 base64 PNG（相片、示意圖、灰色標籤框）
+- **文字層**：`div.t` ＋ CSS class；class id 係 **base-36**，`x`/`y` 係 pt（1440×810），乘 1.3333 → 1920×1080 px
+- **紅字**：`fc4 = rgb(255,0,0)` ← 呢個就係檔案講嘅「紅字：新增或移位」
+- **字體**：HTML 內嵌 woff，用 `fontTools` 轉 TTF 先畫得返中文
+
+重建結果：`docs/ref/ppt/p01–p28.jpg`（每頁）＋ `docs/ref/ppt-overview.jpg`（總覽）。
+抽取腳本唔入 repo（一次性），但方法同全部文字寫晒喺
+`compare/rules-new/SOURCE-PPT_CCC_R2_20261202_V3.md`。
+
+### ② 紅字＝新增或移位：實際只集中喺左袖
+
+逐頁抽出紅字之後，發現改動範圍比預期細：
+
+| 部位 | 有冇改 |
+|---|---|
+| **左袖** | ✅ 有（唯一有實質紅字嘅部位） |
+| 右袖 | ⚠️ 只有成員「隊長章、優異旅團章等」 |
+| 左胸 | ❌ 完全冇改（第 5、12 頁 0 紅字） |
+| 右胸 | ⚠️ 只有領袖「領袖標誌（三選一）」 |
+
+### ③ `tools/build_new_rules.mjs`：由現行規則生成新建議
+
+- **尺寸一律沿用** `src/data/*_rules_v1.0.json`（已審核、對過官方手冊）；
+  簡報全份**冇任何 cm/mm**，只有「第 N 行」同「16／14／12 吋領」參考
+- **位置按簡報嘅行重排**，每章都補 `sources: [{ref:'PPT', page}]`
+- **紅字記入** `proposal.changed[].red`
+- 產出 `compare/rules-new/<支部>_rules_v1.0.json`（6 份）
+
+各支部行數（同簡報一致）：領袖 5 行、童軍 4 行（咬合，合共上限 10 個）、
+幼童軍 4 行、深資 6 行、樂行 5 行、小童軍 0 行（活動服／旅巾）。
+
+### ④ 修正 `compare/render.js` 袖半徑
+
+袖章原本用 `plan.parts.find(colour==='shirt' && kind==='cyl').d` 當袖闊，
+但 `planFigure` 出嘅袖係 `d = B.sleeve.w * 1.2`，而且同一時間有兩條袖（x = ±ARM_X）。
+改為取圓柱半徑 `d / 2`，徽章先貼得返袖面。
+
+### ⑤ 驗證
+
+- `scripts/check_rules_v1.0.mjs` 加新建議檢查：`validateRules` 之外，**每章都要有 PPT 頁碼**、
+  `proposal.changed` 唔可以空、`sources.PPT` 必須存在。6/6 通過。
+- `tests/compare_page.test.mjs` 由「新頁係空」改為「新頁有新建議、比較頁兩邊都出圖」
+- `npm test` **423/423**；`npm run guard` **PASS 29**；`npm run check` 全綠；eslint 0
+
+### ⑥ guard 範圍
+
+`google_drive/`（19.6 MB 原始 HTML）加入 `SKIP_DIRS` 同 `.gitignore`——抽取結果已經結構化，
+原檔唔應該入 git 亦唔算交付檔。
+
 ## 2026-12-01 — 135 個徽章由全黑修返正常；帽頂十字消除
 
 用戶：「帽章和會員章還是全黑」＋「中間那十字紋還是在」。兩個獨立 bug，之前都排查錯方向。
@@ -35,6 +95,49 @@
 > 格式跟 [Keep a Changelog](https://keepachangelog.com/)；每次交付檔改版號要同步加一行（V 規則）。
 
 ## [Unreleased]
+
+### 新：徽章改革比對頁「舊／新／比較」＋ 舊制鎖定（2026-12-06）
+
+用戶：「先完成舊的，因為這是我們要用的鎖定後再加入新的徽章建議的 3D 公仔」＋「總的來說變成3大分頁 舊 新 比較」。
+
+- 新增 `compare/`（獨立頁，`/compare/index.html`，唔加大 app bundle）：3 個分頁 **舊（已鎖定）／新建議（等你提供）／比較**
+  - 同一副公仔、同一個渲染器；幾何用 `tools/figure_plan.mjs`（同 PMM／OpenSCAD 匯出同源），徽章位用 `badgeLayout.js placeAll()`
+  - 「新建議」未收到規則之前只顯示「等你的新建議」，**唔會自己設計或者估**（AGENTS.md）；新規則放 `compare/rules-new/*.json` 就自動出圖
+  - 「比較」：左舊右新並排，下面逐章差異表（尺寸／位置／新增／取消）
+- 新增 `compare/locked-old.json`：**舊制鎖定**（6 支部 × 男女、領袖 6 套制服、**1922 個章位置**）
+  - `tools/lock_old.js` 由現有 `body.js`／`badgeLayout.js`／規則 JSON 產生；改舊制要 `--write` 重新鎖定
+  - `tests/lock_old.test.mjs`（4 條）：任何未經確認嘅改動都會爆，並列出邊一章、邊個數字變咗
+- 新增 `tests/compare_page.test.mjs`（6 條）：esbuild + jsdom 真跑個頁面（3 分頁、6 支部掣、統計、畫布、比較頁空狀態）
+  - jsdom 係可選測試工具（`npm i --no-save jsdom`）；CI 冇裝就跳過 DOM 部分，但純邏輯（差異計算）照測
+- 新增 `docs/ref/old-locked-sheet.png`：舊制 6 支部 × 男女總覽圖
+- `scripts/guard.mjs`：交付 HTML 檢查範圍加入 `compare/`（版權＋雙版號）
+
+### 修：恤衫要摺入褲／裙（2026-12-06，用戶指正）
+
+用戶：「提提你一件重要的事，衣服是要摺進褲或裙內」。當時公仔嘅恤衫盒由膊頭落到 `torso.y`
+（比褲腰 `leg.top` 低 3 cm），褲盒又只係腳闊（童軍 27 vs 恤衫 31 cm）——件衫喺腰位凸出褲頭外面。
+
+- `src/three/body.js` 新增 `waistCover()`／`shirtBox()`／`sashBottom()`：恤衫渲染盒由膊頭收到**褲／裙腰**（`leg.top`），
+  `BODIES` 幾何一個數都唔改 → 徽章座標、專章帶、笛繩全部照舊（ADR-0034）
+- `Blocky.jsx`：恤衫盒、徽章貼面（`torsoSurf`）、褲盒／裙盒頂全部跟 `waistTop`；衫腳用褲色收邊（`torsoFaces` 新 `torso`／`legColour` 參數）
+- `pixels.js`：幼童軍皮帶改畫喺恤衫盒最底 3 cm（褲腰線以上）；門襟／鈕唔再畫落腰下面
+- `tools/figure_plan.mjs`（PMM／OpenSCAD 匯出）：恤衫盒同褲腰用同一份 `shirtBox()`，褲腰由 `leg.top` 起
+- 新增 `tests/tuck.test.mjs`（5 條）：衫腳 = 褲腰、幼童軍皮帶喺盒內、專章帶尾唔浮空、PMM 盒同褲腰重叠
+- 新增 `tools/tuck_preview.mjs` ＋ `docs/ref/tuck-before-after.png`（改前／改後對照）
+- 順手改正 `docs/ref/size-audit.md` §3a：舊版「方盒近似胸圍」用咗 0.85 折扣係數，令公仔瘦咗 18%；
+  改用圓角盒真實周長之後，**幼童軍以上全部落喺男裝 12"–15" 尺碼表內**，只有小童軍細過 11.5" 1–3 cm
+
+### 文件：尺寸總審核 ＋ 供應社恤衫尺碼對照（2026-12-06）
+
+用戶提供童軍物品供應社恤衫尺碼表（store.scout.org.hk 產品 152＝男裝 01151、154＝女裝 01152），
+要求「確保所有章尺寸，同時同商店衣服尺寸對照」。
+
+- 新增 [`docs/ref/size-audit.md`](docs/ref/size-audit.md)：340 個章尺寸來源（**20 個文件寫明、320 個估算**）、
+  公仔身高 ↔ 商店尺碼對照、15 組跨支部尺寸差異、優先跟進 P1–P5
+- 新增 [`docs/ref/badge-sizes.csv`](docs/ref/badge-sizes.csv)（340 行，UTF-8 BOM）
+- 新增 `docs/ref/shop-size-table-men.png`（男裝 01151，11.5–18 吋、半圍）／`-women.png`（女裝 01152，12.5–16.5 吋、全圍）
+  —— **用戶 2026-12-06 確認第 1 張圖係男裝**，量法唔同（男半圍／女全圍），文件已寫明唔可以直比
+- **未改任何規則 JSON**：20 個實測／320 個示意嘅現狀維持，待用戶決定 P1–P5
 
 ### 撤回：3D 徽章定位點（pin）（2026-11-30，用戶回報）
 

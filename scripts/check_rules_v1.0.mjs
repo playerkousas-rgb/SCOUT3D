@@ -39,6 +39,38 @@ for (const id of SECTIONS) {
   }
 }
 
+/* ---------- 新建議規則（compare/rules-new/，可選） ---------- */
+// 2026-12-01 工作小組簡報重建出嚟嘅規則。每份都要：
+//  1. 通過 validateRules
+//  2. 每個章都有 sources 指返 PPT 頁碼
+//  3. 有 proposal.changed（紅字＝新增或移位）
+const NEW_DIR = 'compare/rules-new';
+for (const id of SECTIONS) {
+  const p = `${NEW_DIR}/${id}_rules_v1.0.json`;
+  let rules;
+  try {
+    rules = read(p);
+  } catch {
+    continue; // 未有新建議就跳過
+  }
+  const errors = validateRules(rules);
+  for (const b of rules.badges) {
+    const hasPpt = (b.sources ?? []).some((x) => x.ref === 'PPT' && x.page);
+    if (!hasPpt) errors.push(`${b.id}：新建議每章都要有 sources 指返 PPT 頁碼`);
+  }
+  if (!rules.proposal?.changed?.length) errors.push('proposal.changed 係空：簡報嘅紅字（新增或移位）要記錄');
+  if (!rules.sources?.PPT) errors.push('sources 缺 PPT（要記低簡報出處）');
+  if (errors.length) {
+    failed += errors.length;
+    console.error(`✗ ${rules.section?.zh ?? id} 新建議規則有 ${errors.length} 個問題：`);
+    for (const e of errors.slice(0, 12)) console.error(`  - ${e}`);
+    if (errors.length > 12) console.error(`  …仲有 ${errors.length - 12} 個`);
+    continue;
+  }
+  const rows = rules.proposal?.rows?.length ?? 0;
+  console.log(`✓ ${rules.section.zh} 新建議 ${rules.fileVersion}（${rules.badges.length} 章、${rows} 行、${rules.proposal.changed.filter((c) => c.red).length} 項紅字）`);
+}
+
 // 帽章／帽帶圖案（手冊 P.102）：海童軍帽帶、童軍帽章、深資海童軍帽章
 for (const f of ['/badges/sea_scout_cap_tally.webp', '/badges/scout_cap_badge.webp', '/badges/venture_sea_cap_badge.webp']) {
   if (!pub(f)) {

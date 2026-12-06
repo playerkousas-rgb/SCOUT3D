@@ -1,0 +1,341 @@
+﻿section,section_zh,id,name_zh,name_en,shape,wCm,hCm,measured,doc_ref,doc_page,art
+grasshopper,小童軍,membership,小童軍團員章,Grasshopper Membership Badge,circle,5,5,true,GSG,P.10,/badges/grasshopper_membership.webp
+grasshopper,小童軍,progress,進步獎章（第 1–4 步）,Progress Awards (Steps 1–4),square,2,2,true,GSG,P.11,/badges/grasshopper_progress1_red.webp;/badges/grasshopper_progress2_brown.webp;/badges/grasshopper_progress3_blue.webp;/badges/grasshopper_progress4_green.webp
+grasshopper,小童軍,grasshopperAward,小草蜢獎章,Grasshopper Award,circle,5,5,false,,,/badges/grasshopper_award.webp
+grasshopper,小童軍,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+grasshopper,小童軍,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+grasshopper,小童軍,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+grasshopper,小童軍,commemorative,活動紀念章,Commemorative Badge,square,5,5,false,,,/badges/handbook_example_commemorative.webp
+cub,幼童軍,membership,世界童軍會員章,World Membership Badge,circle,4,4,false,,,/badges/world_membership.webp
+cub,幼童軍,hongKong,香港章,Hong Kong Badge,rect,4,5.6,false,,,/badges/hong_kong_badge.webp
+cub,幼童軍,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+cub,幼童軍,region,地域章,Region Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_region.webp
+cub,幼童軍,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+cub,幼童軍,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+cub,幼童軍,progressAward,進度性獎章,Progress Award,rect,4,4,false,,,/badges/cub/progress_experience.webp
+cub,幼童軍,coreSkills,童軍技能章（核心範疇章）,Scout Skills Badge (core area badge),rect,2.32,2.6,false,,,/badges/cub/core_skills_bronze.webp
+cub,幼童軍,coreCaring,關己愛人章（核心範疇章）,Caring Badge (core area badge),rect,2.32,2.6,false,,,/badges/cub/core_caring_bronze.webp
+cub,幼童軍,coreCommunity,國家與社區章（核心範疇章）,Nation and Community Badge (core area badge),rect,2.32,2.6,false,,,/badges/cub/core_community_bronze.webp
+cub,幼童軍,coreFamily,童軍家庭章（核心範疇章）,Scout Family Badge (core area badge),rect,2.32,2.6,false,,,/badges/cub/core_family_bronze.webp
+cub,幼童軍,scoutLink,童軍先修章,Scout Link Badge,rect,2.4,1.55,false,,,/badges/cub/scout_link.webp
+cub,幼童軍,faith,幼童軍宗教章／公教章,Cub Scout Religious Badge / Catholic Badge,rect,3,4,false,,,/badges/cub/cub_religious.webp
+cub,幼童軍,commemorative,紀念章,Commemorative Badge,rect,5,5,false,,,/badges/handbook_example_commemorative.webp
+cub,幼童軍,peace,和平使者章（結合世界童軍會員章）,Messengers of Peace Badge (combined with the World Membership Badge),rect,4,5.03,false,,,/badges/extra/peace.webp
+cub,幼童軍,serviceStar,服務年星,Service Star,rect,1.5,1.5,false,,,/badges/extra/service_star_cub_1.webp
+cub,幼童軍,serviceStarGrasshopper,小童軍服務年星（以前支部）,Grasshopper Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_grasshopper_1.webp
+cub,幼童軍,leaderBar,隊長／副隊長章,Sixer / Second Badge,rect,4.5,1.6,false,,,/badges/extra/leader_bar_assistant.webp
+cub,幼童軍,earthTribe,地球部落徽章,Earth Tribe Badge,rect,2.2,2.2,false,,,/badges/extra/earth_tribe.webp
+cub,幼童軍,plasticTide,走塑達人挑戰徽章,Plastic Tide Turners Challenge Badge,rect,2.2,2.2,false,,,/badges/extra/plastic_tide.webp
+cub,幼童軍,natureChampions,自然守護者挑戰徽章,Champions for Nature Challenge Badge,rect,2.2,2.2,false,,,/badges/extra/nature_champions.webp
+cub,幼童軍,goSolar,日光善用者挑戰徽章,Scouts Go Solar Challenge Badge,rect,2.2,2.2,false,,,/badges/extra/go_solar.webp
+cub,幼童軍,citizenScam,防騙先鋒章,Anti-Scam Pioneer Badge,rect,2.2,2.2,false,,,/badges/extra/citizen_scam.webp
+cub,幼童軍,citizenDrug,禁毒章,Anti-Drug Badge,rect,2.2,2.2,false,,,/badges/extra/citizen_drug.webp
+cub,幼童軍,citizenChild,保護兒童章,Child Protection Badge,rect,2.2,2.2,false,,,/badges/extra/citizen_child.webp
+cub,幼童軍,citizenEmergency,社區應急先鋒章,Community Emergency Pioneer Badge,rect,2.2,2.2,false,,,/badges/extra/citizen_emergency.webp
+cub,幼童軍,citizenGreen,環保先鋒章,Green Pioneer Badge,rect,2.2,2.2,false,,,/badges/extra/citizen_green.webp
+cub,幼童軍,citizenEm,機電先鋒章,E&M Pioneer Badge,rect,2.2,2.2,false,,,/badges/cub/citizen_eme.webp
+cub,幼童軍,citizenNsa,國家安全大使章,National Security Ambassador Badge,rect,2.2,2.2,false,,,/badges/cub/citizen_nsa.webp
+cub,幼童軍,actCamper,露營章,Camper Badge,rect,2.32,2.6,false,,,/badges/cub/act_camper.webp
+cub,幼童軍,actExplorer,探險章,Explorer Badge,rect,2.32,2.6,false,,,/badges/cub/act_explorer.webp
+cub,幼童軍,actAnimal,愛護動物章,Animal Friend Badge,rect,2.32,2.6,false,,,/badges/cub/act_animal.webp
+cub,幼童軍,actInclusion,共融章,Inclusion Badge,rect,2.32,2.6,false,,,/badges/cub/act_inclusion.webp
+cub,幼童軍,actFirstAid,急救章,First Aid Badge,rect,2.32,2.6,false,,,/badges/cub/act_firstAid.webp
+cub,幼童軍,actHomeHelp,家務章,Home Help Badge,rect,2.32,2.6,false,,,/badges/cub/act_homeHelp.webp
+cub,幼童軍,actRoadSafety,道路安全章,Road Safety Badge,rect,2.32,2.6,false,,,/badges/cub/act_roadSafety.webp
+cub,幼童軍,actWaterSafety,水上安全章,Water Safety Badge,rect,2.32,2.6,false,,,/badges/cub/act_waterSafety.webp
+cub,幼童軍,actHkHistory,香港歷史章,Hong Kong History Badge,rect,2.32,2.6,false,,,/badges/cub/act_hkHistory.webp
+cub,幼童軍,actArt,藝術章,Artist Badge,rect,2.32,2.6,false,,,/badges/cub/act_art.webp
+cub,幼童軍,actHandicraft,手藝章,Handicraft Badge,rect,2.32,2.6,false,,,/badges/cub/act_handicraft.webp
+cub,幼童軍,actEntertainer,娛樂章,Entertainer Badge,rect,2.32,2.6,false,,,/badges/cub/act_entertainer.webp
+cub,幼童軍,actIt,資訊科技章,Information Technology Badge,rect,2.32,2.6,false,,,/badges/cub/act_it.webp
+cub,幼童軍,actLanguage,語言章,Language Badge,rect,2.32,2.6,false,,,/badges/cub/act_language.webp
+cub,幼童軍,actMedia,媒體製作章,Media Production Badge,rect,2.32,2.6,false,,,/badges/cub/act_media.webp
+cub,幼童軍,actMusic,音樂章,Musician Badge,rect,2.32,2.6,false,,,/badges/cub/act_music_bronze.webp
+cub,幼童軍,actPhotography,攝影章,Photographer Badge,rect,2.32,2.6,false,,,/badges/cub/act_photography.webp
+cub,幼童軍,actWriter,寫作章,Writer Badge,rect,2.32,2.6,false,,,/badges/cub/act_writer.webp
+cub,幼童軍,actAstronomy,天象章,Astronomer Badge,rect,2.32,2.6,false,,,/badges/cub/act_astronomy.webp
+cub,幼童軍,actGardener,園藝章,Gardener Badge,rect,2.32,2.6,false,,,/badges/cub/act_gardener.webp
+cub,幼童軍,actScience,科學章,Scientist Badge,rect,2.32,2.6,false,,,/badges/cub/act_science.webp
+cub,幼童軍,actWeather,氣象章,Weather Badge,rect,2.32,2.6,false,,,/badges/cub/act_weather.webp
+cub,幼童軍,actArchery,射箭章,Archery Badge,rect,2.32,2.6,false,,,/badges/cub/act_archery_bronze.webp
+cub,幼童軍,actAthletics,田徑章,Athletics Badge,rect,2.32,2.6,false,,,/badges/cub/act_athletics_bronze.webp
+cub,幼童軍,actReader,閱讀章,Reader Badge,rect,2.32,2.6,false,,,/badges/cub/act_reader.webp
+cub,幼童軍,actCanoe,獨木舟章,Canoeing Badge,rect,2.32,2.6,false,,,/badges/cub/act_canoe_bronze.webp
+cub,幼童軍,actCollector,搜集章,Collector Badge,rect,2.32,2.6,false,,,/badges/cub/act_collector.webp
+cub,幼童軍,actCook,烹飪章,Cook Badge,rect,2.32,2.6,false,,,/badges/cub/act_cook.webp
+cub,幼童軍,actCyclist,單車章,Cyclist Badge,rect,2.32,2.6,false,,,/badges/cub/act_cyclist.webp
+cub,幼童軍,actOrienteering,公園定向章,Park Orienteering Badge,rect,2.32,2.6,false,,,/badges/cub/act_orienteering_bronze.webp
+cub,幼童軍,actPets,寵物章,Pet Keeper Badge,rect,2.32,2.6,false,,,/badges/cub/act_pets.webp
+cub,幼童軍,actFitness,體適能章,Physical Fitness Badge,rect,2.32,2.6,false,,,/badges/cub/act_fitness_bronze.webp
+cub,幼童軍,actWindsurf,風帆章,Windsurfing Badge,rect,2.32,2.6,false,,,/badges/cub/act_windsurf.webp
+cub,幼童軍,actSailor,水手章,Sailor Badge,rect,2.32,2.6,false,,,/badges/cub/act_sailor.webp
+cub,幼童軍,actSports,運動章,Sports Badge,rect,2.32,2.6,false,,,/badges/cub/act_sports.webp
+cub,幼童軍,actSwimmer,游泳章,Swimmer Badge,rect,2.32,2.6,false,,,/badges/cub/act_swimmer_bronze.webp
+cub,幼童軍,actWorldFriendship,世界友誼章,World Friendship Badge,rect,2.32,2.6,false,,,/badges/cub/act_worldFriendship.webp
+scout,童軍,membership,世界童軍會員章,World Membership Badge,circle,4,4,false,,,/badges/world_membership.webp
+scout,童軍,hongKong,香港章,Hong Kong Badge,rect,4,5.6,false,,,/badges/hong_kong_badge.webp
+scout,童軍,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+scout,童軍,region,地域章,Region Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_region.webp
+scout,童軍,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+scout,童軍,patrol,童軍小隊章,Scout Patrol Badge,rect,4,1.6,false,,,/badges/patrols/badger.webp
+scout,童軍,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+scout,童軍,progressAward,進度性獎章,Progress Award,rect,4,4,false,,,/badges/extra/scout_progress_pathfinder.webp
+scout,童軍,modelScout,模範童軍肩帶（雞繩）,Model Scout Lanyard,rect,1,1,false,,,/badges/awards/lanyard_model_scout.webp
+scout,童軍,leaderBar,隊長／副隊長／團隊長章,Patrol Leader / Assistant / Troop Leader Badge,rect,4.5,1.6,false,,,/badges/extra/leader_bar_assistant.webp
+scout,童軍,serviceStar,服務年星,Service Star,rect,1.5,1.5,false,,,/badges/extra/service_star_scout_1.webp
+scout,童軍,serviceStarCub,幼童軍服務年星（以前支部）,Cub Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_cub_1.webp
+scout,童軍,serviceStarGrasshopper,小童軍服務年星（以前支部）,Grasshopper Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_grasshopper_1.webp
+scout,童軍,emblemBauhinia,金紫荊獎章標誌,Golden Bauhinia Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_bauhinia.webp
+scout,童軍,ventureLink,深資童軍先修章,Venture Scout Link Badge,rect,2.6,1.7,false,,,/badges/extra/venture_link.webp
+scout,童軍,scoutLink,童軍先修章,Scout Link Badge,rect,2.6,1.7,false,,,/badges/cub/scout_link.webp
+scout,童軍,peace,和平使者章（結合世界童軍會員章）,Messengers of Peace Badge (combined with the World Membership Badge),rect,4,5.03,false,,,/badges/extra/peace.webp
+scout,童軍,earthTribe,地球部落徽章,Earth Tribe Badge,rect,3,3,false,,,/badges/extra/earth_tribe.webp
+scout,童軍,plasticTide,走塑達人挑戰徽章,Plastic Tide Turners Challenge Badge,rect,3,3,false,,,/badges/extra/plastic_tide.webp
+scout,童軍,natureChampions,自然守護者挑戰徽章,Champions for Nature Challenge Badge,rect,3,3,false,,,/badges/extra/nature_champions.webp
+scout,童軍,goSolar,日光善用者挑戰徽章,Scouts Go Solar Challenge Badge,rect,3,3,false,,,/badges/extra/go_solar.webp
+scout,童軍,citizenScam,防騙先鋒章,Anti-Deception Badge,rect,3,3,false,,,/badges/extra/citizen_scam.webp
+scout,童軍,citizenChild,保護兒童章,Child Protection Badge,rect,3,3,false,,,/badges/extra/citizen_child.webp
+scout,童軍,citizenDrug,禁毒章,Anti-Drug Badge,rect,3,3,false,,,/badges/extra/citizen_drug.webp
+scout,童軍,citizenEmergency,社區應急先鋒章,Community Emergency Responder Badge,rect,3,3,false,,,/badges/extra/citizen_emergency.webp
+scout,童軍,citizenGreen,環保先鋒章,Green Pioneer Badge,rect,3,3,false,,,/badges/extra/citizen_green.webp
+scout,童軍,profInterestAngler,釣魚章,Angler Badge,rect,5,5,false,,,/badges/scout_prof/interest_angler.webp
+scout,童軍,profInterestArchery,射箭章,Archery Badge,rect,5,5,false,,,/badges/scout_prof/interest_archery.webp
+scout,童軍,profInterestArtist,藝術章,Artist Badge,rect,5,5,false,,,/badges/scout_prof/interest_artist.webp
+scout,童軍,profInterestAthlete,運動章,Athlete Badge,rect,5,5,false,,,/badges/scout_prof/interest_athlete.webp
+scout,童軍,profInterestBirdwatcher,觀鳥章,Birdwatcher Badge,rect,5,5,false,,,/badges/scout_prof/interest_birdwatcher.webp
+scout,童軍,profInterestBoulderer,抱石章,Boulderer Badge,rect,5,5,false,,,/badges/scout_prof/interest_boulderer.webp
+scout,童軍,profInterestCampCook,營地烹飪章,Camp Cook Badge,rect,5,5,false,,,/badges/scout_prof/interest_camp_cook.webp
+scout,童軍,profInterestCampfireHost,營火章,Campfire Host Badge,rect,5,5,false,,,/badges/scout_prof/interest_campfire_host.webp
+scout,童軍,profInterestCanoeist,獨木舟章,Canoeist Badge,rect,5,5,false,,,/badges/scout_prof/interest_canoeist.webp
+scout,童軍,profInterestCollector,搜集章,Collector Badge,rect,5,5,false,,,/badges/scout_prof/interest_collector.webp
+scout,童軍,profInterestComputer,電腦章,Computer Badge,rect,5,5,false,,,/badges/scout_prof/interest_computer.webp
+scout,童軍,profInterestCyclist,單車章,Cyclist Badge,rect,5,5,false,,,/badges/scout_prof/interest_cyclist.webp
+scout,童軍,profInterestDragonBoatman,龍舟章,Dragon Boatman Badge,rect,5,5,false,,,/badges/scout_prof/interest_dragon_boatman.webp
+scout,童軍,profInterestFootdrill,步操章,Footdrill Badge,rect,5,5,false,,,/badges/scout_prof/interest_footdrill.webp
+scout,童軍,profInterestGeologist,地質章,Geologist Badge,rect,5,5,false,,,/badges/scout_prof/interest_geologist.webp
+scout,童軍,profInterestHorseman,騎術章,Horseman Badge,rect,5,5,false,,,/badges/scout_prof/interest_horseman.webp
+scout,童軍,profInterestKiteFlyer,風箏章,Kite Flyer Badge,rect,5,5,false,,,/badges/scout_prof/interest_kite_flyer.webp
+scout,童軍,profInterestLibrarian,圖書管理章,Librarian Badge,rect,5,5,false,,,/badges/scout_prof/interest_librarian.webp
+scout,童軍,profInterestMeteorologist,氣象章,Meteorologist Badge,rect,5,5,false,,,/badges/scout_prof/interest_meteorologist.webp
+scout,童軍,profInterestModelMaker,模型製作章,Model Maker Badge,rect,5,5,false,,,/badges/scout_prof/interest_model_maker.webp
+scout,童軍,profInterestMusician,音樂章,Musician Badge,rect,5,5,false,,,/badges/scout_prof/interest_musician.webp
+scout,童軍,profInterestNaturalist,自然章,Naturalist Badge,rect,5,5,false,,,/badges/scout_prof/interest_naturalist.webp
+scout,童軍,profInterestParkOrienteer,公園定向章,Park Orienteer Badge,rect,5,5,false,,,/badges/scout_prof/interest_park_orienteer.webp
+scout,童軍,profInterestPetkeeper,動物飼養章,Petkeeper Badge,rect,5,5,false,,,/badges/scout_prof/interest_petkeeper.webp
+scout,童軍,profInterestPhotographer,攝影章,Photographer Badge,rect,5,5,false,,,/badges/scout_prof/interest_photographer.webp
+scout,童軍,profInterestRowingBoatman,划艇章,Rowing Boatman Badge,rect,5,5,false,,,/badges/scout_prof/interest_rowing_boatman.webp
+scout,童軍,profInterestSailor,風帆章,Sailor Badge,rect,5,5,false,,,/badges/scout_prof/interest_sailor.webp
+scout,童軍,profInterestSmallholder,農務章,Smallholder Badge,rect,5,5,false,,,/badges/scout_prof/interest_smallholder.webp
+scout,童軍,profInterestStandUpPaddleboarder,立划板章,Stand Up Paddleboarder Badge,rect,5,5,false,,,/badges/scout_prof/interest_stand_up_paddleboarder.webp
+scout,童軍,profInterestStandUpPaddlingPolo,立划板水球章,Stand Up Paddling Polo Badge,rect,5,5,false,,,/badges/scout_prof/interest_stand_up_paddling_polo.webp
+scout,童軍,profInterestSwimmer,游泳章,Swimmer Badge,rect,5,5,false,,,/badges/scout_prof/interest_swimmer.webp
+scout,童軍,profInterestTourism,旅遊章,Tourism Badge,rect,5,5,false,,,/badges/scout_prof/interest_tourism.webp
+scout,童軍,profInterestWindsurfer,滑浪風帆章,Windsurfer Badge,rect,5,5,false,,,/badges/scout_prof/interest_windsurfer.webp
+scout,童軍,profPursuit3dPrintingTechnician,立體打印章,3D Printing Technician Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_3d_printing_technician.webp
+scout,童軍,profPursuitAbseiler,沿繩下降章,Abseiler Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_abseiler.webp
+scout,童軍,profPursuitArchery,射箭章,Archery Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_archery.webp
+scout,童軍,profPursuitAstronomer,天象章,Astronomer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_astronomer.webp
+scout,童軍,profPursuitAviationNavigator,航空領航章,Aviation Navigator Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_aviation_navigator.webp
+scout,童軍,profPursuitBackwoodsCook,原野烹飪章,Backwoods Cook Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_backwoods_cook.webp
+scout,童軍,profPursuitCamper,露營章,Camper Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_camper.webp
+scout,童軍,profPursuitCanoeist,獨木舟章,Canoeist Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_canoeist.webp
+scout,童軍,profPursuitCanoePolo,獨木舟水球章,Canoe Polo Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_canoe_polo.webp
+scout,童軍,profPursuitClimber,攀登章,Climber Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_climber.webp
+scout,童軍,profPursuitCommunicator,通訊章,Communicator Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_communicator.webp
+scout,童軍,profPursuitCook,烹飪章,Cook Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_cook.webp
+scout,童軍,profPursuitCraftsman,手藝章,Craftsman Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_craftsman.webp
+scout,童軍,profPursuitDataAnalyst,數據分析章,Data Analyst Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_data_analyst.webp
+scout,童軍,profPursuitElectronics,電子章,Electronics Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_electronics.webp
+scout,童軍,profPursuitExplorer,探險章,Explorer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_explorer.webp
+scout,童軍,profPursuitFlightSimulator,模擬飛行章,Flight Simulator Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_flight_simulator.webp
+scout,童軍,profPursuitFootdrill,步操章,Footdrill Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_footdrill.webp
+scout,童軍,profPursuitMapMaker,地圖繪製章,Map Maker Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_map_maker.webp
+scout,童軍,profPursuitMapReader,地圖閱讀章,Map Reader Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_map_reader.webp
+scout,童軍,profPursuitMarksman,射擊章,Marksman Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_marksman.webp
+scout,童軍,profPursuitMasterAtArms,技擊章,Master-at-arms Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_master_at_arms.webp
+scout,童軍,profPursuitMechanic,機械章,Mechanic Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_mechanic.webp
+scout,童軍,profPursuitMeteorologist,氣象章,Meteorologist Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_meteorologist.webp
+scout,童軍,profPursuitMultimediaDesigner,多媒體創作章,Multimedia Designer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_multimedia_designer.webp
+scout,童軍,profPursuitNavigator,領航章,Navigator Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_navigator.webp
+scout,童軍,profPursuitObserver,觀察章,Observer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_observer.webp
+scout,童軍,profPursuitOrienteer,野外定向章,Orienteer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_orienteer.webp
+scout,童軍,profPursuitPioneer,先鋒工程章,Pioneer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_pioneer.webp
+scout,童軍,profPursuitProgrammer,編程章,Programmer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_programmer.webp
+scout,童軍,profPursuitSailor,風帆章,Sailor Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_sailor.webp
+scout,童軍,profPursuitSkinDiver,徒手潛水章,Skin Diver Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_skin_diver.webp
+scout,童軍,profPursuitSkipper,艇長章,Skipper Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_skipper.webp
+scout,童軍,profPursuitSportsman,體育章,Sportsman Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_sportsman.webp
+scout,童軍,profPursuitTreeCarer,樹木護理章,Tree Carer Badge,rect,5,5,false,,,/badges/scout_prof/pursuit_tree_carer.webp
+scout,童軍,profServiceAnimalCarer,愛護動物章,Animal Carer Badge,rect,5,5,false,,,/badges/scout_prof/service_animal_carer.webp
+scout,童軍,profServiceCivics,公民章,Civics Badge,rect,5,5,false,,,/badges/scout_prof/service_civics.webp
+scout,童軍,profServiceCybersecurityAnalyst,網絡安全章,Cybersecurity Analyst Badge,rect,5,5,false,,,/badges/scout_prof/service_cybersecurity_analyst.webp
+scout,童軍,profServiceDiversityInclusionAmbassador,多元共融章,Diversity & Inclusion Ambassador Badge,rect,5,5,false,,,/badges/scout_prof/service_diversity_inclusion_ambassador.webp
+scout,童軍,profServiceFireman,消防章,Fireman Badge,rect,5,5,false,,,/badges/scout_prof/service_fireman.webp
+scout,童軍,profServiceFirstAider,急救章,First Aider Badge,rect,5,5,false,,,/badges/scout_prof/service_first_aider.webp
+scout,童軍,profServiceGuide,指引章,Guide Badge,rect,5,5,false,,,/badges/scout_prof/service_guide.webp
+scout,童軍,profServiceInterpreter,語言章,Interpreter Badge,rect,5,5,false,,,/badges/scout_prof/service_interpreter.webp
+scout,童軍,profServiceJobman,工藝章,Jobman Badge,rect,5,5,false,,,/badges/scout_prof/service_jobman.webp
+scout,童軍,profServiceLifesaver,拯溺章,Lifesaver Badge,rect,5,5,false,,,/badges/scout_prof/service_lifesaver.webp
+scout,童軍,profServiceMentalHealthAmbassador,精神健康章,Mental Health Ambassador Badge,rect,5,5,false,,,/badges/scout_prof/service_mental_health_ambassador.webp
+scout,童軍,profServiceNutritionist,食物營養章,Nutritionist Badge,rect,5,5,false,,,/badges/scout_prof/service_nutritionist.webp
+scout,童軍,profServicePilot,領港章,Pilot Badge,rect,5,5,false,,,/badges/scout_prof/service_pilot.webp
+scout,童軍,profServicePublicHealthAmbassador,公共衛生章,Public Health Ambassador Badge,rect,5,5,false,,,/badges/scout_prof/service_public_health_ambassador.webp
+scout,童軍,profServiceQuartermaster,物資管理章,Quartermaster Badge,rect,5,5,false,,,/badges/scout_prof/service_quartermaster.webp
+scout,童軍,profServiceSecretary,秘書章,Secretary Badge,rect,5,5,false,,,/badges/scout_prof/service_secretary.webp
+scout,童軍,profServiceWorldFriendshipAmbassador,國際友誼章,World Friendship Ambassador Badge,rect,5,5,false,,,/badges/scout_prof/service_world_friendship_ambassador.webp
+scout,童軍,profInstructorAngler,釣魚教導章,Instructor Angler Badge,rect,5,5,false,,,/badges/scout_prof/instructor_angler.webp
+scout,童軍,profInstructorBoulderer,抱石教導章,Instructor Boulderer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_boulderer.webp
+scout,童軍,profInstructorCampfireHost,營火教導章,Instructor Campfire Host Badge,rect,5,5,false,,,/badges/scout_prof/instructor_campfire_host.webp
+scout,童軍,profInstructorCyclist,單車教導章,Instructor Cyclist Badge,rect,5,5,false,,,/badges/scout_prof/instructor_cyclist.webp
+scout,童軍,profInstructorModelMaker,模型製作教導章,Instructor Model Maker Badge,rect,5,5,false,,,/badges/scout_prof/instructor_model_maker.webp
+scout,童軍,profInstructorPhotographer,攝影教導章,Instructor Photographer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_photographer.webp
+scout,童軍,profInstructorSailor,風帆教導章,Instructor Sailor Badge,rect,5,5,false,,,/badges/scout_prof/instructor_sailor.webp
+scout,童軍,profInstructorSwimmer,游泳教導章,Instructor Swimmer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_swimmer.webp
+scout,童軍,profInstructorAstronomer,天象教導章,Instructor Astronomer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_astronomer.webp
+scout,童軍,profInstructorBackwoodsCook,原野烹飪教導章,Instructor Backwoods Cook Badge,rect,5,5,false,,,/badges/scout_prof/instructor_backwoods_cook.webp
+scout,童軍,profInstructorCamper,露營教導章,Instructor Camper Badge,rect,5,5,false,,,/badges/scout_prof/instructor_camper.webp
+scout,童軍,profInstructorCommunicator,通訊教導章,Instructor Communicator Badge,rect,5,5,false,,,/badges/scout_prof/instructor_communicator.webp
+scout,童軍,profInstructorCook,烹飪教導章,Instructor Cook Badge,rect,5,5,false,,,/badges/scout_prof/instructor_cook.webp
+scout,童軍,profInstructorCraftsman,手藝教導章,Instructor Craftsman Badge,rect,5,5,false,,,/badges/scout_prof/instructor_craftsman.webp
+scout,童軍,profInstructorFlightSimulator,模擬飛行教導章,Instructor Flight Simulator Badge,rect,5,5,false,,,/badges/scout_prof/instructor_flight_simulator.webp
+scout,童軍,profInstructorMapMaker,地圖繪製教導章,Instructor Map Maker Badge,rect,5,5,false,,,/badges/scout_prof/instructor_map_maker.webp
+scout,童軍,profInstructorMapReader,地圖閱讀教導章,Instructor Map Reader Badge,rect,5,5,false,,,/badges/scout_prof/instructor_map_reader.webp
+scout,童軍,profInstructorMechanic,機械教導章,Instructor Mechanic Badge,rect,5,5,false,,,/badges/scout_prof/instructor_mechanic.webp
+scout,童軍,profInstructorMeteorologist,氣象教導章,Instructor Meteorologist Badge,rect,5,5,false,,,/badges/scout_prof/instructor_meteorologist.webp
+scout,童軍,profInstructorMultimediaDesigner,多媒體創作教導章,Instructor Multimedia Designer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_multimedia_designer.webp
+scout,童軍,profInstructorObserver,觀察教導章,Instructor Observer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_observer.webp
+scout,童軍,profInstructorOrienteer,野外定向教導章,Instructor Orienteer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_orienteer.webp
+scout,童軍,profInstructorPioneer,先鋒工程教導章,Instructor Pioneer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_pioneer.webp
+scout,童軍,profInstructorProgrammer,編程教導章,Instructor Programmer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_programmer.webp
+scout,童軍,profInstructorTreeCarer,樹木護理教導章,Instructor Tree Carer Badge,rect,5,5,false,,,/badges/scout_prof/instructor_tree_carer.webp
+scout,童軍,profInstructorLifesaver,拯溺教導章,Instructor Lifesaver Badge,rect,5,5,false,,,/badges/scout_prof/instructor_lifesaver.webp
+venture,深資童軍,membership,世界童軍會員章,World Membership Badge,circle,4,4,false,,,/badges/world_membership.webp
+venture,深資童軍,hongKong,香港章,Hong Kong Badge,rect,4,5.6,false,,,/badges/hong_kong_badge.webp
+venture,深資童軍,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+venture,深資童軍,region,地域章,Region Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_region.webp
+venture,深資童軍,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+venture,深資童軍,epaulette,深資童軍肩章,Venture Scout Epaulettes,rect,9,3.8,false,,,/badges/venture_epaulette.webp
+venture,深資童軍,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+venture,深資童軍,ventureAward,深資童軍獎章／榮譽童軍獎章,Venture Scout Award / Dragon Scout Award,rect,4.5,4.5,false,,,/badges/extra/venture_award.webp
+venture,深資童軍,stageProject,活動策劃段章,Project Badge,rect,3.8,4,false,,,/badges/extra/stage_project.webp
+venture,深資童軍,barProject,活動策劃金帶,Project Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
+venture,深資童軍,stageService,社會服務段章,Service Badge,rect,3.8,4,false,,,/badges/extra/stage_service.webp
+venture,深資童軍,barService,社會服務金帶,Service Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
+venture,深資童軍,stageActivity,多元技能段章,Activity Badge,rect,3.8,4,false,,,/badges/extra/stage_skills.webp
+venture,深資童軍,barActivity,多元技能金帶,Activity Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
+venture,深資童軍,stageExploration,戶外探險段章,Exploration Badge,rect,3.8,4,false,,,/badges/extra/stage_exploration.webp
+venture,深資童軍,barExploration,戶外探險金帶,Exploration Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
+venture,深資童軍,firstAid,深資童軍急救章,Venture Scout First Aid Badge,rect,3,3.6,false,,,/badges/extra/rover_first_aid.webp
+venture,深資童軍,community,深資童軍社區參與章,Venture Scout Community Involvement Badge,circle,4,4,false,,,/badges/extra/venture_community.webp
+venture,深資童軍,earthTribe,地球部落徽章,Earth Tribe Badge,rect,4,4,false,,,/badges/extra/earth_tribe.webp
+venture,深資童軍,plasticTide,走塑達人挑戰徽章,Plastic Tide Turners Challenge Badge,rect,4,4,false,,,/badges/extra/plastic_tide.webp
+venture,深資童軍,natureChampions,自然守護者挑戰徽章,Champions for Nature Challenge Badge,rect,4,4,false,,,/badges/extra/nature_champions.webp
+venture,深資童軍,goSolar,日光善用者挑戰徽章,Scouts Go Solar Challenge Badge,rect,4,4,false,,,/badges/extra/go_solar.webp
+venture,深資童軍,heritage,童軍世界遺產章,Scouts of the World Heritage Badge,rect,4,4,false,,,/badges/extra/heritage.webp
+venture,深資童軍,worldScout,寰宇童軍章,Scouts of the World Award,rect,4,4,false,,,/badges/extra/world_scout.webp
+venture,深資童軍,citizenScam,防騙先鋒章,Anti-Scam Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_scam.webp
+venture,深資童軍,citizenChild,保護兒童章,Child Protection Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_child.webp
+venture,深資童軍,citizenDrug,禁毒章,Anti-Drug Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_drug.webp
+venture,深資童軍,citizenEmergency,社區應急先鋒章,Community Emergency Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_emergency.webp
+venture,深資童軍,citizenGreen,環保先鋒章,Green Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_green.webp
+venture,深資童軍,faith,深資童軍宗教章／公教章,Venture Scout Religious Badge / Catholic Badge,rect,3.2,4,false,,,/badges/extra/venture_religious.webp
+venture,深資童軍,peace,和平使者章（結合世界童軍會員章）,Messengers of Peace Badge (combined with the World Membership Badge),rect,4,5.03,false,,,/badges/extra/peace.webp
+venture,深資童軍,commemorative,紀念章,Commemorative Badge,rect,5,5,false,,,/badges/handbook_example_commemorative.webp
+venture,深資童軍,emblemBauhinia,金紫荊獎章標誌,Golden Bauhinia Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_bauhinia.webp
+venture,深資童軍,emblemChief,總領袖獎章標誌,Chief Scout's Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_chief.webp
+venture,深資童軍,ventureLink,深資童軍先修章,Venture Scout Link Badge,rect,2.6,1.7,false,,,/badges/extra/venture_link.webp
+venture,深資童軍,roverLink,樂行童軍先修章,Rover Scout Link Badge,rect,2.6,1.7,false,,,/badges/extra/rover_link.webp
+venture,深資童軍,wings,飛行章／跳傘章,Flying Badge / Parachute Badge,rect,5.5,3.2,false,,,/badges/extra/flying.webp
+venture,深資童軍,serviceStar,服務年星,Service Star,rect,1.5,1.5,false,,,/badges/extra/service_star_venture_1.webp
+venture,深資童軍,serviceStarScout,童軍服務年星（以前支部）,Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_venture_1.webp
+venture,深資童軍,serviceStarCub,幼童軍服務年星（以前支部）,Cub Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_venture_1.webp
+venture,深資童軍,serviceStarGrasshopper,小童軍服務年星（以前支部）,Grasshopper Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_venture_1.webp
+venture,深資童軍,airCrew,航空活動徽章（空勤員章）,Air Activity Badge (Aircrew Badge),rect,3.2,3.2,false,,,/badges/extra/air_crew.webp
+venture,深資童軍,seaBadge,海上活動徽章,Sea Activity Badge,rect,3.2,3.2,false,,,/badges/extra/helmsman.webp
+venture,深資童軍,hkayp,香港青年獎勵計劃獎章,Hong Kong Award for Young People,rect,3.2,3.2,false,,,/badges/extra/hkayp_bronze.webp
+venture,深資童軍,lifesaving,童軍拯溺布章,Scout Life Saving Cloth Badge,rect,3,3.6,false,,,/badges/extra/lifesaving.webp
+venture,深資童軍,modelScout,模範童軍肩帶（雞繩）,Model Scout Lanyard,rect,1,1,false,,,/badges/awards/lanyard_model_scout.webp
+rover,樂行童軍,membership,世界童軍會員章,World Membership Badge,circle,4,4,false,,,/badges/world_membership.webp
+rover,樂行童軍,hongKong,香港章,Hong Kong Badge,rect,4,5.6,false,,,/badges/hong_kong_badge.webp
+rover,樂行童軍,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+rover,樂行童軍,region,地域章,Region Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_region.webp
+rover,樂行童軍,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+rover,樂行童軍,epaulette,樂行童軍肩章,Rover Scout Epaulettes,rect,9,3.8,false,,,/badges/rover_epaulette.webp
+rover,樂行童軍,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+rover,樂行童軍,roverAward,樂行童軍獎章／貝登堡獎章,Rover Scout Award / B.-P. Award,circle,4.5,4.5,false,,,/badges/extra/rover_award.webp
+rover,樂行童軍,faith,樂行童軍宗教章／公教章,Rover Scout Religious Badge / Catholic Badge,rect,3.2,4,false,,,/badges/extra/rover_religious.webp
+rover,樂行童軍,commemorative,紀念章,Commemorative Badge,rect,5,5,false,,,/badges/handbook_example_commemorative.webp
+rover,樂行童軍,emblemBauhinia,金紫荊獎章標誌,Golden Bauhinia Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_bauhinia.webp
+rover,樂行童軍,emblemChief,總領袖獎章標誌,Chief Scout's Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_chief.webp
+rover,樂行童軍,emblemScoutAward,榮譽童軍獎章標誌,Hong Kong Scout Award Emblem,rect,2.6,2,false,,,/badges/extra/emblem_scoutAward.webp
+rover,樂行童軍,roverLink,樂行童軍先修章,Rover Scout Link Badge,rect,2.6,1.7,false,,,/badges/extra/rover_link.webp
+rover,樂行童軍,wings,飛行章／跳傘章,Flying Badge / Parachute Badge,rect,5.5,3.2,false,,,/badges/extra/flying.webp
+rover,樂行童軍,serviceStar,服務年星,Service Star,rect,1.5,1.5,false,,,/badges/extra/service_star_rover_1.webp
+rover,樂行童軍,serviceStarVenture,深資童軍服務年星（以前支部）,Venture Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_rover_1.webp
+rover,樂行童軍,serviceStarScout,童軍服務年星（以前支部）,Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_rover_1.webp
+rover,樂行童軍,serviceStarCub,幼童軍服務年星（以前支部）,Cub Scout Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_rover_1.webp
+rover,樂行童軍,serviceStarGrasshopper,小童軍服務年星（以前支部）,Grasshopper Service Star (earlier section),rect,1.5,1.5,false,,,/badges/extra/service_star_rover_1.webp
+rover,樂行童軍,peace,和平使者章（結合世界童軍會員章）,Messengers of Peace Badge (combined with the World Membership Badge),rect,4,5.03,false,,,/badges/extra/peace.webp
+rover,樂行童軍,worldScout,寰宇童軍章,Scouts of the World Award,rect,3.2,3.2,false,,,/badges/extra/world_scout.webp
+rover,樂行童軍,earthTribe,地球部落徽章,Earth Tribe Badge,rect,3.2,3.2,false,,,/badges/extra/earth_tribe.webp
+rover,樂行童軍,plasticTide,走塑達人挑戰徽章,Plastic Tide Turners Challenge Badge,rect,3.2,3.2,false,,,/badges/extra/plastic_tide.webp
+rover,樂行童軍,natureChampions,自然守護者挑戰徽章,Champions for Nature Challenge Badge,rect,3.2,3.2,false,,,/badges/extra/nature_champions.webp
+rover,樂行童軍,goSolar,日光善用者挑戰徽章,Scouts Go Solar Challenge Badge,rect,3.2,3.2,false,,,/badges/extra/go_solar.webp
+rover,樂行童軍,heritage,童軍世界遺產章,Scouts of the World Heritage Badge,rect,3.2,3.2,false,,,/badges/extra/heritage.webp
+rover,樂行童軍,citizenScam,防騙先鋒章,Anti-Scam Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_scam.webp
+rover,樂行童軍,citizenChild,保護兒童章,Child Protection Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_child.webp
+rover,樂行童軍,citizenDrug,禁毒章,Anti-Drug Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_drug.webp
+rover,樂行童軍,citizenEmergency,社區應急先鋒章,Community Emergency Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_emergency.webp
+rover,樂行童軍,citizenGreen,環保先鋒章,Green Pioneer Badge,rect,3.2,3.2,false,,,/badges/extra/citizen_green.webp
+rover,樂行童軍,airCrew,高級空勤員章,Advanced Air Crew Badge,rect,3,3,false,,,/badges/extra/air_crew.webp
+rover,樂行童軍,hkayp,香港青年獎勵計劃獎章,Hong Kong Award for Young People,rect,3,3,false,,,/badges/extra/hkayp_silver.webp
+rover,樂行童軍,helmsman,舵手章,Helmsman Badge,rect,3,3,false,,,/badges/extra/helmsman.webp
+rover,樂行童軍,firstAid,急救章,First Aid Badge,rect,3,3.6,false,,,/badges/extra/rover_first_aid.webp
+rover,樂行童軍,lifesaving,童軍拯溺布章,Scout Life Saving Cloth Badge,rect,3,3.6,false,,,/badges/extra/lifesaving.webp
+rover,樂行童軍,community,樂行童軍社區參與章,Rover Scout Community Involvement Badge,rect,3.5,3.5,false,,,/badges/extra/rover_community.webp
+rover,樂行童軍,atas,世界榮譽童軍會（ATAS）標誌,Association of Top Achiever Scouts (ATAS) Emblem,rect,4,2.08,false,,,/badges/extra/atas.webp
+rover,樂行童軍,modelScout,模範童軍肩帶（雞繩）,Model Scout Lanyard,rect,1,1,false,,,/badges/awards/lanyard_model_scout.webp
+leader,領袖,membership,世界童軍會員章,World Membership Badge,circle,4,4,false,,,/badges/world_membership.webp
+leader,領袖,hongKong,香港章,Hong Kong Badge,rect,4,5.6,false,,,/badges/hong_kong_badge.webp
+leader,領袖,hkTitle,香港肩章,Hong Kong Shoulder Title,rect,9,2.2,false,,,/badges/leader/hong_kong_shoulder_title.webp
+leader,領袖,troop,旅章,Group Badge,rect,9,2.2,true,UH,94,/badges/handbook_example_troop.webp
+leader,領袖,ahq,總會總部章,Association Headquarters Badge,rect,3.8,5,false,,,/badges/leader/ahq_badge.webp
+leader,領袖,region,地域章,Region Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_region.webp
+leader,領袖,district,區章,District Badge,rect,3.8,5,true,UH,95,/badges/handbook_example_district.webp
+leader,領袖,epaulette,職級肩章,Rank epaulettes,rect,4.6,3.65,false,,,/badges/leader/epaulette_sl.webp
+leader,領袖,retiredPin,「R」字樣別針（退休）,“R” pin (retired),rect,0.85,0.75,false,,,/badges/leader/retired_r_pin.webp
+leader,領袖,meritorious,優異旅團章,Meritorious Group Badge,rect,9,2,false,,,/badges/meritorious_base_blue.webp
+leader,領袖,metalEpaulette,金屬職級肩章（晚禮服）,Metal rank epaulettes (evening dress),rect,4.6,11.6,false,,,/badges/leader/metal_sl_winter.webp
+leader,領袖,nameTag,布質名牌,Cloth name tag,rect,7.5,1.6,false,,,/badges/leader/name_tag_example.webp
+leader,領袖,mourningBand,喪禮黑布,Mourning band,rect,10,10,true,UH,162,/badges/leader/mourning_band.webp
+leader,領袖,neckMedal,卓越服務勳章（掛頸）,Distinguished service decoration (neck),rect,9,13,false,,,/badges/awards/lionBronze.webp
+leader,領袖,gallantry,英勇獎勵,Gallantry award,rect,3.6,9,false,,,/badges/awards/gallantryBronze.webp
+leader,領袖,meritAward,功績榮譽獎勵,Meritorious service award,rect,3.6,9,false,,,/badges/awards/goodService.webp
+leader,領袖,diamondJubilee,鑽禧大露營紀念章,Diamond Jubilee Jamboree Medal,rect,3.6,9,false,,,/badges/awards/diamondJubilee.webp
+leader,領袖,millennium,香港童軍跨世紀大露營紀念章／星章,Millennium Jamboree Medal / Star,rect,3.6,9,false,,,/badges/awards/millenniumMedal.webp
+leader,領袖,metroCamp,大都會露營徽章,Metropolitan Camp Medal,rect,3.6,9,false,,,/badges/awards/metroBronze.webp
+leader,領袖,centenary,香港童軍百周年紀念章,Hong Kong Scouting Centenary Medal,rect,3.6,9,false,,,/badges/awards/centenaryBronze.webp
+leader,領袖,anniv110,香港童軍110周年紀念章,Hong Kong Scouting 110th Anniversary Medallion,rect,3.6,9,false,,,/badges/awards/anniv110Bronze.webp
+leader,領袖,healthGuard,「香港童軍 – 童心抗疫」徽章,“Scout Health Guard” Medallion,rect,3.6,9,false,,,/badges/awards/healthGuard.webp
+leader,領袖,walkTogether,同行未來—香港童軍大露營紀念章,“Walk Together for the Future” Hong Kong Scout Jamboree Medallion,rect,3.6,9,false,,,/badges/awards/walkTogether.webp
+leader,領袖,scoutCentre,香港童軍中心紀念章,Hong Kong Scout Centre Commemorative Medal,rect,3.6,9,false,,,/badges/awards/scoutCentre.webp
+leader,領袖,sp95,香港童軍 95 周年暨童軍運動百周年特別貢獻章,HK Scouting 95th / World Scouting Centenary Special Contribution Medal,rect,3.6,9,false,,,/badges/awards/sp95Silver.webp
+leader,領袖,sp100,香港童軍百周年特別貢獻章,HK Scouting Centenary Special Contribution Medal,rect,3.6,9,false,,,/badges/awards/sp100Silver.webp
+leader,領袖,sp110,香港童軍110周年特別貢獻章,Hong Kong Scouting 110th Anniversary Special Contribution Medallion,rect,3.6,9,false,,,/badges/awards/anniv110Special.webp
+leader,領袖,specialContribution,特殊貢獻徽章,Special Contribution Medallion,rect,3.6,9,false,,,/badges/awards/special1.webp
+leader,領袖,specialStar,特殊貢獻星章,Special Contribution Star,rect,3.6,9,false,,,/badges/awards/specialStar11.webp
+leader,領袖,serviceBars,服務段章,Service bars,rect,4,1.75,false,,,/badges/awards/serviceBar1.webp
+leader,領袖,longService,長期服務獎章,Long Service Medal,rect,3.6,9,false,,,/badges/awards/longService.webp
+leader,領袖,commendation,香港總監嘉許／高級嘉許（笛繩）,Chief Commissioner's Commendation / High Commendation (lanyard),rect,1,1,false,,,/badges/awards/lanyard_commendation.webp
+leader,領袖,modelScout,模範童軍肩帶（雞繩）,Model Scout Lanyard,rect,1,1,false,,,/badges/awards/lanyard_model_scout.webp
+leader,領袖,thanksBadge,香港總監感謝章,Chief Commissioner's Thanks Badge,rect,3,3,false,,,/badges/awards/thanks_badge.webp
+leader,領袖,shaCommendation,民政及青年事務局局長嘉許,Secretary for Home and Youth Affairs' Commendation,rect,3.2,3.1,false,,,/badges/awards/shaAdult.webp
+leader,領袖,leaderEmblem,獎章領袖標誌（榮譽童軍獎章／貝登堡獎章）,Award Leader Emblem (Hong Kong Scout Award / B.-P. Award),rect,4,2,false,,,/badges/extra/leader_scoutAward.webp
+leader,領袖,catholic,成年成員公教章,Adult Catholic Badge,rect,2.6,2.6,false,,,/badges/extra/catholicAdult.webp
+leader,領袖,peace,和平使者章,Messengers of Peace Badge,rect,4,5.03,false,,,/badges/extra/peace.webp
+leader,領袖,commemorative,紀念章,Commemorative Badge,rect,5,5,false,,,/badges/handbook_example_commemorative.webp
+leader,領袖,wings,飛行章／跳傘章,Flying Badge / Parachute Badge,rect,5.5,3.2,false,,,/badges/extra/flying.webp
+leader,領袖,worldScout,寰宇童軍章,Scouts of the World Award,rect,5,5,false,,,/badges/extra/world_scout.webp
+leader,領袖,hkayp,香港青年獎勵計劃金章,Hong Kong Award for Young People — Gold,rect,3,3,false,,,/badges/extra/hkayp_gold.webp
+leader,領袖,lifesaving,拯溺布章,Life Saving Cloth Badge,rect,3,3.6,false,,,/badges/extra/lifesaving.webp
+leader,領袖,atas,世界榮譽童軍會（ATAS）標誌,Association of Top Achiever Scouts (ATAS) Emblem,rect,4,2.08,false,,,/badges/extra/atas.webp

@@ -32,6 +32,9 @@ const STRICT_ICONS = ARGS.has('--strict-icons');
 const SKIP_DIRS = new Set([
   '.git', '.github', 'node_modules', 'dist', 'build', 'out', '.vercel', '.cache',
   'coverage', '.nyc_output', '.arena', '.venv', '.venv-webp', '__pycache__', 'Unselected files',
+  // 用戶提供嘅官方文件原檔（PPT 匯出 HTML 19.6 MB）：唔入 git、唔算交付檔。
+  // 抽取結果已經整理成 compare/rules-new/ 同 docs/ref/ppt/，見 SOURCE-PPT_CCC_R2_20261202_V3.md
+  'google_drive',
 ]);
 const TEXT_EXT = new Set([
   '.md', '.txt', '.json', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx',
@@ -505,14 +508,14 @@ function deliveryHtml() {
     if (f.ext !== '.html') return false;
     const r = rel(f.p).split(path.sep).join('/');
     if (r.startsWith('templates/')) return true;
-    if (r === 'index.html' || r.startsWith('shell/') || r.startsWith('tools/')) return true;
+    if (r === 'index.html' || r.startsWith('shell/') || r.startsWith('tools/') || r.startsWith('compare/')) return true;
     return false;
   });
 }
 
 function checkCopyright() {
   const htmls = deliveryHtml();
-  if (!htmls.length) err('W1：搵唔到任何交付 HTML（index.html／shell/／tools/）— 檢查範圍設定錯');
+  if (!htmls.length) err('W1：搵唔到任何交付 HTML（index.html／shell/／tools/／compare/）— 檢查範圍設定錯');
   for (const f of htmls) {
     const txt = readFileSync(f.p, 'utf8');
     if (!txt.includes('© SCOUT SYSTEM')) err(`W1：${rel(f.p)} 無 © SCOUT SYSTEM 版權標示`);

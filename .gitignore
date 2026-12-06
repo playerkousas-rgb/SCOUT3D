@@ -56,3 +56,5 @@ Thumbs.db
 
 # 原型出圖（tools/ 本機用，唔部署）
 tools/out/
+# ---- 官方文件原檔（大檔，唔入 git；抽取結果見 compare/rules-new/ 同 docs/ref/ppt/）----
+google_drive/
