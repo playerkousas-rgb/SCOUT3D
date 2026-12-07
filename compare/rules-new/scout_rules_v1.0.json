@@ -2194,13 +2194,13 @@
       "group": "extra",
       "zh": {
         "name": "地球部落徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "地球部落 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.167「世界童軍組織推出的徽章」）。",
         "conditions": "完成地球部落任何一項挑戰；應同最少一個挑戰徽章一齊戴。"
       },
       "en": {
         "name": "Earth Tribe Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Earth Tribe – Plastic Tide Turners, Champions for Nature and Scouts Go Solar (Training Scheme p.167, “The World Scout Badges”).",
         "conditions": "Complete any Earth Tribe challenge; wear with at least one challenge badge."
       },
@@ -2218,7 +2218,8 @@
         "layer": "wosm",
         "rank": 1,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2232,6 +2233,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2258,13 +2263,13 @@
       "group": "extra",
       "zh": {
         "name": "走塑達人挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "地球部落 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.167「世界童軍組織推出的徽章」）。",
         "conditions": "完成走塑達人挑戰（地球部落）。"
       },
       "en": {
         "name": "Plastic Tide Turners Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Earth Tribe – Plastic Tide Turners, Champions for Nature and Scouts Go Solar (Training Scheme p.167, “The World Scout Badges”).",
         "conditions": "Complete the Plastic Tide Turners Challenge (Earth Tribe)."
       },
@@ -2282,7 +2287,8 @@
         "layer": "wosm",
         "rank": 2,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2296,6 +2302,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2322,13 +2332,13 @@
       "group": "extra",
       "zh": {
         "name": "自然守護者挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "地球部落 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.167「世界童軍組織推出的徽章」）。",
         "conditions": "完成自然守護者挑戰（地球部落）。"
       },
       "en": {
         "name": "Champions for Nature Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Earth Tribe – Plastic Tide Turners, Champions for Nature and Scouts Go Solar (Training Scheme p.167, “The World Scout Badges”).",
         "conditions": "Complete the Champions for Nature Challenge (Earth Tribe)."
       },
@@ -2346,7 +2356,8 @@
         "layer": "wosm",
         "rank": 3,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2360,6 +2371,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2386,13 +2401,13 @@
       "group": "extra",
       "zh": {
         "name": "日光善用者挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "地球部落 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.167「世界童軍組織推出的徽章」）。",
         "conditions": "完成日光善用者挑戰（地球部落）。"
       },
       "en": {
         "name": "Scouts Go Solar Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Earth Tribe – Plastic Tide Turners, Champions for Nature and Scouts Go Solar (Training Scheme p.167, “The World Scout Badges”).",
         "conditions": "Complete the Scouts Go Solar Challenge (Earth Tribe)."
       },
@@ -2410,7 +2425,8 @@
         "layer": "wosm",
         "rank": 4,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2424,6 +2440,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2450,13 +2470,13 @@
       "group": "extra",
       "zh": {
         "name": "防騙先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、保護兒童章、禁毒章、社區應急先鋒章、環保先鋒章（綱要 P.172、P.186–191）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Anti-Deception Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship series – Anti-Deception, Child Protection, Anti-Drug, Community Emergency Responder and Green Pioneer (Training Scheme pp.172, 186–191).",
         "conditions": "Active Citizen series."
       },
@@ -2474,7 +2494,8 @@
         "layer": "citizen",
         "rank": 5,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2488,6 +2509,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2514,13 +2539,13 @@
       "group": "extra",
       "zh": {
         "name": "保護兒童章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、保護兒童章、禁毒章、社區應急先鋒章、環保先鋒章（綱要 P.172、P.186–191）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Child Protection Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship series – Anti-Deception, Child Protection, Anti-Drug, Community Emergency Responder and Green Pioneer (Training Scheme pp.172, 186–191).",
         "conditions": "Active Citizen series."
       },
@@ -2538,7 +2563,8 @@
         "layer": "citizen",
         "rank": 7,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2552,6 +2578,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2578,13 +2608,13 @@
       "group": "extra",
       "zh": {
         "name": "禁毒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、保護兒童章、禁毒章、社區應急先鋒章、環保先鋒章（綱要 P.172、P.186–191）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Anti-Drug Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship series – Anti-Deception, Child Protection, Anti-Drug, Community Emergency Responder and Green Pioneer (Training Scheme pp.172, 186–191).",
         "conditions": "Active Citizen series."
       },
@@ -2602,7 +2632,8 @@
         "layer": "citizen",
         "rank": 6,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2616,6 +2647,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2642,13 +2677,13 @@
       "group": "extra",
       "zh": {
         "name": "社區應急先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、保護兒童章、禁毒章、社區應急先鋒章、環保先鋒章（綱要 P.172、P.186–191）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Community Emergency Responder Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship series – Anti-Deception, Child Protection, Anti-Drug, Community Emergency Responder and Green Pioneer (Training Scheme pp.172, 186–191).",
         "conditions": "Active Citizen series."
       },
@@ -2666,7 +2701,8 @@
         "layer": "citizen",
         "rank": 8,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2680,6 +2716,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2706,13 +2746,13 @@
       "group": "extra",
       "zh": {
         "name": "環保先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章系列同「積極公民」獎章系列最多合共四個（綱要 P.12–14 附圖）；唔可以戴喺專章帶上（綱要 P.15）。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、保護兒童章、禁毒章、社區應急先鋒章、環保先鋒章（綱要 P.172、P.186–191）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Green Pioneer Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM series and Active Citizen series at most four in total (Training Scheme pp.12–14 figures); not worn on the proficiency badge sash (Training Scheme p.15).",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship series – Anti-Deception, Child Protection, Anti-Drug, Community Emergency Responder and Green Pioneer (Training Scheme pp.172, 186–191).",
         "conditions": "Active Citizen series."
       },
@@ -2730,7 +2770,8 @@
         "layer": "citizen",
         "rank": 14,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2744,6 +2785,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2770,13 +2815,13 @@
       "group": "extra",
       "zh": {
         "name": "機電先鋒章",
-        "place": "穿著者左袖第七行，積極公民系列徽章，最多四個。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 機電先鋒章（官方網頁）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "E&M Pioneer Badge",
-        "place": "Wearer’s left sleeve row 7, Active Citizenship series, max four.",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship Badge Series – E&M Pioneer Badge (official website).",
         "conditions": "Active Citizenship Badge Series."
       },
@@ -2794,7 +2839,8 @@
         "layer": "citizen",
         "rank": 15,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2804,6 +2850,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2830,13 +2880,13 @@
       "group": "extra",
       "zh": {
         "name": "國家安全大使章",
-        "place": "穿著者左袖第七行，積極公民系列徽章，最多四個。",
+        "place": "穿著者左袖下段第六／七行；世界童軍組織推行及積極公民系列各最多四個。V3 第 23 頁指定袖位以外的已選章，與其餘專科章一同按類別分組佩戴在綠底紅邊專章帶。",
         "quote": "「積極公民」獎章系列 – 國家安全大使章（官方網頁）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "National Security Ambassador Badge",
-        "place": "Wearer’s left sleeve row 7, Active Citizenship series, max four.",
+        "place": "Wearer’s lower left sleeve, rows 6–7; WOSM and Active Citizenship series have up to four positions each. V3 p.23 places selected badges beyond those sleeve positions on the green, red-edged sash in their own source-photo group with the remaining proficiency badges.",
         "quote": "Active Citizenship Badge Series – National Security Ambassador Badge (official website).",
         "conditions": "Active Citizenship Badge Series."
       },
@@ -2854,7 +2904,8 @@
         "layer": "citizen",
         "rank": 16,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2864,6 +2915,10 @@
         {
           "ref": "PPT",
           "page": "10"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "status": "verified",
@@ -2915,7 +2970,8 @@
         "layer": "diamond",
         "rank": 301,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2984,7 +3040,8 @@
         "layer": "diamond",
         "rank": 302,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3053,7 +3110,8 @@
         "layer": "diamond",
         "rank": 303,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3122,7 +3180,8 @@
         "layer": "diamond",
         "rank": 304,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3191,7 +3250,8 @@
         "layer": "diamond",
         "rank": 305,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3260,7 +3320,8 @@
         "layer": "diamond",
         "rank": 306,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3329,7 +3390,8 @@
         "layer": "diamond",
         "rank": 307,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3398,7 +3460,8 @@
         "layer": "diamond",
         "rank": 308,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3467,7 +3530,8 @@
         "layer": "diamond",
         "rank": 309,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3536,7 +3600,8 @@
         "layer": "diamond",
         "rank": 310,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3605,7 +3670,8 @@
         "layer": "diamond",
         "rank": 311,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3674,7 +3740,8 @@
         "layer": "diamond",
         "rank": 312,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3743,7 +3810,8 @@
         "layer": "diamond",
         "rank": 313,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3812,7 +3880,8 @@
         "layer": "diamond",
         "rank": 314,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3881,7 +3950,8 @@
         "layer": "diamond",
         "rank": 315,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3950,7 +4020,8 @@
         "layer": "diamond",
         "rank": 316,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4019,7 +4090,8 @@
         "layer": "diamond",
         "rank": 317,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4088,7 +4160,8 @@
         "layer": "diamond",
         "rank": 318,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4157,7 +4230,8 @@
         "layer": "diamond",
         "rank": 319,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4226,7 +4300,8 @@
         "layer": "diamond",
         "rank": 320,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4295,7 +4370,8 @@
         "layer": "diamond",
         "rank": 321,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4364,7 +4440,8 @@
         "layer": "diamond",
         "rank": 322,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4433,7 +4510,8 @@
         "layer": "diamond",
         "rank": 323,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4502,7 +4580,8 @@
         "layer": "diamond",
         "rank": 324,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4571,7 +4650,8 @@
         "layer": "diamond",
         "rank": 325,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4640,7 +4720,8 @@
         "layer": "diamond",
         "rank": 326,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4709,7 +4790,8 @@
         "layer": "diamond",
         "rank": 327,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4778,7 +4860,8 @@
         "layer": "diamond",
         "rank": 328,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4847,7 +4930,8 @@
         "layer": "diamond",
         "rank": 329,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4916,7 +5000,8 @@
         "layer": "diamond",
         "rank": 330,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -4985,7 +5070,8 @@
         "layer": "diamond",
         "rank": 331,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5054,7 +5140,8 @@
         "layer": "diamond",
         "rank": 332,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5123,7 +5210,8 @@
         "layer": "diamond",
         "rank": 333,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5192,7 +5280,8 @@
         "layer": "diamond",
         "rank": 201,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5261,7 +5350,8 @@
         "layer": "diamond",
         "rank": 202,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5330,7 +5420,8 @@
         "layer": "diamond",
         "rank": 203,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5399,7 +5490,8 @@
         "layer": "diamond",
         "rank": 204,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5468,7 +5560,8 @@
         "layer": "diamond",
         "rank": 205,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5537,7 +5630,8 @@
         "layer": "diamond",
         "rank": 206,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5606,7 +5700,8 @@
         "layer": "diamond",
         "rank": 207,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5675,7 +5770,8 @@
         "layer": "diamond",
         "rank": 208,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5744,7 +5840,8 @@
         "layer": "diamond",
         "rank": 209,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5813,7 +5910,8 @@
         "layer": "diamond",
         "rank": 210,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5882,7 +5980,8 @@
         "layer": "diamond",
         "rank": 211,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -5951,7 +6050,8 @@
         "layer": "diamond",
         "rank": 212,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6020,7 +6120,8 @@
         "layer": "diamond",
         "rank": 213,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6089,7 +6190,8 @@
         "layer": "diamond",
         "rank": 214,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6158,7 +6260,8 @@
         "layer": "diamond",
         "rank": 215,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6227,7 +6330,8 @@
         "layer": "diamond",
         "rank": 216,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6296,7 +6400,8 @@
         "layer": "diamond",
         "rank": 217,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6365,7 +6470,8 @@
         "layer": "diamond",
         "rank": 218,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6434,7 +6540,8 @@
         "layer": "diamond",
         "rank": 219,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6503,7 +6610,8 @@
         "layer": "diamond",
         "rank": 220,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6572,7 +6680,8 @@
         "layer": "diamond",
         "rank": 221,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6641,7 +6750,8 @@
         "layer": "diamond",
         "rank": 222,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6710,7 +6820,8 @@
         "layer": "diamond",
         "rank": 223,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6779,7 +6890,8 @@
         "layer": "diamond",
         "rank": 224,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6848,7 +6960,8 @@
         "layer": "diamond",
         "rank": 225,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6917,7 +7030,8 @@
         "layer": "diamond",
         "rank": 226,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -6986,7 +7100,8 @@
         "layer": "diamond",
         "rank": 227,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7055,7 +7170,8 @@
         "layer": "diamond",
         "rank": 228,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7124,7 +7240,8 @@
         "layer": "diamond",
         "rank": 229,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7193,7 +7310,8 @@
         "layer": "diamond",
         "rank": 230,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7262,7 +7380,8 @@
         "layer": "diamond",
         "rank": 231,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7331,7 +7450,8 @@
         "layer": "diamond",
         "rank": 232,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7400,7 +7520,8 @@
         "layer": "diamond",
         "rank": 233,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7469,7 +7590,8 @@
         "layer": "diamond",
         "rank": 234,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7538,7 +7660,8 @@
         "layer": "diamond",
         "rank": 235,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7607,7 +7730,8 @@
         "layer": "diamond",
         "rank": 101,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7676,7 +7800,8 @@
         "layer": "diamond",
         "rank": 102,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7745,7 +7870,8 @@
         "layer": "diamond",
         "rank": 103,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7814,7 +7940,8 @@
         "layer": "diamond",
         "rank": 104,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7883,7 +8010,8 @@
         "layer": "diamond",
         "rank": 105,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -7952,7 +8080,8 @@
         "layer": "diamond",
         "rank": 106,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8021,7 +8150,8 @@
         "layer": "diamond",
         "rank": 107,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8090,7 +8220,8 @@
         "layer": "diamond",
         "rank": 108,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8159,7 +8290,8 @@
         "layer": "diamond",
         "rank": 109,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8228,7 +8360,8 @@
         "layer": "diamond",
         "rank": 110,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8297,7 +8430,8 @@
         "layer": "diamond",
         "rank": 111,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8366,7 +8500,8 @@
         "layer": "diamond",
         "rank": 112,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8435,7 +8570,8 @@
         "layer": "diamond",
         "rank": 113,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8504,7 +8640,8 @@
         "layer": "diamond",
         "rank": 114,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8573,7 +8710,8 @@
         "layer": "diamond",
         "rank": 115,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8642,7 +8780,8 @@
         "layer": "diamond",
         "rank": 116,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8711,7 +8850,8 @@
         "layer": "diamond",
         "rank": 117,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8780,7 +8920,8 @@
         "layer": "diamond",
         "rank": 1,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8849,7 +8990,8 @@
         "layer": "diamond",
         "rank": 4,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8918,7 +9060,8 @@
         "layer": "diamond",
         "rank": 6,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -8987,7 +9130,8 @@
         "layer": "diamond",
         "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9056,7 +9200,8 @@
         "layer": "diamond",
         "rank": 17,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9125,7 +9270,8 @@
         "layer": "diamond",
         "rank": 21,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9194,7 +9340,8 @@
         "layer": "diamond",
         "rank": 24,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9263,7 +9410,8 @@
         "layer": "diamond",
         "rank": 25,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9332,7 +9480,8 @@
         "layer": "diamond",
         "rank": 2,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9401,7 +9550,8 @@
         "layer": "diamond",
         "rank": 3,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9470,7 +9620,8 @@
         "layer": "diamond",
         "rank": 5,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9539,7 +9690,8 @@
         "layer": "diamond",
         "rank": 7,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9608,7 +9760,8 @@
         "layer": "diamond",
         "rank": 8,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9677,7 +9830,8 @@
         "layer": "diamond",
         "rank": 9,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9746,7 +9900,8 @@
         "layer": "diamond",
         "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9815,7 +9970,8 @@
         "layer": "diamond",
         "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9884,7 +10040,8 @@
         "layer": "diamond",
         "rank": 14,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9953,7 +10110,8 @@
         "layer": "diamond",
         "rank": 15,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10022,7 +10180,8 @@
         "layer": "diamond",
         "rank": 16,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10091,7 +10250,8 @@
         "layer": "diamond",
         "rank": 18,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10160,7 +10320,8 @@
         "layer": "diamond",
         "rank": 19,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10229,7 +10390,8 @@
         "layer": "diamond",
         "rank": 20,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10298,7 +10460,8 @@
         "layer": "diamond",
         "rank": 22,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10367,7 +10530,8 @@
         "layer": "diamond",
         "rank": 23,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10436,7 +10600,8 @@
         "layer": "diamond",
         "rank": 26,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10505,7 +10670,8 @@
         "layer": "diamond",
         "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10646,13 +10812,13 @@
       "group": "extra",
       "zh": {
         "name": "航空活動徽章（空勤員章）",
-        "place": "穿著者左袖上方，香港青年獎勵計劃獎章前面一側、低半個章（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行前方（簡報第 22 頁）。",
         "quote": "「空勤員章課程」分為初級空勤員章、中級空勤員章及高級空勤員章三個階段課程，為深資童軍成員提供全面而富趣味的航空培訓。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Air Activity Badge (Aircrew Badge)",
-        "place": "Upper wearer's left sleeve, beside the HKAYP Award towards the front, half a badge lower (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, towards the front (V3 p.22).",
         "quote": "The Aircrew Syllabus has three stages — Elementary, Intermediate and Advanced Aircrew Badge — giving Venture Scouts comprehensive and enjoyable aviation training.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10666,11 +10832,12 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL1",
-        "layer": "r1",
-        "rank": 1,
+        "slot": "scoutSleeveL2",
+        "layer": "diamond",
+        "rank": -2,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10711,7 +10878,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "intermediate",
@@ -10731,7 +10898,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "advanced",
@@ -10751,7 +10918,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         }
       ],
       "default": "none",
@@ -10771,8 +10938,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -10782,13 +10949,13 @@
       "group": "extra",
       "zh": {
         "name": "海上活動徽章",
-        "place": "穿著者左袖上方，香港青年獎勵計劃獎章後面一側、低半個章（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行後方（簡報第 22 頁）。",
         "quote": "「童軍標準艇課程（深資童軍支部課程）」分為水手長章（三級童軍標準艇證書）、副舵手章（四級童軍標準艇證書）及舵手章（五級童軍標準艇證書）三個階段課程。如由童軍支部成員晉升為深資童軍支部成員，並已考獲三級童軍標準艇證書，在晉升為深資童軍支部成員後，可直接佩戴深資童軍水手長章。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Sea Activity Badge",
-        "place": "Upper wearer's left sleeve, beside the HKAYP Award towards the back, half a badge lower (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, towards the back (V3 p.22).",
         "quote": "The Scout Standard Boat Syllabus (Venture Scout Section) has three stages: Boatswain (Level 3 certificate), Coxswain's Mate (Level 4) and Coxswain (Level 5). A Scout who already holds the Level 3 certificate may wear the Venture Scout Boatswain Badge directly after moving up.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10802,11 +10969,12 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL1",
-        "layer": "r1",
-        "rank": 2,
+        "slot": "scoutSleeveL2",
+        "layer": "diamond",
+        "rank": -3,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10847,7 +11015,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "coxswainMate",
@@ -10867,7 +11035,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "coxswain",
@@ -10887,7 +11055,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         }
       ],
       "default": "none",
@@ -10907,8 +11075,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -10918,13 +11086,13 @@
       "group": "extra",
       "zh": {
         "name": "香港青年獎勵計劃獎章",
-        "place": "穿著者左袖上方中央最高位置（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行中央（簡報第 22 頁）。",
         "quote": "佩戴在制服恤衫左袖上方中央位置。假若與深資童軍急救章一起佩戴，獎章在其下方位置。童軍、深資童軍及樂行童軍假若曾考獲不同等級的獎章，只可佩戴最高等級的一個。",
         "conditions": "只戴最高嗰個（銅、銀、金）。"
       },
       "en": {
         "name": "Hong Kong Award for Young People",
-        "place": "Top centre of the upper wearer's left sleeve (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, in the centre (V3 p.22).",
         "quote": "Worn at the upper centre of the left sleeve; with the Venture Scout First Aid Badge it goes below it. Members holding awards of different levels wear only the highest.",
         "conditions": "Highest only (Bronze, Silver, Gold)."
       },
@@ -10938,11 +11106,12 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL1",
-        "layer": "r1",
-        "rank": 3,
+        "slot": "scoutSleeveL2",
+        "layer": "diamond",
+        "rank": -1,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -10983,7 +11152,7 @@
               255
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "silver",
@@ -11003,7 +11172,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         },
         {
           "id": "gold",
@@ -11023,7 +11192,7 @@
               200
             ]
           },
-          "layer": "r1"
+          "layer": "diamond"
         }
       ],
       "default": "none",
@@ -11039,8 +11208,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -11071,10 +11240,9 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 15.5,
-        "clearSlot": "profL",
-        "clearGapCm": 0.4,
-        "measured": false
+        "fromShoulderCm": 4.8,
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -11261,8 +11429,8 @@
           "spacingCm": 0.4
         }
       ],
-      "zh": "穿著者左袖第一行：海、空及香港青年獎勵計劃徽章（簡報 p.22）。",
-      "en": "Wearer’s left sleeve row 1: sea, air and HKAYP badges (deck p.22).",
+      "zh": "穿著者左袖第一行（由前至後）：空、香港青年獎勵計劃、海上活動徽章（簡報 p.22）。",
+      "en": "Wearer’s left sleeve row 1, front to back: air activity, HKAYP, then sea activity badges (deck p.22).",
       "sources": [
         {
           "ref": "PPT",
@@ -11274,7 +11442,7 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 4.5,
+      "fromShoulderCm": 1.2,
       "layers": [
         {
           "id": "diamond",
@@ -11286,26 +11454,64 @@
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
+          3,
           2,
-          3
+          3,
+          2
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
         "topFirst": true,
-        "overflowCm": 3
+        "cellCm": 5,
+        "preserveSize": true
       },
-      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible.",
+      "zh": "穿著者左袖：海、空及香港青年獎勵計劃徽章先佔普通專科徽章格位；其後是教導、服務、技能及興趣組專科徽章。第二至五行合共最多十個，所有徽章保留原有尺寸；社區參與章依相片與這些格位重疊。其餘章按第 23 頁紅邊章帶相片的實際群組佩戴。",
+      "en": "Wearer’s left sleeve: Sea, Air and HKAYP badges take the first ordinary proficiency-honeycomb positions, followed by Instructor, Service, Pursuit and Interest badges. Rows 2–5 hold at most ten in total and preserve every badge’s documented size; the Community Involvement Badge overlaps these positions as shown in the photo. Remaining badges use the exact red-edged sash groups photographed on p.23.",
       "sources": [
         {
           "ref": "PPT",
           "page": "22"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
       ],
       "sash": {
-        "max": 16,
+        "id": "scout-v3-source-sash",
+        "primary": true,
+        "max": 23,
         "min": 12,
-        "edge": "red"
+        "qualifyingGroup": "proficiency",
+        "edge": "red",
+        "layout": "sourceGroups",
+        "firstCm": 5.5,
+        "sourceGroups": [
+          "instructor",
+          "service",
+          "pursuit",
+          "interest",
+          "wosm",
+          "citizen"
+        ],
+        "sourceGroupMax": {
+          "instructor": 4,
+          "service": 4,
+          "pursuit": 4,
+          "interest": 4,
+          "wosm": 3,
+          "citizen": 4
+        },
+        "sourceDiamondAlongCm": 3.25,
+        "sourceDiamondAcrossCm": 3.65,
+        "sourceCircleAlongCm": 3.15,
+        "sourceCircleAcrossCm": 3.2,
+        "sourceGroupGapCm": 0.25,
+        "excludeIds": [
+          "airCrew",
+          "hkayp",
+          "seaBadge"
+        ]
       }
     },
     "proposalSleeveR": {
@@ -11355,16 +11561,17 @@
       "part": "sleeve",
       "side": "left",
       "honeycomb": {
-        "aboveCuffSeamCm": 0.5,
+        "origin": "shoulder",
         "rows": [
           3,
           2,
           3
         ],
         "spacingCm": 0.1,
-        "pitch": 0.75,
+        "pitch": 1,
         "topFirst": true,
-        "overflowCm": 1.5
+        "cellCm": 3,
+        "preserveSize": true
       },
       "layers": [
         {
@@ -11378,14 +11585,49 @@
           "max": 4
         }
       ],
-      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
-      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). V3 p.22’s photo packs the two series tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
+      "zh": "穿著者左袖下段：相片所示的世界童軍組織／積極公民章，於 8 個獨立的下段位置按 3、2、3 排列，不與上方專章格重疊。V3 第 23 頁指定其餘已選章隨專科章帶分組佩戴。",
+      "en": "Lower wearer’s left sleeve: the WOSM and Active Citizenship badges shown in the photo occupy eight separate lower-sleeve positions in a 3, 2, 3 pattern, clear of the proficiency diamonds above. V3 p.23 sends the remaining selected badges to the same grouped proficiency sash.",
       "sources": [
         {
           "ref": "PPT",
           "page": "22"
+        },
+        {
+          "ref": "PPT",
+          "page": "23"
         }
-      ]
+      ],
+      "fromShoulderCm": 13.5,
+      "sash": {
+        "id": "scout-v3-source-sash",
+        "max": 23,
+        "min": 12,
+        "qualifyingGroup": "proficiency",
+        "edge": "red",
+        "layout": "sourceGroups",
+        "firstCm": 5.5,
+        "sourceGroups": [
+          "instructor",
+          "service",
+          "pursuit",
+          "interest",
+          "wosm",
+          "citizen"
+        ],
+        "sourceGroupMax": {
+          "instructor": 4,
+          "service": 4,
+          "pursuit": 4,
+          "interest": 4,
+          "wosm": 3,
+          "citizen": 4
+        },
+        "sourceDiamondAlongCm": 3.25,
+        "sourceDiamondAcrossCm": 3.65,
+        "sourceCircleAlongCm": 3.15,
+        "sourceCircleAcrossCm": 3.2,
+        "sourceGroupGapCm": 0.25
+      }
     }
   },
   "areas": [
@@ -11420,8 +11662,8 @@
       {
         "id": "r1",
         "max": 3,
-        "zh": "第一行：海、空及香港青年獎勵計劃徽章（每行 2–3 個）",
-        "en": "Row 1: Sea, Air and HKYA badges (2–3 per row)",
+        "zh": "第一行：海、空及香港青年獎勵計劃徽章（按圖左至右為海、空、香港青年獎勵計劃）",
+        "en": "Row 1: Sea, Air and HKAYP badges (left to right in the source: Sea, Air, HKAYP)",
         "pages": [
           22
         ]
@@ -11429,8 +11671,8 @@
       {
         "id": "r2345",
         "max": 10,
-        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 每行 2、3、2、3 梅花間竹，合共最多 10 個",
-        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 2, 3, 2, 3 per row, 10 in total",
+        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 三、二、三、二梅花間竹，合共最多 10 個",
+        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 3, 2, 3, 2, 10 in total",
         "pages": [
           22
         ]
@@ -11505,15 +11747,15 @@
       }
     ],
     "sash": {
-      "max": 16
+      "max": 23
     },
     "overflowNote": {
-      "zh": "超出第二至五行合共十個上限嘅專章，以及第六、七行超過四個嘅章，改放專章帶（第 23 頁）。",
-      "en": "Proficiency badges beyond the ten across rows 2–5, and any beyond four in rows 6–7, go on the proficiency sash (p.23)."
+      "zh": "所有章均按資料列明的原有尺寸顯示：左袖或紅邊章帶不足以承載時，畫面會保留超出位置而不會縮章。紅邊章帶相片的群組為 4／4／4／4／3／4。",
+      "en": "Every badge stays at its documented size. When the sleeve or red-edged sash lacks physical room, the preview leaves the true overflow visible instead of shrinking the badge. The photographed sash groups are 4/4/4/4/3/4."
     },
     "note": {
-      "zh": "袖面闊 14 cm、專章 2.32 cm、世界童軍／積極公民章 3 cm。第二至五行用 2、3、2、3 梅花間竹（合共 10 個），係因為上下行要錯開、唔好擠埋，唔係「4 × 4 = 16」。",
-      "en": "Sleeve face is 14 cm wide; proficiency badges are 2.32 cm and WOSM/Active Citizen badges 3 cm. Rows 2–5 are staggered 2, 3, 2, 3 (10 in total) so successive rows interlock rather than pack four abreast — not 4 × 4 = 16."
+      "zh": "第 22 頁只規定七行及數量，沒有 cm 尺寸。模型沿用資料列明的 5 cm 專科菱形、3.2 cm 海／空／香港青年獎勵計劃章和 3 cm 世界／積極公民圓章；因此全開時超出 14 吋領袖面的部分會如實顯示，並不縮小。",
+      "en": "Page 22 specifies seven rows and counts, not centimetre dimensions. The model retains the documented 5 cm proficiency diamonds, 3.2 cm Sea/Air/HKAYP badges and 3 cm WOSM/Active Citizen circles; any full-selection overflow beyond a 14-inch-collar sleeve is shown faithfully rather than scaled down."
     },
     "missing": []
   }

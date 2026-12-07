@@ -72,6 +72,7 @@ export function snapshot() {
     note:
       '舊制（徽章改革前）鎖定：6 支部 × 男女，領袖加 6 套制服。數字全部嚟自 src/three/body.js、' +
       'src/three/badgeLayout.js 同 src/data/*_rules_v1.0.json，唔可以手改。' +
+      '2026-12-06 已按用戶明確要求加入童軍左袖第一行（航空、香港青年獎勵計劃、海上活動）。' +
       '用 tools/lock_old.js --write 重新產生；tests/lock_old.test.mjs 會擋住任何未經確認嘅改動。',
     sections: {},
   };

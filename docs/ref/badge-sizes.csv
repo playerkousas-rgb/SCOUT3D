@@ -225,7 +225,7 @@ venture,深資童軍,stageActivity,多元技能段章,Activity Badge,rect,3.8,4,
 venture,深資童軍,barActivity,多元技能金帶,Activity Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
 venture,深資童軍,stageExploration,戶外探險段章,Exploration Badge,rect,3.8,4,false,,,/badges/extra/stage_exploration.webp
 venture,深資童軍,barExploration,戶外探險金帶,Exploration Bar,rect,3.2,1.6,false,,,/badges/extra/gold_bar.webp
-venture,深資童軍,firstAid,深資童軍急救章,Venture Scout First Aid Badge,rect,3,3.6,false,,,/badges/extra/rover_first_aid.webp
+venture,深資童軍,firstAid,深資童軍急救章,Venture Scout First Aid Badge,circle,3.6,3.6,false,,,/badges/extra/venture_first_aid.webp
 venture,深資童軍,community,深資童軍社區參與章,Venture Scout Community Involvement Badge,circle,4,4,false,,,/badges/extra/venture_community.webp
 venture,深資童軍,earthTribe,地球部落徽章,Earth Tribe Badge,rect,4,4,false,,,/badges/extra/earth_tribe.webp
 venture,深資童軍,plasticTide,走塑達人挑戰徽章,Plastic Tide Turners Challenge Badge,rect,4,4,false,,,/badges/extra/plastic_tide.webp

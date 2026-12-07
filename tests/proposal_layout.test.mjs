@@ -5,7 +5,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { placeFor, visible, sashActive } from '../src/three/badgeLayout.js';
+import { placeFor, visible, sashActive, physicalFit } from '../src/three/badgeLayout.js';
+import { layout, sashLayout } from '../src/three/body.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const proposal = (section) => load(`../compare/rules-new/${section}_rules_v1.0.json`);
@@ -136,18 +137,22 @@ test('建議小童軍校服運動上衣全部指定章移到旅巾尖背面，�
   assert.ok(currentShown.some((p) => p.id === 'progress' && p.facing === 'front'), '鎖定的現在規則仍跟手冊把進步章放前巾尾');
 });
 
-test('建議樂行的社區參與、ATAS、急救與拯溺章均可顯示', () => {
+test('建議樂行以 p.27 相片的藍色社區／綠色急救／拯溺同一來源行，ATAS 在滿袖時不疊印', () => {
   const rules = proposal('rover');
-  const state = { community: true, firstAid: true, lifesaving: true, atas: true };
-  const shown = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true });
-  for (const id of Object.keys(state)) assert.ok(shown.some((p) => p.id === id), `${id} 不可被 proposal 行容量錯誤隱藏`);
-  // 社區參與章以前依賴同一 slot 的上面幾行；那些章在 V3 已改用新 slot，不能讓它
-  // 因 slot 自動補位而向肩膊跳。新規則用等效固定座標保留它原本的實際位置。
-  const oldState = { ...state, airCrew: 'advanced', hkayp: 'gold', helmsman: true };
-  const oldCommunity = visible(placeFor(current('rover'), structuredClone(outfit)), oldState, { invested: true }).find((p) => p.id === 'community');
-  const newCommunity = shown.find((p) => p.id === 'community');
-  assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, '社區參與章保留現在的實際左袖位置');
-  assert.deepEqual(rules.badges.find((b) => b.id === 'atas').anchor, current('rover').badges.find((b) => b.id === 'atas').anchor, 'ATAS 沒有在 V3 指定新位置，保留現在位置');
+  const photoState = { community: true, firstAid: true, lifesaving: true, worldScout: true, natureChampions: true, plasticTide: true, goSolar: true, citizenScam: true, citizenChild: true, citizenEmergency: true, citizenNsa: true, atas: true };
+  const shown = visible(placeFor(rules, structuredClone(outfit)), photoState, { invested: true });
+  for (const id of Object.keys(photoState).filter((id) => id !== 'atas')) assert.ok(shown.some((p) => p.id === id), `${id} 必須在 p.27 來源行顯示`);
+  assert.ok(!shown.some((p) => p.id === 'atas'), '滿袖來源相片沒有 ATAS 的額外位置，不可疊印');
+  for (const id of ['community', 'firstAid', 'lifesaving']) {
+    const item = one(shown, id);
+    assert.equal(item.slot.name, 'proposalSleeveL');
+    assert.equal(item.slot.layer, 'row3');
+  }
+  assert.equal(one(shown, 'firstAid').art, '/badges/extra/rover_first_aid.webp', '樂行急救章保留相片所示的綠色方形圖案');
+
+  const atasOnly = visible(placeFor(rules, structuredClone(outfit)), { atas: true }, { invested: true });
+  assert.ok(atasOnly.some((p) => p.id === 'atas'), '只選 ATAS 時保留綱要的袖口中央位置');
+  assert.deepEqual(rules.badges.find((b) => b.id === 'atas').anchor, current('rover').badges.find((b) => b.id === 'atas').anchor, 'ATAS 的獨立袖口 anchor 不變');
 });
 
 test('機電先鋒及國家安全大使章是跨支部共用的積極公民章', () => {
@@ -169,84 +174,207 @@ test('機電先鋒及國家安全大使章是跨支部共用的積極公民章',
   }
 });
 
-test('建議深資與樂行的機電先鋒／國家安全大使章與其他積極公民章同置右袖', () => {
+test('建議深資與樂行的機電先鋒／國家安全大使章留在各自的有限左袖來源行，而非共用圓章蜂巢', () => {
+  const expectedLayer = { venture: 'row6', rover: 'row5' };
   for (const section of ['venture', 'rover']) {
     const rules = proposal(section);
-    const green = rules.badges.find((badge) => badge.id === 'citizenGreen');
-    for (const [id, rank] of [['citizenEm', 12], ['citizenNsa', 13]]) {
+    assert.equal(rules.slots.proposalSleeveLCircles, undefined, `${section} 不可再有通用圓章蜂巢`);
+    for (const id of ['citizenEm', 'citizenNsa']) {
       const badge = rules.badges.find((item) => item.id === id);
-      const currentBadge = current(section).badges.find((item) => item.id === id);
-      assert.deepEqual(badge.anchor, currentBadge.anchor, `${section}/${id} 沒有 V3 紅字移位，保留現在位置`);
-      assert.equal(badge.anchor.slot, green.anchor.slot, `${section}/${id} 要與積極公民章同一右袖行`);
-      assert.equal(badge.anchor.layer, green.anchor.layer, `${section}/${id} 要與積極公民章同一右袖行`);
-      assert.equal(badge.anchor.rank, rank, `${section}/${id} 接在既有積極公民章後面`);
+      assert.equal(badge.anchor.side, 'left', `${section}/${id} 必須依 proposal 留在左袖`);
+      assert.equal(badge.anchor.slot, 'proposalSleeveL', `${section}/${id} 必須使用該支部相片的左袖規則`);
+      assert.equal(badge.anchor.layer, expectedLayer[section], `${section}/${id} 必須在該支部的積極公民來源行`);
     }
   }
 });
 
-test('建議深資的社區參與章保留現在的實際左袖位置', () => {
-  const state = { airCrew: 'advanced', seaBadge: 'helmsman', hkayp: 'gold', firstAid: true, lifesaving: true, community: true };
-  const oldCommunity = visible(placeFor(current('venture'), structuredClone(outfit)), state, { invested: true }).find((p) => p.id === 'community');
-  const newCommunity = visible(placeFor(proposal('venture'), structuredClone(outfit)), state, { invested: true }).find((p) => p.id === 'community');
-  assert.ok(newCommunity, '社區參與章必須仍在建議深資制服上');
-  assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, 'V3 未指定社區參與章移位，不能因其他章改 slot 而被推到肩膊');
+test('建議深資用 p.25 的圓形深資急救章與有限下段相片組合；社區章在其獨立來源狀態保留位置', () => {
+  const rules = proposal('venture');
+  const photoState = { firstAid: true, lifesaving: true, worldScout: true, citizenScam: true, plasticTide: true, goSolar: true, citizenChild: true, citizenNsa: true, community: true };
+  const photo = visible(placeFor(rules, structuredClone(outfit)), photoState, { invested: true });
+  const firstAid = one(photo, 'firstAid');
+  assert.equal(firstAid.art, '/badges/extra/venture_first_aid.webp');
+  assert.equal(firstAid.shape, 'circle');
+  assert.equal(firstAid.slot.layer, 'row5');
+  for (const id of ['worldScout', 'citizenScam', 'plasticTide', 'goSolar', 'citizenChild', 'citizenNsa']) {
+    const item = one(photo, id);
+    assert.equal(item.mount, 'l', `${id} 必須保留在 p.25 左袖`);
+  }
+  assert.ok(!photo.some((item) => item.id === 'community'), 'p.25 的滿袖例子沒有同時展示社區章，不能疊印');
+
+  const communityOnly = visible(placeFor(rules, structuredClone(outfit)), { community: true }, { invested: true });
+  const community = one(communityOnly, 'community');
+  assert.equal(community.v, 17.2, '已確認的深資社區章固定位置不可被相片行推動');
+  assert.equal(rules.slots.proposalSleeveLCircles, undefined, '深資不可退回通用圓章蜂巢');
 });
 
-test('建議童軍的第六、七行圓章各自上限四個，按相片交錯成 3、2、3 行且不掉出袖口', () => {
+test('建議童軍的第六、七行圓章各自上限四個，保留原始 3 cm 尺寸而不為袖長縮細', () => {
   const rules = proposal('scout');
   const wosm = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar'];
   const citizen = ['citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency'];
   const ids = [...wosm, ...citizen];
-  const state = Object.fromEntries(ids.map((id) => [id, true]));
+  const state = allOn(rules);
   const circles = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true })
-    .filter((item) => ids.includes(item.id))
-    .sort((a, b) => a.v - b.v || a.u - b.u);
+    .filter((item) => ids.includes(item.id));
   assert.equal(circles.length, 8);
-  assert.ok(circles.every((item) => item.slot?.name === 'scoutSleeveLCircles'), '圓章必須共用 proposal 專用交錯行');
+  assert.ok(circles.every((item) => item.slot?.name === 'scoutSleeveLCircles'), '圓章必須共用 proposal 左袖行');
   assert.ok(circles.filter((item) => wosm.includes(item.id)).every((item) => item.slot.layer === 'wosm'), '第六行必須獨立為世界童軍組織章，最多四個');
   assert.ok(circles.filter((item) => citizen.includes(item.id)).every((item) => item.slot.layer === 'citizen'), '第七行必須獨立為積極公民章，最多四個');
   assert.deepEqual(rules.slots.scoutSleeveLCircles.layers.map((layer) => [layer.id, layer.max]), [['wosm', 4], ['citizen', 4]]);
-  const rows = [...new Map(circles.map((item) => [item.v, circles.filter((other) => other.v === item.v)])).values()];
-  assert.deepEqual(rows.map((row) => row.length), [3, 2, 3], '必須完整補回中行，而不是兩條四個的孤立橫行');
-  for (let i = 1; i < rows.length; i++) {
-    const gap = rows[i][0].v - rows[i - 1][0].v - (rows[i][0].h + rows[i - 1][0].h) / 2;
-    assert.ok(gap <= 0.4, `第 ${i + 1} 行與上一行不可留下中央空隙（${gap} cm）`);
-  }
-  const face = { cuffSeam: 20 };
-  for (const item of circles) assert.ok(item.v + item.h / 2 <= face.cuffSeam, `${item.id} 不可跌出袖口`);
+  assert.deepEqual(rules.slots.scoutSleeveLCircles.honeycomb.rows, [3, 2, 3]);
+  assert.ok(circles.every((item) => item.w === 3 && item.h === 3), '圓章必須保留規則列明的 3 cm 尺寸');
+  // Eight unscaled circles exceed the 20 cm sleeve face. This is intentional:
+  // the comparison must reveal a capacity problem rather than quietly shrink
+  // the badges to make it appear to fit.
+  assert.ok(circles.some((item) => item.v + item.h / 2 > 20), '滿載時必須如實顯示未能完全放入袖長，而非縮章');
+  const noFit = physicalFit(rules, outfit, state, { sash: false });
+  assert.ok(noFit.sleeve.some((item) => item.id === 'citizenDrug'), 'UI 可讀取原尺寸越界狀態，而非把滿載情況偽裝成剛好合身');
 });
 
-test('建議童軍第二行緊貼第一行下方，不再從袖口倒排而撞埋第六、七行', () => {
+test('建議童軍按 V3 的十個未縮放專章格：海、空、AYP 優先，社區章可正常重疊', () => {
   const rules = proposal('scout');
   const state = allOn(rules);
   const shown = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true });
-  const row1 = shown.filter((item) => item.slot?.name === 'scoutSleeveL1');
-  const rows2to5 = shown.filter((item) => item.slot?.name === 'scoutSleeveL2');
-  assert.equal(rows2to5.length, 10, '第二至五行必須顯示最多十個專章');
-  assert.equal(rules.slots.scoutSleeveL2.honeycomb.origin, 'shoulder', '第二行必須由肩膊方向接第一行排落');
-  assert.deepEqual(rules.slots.scoutSleeveL2.honeycomb.rows, [2, 3]);
-  const row1Bottom = Math.max(...row1.map((item) => item.v + item.h / 2));
-  const row2Top = Math.min(...rows2to5.map((item) => item.v - item.h / 2));
-  assert.ok(Math.abs(row2Top - row1Bottom) <= 0.01, `第二行必須貼住第一行（row 1 bottom ${row1Bottom}; row 2 top ${row2Top}）`);
+  const diamonds = shown.filter((item) => item.slot?.name === 'scoutSleeveL2');
+  const community = one(shown, 'community');
+  assert.equal(diamonds.length, 10, 'V3 第二至五行合共只有十個格位');
+  assert.equal(rules.slots.scoutSleeveL2.honeycomb.origin, 'shoulder', '專章由肩膊方向往下排');
+  assert.deepEqual(rules.slots.scoutSleeveL2.honeycomb.rows, [3, 2, 3, 2]);
+  assert.equal(rules.slots.scoutSleeveL2.honeycomb.preserveSize, true, '不可為塞入袖面而縮小徽章');
+  const raw = new Map(rules.badges.map((badge) => [badge.id, badge.size]));
+  assert.ok(diamonds.every((item) => item.w === raw.get(item.id).wCm && item.h === raw.get(item.id).hCm), '每個專章必須維持 JSON 的原始物理尺寸');
+  const priority = diamonds.filter((item) => ['airCrew', 'hkayp', 'seaBadge'].includes(item.id));
+  assert.deepEqual(priority.map((item) => item.id).sort(), ['airCrew', 'hkayp', 'seaBadge']);
+  assert.deepEqual(priority.sort((a, b) => a.u - b.u).map((item) => item.id), ['seaBadge', 'airCrew', 'hkayp'], '海、空、AYP 要以來源次序佔用同一最高專章行');
+  assert.deepEqual(priority.map((item) => item.slot.rank).sort((a, b) => a - b), [-3, -2, -1], '三枚優先章必須排在所有普通專章之前');
+  for (let i = 0; i < priority.length; i++) for (let j = i + 1; j < priority.length; j++) {
+    const a = priority[i], b = priority[j];
+    assert.ok(Math.abs(a.u - b.u) >= (a.w + b.w) / 2 || Math.abs(a.v - b.v) >= (a.h + b.h) / 2, `${a.id}/${b.id} 不可互相重疊`);
+  }
+  const overlapsCommunity = diamonds.some((item) => Math.abs(item.u - community.u) < (item.w + community.w) / 2 && Math.abs(item.v - community.v) < (item.h + community.h) / 2);
+  assert.equal(overlapsCommunity, true, '社區參與章按來源相片可以覆蓋普通專章格位');
 });
 
-test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
+test('建議童軍把海、空、AYP 併入優先專章蜂巢；現在第一行保持不變', () => {
+  const state = { airCrew: 'advanced', hkayp: 'gold', seaBadge: 'coxswain' };
+  const currentShown = visible(placeFor(current('scout'), structuredClone(outfit)), state, { invested: true });
+  const currentTop = currentShown.filter((item) => ['airCrew', 'hkayp', 'seaBadge'].includes(item.id)).sort((a, b) => a.u - b.u);
+  assert.deepEqual(currentTop.map((item) => item.id), ['airCrew', 'hkayp', 'seaBadge']);
+  assert.ok(currentTop.every((item) => item.slot?.name === 'scoutSleeveL1'));
+
+  const proposedShown = visible(placeFor(proposal('scout'), structuredClone(outfit)), state, { invested: true });
+  const proposed = proposedShown.filter((item) => ['airCrew', 'hkayp', 'seaBadge'].includes(item.id));
+  assert.ok(proposed.every((item) => item.slot?.name === 'scoutSleeveL2' && item.slot.layer === 'diamond'));
+  assert.equal(new Set(proposed.map((item) => `${item.u}/${item.v}`)).size, 3, '三枚優先章各有自己的蜂巢格位');
+
+  // Current Scout's legacy proficiency grid remains contiguous. The source
+  // layout permits visual overlap with the newly exposed top row; suppressing
+  // cells here creates the rejected empty hole in the current display.
+  const currentRules = current('scout');
+  const full = visible(placeFor(currentRules, structuredClone(outfit)), { ...allOn(currentRules) }, { invested: true });
+  assert.equal(full.filter((item) => item.slot?.name === 'profL').length, 18, '現在童軍全開時不能為避碰而挖走專章格');
+});
+
+test('建議深資及樂行的世界童軍組織／積極公民圓章依 proposal 移到左袖', () => {
+  const circularSeries = ['worldScout', 'earthTribe', 'plasticTide', 'natureChampions', 'goSolar', 'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen', 'citizenEm', 'citizenNsa'];
+  for (const section of ['venture', 'rover']) {
+    for (const id of circularSeries) {
+      const newBadge = proposal(section).badges.find((item) => item.id === id);
+      assert.ok(newBadge, `${section}/${id} 必須保留在 proposal 規則`);
+      assert.equal(newBadge.anchor.side, 'left', `${section}/${id} 必須跟 proposal 放到左袖`);
+      assert.ok(['proposalSleeveL', 'proposalSleeveLCircles'].includes(newBadge.anchor.slot), `${section}/${id} 必須在 proposal 左袖行`);
+      const shown = visible(placeFor(proposal(section), structuredClone(outfit)), { [id]: true }, { invested: true });
+      assert.equal(one(shown, id).mount, 'l', `${section}/${id} 必須畫在左袖`);
+    }
+  }
+});
+
+test('建議童軍紅邊專章帶只採用 p.23 相片的 4／4／4／4／3／4 實際群組，幼童軍黃邊帶採用原尺寸六角蜂巢', () => {
   const scout = proposal('scout');
-  assert.deepEqual(scout.slots.scoutSleeveL2.sash, { max: 16, min: 12, edge: 'red' });
-  const prof = scout.badges.filter((badge) => badge.group === 'proficiency').slice(0, 12);
-  const scoutState = Object.fromEntries(prof.map((badge) => [badge.id, true]));
+  const scoutSash = scout.slots.scoutSleeveL2.sash;
+  assert.equal(scoutSash.layout, 'sourceGroups');
+  assert.equal(scoutSash.max, 23, 'p.23 相片共有 23 個章位，而不是先前錯誤的 22 個推測位');
+  assert.equal(scoutSash.min, 12, '保留十二個專科章的章帶資格');
+  assert.equal(scout.slots.scoutSleeveLCircles.sash.id, scoutSash.id, '世界童軍組織／積極公民章必須使用同一條章帶');
+  assert.deepEqual(scoutSash.sourceGroupMax, { instructor: 4, service: 4, pursuit: 4, interest: 4, wosm: 3, citizen: 4 });
+
+  const photoBadges = [
+    ...scout.badges.filter((badge) => badge.area === 'instructor').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.area === 'service').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.area === 'pursuit').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.area === 'interest').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.anchor?.layer === 'wosm').slice(0, 3),
+    ...scout.badges.filter((badge) => badge.anchor?.layer === 'citizen').slice(0, 4),
+  ];
+  const photoState = Object.fromEntries(photoBadges.map((badge) => [badge.id, badge.choices ? (badge.choices.findLast((choice) => choice.art)?.id ?? 'none') : true]));
   const sashOutfit = { ...outfit, sash: true };
-  assert.equal(sashActive(scout, sashOutfit, scoutState), true, '12 個童軍專章時建議版必須可戴專章帶');
-  assert.equal(visible(placeFor(scout, sashOutfit), scoutState, { invested: true, sash: true }).filter((item) => item.onSash).length, 12);
+  assert.equal(sashActive(scout, sashOutfit, photoState), true, '十二個以上專科章時建議版必須可戴專章帶');
+  const photoSash = visible(placeFor(scout, sashOutfit), photoState, { invested: true, sash: true })
+    .filter((item) => item.onSash)
+    .sort((a, b) => a.sashIndex - b.sashIndex);
+  assert.equal(photoSash.length, 23);
+  assert.deepEqual(
+    ['instructor', 'service', 'pursuit', 'interest', 'wosm', 'citizen'].map((group) => photoSash.filter((item) => item.sashGroup === group).length),
+    [4, 4, 4, 4, 3, 4],
+    '必須直接採用相片的 4／4／4／4／3／4 群組次序，不得再杜撰 3／4／4／4／3／4',
+  );
+  const instructor = photoSash.filter((item) => item.sashGroup === 'instructor');
+  assert.deepEqual(instructor.map((item) => [item.sashRow, item.sashColumn]), [[0, -0.5], [0, 0.5], [1, -0.5], [1, 0.5]], '四個教導組章是相片的完整 2 × 2 群組，不能留洞或縮成三角');
+  assert.ok(photoSash.filter((item) => ['wosm', 'citizen'].includes(item.sashGroup)).every((item) => item.w === 3 && item.h === 3), '圓章保持原來 3 cm 尺寸');
+  assert.ok(photoSash.filter((item) => !['wosm', 'citizen'].includes(item.sashGroup)).every((item) => item.w === 5 && item.h === 5), '菱形專章保持原來 5 cm 尺寸，不可改用 renderer 格子尺寸');
+  assert.ok(photoSash.every((item) => item.mount === 'torso' && !item.slot), '章帶章必須離開左袖 slot 並附在紅邊章帶上');
+
+  const priorityState = { seaBadge: 'coxswain', airCrew: 'advanced', hkayp: 'gold', ...photoState };
+  const priority = visible(placeFor(scout, sashOutfit), priorityState, { invested: true, sash: true })
+    .filter((item) => ['seaBadge', 'airCrew', 'hkayp'].includes(item.id));
+  assert.ok(priority.every((item) => !item.onSash && item.slot?.name === 'scoutSleeveL2'), '海、空、AYP 是左袖普通專章優先位，絕不可被紅邊帶接走');
 
   const cub = proposal('cub');
-  assert.equal(cub.slots.proposalSleeveL.sash.edge, 'yellow');
+  const cubSash = cub.slots.proposalSleeveL.sash;
+  assert.equal(cubSash.edge, 'yellow');
+  assert.equal(cubSash.autoEquip, true, '建議幼童軍黃邊章帶必須由規則指定為自動佩戴');
+  assert.equal(cubSash.layout, 'compactHoneycomb');
+  assert.deepEqual(cubSash.rows, [3, 2]);
+  assert.deepEqual(cubSash.hexagon, { orientation: 'point-up', wCm: 2.32, hCm: 2.6 });
+
+  // A small selection stays in its documented sleeve rows; the automatic sash
+  // begins only when there is actual overflow to carry.
+  const cubOutfit = { ...outfit, sash: false };
   const cubState = { coreSkills: 'gold', actCamper: true, earthTribe: true };
-  assert.equal(sashActive(cub, sashOutfit, cubState), true, '建議幼童軍有已選可上帶徽章時必須可戴黃邊章帶');
-  const cubShown = visible(placeFor(cub, sashOutfit), cubState, { invested: true, sash: true });
-  assert.ok(cubShown.some((item) => item.id === 'actCamper' && item.onSash), '興趣範疇章要上黃邊章帶');
-  assert.ok(cubShown.some((item) => item.id === 'earthTribe' && item.onSash), '世界童軍組織章要上黃邊章帶');
+  assert.equal(sashActive(cub, cubOutfit, cubState), false, '未超出左袖容量時不應憑空佩戴章帶');
+  const cubShown = visible(placeFor(cub, cubOutfit), cubState, { invested: true, sash: false });
+  assert.ok(cubShown.some((item) => item.id === 'actCamper' && !item.onSash), '能放入第一興趣行的章要留在左袖');
+  assert.ok(cubShown.some((item) => item.id === 'earthTribe' && !item.onSash), '能放入世界章行的章要留在左袖');
   assert.ok(cubShown.some((item) => item.id === 'coreSkills' && !item.onSash), '核心範疇章必須留在左袖第一行');
+
+  const allCub = allOn(cub);
+  assert.equal(sashActive(cub, cubOutfit, allCub), true, '全章開啟後的實際溢出必須自動佩戴黃邊章帶');
+  const allCubShown = visible(placeFor(cub, cubOutfit), allCub, { invested: true, sash: sashActive(cub, cubOutfit, allCub) });
+  const onYellowSash = allCubShown.filter((item) => item.onSash);
+  const geometry = sashLayout(layout('boy', 'cub'));
+  assert.equal(onYellowSash.length, 16, '全章開啟時黃邊章帶最多承載十六枚章');
+  for (const item of onYellowSash) {
+    const dx = item.x - geometry.cTop;
+    const dy = item.y - geometry.top;
+    const along = dx * -Math.sin(geometry.theta) + dy * -Math.cos(geometry.theta);
+    const across = dx * -Math.cos(geometry.theta) + dy * Math.sin(geometry.theta);
+    assert.ok(along >= 9.9 && along <= 25.1, `${item.id} 必須在章帶長度範圍內`);
+    assert.ok(Math.abs(across) + Math.max(item.w, item.h) / 2 <= geometry.full / 2, `${item.id} 必須完全留在黃邊章帶內`);
+    assert.equal(item.rot[2], geometry.rotZ, `${item.id} 必須跟隨章帶角度`);
+    assert.deepEqual([item.w, item.h], [2.32, 2.6], `${item.id} 必須保持原始六角形尺寸`);
+  }
+  const local = (item) => {
+    const dx = item.x - geometry.cTop;
+    const dy = item.y - geometry.top;
+    return { ...item, along: dx * -Math.sin(geometry.theta) + dy * -Math.cos(geometry.theta), across: dx * -Math.cos(geometry.theta) + dy * Math.sin(geometry.theta) };
+  };
+  const rows = [...new Map([...onYellowSash].sort((a, b) => a.sashRow - b.sashRow).map((item) => [item.sashRow, onYellowSash.filter((other) => other.sashRow === item.sashRow).map(local)])).values()];
+  assert.deepEqual(rows.map((row) => row.length), [3, 2, 3, 2, 3, 2, 1], '點頂六角形依相片交替成 3／2 蜂巢行');
+  for (let row = 0; row < rows.length; row += 1) {
+    const ordered = [...rows[row]].sort((a, b) => a.across - b.across);
+    for (let i = 1; i < ordered.length; i++) assert.ok(Math.abs((ordered[i].across - ordered[i - 1].across) - 2.37) < 0.011, '同一六角行中心距離 = 原始闊度 + 0.05 cm');
+    if (row > 0) assert.ok(Math.abs(rows[row][0].along - rows[row - 1][0].along - 2) < 0.011, '相鄰蜂巢行中心距離 = 原始高度的 3/4 + 0.05 cm');
+  }
 });
 
 test('童軍社區參與章按 P013/23 在現在及建議規則提供', () => {
@@ -259,21 +387,22 @@ test('童軍社區參與章按 P013/23 在現在及建議規則提供', () => {
     assert.ok(existsSync(new URL(`../public${badge.art.file}`, import.meta.url)), '社區參與章圖案必須已發佈');
     assert.match(badge.zh.place, /左袖.*急救|左袖.*拯溺/);
   }
-  assert.deepEqual(proposal('scout').badges.find((item) => item.id === 'community').anchor, current('scout').badges.find((item) => item.id === 'community').anchor, 'V3 對社區參與章沒有紅字移位，保留 P013/23 左袖 anchor');
+  const proposedCommunity = proposal('scout').badges.find((item) => item.id === 'community');
+  assert.equal(proposedCommunity.anchor.fromShoulderCm, 4.8, '建議圖的灰色社區參與章必須位於頂行三章下方');
 
-  // 現在版的專章格以前會直接壓住社參章。全開時仍要留出社參章下方位置，
-  // 不可再把急救／拯溺等左袖專章和 4 cm 社參章畫在同一位置。
+  // Current Scout remains locked: correcting the proposal diagram must not
+  // delete, clear or create a hole in the current full-sleeve proficiency grid.
   const oldRules = current('scout');
+  assert.equal(oldRules.badges.find((item) => item.id === 'community').anchor.clearSlot, undefined, '目前版不可為社參章刪除或推移專章格');
   const full = visible(placeFor(oldRules, structuredClone(outfit)), allOn(oldRules), { invested: true });
   const community = one(full, 'community');
   const profs = full.filter((item) => item.slot?.name === 'profL');
-  const lowestProf = Math.max(...profs.map((item) => item.v + item.h / 2));
-  assert.ok(lowestProf <= community.v - community.h / 2 - 0.39, '社參章上方必須留出空位，不能被現在版專章覆蓋');
+  assert.equal(profs.length, 18, '全開時目前童軍左袖專章必須連續顯示');
+  assert.equal(community.v, 17.5, '目前版社參章保留既有固定左袖位置');
   for (const parent of ['profServiceFirstAider', 'profServiceLifesaver']) {
     const paired = visible(placeFor(oldRules, structuredClone(outfit)), { [parent]: true, community: true }, { invested: true });
-    const support = one(paired, parent);
-    const pairedCommunity = one(paired, 'community');
-    assert.ok(support.v + support.h / 2 < pairedCommunity.v - pairedCommunity.h / 2, `${parent} 必須在社參章上方`);
+    assert.ok(paired.some((item) => item.id === parent), `${parent} 必須仍可與社參章一同顯示`);
+    assert.ok(paired.some((item) => item.id === 'community'), '社參章必須保留固定位置，不因同時選章而被推移');
   }
 });
 
@@ -298,8 +427,8 @@ test('Drive V3 審計：未列入建議袖位的章保留現在 anchor，所有�
   const allowedSlots = {
     cub: /^(proposalSleeveL|proposalSleeveR)$/,
     scout: /^(proposalSleeveR|scoutSleeveL(?:[1-7]|Circles))$/,
-    venture: /^proposalSleeveL$/,
-    rover: /^proposalSleeveL$/,
+    venture: /^proposalSleeveL(?:Circles)?$/,
+    rover: /^proposalSleeveL(?:Circles)?$/,
   };
   for (const section of ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader']) {
     const oldRules = current(section);
@@ -310,7 +439,9 @@ test('Drive V3 審計：未列入建議袖位的章保留現在 anchor，所有�
         if (section === 'leader') {
           assert.ok(badge.id === 'leaderEmblem' || badge.anchor.slot === 'proposalSleeveL', `${section}/${badge.id} 並非 V3 列明的移位`);
         } else if ((section === 'venture' || section === 'rover') && badge.id === 'community') {
-          assert.equal(badge.anchor.fromShoulderCm != null, true, `${section}/community 必須保留現在的實際位置，不可因新 slot 補位而上移`);
+          assert.equal(badge.anchor.fromShoulderCm != null || badge.anchor.slot === 'proposalSleeveL', true, `${section}/community 必須使用該支部的來源左袖位置，而非被通用 slot 補位`);
+        } else if (section === 'scout' && badge.id === 'community') {
+          assert.equal(badge.anchor.fromShoulderCm, 4.8, '童軍來源圖把灰色社區參與章置於頂行三章下方');
         } else {
           assert.match(badge.anchor.slot ?? '', allowedSlots[section] ?? /^$/, `${section}/${badge.id} 並非 V3 列明的移位`);
         }

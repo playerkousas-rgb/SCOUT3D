@@ -22,7 +22,7 @@ test('童軍規則資料通過驗證', () => {
   assert.equal(scout.fileVersion, 'v1.0');
 });
 
-test('呢版只有制服頁徽章（手冊 P.30：會員章、香港章、地域章、區章、旅章、小隊章）+ 優異旅團章', () => {
+test('童軍保留制服頁基本章，並提供已確認的其他左袖最高行徽章', () => {
   // v22：加咗模範童軍肩帶（非基本章，group: 'extra'，手冊 P.158）
   assert.deepEqual(scout.badges.filter((b) => !b.group && b.id !== 'hktRegion').map((b) => b.id).sort(), ['district', 'hongKong', 'membership', 'meritorious', 'patrol', 'region', 'troop']);
   // v23：隊長／副隊長／團隊長章、服務年星（手冊 P.129–132；綱要 P.12）
@@ -34,6 +34,8 @@ test('呢版只有制服頁徽章（手冊 P.30：會員章、香港章、地域
     'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen', 'citizenEm', 'citizenNsa',
     // P013/23：童軍社區參與章改到左袖急救／拯溺章下方，直徑 4 cm。
     'community',
+    // 使用者確認的現行童軍左袖第一行：航空、香港青年獎勵計劃、海上活動。
+    'airCrew', 'hkayp', 'seaBadge',
   ]);
   for (const id of ['membership', 'hongKong', 'troop', 'region', 'district', 'patrol']) assert.equal(badge(id).required, true, `${id} 係必備`);
   assert.equal(badge('meritorious').required, false);
