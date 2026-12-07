@@ -283,14 +283,50 @@ test('建議深資及樂行的世界童軍組織／積極公民圓章依 proposa
   }
 });
 
-test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
+test('建議童軍 V3 紅邊專章帶按相片分組，建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
   const scout = proposal('scout');
-  assert.deepEqual(scout.slots.scoutSleeveL2.sash, { max: 16, min: 12, edge: 'red' });
+  const scoutSash = scout.slots.scoutSleeveL2.sash;
+  assert.equal(scoutSash.layout, 'sourceGroups');
+  assert.equal(scoutSash.max, 22, 'V3 相片示範 22 個分組章位');
+  assert.equal(scoutSash.min, 12, '保留十二個專科章的章帶資格');
+  assert.equal(scout.slots.scoutSleeveLCircles.sash.id, scoutSash.id, '世界童軍組織／積極公民章必須使用同一條章帶');
   const prof = scout.badges.filter((badge) => badge.group === 'proficiency').slice(0, 12);
-  const scoutState = Object.fromEntries(prof.map((badge) => [badge.id, true]));
+  const scoutState = Object.fromEntries(prof.map((badge) => [badge.id, badge.choices ? (badge.choices.findLast((choice) => choice.art)?.id ?? 'none') : true]));
   const sashOutfit = { ...outfit, sash: true };
   assert.equal(sashActive(scout, sashOutfit, scoutState), true, '12 個童軍專章時建議版必須可戴專章帶');
   assert.equal(visible(placeFor(scout, sashOutfit), scoutState, { invested: true, sash: true }).filter((item) => item.onSash).length, 12);
+
+  // V3 p.23/source photo: a compact triangle of three Instructor diamonds,
+  // followed by three four-diamond specialty groups, then the WOSM and Active
+  // Citizen round-badge clusters. These are one red-edged sash, not sleeve cells.
+  const photoBadges = [
+    ...scout.badges.filter((badge) => badge.area === 'instructor').slice(0, 3),
+    ...scout.badges.filter((badge) => badge.area === 'service').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.area === 'pursuit').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.area === 'interest').slice(0, 4),
+    ...scout.badges.filter((badge) => badge.anchor?.layer === 'wosm').slice(0, 3),
+    ...scout.badges.filter((badge) => badge.anchor?.layer === 'citizen').slice(0, 4),
+  ];
+  const photoState = Object.fromEntries(photoBadges.map((badge) => [badge.id, badge.choices ? (badge.choices.findLast((choice) => choice.art)?.id ?? 'none') : true]));
+  const photoSash = visible(placeFor(scout, sashOutfit), photoState, { invested: true, sash: sashActive(scout, sashOutfit, photoState) })
+    .filter((item) => item.onSash)
+    .sort((a, b) => a.sashIndex - b.sashIndex);
+  assert.equal(photoSash.length, 22);
+  assert.deepEqual(
+    ['instructor', 'service', 'pursuit', 'interest', 'wosm', 'citizen'].map((group) => photoSash.filter((item) => item.sashGroup === group).length),
+    [3, 4, 4, 4, 3, 4],
+    '必須保留相片的 3／4／4／4／3／4 分組次序',
+  );
+  const instructor = photoSash.filter((item) => item.sashGroup === 'instructor');
+  assert.deepEqual(instructor.map((item) => [item.sashRow, item.sashColumn]), [[0, 0], [1, -0.5], [1, 0.5]], '三個教導組章要緊密成三角，不能留第四格洞');
+  assert.ok(photoSash.filter((item) => ['wosm', 'citizen'].includes(item.sashGroup)).every((item) => item.w < instructor[0].w && item.h < instructor[0].h), '圓章保留相片所示的小尺寸，不可被放大成菱形格');
+  assert.ok(photoSash.every((item) => item.mount === 'torso' && !item.slot), '章帶章必須離開左袖 slot 並附在紅邊章帶上');
+
+  const onlyEightSpecialties = Object.fromEntries([
+    ...scout.badges.filter((badge) => badge.group === 'proficiency').slice(0, 8),
+    ...scout.badges.filter((badge) => badge.anchor?.slot === 'scoutSleeveLCircles').slice(0, 8),
+  ].map((badge) => [badge.id, badge.choices ? (badge.choices.findLast((choice) => choice.art)?.id ?? 'none') : true]));
+  assert.equal(sashActive(scout, sashOutfit, onlyEightSpecialties), false, '圓章不可取代十二個專科章的佩戴資格');
 
   const cub = proposal('cub');
   assert.equal(cub.slots.proposalSleeveL.sash.edge, 'yellow');
@@ -319,6 +355,26 @@ test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，�
     assert.ok(along >= 9.9 && along <= 25.1, `${item.id} 必須在章帶長度範圍內`);
     assert.ok(Math.abs(across) + Math.max(item.w, item.h) / 2 <= geometry.full / 2, `${item.id} 必須完全留在黃邊章帶內`);
     assert.equal(item.rot[2], geometry.rotZ, `${item.id} 必須跟隨章帶角度`);
+  }
+  // New source-photo packing: each native-size row is laid edge-to-edge with
+  // only the declared 0.05 cm breathing room. In particular, a 2.2 cm round
+  // badge may not create a 2.6 cm blank cell around every Cub hexagon.
+  const local = (item) => {
+    const dx = item.x - geometry.cTop;
+    const dy = item.y - geometry.top;
+    return {
+      ...item,
+      along: dx * -Math.sin(geometry.theta) + dy * -Math.cos(geometry.theta),
+      across: dx * -Math.cos(geometry.theta) + dy * Math.sin(geometry.theta),
+    };
+  };
+  const rows = [...new Map(onYellowSash.map((item) => [item.sashRow, onYellowSash.filter((other) => other.sashRow === item.sashRow).map(local)])).values()];
+  for (const row of rows) {
+    const ordered = [...row].sort((a, b) => b.across - a.across);
+    for (let i = 1; i < ordered.length; i++) {
+      const gap = ordered[i - 1].across - ordered[i].across - (ordered[i - 1].w + ordered[i].w) / 2;
+      assert.ok(gap <= 0.07, `${ordered[i - 1].id}/${ordered[i].id} 之間不可有鬆散格位（${gap} cm）`);
+    }
   }
 });
 

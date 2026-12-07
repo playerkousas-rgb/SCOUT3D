@@ -147,7 +147,7 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
       const opts = b.choices ? withArt.map((c) => ({ choice: c.id, art: c.art, layer: c.layer ?? a.layer, rank: c.rank ?? a.rank })) : [{ art: b.art, layer: a.layer, rank: a.rank }];
       for (const o of opts) {
         const f = a.exact || b.dynamic ? { w, h } : fitPx(o.art.px, w, h); // exact：沿用 size（例：香港章 4 × 5.6 cm，唔跟相片比例）；動態圖案（地域章／區章）喺框入面置中縮放
-        const slot = { name: a.slot, layer: o.layer, rank: o.rank, def, geo };
+        const slot = { name: a.slot, layer: o.layer, rank: o.rank, ...(b.area ? { area: b.area } : {}), def, geo };
         const base = { key: [b.id, o.choice].filter(Boolean).join('-'), id: b.id, ...(o.choice ? { choice: o.choice } : {}), shape, w: f.w, h: f.h, art: b.dynamic ? art : o.art.file, slot, ...(fit || b.fit ? { fit: true } : {}), ...extra };
         out.push(...arrangeSlot([{ ...base, ...(geo.kind === 'torso' ? { mount: 'torso', x: geo.cx, y: 0, z: geo.z } : { mount: def.side === 'left' ? 'l' : 'r', u: 0, v: 0 }) }], []).kept);
       }
@@ -598,18 +598,37 @@ export function placeRegionBadge(list) {
  * 積極公民章。`layers`（如有）限制哪些行可以上帶，讓核心範疇章留在左袖。
  */
 export function badgeSashSlot(rules) {
-  for (const [id, def] of Object.entries(rules?.slots ?? {})) {
-    if (!def.sash) continue;
-    const badges = (rules.badges ?? []).filter((b) => b.anchor?.slot === id && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)));
-    if (badges.length) return { id, def, badges };
-  }
-  return null;
+  const candidates = Object.entries(rules?.slots ?? {})
+    .filter(([, def]) => def.sash)
+    .map(([id, def]) => ({ id, def }));
+  if (!candidates.length) return null;
+
+  // A proposal can extend one physical sash across more than one sleeve slot.
+  // Scout V3 does this for the specialty diamonds and the WOSM/Active Citizen
+  // series: they must share one capacity and one qualification gate, rather
+  // than becoming two independent sashes. Existing rules without a sash id
+  // remain exactly one-slot sashes.
+  const root = candidates.find(({ def }) => def.sash.primary) ?? candidates[0];
+  const sashId = root.def.sash.id;
+  const slots = sashId
+    ? candidates.filter(({ def }) => def.sash.id === sashId)
+    : [root];
+  const bySlot = new Map(slots.map(({ id, def }) => [id, def]));
+  const badges = (rules.badges ?? []).filter((b) => {
+    const def = bySlot.get(b.anchor?.slot);
+    return !!def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer));
+  });
+  return { ...root, slots, badges };
 }
 
 /** 有章帶的可選章數（有 choices 的章只計現時揀咗的款式）。 */
 export const sashOnCount = (rules, state = {}) => {
   const sash = badgeSashSlot(rules);
-  return sash ? sash.badges.filter((b) => state[b.id] && state[b.id] !== 'none').length : 0;
+  if (!sash) return 0;
+  // V3 lets the Scout sash also carry WOSM/Active Citizen badges, but retains
+  // the 12-specialty qualification threshold for wearing it at all.
+  const qualifier = sash.def.sash.qualifyingGroup;
+  return sash.badges.filter((b) => (!qualifier || b.group === qualifier) && state[b.id] && state[b.id] !== 'none').length;
 };
 
 /**
@@ -617,50 +636,152 @@ export const sashOnCount = (rules, state = {}) => {
  * 菱形專章嘅 2×2 格。保留章本身尺寸、以三欄排喺帶面；否則把 5 cm
  * 菱形格硬套落去，章會超出 13 cm 闊帶邊，畫面上看似「飛咗出街」。
  */
+function sashPoint(S, along, across, extra = {}) {
+  return {
+    x: Math.round((S.cTop - Math.sin(S.theta) * along - Math.cos(S.theta) * across) * 100) / 100,
+    y: Math.round((S.top - Math.cos(S.theta) * along + Math.sin(S.theta) * across) * 100) / 100,
+    ...extra,
+  };
+}
+
+/**
+ * V3 Cub sash: keep native badge dimensions and calculate every row from the
+ * badges actually in it. A single large badge must not turn every small hexagon
+ * into an oversized 4 cm grid cell — that was the source of the loose gaps in
+ * the yellow-edged sash.
+ */
 function compactSashSlots(S, sash, list, count) {
   const columns = Math.min(Math.max(1, sash.columns ?? 4), count);
   const gap = sash.gapCm ?? 0.15;
-  const cell = Math.max(...list.slice(0, count).map((p) => Math.max(p.w, p.h)));
   const firstCm = sash.firstCm ?? 10;
-  const pitch = cell + gap;
   const slots = [];
-  for (let i = 0; i < count; i++) {
-    const row = Math.floor(i / columns);
-    const column = i % columns;
-    const along = firstCm + row * pitch;
-    const across = ((columns - 1) / 2 - column) * pitch;
-    slots.push({
-      x: Math.round((S.cTop - Math.sin(S.theta) * along - Math.cos(S.theta) * across) * 100) / 100,
-      y: Math.round((S.top - Math.cos(S.theta) * along + Math.sin(S.theta) * across) * 100) / 100,
-    });
+  let along = firstCm;
+  for (let start = 0, row = 0; start < count; start += columns, row += 1) {
+    const items = list.slice(start, Math.min(start + columns, count));
+    const rowH = Math.max(...items.map((p) => p.h));
+    const totalW = items.reduce((sum, p) => sum + p.w, 0) + gap * (items.length - 1);
+    let cursor = totalW / 2;
+    for (let column = 0; column < items.length; column += 1) {
+      const p = items[column];
+      const across = cursor - p.w / 2; // + = 近頸／左上
+      cursor -= p.w + gap;
+      slots.push(sashPoint(S, along, across, { sashRow: row, sashColumn: column }));
+    }
+    const next = list.slice(start + columns, Math.min(start + 2 * columns, count));
+    if (next.length) along += rowH / 2 + gap + Math.max(...next.map((p) => p.h)) / 2;
   }
   return slots;
+}
+
+/** V3 Scout photo: the sash is a sequence of distinct compact clusters, not a generic 16-cell grid. */
+function scoutSourceGroup(p) {
+  if (p.slot?.area) return p.slot.area;
+  if (p.slot?.layer === 'wosm' || p.slot?.layer === 'citizen') return p.slot.layer;
+  return 'other';
+}
+
+function sourceClusterPattern(count) {
+  if (count === 1) return [{ row: 0, column: 0 }];
+  if (count === 2) return [{ row: 0, column: -0.5 }, { row: 0, column: 0.5 }];
+  if (count === 3) return [{ row: 0, column: 0 }, { row: 1, column: -0.5 }, { row: 1, column: 0.5 }];
+  return [{ row: 0, column: -0.5 }, { row: 0, column: 0.5 }, { row: 1, column: -0.5 }, { row: 1, column: 0.5 }];
+}
+
+function scoutSourceSashSlots(S, sash, list) {
+  const groups = sash.sourceGroups ?? ['instructor', 'service', 'pursuit', 'interest', 'wosm', 'citizen'];
+  const groupMax = sash.sourceGroupMax ?? {};
+  const order = new Map(groups.map((id, i) => [id, i]));
+  const sorted = [...list].sort((a, b) => {
+    const ga = scoutSourceGroup(a), gb = scoutSourceGroup(b);
+    return (order.get(ga) ?? groups.length) - (order.get(gb) ?? groups.length)
+      || a.slot.rank - b.slot.rank || a.id.localeCompare(b.id);
+  });
+  const buckets = new Map(groups.map((group) => [group, sorted.filter((p) => scoutSourceGroup(p) === group)]));
+  const clusters = [];
+  // These leading clusters reproduce the V3 sash photograph: three Instructor
+  // diamonds, then four each for Service/Pursuit/Interest, three WOSM badges
+  // and four Active Citizen badges. Extra selected badges continue below those
+  // photo-defined clusters in groups of four instead of silently disappearing.
+  for (const group of groups) {
+    const bucket = buckets.get(group);
+    const max = groupMax[group] ?? 4;
+    if (bucket.length) clusters.push({ group, members: bucket.splice(0, max) });
+  }
+  for (const group of groups) {
+    const bucket = buckets.get(group);
+    while (bucket.length) clusters.push({ group, members: bucket.splice(0, 4) });
+  }
+  const slots = [];
+  const items = [];
+  let along = sash.firstCm ?? 8;
+  const gap = sash.sourceGroupGapCm ?? 0.25;
+  for (let clusterIndex = 0; clusterIndex < clusters.length; clusterIndex += 1) {
+    const { group, members } = clusters[clusterIndex];
+    if (items.length >= sash.max) break;
+    const shown = members.slice(0, sash.max - items.length);
+    const diamond = ['instructor', 'service', 'pursuit', 'interest'].includes(group);
+    const alongPitch = diamond ? (sash.sourceDiamondAlongCm ?? 3.25) : (sash.sourceCircleAlongCm ?? 3.15);
+    const acrossPitch = diamond ? (sash.sourceDiamondAcrossCm ?? 3.65) : (sash.sourceCircleAcrossCm ?? 3.2);
+    const pattern = sourceClusterPattern(shown.length);
+    shown.forEach((p, i) => {
+      const cell = pattern[i];
+      items.push(p);
+      slots.push(sashPoint(S, along + cell.row * alongPitch, cell.column * acrossPitch, {
+        sashGroup: group,
+        sashRow: cell.row,
+        sashColumn: cell.column,
+        sashCluster: clusterIndex,
+      }));
+    });
+    const rows = Math.max(...pattern.map((cell) => cell.row)) + 1;
+    along += rows * alongPitch + gap;
+  }
+  return { items, slots };
 }
 
 /** v24 專章帶／建議幼童軍黃邊章帶：按 rank 頭 sash.max 個章改戴喺帶前面。 */
 export function onSash(list) {
   const eligible = (p) => p.slot?.def?.sash && p.slot.geo?.sash && (!p.slot.def.sash.layers || p.slot.def.sash.layers.includes(p.slot.layer));
-  const mine = list.filter(eligible).sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
+  const eligibleItems = list.filter(eligible);
+  if (!eligibleItems.length) return list;
+  const primary = eligibleItems.find((p) => p.slot.def.sash.primary) ?? eligibleItems[0];
+  const sash = primary.slot.def.sash;
+  const mine = eligibleItems
+    .filter((p) => !sash.id || p.slot.def.sash.id === sash.id)
+    .sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
   if (!mine.length) return list;
-  const S = mine[0].slot.geo.sash;
-  const sash = mine[0].slot.def.sash;
-  const n = Math.min(sash.max, S.slots.length);
+  const S = primary.slot.geo.sash;
   const compact = sash.layout === 'compactGrid';
-  const slots = compact ? compactSashSlots(S, sash, mine, n) : S.slots;
+  const sourceGroups = sash.layout === 'sourceGroups';
+  let items = mine;
+  let slots;
+  if (compact) {
+    const n = Math.min(sash.max, mine.length);
+    items = mine.slice(0, n);
+    slots = compactSashSlots(S, sash, items, n);
+  } else if (sourceGroups) {
+    ({ items, slots } = scoutSourceSashSlots(S, sash, mine));
+  } else {
+    const n = Math.min(sash.max, S.slots.length);
+    items = mine.slice(0, n);
+    slots = S.slots.slice(0, n);
+  }
   const moved = new Map();
-  mine.slice(0, n).forEach((p, i) => {
+  items.forEach((p, i) => {
     const q = slots[i];
     const d = S.badgeDiag;
     const rest = { ...p };
     delete rest.slot; delete rest.u; delete rest.v; // 唔再需要（已經搬去 sash 座標）
+    const specialtyDiamond = sourceGroups && ['instructor', 'service', 'pursuit', 'interest'].includes(scoutSourceGroup(p));
     moved.set(p.key, {
       ...rest,
       mount: 'torso',
       onSash: true,
       sashIndex: i,
-      // 童軍專章 = 5 cm 菱形；幼童軍保留細六角／圓章實際尺寸。
-      w: compact ? p.w : d,
-      h: compact ? p.h : d,
+      ...(q.sashRow != null ? { sashRow: q.sashRow, sashColumn: q.sashColumn, ...(q.sashGroup ? { sashGroup: q.sashGroup, sashCluster: q.sashCluster } : {}) } : {}),
+      // 童軍專章 = 5 cm 菱形；幼童軍同 V3 圓章保留實際尺寸。
+      w: compact || (sourceGroups && !specialtyDiamond) ? p.w : d,
+      h: compact || (sourceGroups && !specialtyDiamond) ? p.h : d,
       x: q.x,
       y: q.y,
       z: S.z,

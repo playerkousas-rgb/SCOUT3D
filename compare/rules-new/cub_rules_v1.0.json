@@ -6109,8 +6109,8 @@
           "label": "積極公民系列徽章（最多 4 個）"
         }
       ],
-      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。",
-      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row.",
+      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。其餘章在黃邊章帶上依徽章實際尺寸緊密排列，不留四方格的空隙。",
+      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row. Remaining badges are tightly packed on the yellow-edged sash at their native dimensions, without empty square-grid cells.",
       "sash": {
         "max": 16,
         "edge": "yellow",
@@ -6124,8 +6124,9 @@
         "autoEquip": true,
         "layout": "compactGrid",
         "columns": 3,
-        "gapCm": 0.15,
-        "firstCm": 10
+        "gapCm": 0.05,
+        "firstCm": 10,
+        "tightPacking": true
       },
       "overflowNote": {
         "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",
