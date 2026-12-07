@@ -279,7 +279,7 @@ const sourceShapesOverlap = (a, b) => {
   return sourceDiamondDistance(circle.u - diamond.u, circle.v - diamond.v, diamond.w / 2) < circle.w / 2 - 1e-9;
 };
 
-function assertScoutSourceField(rules, { specialtySlot, specialtyCount }) {
+function assertScoutSourceField(rules, { specialtySlot, specialtyCount, priorityCenters, priorityNote }) {
   const shown = visible(placeFor(rules, structuredClone(outfit)), allOn(rules), { invested: true, sash: false });
   const priority = ['airCrew', 'hkayp', 'seaBadge'].map((id) => one(shown, id));
   const community = one(shown, 'community');
@@ -287,7 +287,7 @@ function assertScoutSourceField(rules, { specialtySlot, specialtyCount }) {
 
   assert.equal(priority.length, 3);
   assert.deepEqual(priority.map((item) => item.id), ['airCrew', 'hkayp', 'seaBadge'], '優先次序由 anchor rank 決定，不以螢幕左右排序取代');
-  assert.deepEqual(priority.map((item) => [item.u, item.v]), [[0, 2.8], [-2.55, 5.4], [2.55, 5.4]], '空章在頂部，香港青年獎勵計劃及海章在下方兩側（來源圖）');
+  assert.deepEqual(priority.map((item) => [item.u, item.v]), priorityCenters, priorityNote);
   assert.ok(priority.every((item) => item.w === 5 && item.h === 5), '海／空／香港青年獎勵計劃章與普通童軍專科章同為 5 cm，不能縮小');
   assert.deepEqual([community.u, community.v, community.w, community.h], [0, 8.2, 4, 4], '社區參與章必須在來源圖中央空位，而非與首行重疊');
   assert.equal(specialties.length, specialtyCount);
@@ -306,7 +306,12 @@ test('目前童軍獨立按圖 4 排海／空／香港青年獎勵計劃、社�
   assert.deepEqual(field.honeycomb.rows, [2, 3, 2], '圖 4 的普通專科區是社區章四周的七個位置');
   assert.equal(field.layers[0].max, 7, '目前圖的左袖沒有以重疊方式偽裝 18 個位置');
   assert.equal(field.honeycomb.preserveSize, true);
-  assertScoutSourceField(rules, { specialtySlot: 'profL', specialtyCount: 7 });
+  assertScoutSourceField(rules, {
+    specialtySlot: 'profL',
+    specialtyCount: 7,
+    priorityCenters: [[0, 2.8], [-2.55, 5.4], [2.55, 5.4]],
+    priorityNote: '圖 4 的空章在頂部，香港青年獎勵計劃及海章在下方兩側。',
+  });
 });
 
 test('建議童軍獨立按 p.22 相片排列優先三章、社區及十枚專科章，社區不再壓住來源行', () => {
@@ -314,7 +319,13 @@ test('建議童軍獨立按 p.22 相片排列優先三章、社區及十枚專�
   const field = rules.slots.scoutSleeveL2;
   assert.deepEqual(field.honeycomb.rows, [2, 3, 2, 3]);
   assert.equal(field.honeycomb.preserveSize, true);
-  assertScoutSourceField(rules, { specialtySlot: 'scoutSleeveL2', specialtyCount: 10 });
+  assert.deepEqual(rules.slots.scoutSleeveL1.honeycomb.rows, [3], 'p.22 斜放的袖相已按袖軸校正：空、香港青年獎勵計劃、海是同一首行，而不是目前版的一上二下');
+  assertScoutSourceField(rules, {
+    specialtySlot: 'scoutSleeveL2',
+    specialtyCount: 10,
+    priorityCenters: [[-5.1, 2.8], [0, 2.8], [5.1, 2.8]],
+    priorityNote: 'p.22 的斜置袖相校正後，空、香港青年獎勵計劃、海是同一首行。',
+  });
 });
 
 test('建議童軍紅邊章帶只接收實際溢出章，沒有虛構來源群組；幼童軍左袖與黃邊帶採用原尺寸蜂巢', () => {
@@ -364,12 +375,33 @@ test('建議童軍紅邊章帶只接收實際溢出章，沒有虛構來源群�
   assert.equal(circles.filter((item) => item.onSash).length, 0, '兩行仍有位置時不可把圓章搬上紅邊帶');
 
   const circleOverflowState = { citizenScam: true, citizenDrug: true, citizenChild: true, citizenEmergency: true, citizenGreen: true };
-  assert.equal(sashActive(scout, sashOutfit, circleOverflowState), true, '第五枚積極公民圓章可隨已選紅邊章帶顯示，不受十二枚普通專科門檻誤刪');
-  const circleOverflow = visible(placeFor(scout, sashOutfit), circleOverflowState, { invested: true, sash: true });
+  const noSashOutfit = { ...outfit, sash: false };
+  assert.equal(sashActive(scout, noSashOutfit, circleOverflowState), true, '第五枚積極公民圓章必須自動啟用紅邊章帶；不能要求使用者另外開帶而令它消失');
+  assert.equal(sashActive(scout, noSashOutfit, { citizenScam: true }), false, '第一枚圓章仍留在左袖，不能錯誤啟用章帶');
+  const circleOverflow = visible(placeFor(scout, noSashOutfit), circleOverflowState, { invested: true, sash: true });
   assert.equal(circleOverflow.filter((item) => item.slot?.name === 'scoutSleeveLCircles').length, 4, '前四枚積極公民圓章保留在左袖');
   const movedCircle = one(circleOverflow, 'citizenGreen');
   assert.equal(movedCircle.onSash, true, '第五枚積極公民圓章必須移到紅邊章帶而非省略');
   assert.deepEqual([movedCircle.w, movedCircle.h], [3, 3], '圓章在章帶亦保留原有尺寸');
+
+  const allCitizenState = Object.fromEntries(['citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency', 'citizenGreen', 'citizenEm', 'citizenNsa'].map((id) => [id, true]));
+  assert.equal(sashActive(scout, noSashOutfit, allCitizenState), true, '七枚積極公民圓章時，超出的三枚都必須自動啟用紅邊章帶');
+  const allCitizens = visible(placeFor(scout, noSashOutfit), allCitizenState, { invested: true, sash: true });
+  assert.equal(allCitizens.filter((item) => item.slot?.name === 'scoutSleeveLCircles').length, 4, '來源左袖仍只保留前四枚積極公民章');
+  assert.deepEqual(allCitizens.filter((item) => item.onSash).map((item) => item.id), ['citizenGreen', 'citizenEm', 'citizenNsa'], '第五至第七枚圓章不可省略，須按來源次序一併上紅邊章帶');
+
+  // The supplied p.22 sleeve selection itself has three priority diamonds,
+  // ten ordinary specialties and more than four Citizen circles.  Verify this
+  // source-sized combination independently: all sleeve positions remain full,
+  // while only the three excess circles auto-transfer to the red sash.
+  const photoProficiencies = scout.badges.filter((badge) => badge.group === 'proficiency').slice(0, 10);
+  const photoState = {
+    ...Object.fromEntries(photoProficiencies.map((badge) => [badge.id, true])),
+    ...allCitizenState,
+  };
+  const photoShown = visible(placeFor(scout, noSashOutfit), photoState, { invested: true, sash: sashActive(scout, noSashOutfit, photoState) });
+  assert.equal(photoShown.filter((item) => item.slot?.name === 'scoutSleeveL2').length, 10, '相片的十枚普通專科章完整保留在建議左袖');
+  assert.deepEqual(photoShown.filter((item) => item.onSash).map((item) => item.id), ['citizenGreen', 'citizenEm', 'citizenNsa'], '相片選擇中超過四枚的圓章必須自動上紅邊章帶');
 
   const cub = proposal('cub');
   const cubHoneycomb = cub.slots.proposalSleeveL.honeycomb;

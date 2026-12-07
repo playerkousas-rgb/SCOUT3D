@@ -834,13 +834,18 @@ function SashControl({ rules, outfit, badges, setOutfit }) {
   if (!sash || !setOutfit) return null;
   const yellow = sash.def.sash.edge === 'yellow';
   const automatic = sash.def.sash.autoEquip === true;
-  const automaticEligible = automatic && sashOnCount(rules, badges) >= (sash.def.sash.min ?? 0);
   const active = sashActive(rules, outfit, badges);
+  // Scout V3 circles equip the shared red sash when their documented
+  // four-badge row overflows.  Treat that source-required state as automatic
+  // in the control too; otherwise the switch appears switchable even though
+  // turning it off would hide a real selected overflow badge.
+  const overflowAutoEquipped = !automatic && active && !outfit.sash;
+  const automaticEligible = automatic && sashOnCount(rules, badges) >= (sash.def.sash.min ?? 0);
   const noFit = physicalFit(rules, outfit, badges, { sash: active });
   const noFitCount = noFit.sleeve.length + noFit.sash.length;
   return (
     <>
-      {automatic ? (
+      {automatic || overflowAutoEquipped ? (
         <>
           <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={active} disabled />
           <p className="muted">{t('badges.sashAuto')}</p>

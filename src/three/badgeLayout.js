@@ -890,12 +890,13 @@ export const sashActive = (rules, outfit, state = {}) => {
   const automatic = sash?.def?.sash?.autoEquip === true;
   const count = sashOnCount(rules, state);
   const minimum = sash?.def?.sash?.min ?? 0;
-  // The V3 Scout proposal retains the normal twelve-proficiency qualification,
-  // but explicitly puts a selected fifth WOSM/Active Citizen circle on an
-  // already chosen red sash.  Do not silently omit that real sleeve overflow
-  // merely because it is not itself an ordinary proficiency badge.
+  // The V3 Scout source photo gives the red-edged sash a real job once a
+  // WOSM/Active Citizen row exceeds its four sleeve positions.  That actual
+  // overflow equips the sash itself: making the wearer separately turn on a
+  // sash would otherwise silently hide the fifth circle.  The first four stay
+  // on the sleeve, so selecting a first circle never activates the sash.
   const sourceOverflow = sash?.def?.sash?.allowOverflowSash === true && sashOverflowCount(rules, state) > 0;
-  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && (count >= minimum || sourceOverflow));
+  return !!(sash && (outfit.sash || automatic || sourceOverflow) && !outfit.sweater && !outfit.school && (count >= minimum || sourceOverflow));
 };
 
 /**

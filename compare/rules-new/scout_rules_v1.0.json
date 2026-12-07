@@ -11430,20 +11430,16 @@
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
-          1,
-          2
+          3
         ],
         "rowOffsetsCm": [
-          0,
-          2.6
+          0
         ],
         "columnCentersCm": [
           [
-            0
-          ],
-          [
-            2.55,
-            -2.55
+            5.1,
+            0,
+            -5.1
           ]
         ],
         "spacingCm": 0.1,
@@ -11452,8 +11448,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖第一組：空、香港青年獎勵計劃及海徽章按來源相片的頂部一枚、下方兩枚菱形位置排列。三個優先位置均保留與普通專科章相同的 5 厘米章面。",
-      "en": "Wearer’s left-sleeve first group: Air, HKAYP and Sea follow the source photo’s one-at-the-crown, two-below diamond positions. These priority placements retain the same 5 cm badge face as ordinary Scout specialties.",
+      "zh": "穿著者左袖第一行：空勤員、香港青年獎勵計劃及海上活動徽章按來源相片的同一橫行、由前至後排列。三個優先位置均保留與普通專科章相同的 5 厘米章面。",
+      "en": "Wearer’s left-sleeve first row: Air, HKAYP and Sea follow the source photo as one row, front to back. These priority placements retain the same 5 cm badge face as ordinary Scout specialties.",
       "sources": [
         {
           "ref": "PPT",
@@ -11776,8 +11772,8 @@
     },
     "missing": [],
     "modelNote": {
-      "zh": "童軍來源相片的海／空／香港青年獎勵計劃徽章與普通專科徽章同為 5 厘米，按頂部一枚、下方兩枚的優先位置排列；綠色社區參與章保留在下方中央空位。世界童軍組織及積極公民圓章保留左袖兩行各四個位置；只有超出該行的已選章才移到紅邊專章帶，並按來源次序排版。",
-      "en": "The Scout source photo gives Air, HKAYP and Sea the same 5 cm face as ordinary specialties, placed as one at the crown and two below; the green Community badge remains in the central gap beneath them. WOSM and Active Citizen round badges retain two left-sleeve rows of four; only selected overflow moves to the red-edged sash in source order."
+      "zh": "童軍建議來源相片把空勤員、香港青年獎勵計劃及海上活動徽章放在同一首行，並保留原有 5 厘米章面；綠色社區參與章保留在首行下方中央空位。世界童軍組織及積極公民圓章保留左袖兩行各四個位置；只有超出所屬四章行的已選圓章才自動戴到紅邊專章帶，並按來源次序排版。",
+      "en": "The proposed Scout source photo places Air, HKAYP and Sea in one first row, each retaining its 5 cm face; the green Community badge remains in the central gap below. WOSM and Active Citizen round badges retain two left-sleeve rows of four; only selected circles beyond their own four-badge row automatically transfer to the red-edged sash in source order."
     }
   }
 }
