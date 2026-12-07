@@ -6113,7 +6113,14 @@
       "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row.",
       "sash": {
         "max": 16,
-        "edge": "yellow"
+        "edge": "yellow",
+        "min": 1,
+        "layers": [
+          "act1",
+          "act2",
+          "rowW",
+          "rowC"
+        ]
       },
       "overflowNote": {
         "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",

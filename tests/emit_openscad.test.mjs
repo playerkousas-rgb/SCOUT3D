@@ -68,10 +68,10 @@ test('徽章按「位置」分組：唔會喺同一格出幾十個章', () => {
   // 上限 = 位置數 × 選項數，但同一格嘅 translate 必須喺唔同 if 分支（互斥）。
   const sleeveBlocks = scad.split('module badges_sleeve_left()')[1]?.split('module badges_sleeve_right()')[0] ?? '';
   const translates = (sleeveBlocks.match(/translate\(\[/g) ?? []).length;
-  // 左袖只有 1 個位置（profL），111 個選項 → 111 個 translate，但全部互斥
-  assert.equal(translates, 111, `左袖 translate 數目怪：${translates}`);
+  // profL 有 111 個互斥專科章；另加 P013/23 的社區參與章一個左袖位置。
+  assert.equal(translates, 112, `左袖 translate 數目怪：${translates}`);
   const ifs = (sleeveBlocks.match(/\bif \(/g) ?? []).length;
-  assert.equal(ifs, 111, `左袖 if 分支數目怪：${ifs}`);
+  assert.equal(ifs, 112, `左袖 if 分支數目怪：${ifs}`);
 });
 
 test('袖章綁喺外側面（x 喺手臂外側），唔係疊喺胸口', () => {

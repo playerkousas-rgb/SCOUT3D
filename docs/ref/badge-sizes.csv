@@ -339,3 +339,4 @@ leader,領袖,worldScout,寰宇童軍章,Scouts of the World Award,rect,5,5,fals
 leader,領袖,hkayp,香港青年獎勵計劃金章,Hong Kong Award for Young People — Gold,rect,3,3,false,,,/badges/extra/hkayp_gold.webp
 leader,領袖,lifesaving,拯溺布章,Life Saving Cloth Badge,rect,3,3.6,false,,,/badges/extra/lifesaving.webp
 leader,領袖,atas,世界榮譽童軍會（ATAS）標誌,Association of Top Achiever Scouts (ATAS) Emblem,rect,4,2.08,false,,,/badges/extra/atas.webp
+scout,童軍,community,童軍社區參與章,Scout Community Involvement Badge,circle,4,4,true,P013/23,6,/badges/extra/scout_community.webp

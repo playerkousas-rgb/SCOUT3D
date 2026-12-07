@@ -94,6 +94,15 @@
         "en": "Checked 6 Dec 2026; lists the E&M Pioneer and National Security Ambassador Badges."
       },
       "url": "https://sites.google.com/scouting.org.hk/activecitizenship/"
+    },
+    "P013/23": {
+      "zh": "香港童軍總會第 P013/23 號通告《支部成員徽章佩戴指引》",
+      "en": "SAHK Circular P013/23, Guidelines of Wearing Scout Badges on Uniform (Youth Members)",
+      "edition": {
+        "zh": "2023-02-01；2023-04-01 起生效，2024-04-01 後全面採用。",
+        "en": "1 Feb 2023; effective 1 Apr 2023, fully adopted after 1 Apr 2024."
+      },
+      "url": "https://www.scout.org.hk/uploads/tc/circulars/11057/p013-23.pdf"
     }
   },
   "garments": [
@@ -2205,9 +2214,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL6",
-        "layer": "w",
-        "rank": 10,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -2269,9 +2278,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL6",
-        "layer": "w",
-        "rank": 11,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -2333,9 +2342,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL6",
-        "layer": "w",
-        "rank": 12,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -2397,9 +2406,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL6",
-        "layer": "w",
-        "rank": 13,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -2461,9 +2470,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
-        "rank": 10,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 5,
         "side": "left",
         "measured": false
       },
@@ -2525,9 +2534,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
-        "rank": 12,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 7,
         "side": "left",
         "measured": false
       },
@@ -2589,9 +2598,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
-        "rank": 11,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 6,
         "side": "left",
         "measured": false
       },
@@ -2653,9 +2662,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
-        "rank": 13,
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
+        "rank": 8,
         "side": "left",
         "measured": false
       },
@@ -2717,8 +2726,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
         "rank": 14,
         "side": "left",
         "measured": false
@@ -2781,8 +2790,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
         "rank": 15,
         "side": "left",
         "measured": false
@@ -2841,8 +2850,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL7",
-        "layer": "c",
+        "slot": "scoutSleeveLCircles",
+        "layer": "circle",
         "rank": 16,
         "side": "left",
         "measured": false
@@ -11033,6 +11042,64 @@
         "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
         "en": "The deck places this badge in row 2 of the left sleeve."
       }
+    },
+    {
+      "id": "community",
+      "required": false,
+      "side": "left",
+      "group": "extra",
+      "zh": {
+        "name": "童軍社區參與章",
+        "place": "穿著者左袖，拯溺布章或急救章下方。",
+        "quote": "童軍、深資童軍及樂行童軍的社區參與章統一佩戴在左袖、拯溺布章或急救章下方，直徑縮小為 4 厘米。",
+        "conditions": "按童軍總會社區參與章計劃的要求考獲。"
+      },
+      "en": {
+        "name": "Scout Community Involvement Badge",
+        "place": "Wearer's left sleeve, below the Life Saving Badge or First Aid Badge.",
+        "quote": "The Community Involvement Badge for Scouts, Venture Scouts and Rover Scouts is worn on the left sleeve below the Life Saving Badge or First Aid Badge, reduced to 4 cm in diameter.",
+        "conditions": "Earn it under the Scout Association Community Involvement Badge scheme."
+      },
+      "size": {
+        "shape": "circle",
+        "wCm": 4,
+        "hCm": 4,
+        "measured": true,
+        "ref": "P013/23",
+        "page": "6"
+      },
+      "anchor": {
+        "part": "sleeve",
+        "side": "left",
+        "fromShoulderCm": 15.5,
+        "measured": false
+      },
+      "sources": [
+        {
+          "ref": "P013/23",
+          "page": "6"
+        },
+        {
+          "ref": "PPT",
+          "page": "22"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/extra/scout_community.webp",
+        "ref": "P013/23",
+        "page": "6",
+        "example": false,
+        "px": [
+          192,
+          192
+        ]
+      },
+      "modelNote": {
+        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；通告沒有提供厘米座標，模型的離肩座標為相片估算，待官方尺寸圖確認。",
+        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, and a 4 cm diameter; it gives no centimetre coordinate, so the model’s shoulder offset is a photo estimate pending an official dimensioned chart."
+      },
+      "sweater": false
     }
   ],
   "notAllowed": [
@@ -11225,64 +11292,19 @@
         "topFirst": true,
         "overflowCm": 3
       },
-      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（3+2+3+2 菱形咬合）。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (3+2+3+2 interlocking diamonds).",
+      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合）；其餘按資格佩戴綠底紅邊專章帶。",
+      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds); remaining badges use the green sash with red edges when eligible.",
       "sources": [
         {
           "ref": "PPT",
           "page": "22"
-        }
-      ]
-    },
-    "scoutSleeveL6": {
-      "id": "scoutSleeveL6",
-      "part": "sleeve",
-      "side": "left",
-      "fromShoulderCm": 14.2,
-      "layers": [
-        {
-          "id": "w",
-          "gapCm": 0,
-          "max": 4,
-          "cells": 4,
-          "cellCm": 3.2,
-          "spacingCm": 0.4,
-          "overflowCm": 1.5
         }
       ],
-      "zh": "穿著者左袖第六行：世界童軍組織推行嘅獎章，最多 4 個。",
-      "en": "Wearer’s left sleeve row 6: WOSM badges, max 4.",
-      "sources": [
-        {
-          "ref": "PPT",
-          "page": "22"
-        }
-      ]
-    },
-    "scoutSleeveL7": {
-      "id": "scoutSleeveL7",
-      "part": "sleeve",
-      "side": "left",
-      "fromShoulderCm": 17.6,
-      "layers": [
-        {
-          "id": "c",
-          "gapCm": 0,
-          "max": 4,
-          "cells": 4,
-          "cellCm": 3.2,
-          "spacingCm": 0.4,
-          "overflowCm": 1.5
-        }
-      ],
-      "zh": "穿著者左袖第七行：積極公民系列徽章，最多 4 個。",
-      "en": "Wearer’s left sleeve row 7: Active Citizen badges, max 4.",
-      "sources": [
-        {
-          "ref": "PPT",
-          "page": "22"
-        }
-      ]
+      "sash": {
+        "max": 16,
+        "min": 12,
+        "edge": "red"
+      }
     },
     "proposalSleeveR": {
       "part": "sleeve",
@@ -11323,6 +11345,38 @@
         {
           "ref": "PPT",
           "page": "10"
+        }
+      ]
+    },
+    "scoutSleeveLCircles": {
+      "id": "scoutSleeveLCircles",
+      "part": "sleeve",
+      "side": "left",
+      "honeycomb": {
+        "aboveCuffSeamCm": 0.5,
+        "rows": [
+          3,
+          2,
+          3
+        ],
+        "spacingCm": 0.1,
+        "pitch": 0.75,
+        "topFirst": true,
+        "overflowCm": 1.5
+      },
+      "layers": [
+        {
+          "id": "circle",
+          "gapCm": 0,
+          "max": 8
+        }
+      ],
+      "zh": "穿著者左袖第六、七行：世界童軍組織推行及積極公民系列圓章，最多合共八個；按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
+      "en": "Wearer’s left sleeve rows 6–7: up to eight WOSM and Active Citizenship round badges; V3 p.22’s photo packs them tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "22"
         }
       ]
     }

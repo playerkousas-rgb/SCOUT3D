@@ -504,15 +504,15 @@ export function placeRegionBadge(list) {
   const TOP_GAP = 1.0;  // 特區章頂 同 最高其他章頂 之間嘅空隙
   const STACK_GAP = 0.4; // 左胸各行之間嘅空隙（特區章 → 香港章 → 服務年星 → 袋蓋）
 
-  // 建議規則嘅 pocketL 明確標記 preserveRows：同一 slot/layer（尤其係服務年星）
-  // 係一整行，唔可以因為特區章要排喺上面就逐粒直排。現行規則冇呢個標記，
-  // 會保留原有、已鎖定嘅擺位邏輯。
+  // 建議規則嘅 pocketL 明確標記 preserveRows：同一 slot/layer 係一整行，唔可以因為
+  // 特區章要排喺上面就逐粒直排。服務年星同樣由手冊指定為橫排；它在現在規則沒有
+  // proposal marker，仍必須保留為一行，不能被這個「胸前由上而下」修正拆成直行。
   const stack = list
     .filter(
       (p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up' && (p.stackCol || p.slot?.def?.side === 'left'),
     )
     .sort((a, b) => b.y - a.y);
-  const preserveRows = stack.some((p) => p.slot?.def?.preserveRows);
+  const preserveRows = stack.some((p) => p.slot?.def?.preserveRows || p.slot?.layer === 'stars');
 
   // 第一步：特區章位置 —— 章頂要高過「所有」章（左右胸都計）
   const allOthers = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
@@ -528,7 +528,9 @@ export function placeRegionBadge(list) {
     // 橫向座標、尺寸同相互距離。唔會為咗塞位置縮細或拆散成直行。
     const groups = new Map();
     for (const p of stack) {
-      const row = p.slot?.def?.preserveRows ? `slot:${p.slot.name}:${p.slot.layer}` : `badge:${p.key}`;
+      // 服務年星（stars）在現在／建議兩套資料都必須橫排；其他現在章仍沿用既有直疊。
+      const grouped = p.slot?.def?.preserveRows || p.slot?.layer === 'stars';
+      const row = grouped ? `slot:${p.slot.name}:${p.slot.layer}` : `badge:${p.key}`;
       groups.set(row, [...(groups.get(row) ?? []), p]);
     }
     const rows = [...groups.values()]
@@ -586,11 +588,28 @@ export function placeRegionBadge(list) {
 }
 
 /**
- * v24 專章帶（綱要 P.15–16）：有 sash 嘅 slot，按 rank（教導 → 服務 → 技能 → 興趣）頭 sash.max（16）個章
- * 改戴喺專章帶前面（上身、轉 rotZ）；第 17 個起留喺袖（arrangeSlot 再排、超出 max 唔顯示）。
+ * 一條規則可指定一個有章帶的袖位。童軍是專科章；建議幼童軍則是活動／世界／
+ * 積極公民章。`layers`（如有）限制哪些行可以上帶，讓核心範疇章留在左袖。
  */
+export function badgeSashSlot(rules) {
+  for (const [id, def] of Object.entries(rules?.slots ?? {})) {
+    if (!def.sash) continue;
+    const badges = (rules.badges ?? []).filter((b) => b.anchor?.slot === id && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)));
+    if (badges.length) return { id, def, badges };
+  }
+  return null;
+}
+
+/** 有章帶的可選章數（有 choices 的章只計現時揀咗的款式）。 */
+export const sashOnCount = (rules, state = {}) => {
+  const sash = badgeSashSlot(rules);
+  return sash ? sash.badges.filter((b) => state[b.id] && state[b.id] !== 'none').length : 0;
+};
+
+/** v24 專章帶／建議幼童軍黃邊章帶：按 rank 頭 sash.max 個章改戴喺帶前面。 */
 export function onSash(list) {
-  const mine = list.filter((p) => p.slot?.def?.sash && p.slot.geo?.sash).sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
+  const eligible = (p) => p.slot?.def?.sash && p.slot.geo?.sash && (!p.slot.def.sash.layers || p.slot.def.sash.layers.includes(p.slot.layer));
+  const mine = list.filter(eligible).sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
   if (!mine.length) return list;
   const S = mine[0].slot.geo.sash;
   const n = Math.min(mine[0].slot.def.sash.max, S.slots.length);
@@ -605,10 +624,7 @@ export function onSash(list) {
   return list.map((p) => moved.get(p.key) ?? p);
 }
 
-/** v24 專章帶有冇戴：規則有 sash 嘅 slot、揀咗、整齊制服（唔著毛衣、唔係學校運動上衣）（綱要 P.15 第 4.2 項） */
-// 專科徽章 slot 由該章實際使用的 anchor 決定。現行童軍是 profL；建議版童軍改用
-// scoutSleeveL2，並不提供專章帶。不能在 UI 或計數邏輯寫死 profL，否則載入建議 JSON
-// 會在 render 時讀取 undefined.sash。
+/** v24 專科徽章 slot 由實際 anchor 決定，不能假定每套規則都有 current 的 profL。 */
 export function proficiencySlot(rules) {
   const badge = rules.badges?.find((b) => b.group === 'proficiency' && b.anchor?.slot);
   const id = badge?.anchor?.slot;
@@ -618,9 +634,10 @@ export function proficiencySlot(rules) {
 
 // v24c：綱要 P.15 第 4.1 項 —— 考獲十二個專科徽章先可以用專章帶（state = 而家開咗嘅章；sash.min）
 export const profOn = (rules, state = {}) => rules.badges.filter((b) => b.group === 'proficiency' && state[b.id] && state[b.id] !== 'none').length;
+/** 有章帶的規則、整齊制服、並達到該規則指定的最低已選章數才會畫出章帶。 */
 export const sashActive = (rules, outfit, state = {}) => {
-  const prof = proficiencySlot(rules);
-  return !!(prof?.def.sash && outfit.sash && !outfit.sweater && !outfit.school && profOn(rules, state) >= (prof.def.sash.min ?? 0));
+  const sash = badgeSashSlot(rules);
+  return !!(sash && outfit.sash && !outfit.sweater && !outfit.school && sashOnCount(rules, state) >= (sash.def.sash.min ?? 0));
 };
 
 /** v24：有幾多個專科徽章顯示唔到（袖 max + 專章帶 max 之外） */
