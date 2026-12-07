@@ -11,6 +11,7 @@
 // 但 UI 行為（有冇 render 到、render 出咩）一律由呢個檔做準。
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadUi, render, ids, labelledbyRefs } from './_render.mjs';
 
 const SECTIONS = ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader'];
@@ -25,6 +26,7 @@ await ui.loadAllRules();
 const R = (id) => ui.rulesFor(id);
 // 第 13 項之後，預設徽章狀態係「該支部載入時」計出嚟（同 app 一樣嘅函數）
 const B = (id) => ui.badgeDefaultsFor(id, R(id));
+const PROPOSED_SCOUT = JSON.parse(readFileSync(new URL('../compare/rules-new/scout_rules_v1.0.json', import.meta.url), 'utf8'));
 const el = React.createElement;
 const wrap = (lang, node) => render(el(ui.LangProvider, null, node), { lang });
 
@@ -82,6 +84,28 @@ test('六個支部嘅徽章分頁：中英都 render 得出、冇漏翻譯、ari
       assertAriaRefs(html, where);
     }
   }
+});
+
+test('建議童軍徽章分頁可真實 render：專科章 slot 改為 scoutSleeveL2 時不會讀取 profL.sash', async () => {
+  const html = await wrap(
+    'zh',
+    el(ui.BadgesTab, {
+      rules: PROPOSED_SCOUT,
+      section: 'scout',
+      // 模擬用戶在現行童軍開啟專章帶後，再轉到不設專章帶的建議版。
+      outfit: { ...ui.DEFAULT_OUTFITS.scout, sash: true },
+      setOutfit: noop,
+      badges: B('scout'),
+      setBadges: noop,
+      picks: ui.DEFAULT_PICKS,
+      setPicks: noop,
+      selected: null,
+      onPick: noop,
+    }),
+  );
+  assert.ok(html.includes('actgrid__btn'), '建議童軍仍須顯示專科章格仔');
+  assertCleanText(html, 'BadgesTab/proposal-scout/zh');
+  assertAriaRefs(html, 'BadgesTab/proposal-scout/zh');
 });
 
 test('幼童軍活動徽章同童軍專科徽章：格仔數同分組都 render 到', async () => {
