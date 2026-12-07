@@ -3,7 +3,7 @@ import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
 import { loadNewRules } from './data/newRules.js';
-import { shownReason, ribbonsOn, profOverflow, sashActive, proficiencySlot, badgeSashSlot } from './three/badgeLayout.js';
+import { shownReason, ribbonsOn, profOverflow, sashActive, sashOnCount, proficiencySlot, badgeSashSlot } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
 import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
@@ -828,15 +828,25 @@ export function BadgesTab({ rules, comparisonRules = null, onEnableAll = null, s
 }
 
 /** 章帶開關由資料定義：建議幼童軍黃邊帶和童軍紅邊帶共用這個安全的側欄控制。 */
-function SashControl({ rules, outfit, setOutfit }) {
+function SashControl({ rules, outfit, badges, setOutfit }) {
   const { lang, t } = useLang();
   const sash = badgeSashSlot(rules);
   if (!sash || !setOutfit) return null;
   const yellow = sash.def.sash.edge === 'yellow';
+  const automatic = sash.def.sash.autoEquip === true;
+  const automaticEligible = automatic && sashOnCount(rules, badges) >= (sash.def.sash.min ?? 0);
+  const active = sashActive(rules, outfit, badges);
   return (
     <>
-      <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
-      {outfit.sash && outfit.sweater && <p className="muted">{t('badges.sashSweater')}</p>}
+      {automatic ? (
+        <>
+          <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={active} disabled />
+          <p className="muted">{t('badges.sashAuto')}</p>
+        </>
+      ) : (
+        <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
+      )}
+      {outfit.sweater && (outfit.sash || automaticEligible) && <p className="muted">{t('badges.sashSweater')}</p>}
       {yellow && rules.proposal?.overflowNote && <p className="muted">{pick(lang, rules.proposal.overflowNote)}</p>}
     </>
   );
@@ -861,7 +871,7 @@ function ActivityGrid({ rules, list, badges, set, outfit, setOutfit }) {
     <details className="awards extras" open={n > 0}>
       <summary className="h3">{t('badges.activity')}</summary>
       <p className="occasion__note">{t('badges.activityNote')}</p>
-      <SashControl rules={rules} outfit={outfit} setOutfit={setOutfit} />
+      <SashControl rules={rules} outfit={outfit} badges={badges} setOutfit={setOutfit} />
       <p className="muted">{t('badges.activityCount').replace('{n}', n).replace('{max}', max)}</p>
       {(rules.areas || []).map((a) => {
         const items = list.filter((b) => b.area === a.id);

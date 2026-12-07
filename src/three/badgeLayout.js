@@ -111,6 +111,9 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
       // 例如童軍社區參與章：固定喺左袖較低位置，同時為專章格預留空位，
       // 免得急救／拯溺章同社參章印喺同一塊布面。
       ...(a.clearSlot ? { clearSlot: a.clearSlot, clearGapCm: a.clearGapCm } : {}),
+      // Current Scout 的海、空、香港青年獎勵計劃一行在專科格上方；
+      // 只有這些章真的顯示時才移除相撞的舊制專科格。
+      ...(a.clearBelowSlot ? { clearBelowSlot: a.clearBelowSlot, clearBelowGapCm: a.clearBelowGapCm } : {}),
     };
     const sx = a.side === 'left' ? 1 : -1;
     const withArt = (b.choices || []).filter((c) => c.art);
@@ -646,7 +649,11 @@ export const profOn = (rules, state = {}) => rules.badges.filter((b) => b.group 
 /** 有章帶的規則、整齊制服、並達到該規則指定的最低已選章數才會畫出章帶。 */
 export const sashActive = (rules, outfit, state = {}) => {
   const sash = badgeSashSlot(rules);
-  return !!(sash && outfit.sash && !outfit.sweater && !outfit.school && sashOnCount(rules, state) >= (sash.def.sash.min ?? 0));
+  // The proposed Cub yellow-edged sash is worn automatically as soon as an
+  // eligible overflow badge is selected.  Existing/manual Scout sashes retain
+  // their explicit outfit switch.
+  const automatic = sash?.def?.sash?.autoEquip === true;
+  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && sashOnCount(rules, state) >= (sash.def.sash.min ?? 0));
 };
 
 /** v24：有幾多個專科徽章顯示唔到（袖 max + 專章帶 max 之外） */
@@ -826,6 +833,24 @@ export function arrangeSlots(list) {
     }
     if (shift <= 0 || !blocked.length) continue;
     for (const item of blocked) moved.set(item.key, { ...item, v: Math.round((item.v - shift) * 100) / 100 });
+  }
+
+  // Current Scout：海、空、香港青年獎勵計劃係左袖最高一行。現行專科格
+  // 原本由袖口一路排到肩膊；選中這一行時，移除只有同它重疊的最頂格，
+  // 而不是推動／重排其餘鎖定的現行位置。這一步必須在社區參與章的
+  // clearance 後進行，避免該章的既有防撞調整把專科格推回最高一行。
+  for (const p of list) {
+    if (!p.clearBelowSlot || gone.has(p.key)) continue;
+    const clear = moved.get(p.key) ?? p;
+    if (clear.mount !== 'l' && clear.mount !== 'r') continue;
+    const clearanceBottom = clear.v + clear.h / 2 + (clear.clearBelowGapCm ?? 0);
+    for (const item of list) {
+      if (item.slot?.name !== clear.clearBelowSlot || gone.has(item.key)) continue;
+      const placed = moved.get(item.key) ?? item;
+      if (placed.mount !== clear.mount || placed.v - placed.h / 2 >= clearanceBottom) continue;
+      gone.add(item.key);
+      moved.delete(item.key);
+    }
   }
 
   return list.filter((p) => !gone.has(p.key)).map((p) => moved.get(p.key) ?? p);

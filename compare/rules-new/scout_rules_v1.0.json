@@ -10646,13 +10646,13 @@
       "group": "extra",
       "zh": {
         "name": "航空活動徽章（空勤員章）",
-        "place": "穿著者左袖上方，香港青年獎勵計劃獎章前面一側、低半個章（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行前方（簡報第 22 頁）。",
         "quote": "「空勤員章課程」分為初級空勤員章、中級空勤員章及高級空勤員章三個階段課程，為深資童軍成員提供全面而富趣味的航空培訓。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Air Activity Badge (Aircrew Badge)",
-        "place": "Upper wearer's left sleeve, beside the HKAYP Award towards the front, half a badge lower (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, towards the front (V3 p.22).",
         "quote": "The Aircrew Syllabus has three stages — Elementary, Intermediate and Advanced Aircrew Badge — giving Venture Scouts comprehensive and enjoyable aviation training.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10771,8 +10771,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -10782,13 +10782,13 @@
       "group": "extra",
       "zh": {
         "name": "海上活動徽章",
-        "place": "穿著者左袖上方，香港青年獎勵計劃獎章後面一側、低半個章（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行後方（簡報第 22 頁）。",
         "quote": "「童軍標準艇課程（深資童軍支部課程）」分為水手長章（三級童軍標準艇證書）、副舵手章（四級童軍標準艇證書）及舵手章（五級童軍標準艇證書）三個階段課程。如由童軍支部成員晉升為深資童軍支部成員，並已考獲三級童軍標準艇證書，在晉升為深資童軍支部成員後，可直接佩戴深資童軍水手長章。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Sea Activity Badge",
-        "place": "Upper wearer's left sleeve, beside the HKAYP Award towards the back, half a badge lower (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, towards the back (V3 p.22).",
         "quote": "The Scout Standard Boat Syllabus (Venture Scout Section) has three stages: Boatswain (Level 3 certificate), Coxswain's Mate (Level 4) and Coxswain (Level 5). A Scout who already holds the Level 3 certificate may wear the Venture Scout Boatswain Badge directly after moving up.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10804,7 +10804,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 2,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -10907,8 +10907,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -10918,13 +10918,13 @@
       "group": "extra",
       "zh": {
         "name": "香港青年獎勵計劃獎章",
-        "place": "穿著者左袖上方中央最高位置（深資童軍議會「左袖」附圖）。",
+        "place": "穿著者左袖第一行中央（簡報第 22 頁）。",
         "quote": "佩戴在制服恤衫左袖上方中央位置。假若與深資童軍急救章一起佩戴，獎章在其下方位置。童軍、深資童軍及樂行童軍假若曾考獲不同等級的獎章，只可佩戴最高等級的一個。",
         "conditions": "只戴最高嗰個（銅、銀、金）。"
       },
       "en": {
         "name": "Hong Kong Award for Young People",
-        "place": "Top centre of the upper wearer's left sleeve (Venture Scout Council “left sleeve” graphic).",
+        "place": "Wearer’s left sleeve row 1, in the centre (V3 p.22).",
         "quote": "Worn at the upper centre of the left sleeve; with the Venture Scout First Aid Badge it goes below it. Members holding awards of different levels wear only the highest.",
         "conditions": "Highest only (Bronze, Silver, Gold)."
       },
@@ -10940,7 +10940,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 3,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -11039,8 +11039,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 2 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 2 of the left sleeve."
+        "zh": "簡報將此章放在童軍左袖第一行（第 22 頁）。",
+        "en": "The deck places this badge in the Scout left-sleeve first row (p.22)."
       }
     },
     {
@@ -11261,8 +11261,8 @@
           "spacingCm": 0.4
         }
       ],
-      "zh": "穿著者左袖第一行：海、空及香港青年獎勵計劃徽章（簡報 p.22）。",
-      "en": "Wearer’s left sleeve row 1: sea, air and HKAYP badges (deck p.22).",
+      "zh": "穿著者左袖第一行（由前至後）：空、香港青年獎勵計劃、海上活動徽章（簡報 p.22）。",
+      "en": "Wearer’s left sleeve row 1, front to back: air activity, HKAYP, then sea activity badges (deck p.22).",
       "sources": [
         {
           "ref": "PPT",

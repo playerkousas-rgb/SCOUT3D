@@ -2400,7 +2400,7 @@
     {
       "id": "worldScout",
       "required": false,
-      "side": "left",
+      "side": "right",
       "group": "extra",
       "zh": {
         "name": "寰宇童軍章",
@@ -2424,11 +2424,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row6",
-        "rank": 1,
-        "side": "left",
-        "measured": false
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 6,
+        "side": "right",
+        "measured": true
       },
       "sources": [
         {

@@ -2762,7 +2762,7 @@
     {
       "id": "worldScout",
       "required": false,
-      "side": "left",
+      "side": "right",
       "group": "extra",
       "zh": {
         "name": "寰宇童軍章",
@@ -2786,11 +2786,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row4",
+        "slot": "sleeveR",
+        "layer": "row",
         "rank": 1,
-        "side": "left",
-        "measured": false
+        "side": "right",
+        "measured": true
       },
       "sources": [
         {

@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { placeFor, visible, sashActive } from '../src/three/badgeLayout.js';
+import { layout, sashLayout } from '../src/three/body.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const proposal = (section) => load(`../compare/rules-new/${section}_rules_v1.0.json`);
@@ -197,7 +198,10 @@ test('建議童軍的第六、七行圓章各自上限四個，按相片交錯�
   const wosm = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar'];
   const citizen = ['citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency'];
   const ids = [...wosm, ...citizen];
-  const state = Object.fromEntries(ids.map((id) => [id, true]));
+  // Use the same state as the comparison panel's “enable all” action: circular
+  // rows must still survive as two logical rows when every middle proficiency
+  // badge is present.
+  const state = allOn(rules);
   const circles = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true })
     .filter((item) => ids.includes(item.id))
     .sort((a, b) => a.v - b.v || a.u - b.u);
@@ -230,6 +234,42 @@ test('建議童軍第二行緊貼第一行下方，不再從袖口倒排而撞�
   assert.ok(Math.abs(row2Top - row1Bottom) <= 0.01, `第二行必須貼住第一行（row 1 bottom ${row1Bottom}; row 2 top ${row2Top}）`);
 });
 
+test('現在與建議童軍的左袖最高行均依航空、香港青年獎勵計劃、海上活動次序排列', () => {
+  const state = { airCrew: 'advanced', hkayp: 'gold', seaBadge: 'coxswain' };
+  for (const [kind, rules] of [['現在', current('scout')], ['建議', proposal('scout')]]) {
+    const shown = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true });
+    const top = shown
+      .filter((item) => ['airCrew', 'hkayp', 'seaBadge'].includes(item.id))
+      .sort((a, b) => a.u - b.u);
+    assert.deepEqual(top.map((item) => item.id), ['airCrew', 'hkayp', 'seaBadge'], `${kind}第一行必須由前至後為航空、香港青年獎勵計劃、海上活動`);
+    assert.ok(top.every((item) => item.slot?.name === 'scoutSleeveL1'), `${kind}三枚最高章必須共用左袖第一行`);
+    assert.ok(top.every((item) => item.v === top[0].v), `${kind}三枚最高章必須同一高度`);
+  }
+
+  // Current Scout's old proficiency grid remains its own layout.  When the new
+  // upper row is selected, only the cells that would cover it are suppressed.
+  const currentRules = current('scout');
+  const full = visible(placeFor(currentRules, structuredClone(outfit)), { ...allOn(currentRules) }, { invested: true });
+  const topBottom = Math.max(...full.filter((item) => ['airCrew', 'hkayp', 'seaBadge'].includes(item.id)).map((item) => item.v + item.h / 2));
+  for (const prof of full.filter((item) => item.slot?.name === 'profL')) {
+    assert.ok(prof.v - prof.h / 2 >= topBottom, `${prof.id} 不可同現在童軍最高行重疊`);
+  }
+});
+
+test('建議深資及樂行的世界童軍組織／積極公民圓章維持目前右袖位置', () => {
+  const circularSeries = ['worldScout', 'earthTribe', 'plasticTide', 'natureChampions', 'goSolar', 'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen', 'citizenEm', 'citizenNsa'];
+  for (const section of ['venture', 'rover']) {
+    for (const id of circularSeries) {
+      const oldBadge = current(section).badges.find((item) => item.id === id);
+      const newBadge = proposal(section).badges.find((item) => item.id === id);
+      assert.ok(oldBadge && newBadge, `${section}/${id} 必須保留在兩套規則`);
+      assert.deepEqual(newBadge.anchor, oldBadge.anchor, `${section}/${id} 並非 V3 列明移位項目`);
+      const shown = visible(placeFor(proposal(section), structuredClone(outfit)), { [id]: true }, { invested: true });
+      assert.equal(one(shown, id).mount, 'r', `${section}/${id} 必須仍在右袖`);
+    }
+  }
+});
+
 test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
   const scout = proposal('scout');
   assert.deepEqual(scout.slots.scoutSleeveL2.sash, { max: 16, min: 12, edge: 'red' });
@@ -241,12 +281,29 @@ test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，�
 
   const cub = proposal('cub');
   assert.equal(cub.slots.proposalSleeveL.sash.edge, 'yellow');
+  assert.equal(cub.slots.proposalSleeveL.sash.autoEquip, true, '建議幼童軍黃邊章帶必須由規則指定為自動佩戴');
   const cubState = { coreSkills: 'gold', actCamper: true, earthTribe: true };
-  assert.equal(sashActive(cub, sashOutfit, cubState), true, '建議幼童軍有已選可上帶徽章時必須可戴黃邊章帶');
-  const cubShown = visible(placeFor(cub, sashOutfit), cubState, { invested: true, sash: true });
-  assert.ok(cubShown.some((item) => item.id === 'actCamper' && item.onSash), '興趣範疇章要上黃邊章帶');
-  assert.ok(cubShown.some((item) => item.id === 'earthTribe' && item.onSash), '世界童軍組織章要上黃邊章帶');
+  const cubOutfit = { ...outfit, sash: false };
+  assert.equal(sashActive(cub, cubOutfit, cubState), true, '建議幼童軍有已選可上帶徽章時，毋須手動開啟制服章帶');
+  const cubShown = visible(placeFor(cub, cubOutfit), cubState, { invested: true, sash: sashActive(cub, cubOutfit, cubState) });
+  assert.ok(cubShown.some((item) => item.id === 'actCamper' && item.onSash), '興趣範疇章要自動上黃邊章帶');
+  assert.ok(cubShown.some((item) => item.id === 'earthTribe' && item.onSash), '世界童軍組織章要自動上黃邊章帶');
   assert.ok(cubShown.some((item) => item.id === 'coreSkills' && !item.onSash), '核心範疇章必須留在左袖第一行');
+
+  // Compare mode's all-enable action chooses all eligible Cub badges.  The first
+  // 16 must retain their sash-layout coordinates instead of falling back to a
+  // sleeve/torsopatch position outside the diagonal sash.
+  const allCub = allOn(cub);
+  const allCubShown = visible(placeFor(cub, cubOutfit), allCub, { invested: true, sash: sashActive(cub, cubOutfit, allCub) });
+  const onYellowSash = allCubShown.filter((item) => item.onSash);
+  const geometry = sashLayout(layout('boy', 'cub'));
+  assert.equal(onYellowSash.length, 16, '全章開啟時黃邊章帶最多承載十六枚章');
+  for (const item of onYellowSash) {
+    const slot = geometry.slots[item.sashIndex];
+    assert.ok(slot, `${item.id} 必須有一個章帶格位`);
+    assert.deepEqual([item.x, item.y, item.z], [slot.x, slot.y, geometry.z], `${item.id} 必須貼在其章帶格位`);
+    assert.equal(item.rot[2], geometry.rotZ, `${item.id} 必須跟隨章帶角度`);
+  }
 });
 
 test('童軍社區參與章按 P013/23 在現在及建議規則提供', () => {
