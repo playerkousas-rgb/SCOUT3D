@@ -11219,13 +11219,13 @@
       "group": "extra",
       "zh": {
         "name": "童軍社區參與章",
-        "place": "穿著者左袖，置於海、空及香港青年獎勵計劃徽章下方的中央空位；四周專科章不可重疊。",
+        "place": "穿著者左袖，固定於海、空及香港青年獎勵計劃徽章下方的中央位置；建議版第二至五行的專科章按來源相片可與此章重疊。",
         "quote": "童軍、深資童軍及樂行童軍的社區參與章統一佩戴在左袖、拯溺布章或急救章下方，直徑縮小為 4 厘米。",
         "conditions": "按童軍總會社區參與章計劃的要求考獲。"
       },
       "en": {
         "name": "Scout Community Involvement Badge",
-        "place": "Wearer’s left sleeve, centred in the open space below the Sea, Air and HKAYP badges; it must not overlap the surrounding specialty badges.",
+        "place": "Wearer’s left sleeve, fixed below the Sea, Air and HKAYP badges; in the proposal, source-photo specialty rows may overlap this badge.",
         "quote": "The Community Involvement Badge for Scouts, Venture Scouts and Rover Scouts is worn on the left sleeve below the Life Saving Badge or First Aid Badge, reduced to 4 cm in diameter.",
         "conditions": "Earn it under the Scout Association Community Involvement Badge scheme."
       },
@@ -11266,8 +11266,8 @@
         ]
       },
       "modelNote": {
-        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；附圖的菱形格顯示綠色童軍社區參與章置於首組海／空／香港青年獎勵計劃徽章下方中央空位。模型以章頂離肩 6.2 厘米（中心 8.2 厘米）定位，保留與四周徽章的可見空隙。",
-        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, at 4 cm diameter. The supplied diamond-grid diagram places the green Scout Community badge in the central gap below the Sea/Air/HKAYP group. The model uses a 6.2 cm top edge (8.2 cm centre) from the shoulder and preserves a visible gap around it."
+        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；模型固定章頂離肩 6.2 厘米（中心 8.2 厘米）。建議版沿用這個固定社區章位置；第 22 頁相片的二、三、二、三專科行按原來源高度上推，容許與社區章重疊，不會為清出空位而移動、縮小或刪除任何章。",
+        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, at 4 cm diameter. The model fixes its top edge at 6.2 cm (8.2 cm centre) from the shoulder. The proposal retains that Community position while moving the p.22 2, 3, 2, 3 specialty field back up to its source height; those specialties may overlap Community rather than moving, shrinking, or dropping either badge."
       },
       "sweater": false
     }
@@ -11430,20 +11430,16 @@
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
-          1,
-          2
+          3
         ],
         "rowOffsetsCm": [
-          0,
-          2.6
+          0
         ],
         "columnCentersCm": [
           [
-            0
-          ],
-          [
-            2.55,
-            -2.55
+            5.1,
+            0,
+            -5.1
           ]
         ],
         "spacingCm": 0.1,
@@ -11452,8 +11448,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖第一組：空、香港青年獎勵計劃及海徽章按來源相片的頂部一枚、下方兩枚菱形位置排列。三個優先位置均保留與普通專科章相同的 5 厘米章面。",
-      "en": "Wearer’s left-sleeve first group: Air, HKAYP and Sea follow the source photo’s one-at-the-crown, two-below diamond positions. These priority placements retain the same 5 cm badge face as ordinary Scout specialties.",
+      "zh": "穿著者左袖第一行：空勤員、香港青年獎勵計劃及海上活動徽章按來源相片的同一橫行、由前至後排列。三個優先位置均保留與普通專科章相同的 5 厘米章面。",
+      "en": "Wearer’s left-sleeve first row: Air, HKAYP and Sea follow the source photo as one row, front to back. These priority placements retain the same 5 cm badge face as ordinary Scout specialties.",
       "sources": [
         {
           "ref": "PPT",
@@ -11465,7 +11461,7 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 8.5,
+      "fromShoulderCm": 6.4,
       "layers": [
         {
           "id": "diamond",
@@ -11514,8 +11510,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖第二至五行：教導、服務、技能及興趣組普通專科章，按來源相片的二、三、二、三菱形格排列，合共最多十枚並保留原有 5 厘米尺寸。中央社區參與章位於上方留出的空格，不與這些章重疊。放不下的已選專科章才移到紅邊章帶；章帶只保留相片可見的緊密幾何，不把任意徽章宣稱為來源分類。",
-      "en": "Wearer’s left-sleeve rows 2–5: Instructor, Service, Pursuit and Interest specialties follow the source photo’s 2, 3, 2, 3 diamond field, ten at native 5 cm size. The Community Involvement Badge uses the reserved gap above it and does not overlap these badges. Only selected specialty overflow transfers to the red-edged sash; its compact source-photo geometry never invents a source category for a badge.",
+      "zh": "穿著者左袖第二至五行：教導、服務、技能及興趣組普通專科章，按來源相片的二、三、二、三菱形格排列，合共最多十枚並保留原有 5 厘米尺寸。此字段回到來源相片緊接首行的位置；固定的社區參與章不讓位，來源相片容許專科章與它重疊。放不下的已選專科章才移到紅邊章帶；章帶只保留相片可見的緊密幾何，不把任意徽章宣稱為來源分類。",
+      "en": "Wearer’s left-sleeve rows 2–5: Instructor, Service, Pursuit and Interest specialties follow the source photo’s 2, 3, 2, 3 diamond field, ten at native 5 cm size. This field returns to its source height directly beneath row 1; the fixed Community badge does not make it move, and the source layout permits specialty overlap with it. Only selected specialty overflow transfers to the red-edged sash; its compact source-photo geometry never invents a source category for a badge.",
       "sources": [
         {
           "ref": "PPT",
@@ -11776,8 +11772,8 @@
     },
     "missing": [],
     "modelNote": {
-      "zh": "童軍來源相片的海／空／香港青年獎勵計劃徽章與普通專科徽章同為 5 厘米，按頂部一枚、下方兩枚的優先位置排列；綠色社區參與章保留在下方中央空位。世界童軍組織及積極公民圓章保留左袖兩行各四個位置；只有超出該行的已選章才移到紅邊專章帶，並按來源次序排版。",
-      "en": "The Scout source photo gives Air, HKAYP and Sea the same 5 cm face as ordinary specialties, placed as one at the crown and two below; the green Community badge remains in the central gap beneath them. WOSM and Active Citizen round badges retain two left-sleeve rows of four; only selected overflow moves to the red-edged sash in source order."
+      "zh": "童軍建議來源相片把空勤員、香港青年獎勵計劃及海上活動徽章放在同一首行，並保留原有 5 厘米章面；二、三、二、三專科字段已按來源高度上推，固定社區參與章不移位，容許與專科章重疊。世界童軍組織及積極公民圓章保留左袖兩行各四個位置；只有超出所屬四章行的已選圓章才自動戴到紅邊專章帶，並按來源次序排版。",
+      "en": "The proposed Scout source photo places Air, HKAYP and Sea in one first row, each retaining its 5 cm face. The 2, 3, 2, 3 specialty field has been moved back up to its source height; the fixed Community badge does not move, and specialty overlap with it is permitted. WOSM and Active Citizen round badges retain two left-sleeve rows of four; only selected circles beyond their own four-badge row automatically transfer to the red-edged sash in source order."
     }
   }
 }
