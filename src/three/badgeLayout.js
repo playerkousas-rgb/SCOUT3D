@@ -753,13 +753,17 @@ export function arrangeSlot(items, others) {
     if (H.layerRows) {
       const cap = Math.max(...byLayer.map(({ list }) => list.length));
       const k = Math.min(1, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
-      byLayer.forEach(({ list }, r) => {
-        // The printed art crops differ by a few pixels; one named row still
-        // needs one common centreline rather than visibly stepping within it.
+      let previous = null;
+      byLayer.forEach(({ list }) => {
+        // A named Figure-4 row has one common centreline even where artwork
+        // crops differ. Derive each next centreline from the preceding row,
+        // rather than from an absolute row index, to avoid a central gap.
         const rowH = Math.max(...list.map((p) => p.h * k));
-        const v = fromShoulder
-          ? geo.start + rowH / 2 + r * (pitch * rowH + s)
-          : geo.cuffSeam - H.aboveCuffSeamCm - rowH / 2 - r * (pitch * rowH + s);
+        const v = previous == null
+          ? (fromShoulder ? geo.start + rowH / 2 : geo.cuffSeam - H.aboveCuffSeamCm - rowH / 2)
+          : (fromShoulder
+            ? previous.v + pitch * (previous.h + rowH) / 2 + s
+            : previous.v - pitch * (previous.h + rowH) / 2 - s);
         list.forEach((p0, j) => {
           const w = Math.round(p0.w * k * 100) / 100;
           const h = Math.round(p0.h * k * 100) / 100;
@@ -767,6 +771,7 @@ export function arrangeSlot(items, others) {
           const off = ((c - 1) / 2 - j) * (w + s); // + = 近前面
           kept.push({ ...p0, w, h, u: geo.frontSign * off, v: Math.round(v * 100) / 100 });
         });
+        previous = { v, h: rowH };
       });
       clipAtCuff();
       return { kept, dropped };

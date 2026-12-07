@@ -100,11 +100,12 @@ test('左袖排序：教導組喺最上面一行、近前面先；之後服務�
   assert.ok(!byArea('interest').some((b) => shownIds.has(b.id)), '興趣組排最後，放唔落');
 });
 
-test('只揀 2 個：同一行由肩膊方向開始，近前面先，不再在袖中央留白', () => {
+test('只揀 2 個：同一行、喺袖口縫線上面（由袖口排起），近前面先', () => {
   const list = sleeveOf(show(on(byArea('service').slice(0, 2))));
   assert.equal(list.length, 2);
   assert.equal(list[0].v, list[1].v);
-  for (const p of list) assert.ok(Math.abs(p.v - p.h / 2 - 2) < 0.02, '沒有社參章時由肩膊下 2 cm 開始');
+  const face = sleeveFace('boy', 'scout');
+  for (const p of list) assert.ok(Math.abs(p.v + p.h / 2 - (face.cuffSeam - 0.4)) < 0.02);
   const first = list.find((p) => p.id === byArea('service')[0].id);
   assert.ok(first.u < 0, '第一個近前面（左袖 u − = 前）');
 });

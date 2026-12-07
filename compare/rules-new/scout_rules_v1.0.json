@@ -11096,8 +11096,8 @@
         ]
       },
       "modelNote": {
-        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。",
-        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges on the left sleeve. P013/23 gives no centimetre coordinate; the model uses the Figure 3 row order with a 5.5 cm shoulder offset pending an official dimensioned chart."
+        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。圖 4 的章可與本章重疊，不為避免重疊而留空。",
+        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges. P013/23 gives no centimetre coordinate; the 5.5 cm shoulder offset is a Figure-3 photo estimate pending an official dimensioned chart. Figure-4 badges may overlap it; no blank is reserved to avoid that overlap."
       },
       "sweater": false
     }
@@ -11272,11 +11272,12 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
+      "fromShoulderCm": 4.5,
       "layers": [
         {
           "id": "instructor",
           "gapCm": 0,
-          "max": 3
+          "max": 2
         },
         {
           "id": "service",
@@ -11286,7 +11287,7 @@
         {
           "id": "pursuit",
           "gapCm": 0,
-          "max": 3
+          "max": 2
         },
         {
           "id": "interest",
@@ -11297,16 +11298,19 @@
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
+          2,
+          3,
+          2,
           3
         ],
         "spacingCm": 0.1,
-        "pitch": 0.5,
+        "pitch": 0.25,
         "topFirst": true,
-        "layerRows": true,
-        "clipAtCuffWhenBelowBadge": true
+        "overflowCm": 3,
+        "layerRows": true
       },
-      "zh": "穿著者左袖第二至五行：教導、服務、技能、興趣組專章，各行最多三個，合共最多 10 個；有社區參與章時由其下方直接接續，沒有時緊貼第一行下方。菱形交錯排列，其餘按資格佩戴綠底紅邊專章帶。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor, Service, Pursuit and Interest proficiency badges, at most three per row and ten in total. They continue directly below the Community Involvement Badge when present, otherwise directly below row 1. Diamonds interlock; remaining qualified badges use the green sash with red edges.",
+      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，依次最多 2、3、2、3 個（合共最多 10 個），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。社區參與章按圖 3 可與這些章重疊，不預留空行。",
+      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, at most 2, 3, 2 and 3 respectively (10 total), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible. The Figure-3 Community Involvement Badge may overlap these badges; no empty row is reserved.",
       "sources": [
         {
           "ref": "PPT",
@@ -11318,8 +11322,6 @@
         "min": 12,
         "edge": "red"
       },
-      "belowBadge": "community",
-      "fallbackFromShoulderCm": 4.5,
       "maxTotal": 10
     },
     "proposalSleeveR": {
@@ -11369,13 +11371,15 @@
       "part": "sleeve",
       "side": "left",
       "honeycomb": {
+        "origin": "shoulder",
         "rows": [
+          4,
           4
         ],
         "spacingCm": 0.1,
-        "pitch": 0.5,
+        "pitch": 1,
         "topFirst": true,
-        "origin": "shoulder",
+        "overflowCm": 1.5,
         "layerRows": true
       },
       "layers": [
@@ -11390,8 +11394,8 @@
           "max": 4
         }
       ],
-      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。兩行各自獨立，並緊貼第二至五行的最後一枚專章；間距為相片估算，待官方尺寸圖確認。",
-      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). The two independent rows follow directly after the last proficiency badge from rows 2–5; spacing is a photo estimate pending an official dimensioned chart.",
+      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。第六、七行緊接第二至五行，完整行數為 3、2、3、2、3、4、4；間距為相片估算，待官方尺寸圖確認。",
+      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). Rows 6–7 follow rows 2–5 directly, completing the 3, 2, 3, 2, 3, 4, 4 layout; spacing is a photo estimate pending an official dimensioned chart.",
       "sources": [
         {
           "ref": "PPT",
@@ -11444,8 +11448,8 @@
       {
         "id": "r2345",
         "max": 10,
-        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章，每行最多 3 個，合共最多 10 個",
-        "en": "Rows 2–5: Instructor / Service / Pursuit / Interest proficiency badges, at most 3 per row and 10 in total",
+        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 每行 2、3、2、3 梅花間竹，合共最多 10 個",
+        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 2, 3, 2, 3 per row, 10 in total",
         "pages": [
           22
         ]
@@ -11523,12 +11527,12 @@
       "max": 16
     },
     "overflowNote": {
-      "zh": "超出第二至五行合共十個上限嘅專章按資格放專章帶；第六、七行各自最多四個。",
-      "en": "Proficiency badges beyond the ten across rows 2–5 use the proficiency sash when eligible; rows 6 and 7 each have their own maximum of four."
+      "zh": "超出第二至五行合共十個上限嘅專章，以及第六、七行超過四個嘅章，改放專章帶（第 23 頁）。",
+      "en": "Proficiency badges beyond the ten across rows 2–5, and any beyond four in rows 6–7, go on the proficiency sash (p.23)."
     },
     "note": {
-      "zh": "袖面闊 14 cm；專章及世界童軍／積極公民章的實際尺寸沿用已審核規則。第二至五行按教導、服務、技能、興趣分組，最多十個；第六、七行分別為世界童軍及積極公民，各自最多四個。間距是相片估算，待官方尺寸圖確認。",
-      "en": "The sleeve face is 14 cm wide; actual proficiency, WOSM and Active Citizenship badge sizes retain the reviewed rules. Rows 2–5 are grouped as Instructor, Service, Pursuit and Interest, max 10 in total; rows 6 and 7 are WOSM and Active Citizenship respectively, each max 4. Spacing is a photo estimate pending an official dimensioned chart."
+      "zh": "袖面闊 14 cm、專章 2.32 cm、世界童軍／積極公民章 3 cm。第二至五行用 2、3、2、3 梅花間竹（合共 10 個），係因為上下行要錯開、唔好擠埋，唔係「4 × 4 = 16」。",
+      "en": "Sleeve face is 14 cm wide; proficiency badges are 2.32 cm and WOSM/Active Citizen badges 3 cm. Rows 2–5 are staggered 2, 3, 2, 3 (10 in total) so successive rows interlock rather than pack four abreast — not 4 × 4 = 16."
     },
     "missing": []
   }
