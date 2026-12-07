@@ -1035,10 +1035,18 @@ export function arrangeSlot(items, others) {
       // explicit stagger keeps consecutive four-badge category rows tightly
       // interlocked instead of turning them into a loose rectangular grid.
       const stagger = H.stagger && r % 2 ? (unitW + s) / 2 : 0;
-      const off = ((c - 1) / 2 - j) * (unitW + s) + stagger; // + = 近前面
+      // A source diagram can state the centre of each visible diamond instead
+      // of relying on a generic cell grid.  Scout uses this for the one-over-
+      // two priority triangle and the Community-clearance field: the values
+      // preserve the native badge face and make the documented empty centre a
+      // real placement, rather than a renderer-scale workaround.
+      const sourceColumns = H.columnCentersCm?.[r % H.columnCentersCm.length];
+      const off = sourceColumns ? sourceColumns[j] : ((c - 1) / 2 - j) * (unitW + s) + stagger; // + = 近前面
+      const sourceRowOffset = H.rowOffsetsCm?.[r % H.rowOffsetsCm.length];
+      const rowOffset = sourceRowOffset ?? r * (pitch * unitH + s);
       const v = fromShoulder
-        ? geo.start + unitH / 2 + r * (pitch * unitH + s)
-        : geo.cuffSeam - H.aboveCuffSeamCm - unitH / 2 - r * (pitch * unitH + s);
+        ? geo.start + unitH / 2 + rowOffset
+        : geo.cuffSeam - H.aboveCuffSeamCm - unitH / 2 - rowOffset;
       kept.push({ ...p0, w, h, ...(H.scale != null ? { _honeycombSourceScaled: true } : {}), u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
     });
   } else {

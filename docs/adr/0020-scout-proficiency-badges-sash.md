@@ -2,7 +2,9 @@
 
 SCOUT3D v1.0 · © SCOUT SYSTEM
 
-- Status: accepted（2026-11-15）
+- Status: superseded for the **current Scout left sleeve** by the source-backed Figure 4 repair (2026-12-06); retained as historical context for the proficiency catalogue and sash.
+
+> **Current-layout correction:** the source diagram reserves seven visible 5 cm specialty positions in a 2 / 3 / 2 field around the Scout Community Involvement Badge, plus the three 5 cm Air / HKAYP / Sea priority badges above it. The former 18-position full-sleeve field is no longer valid for the current Scout layout because it collides with those source-defined badges. The V3 proposal uses its separate ten-position 2 / 3 / 2 / 3 sleeve field and photo-clustered red-edged sash.
 
 用戶 v24「做最麻煩的童軍」：
 1. 全部專科徽章，用分組細格仔揀（同幼童軍活動徽章一樣）；

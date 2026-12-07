@@ -142,6 +142,13 @@ export function validateRules(rules) {
     if (d.honeycomb && (d.part !== 'sleeve' || !honeycombStartOk || !Array.isArray(d.honeycomb.rows) || !d.honeycomb.rows.length || d.honeycomb.rows.some((n) => !(Number.isInteger(n) && n > 0)) || !d.layers?.length)) errors.push(`${w}：六角形排法（honeycomb）設定錯`);
     // v24：菱形咬合（pitch = 行距 / 章高，0–1）、topFirst（排先嘅章喺最上）；sash = 專章帶（max 正整數）
     if (d.honeycomb && ((d.honeycomb.origin != null && d.honeycomb.origin !== 'shoulder') || (d.honeycomb.pitch != null && !(d.honeycomb.pitch > 0 && d.honeycomb.pitch <= 1)) || (d.honeycomb.topFirst != null && typeof d.honeycomb.topFirst !== 'boolean'))) errors.push(`${w}：六角形排法（honeycomb）嘅距離／起排方向設定錯`);
+    // Source diagrams can record real row/column centres for an irregular
+    // diamond field (e.g. the Scout priority triangle around Community), not
+    // a renderer cell size.  Keep those geometry records internally valid.
+    const offsets = d.honeycomb?.rowOffsetsCm;
+    const columns = d.honeycomb?.columnCentersCm;
+    if (offsets != null && (!Array.isArray(offsets) || offsets.length !== d.honeycomb.rows.length || offsets.some((n) => !Number.isFinite(n) || n < 0))) errors.push(`${w}：六角形排法（honeycomb）嘅行中心距離設定錯`);
+    if (columns != null && (!Array.isArray(columns) || columns.length !== d.honeycomb.rows.length || columns.some((row, i) => !Array.isArray(row) || row.length !== d.honeycomb.rows[i] || row.some((n) => !Number.isFinite(n))))) errors.push(`${w}：六角形排法（honeycomb）嘅欄中心設定錯`);
     if (d.sash && (d.part !== 'sleeve' || !(Number.isInteger(d.sash.max) && d.sash.max > 0) || (d.sash.min != null && !(Number.isInteger(d.sash.min) && d.sash.min > 0 && d.sash.min <= d.sash.max)))) errors.push(`${w}: sash 設定錯`);
     if (!d.zh || !d.en) errors.push(`${w}: 缺中英說明`);
     checkSources(d.sources, sources, w, errors);

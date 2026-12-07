@@ -3755,13 +3755,13 @@
       "group": "extra",
       "zh": {
         "name": "樂行童軍社區參與章",
-        "place": "穿著者左袖第三行中央的來源固定位置（簡報 p27）。與相片其餘左袖章同時選取時保持此位置，重疊屬來源安排。",
+        "place": "穿著者左袖第三行中央的來源固定高度（與現在規則相同；簡報 p27）。與相片其餘左袖章同時選取時保持此位置，重疊屬來源安排。",
         "quote": "樂行童軍「社區參與章」計劃旨在培養助人的精神……參加者必須於 6 個月內完成專題研習班及實習部分。",
         "conditions": "6 個月內完成總會認許專題研習班同實習。"
       },
       "en": {
         "name": "Rover Scout Community Involvement Badge",
-        "place": "Fixed source position at the centre of the wearer’s left-sleeve third row (deck p.27). It stays here when other source left-sleeve badges are selected; overlap is source-backed.",
+        "place": "Fixed at the current third-row height in the centre of the wearer’s left sleeve (deck p.27). It stays here when other source left-sleeve badges are selected; overlap is source-backed.",
         "quote": "The Rover Scout Community Involvement Badge scheme builds a spirit of service… Participants complete a recognised study course and its practical part within 6 months.",
         "conditions": "Complete a recognised study course and practical within 6 months."
       },
@@ -3776,7 +3776,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 2,
+        "fromShoulderCm": 6.6,
         "measured": false,
         "exact": true
       },
@@ -3806,8 +3806,8 @@
         ]
       },
       "modelNote": {
-        "zh": "手冊 P.151 寫喺右袖地域章及區章下方；綱要 P.12 附圖改喺左袖，樂行童軍跟綱要。 藍色樂行童軍社區參與章按原章面繪作圓章，與綠色童軍及紅色深資童軍版本保持區分。",
-        "en": "Handbook p.151 puts it below the Region and District Badges on the right sleeve; the Training Scheme p.12 figure moves it to the left sleeve, which Rover Scouts follow. The blue Rover Community badge is rendered as its circular badge face, distinct from the green Scout and red Venture versions."
+        "zh": "藍色樂行童軍社區參與章保持現行第三行的 6.6 厘米離肩高度；簡報 p.27 相片中它與有限的世界童軍組織來源行重疊，不能被推高。",
+        "en": "The blue Rover Community badge retains the current third-row 6.6 cm shoulder offset. In the deck p.27 photograph it overlaps the finite WOSM source row and must not be pushed upwards."
       },
       "sweater": false,
       "anchorNote": {
