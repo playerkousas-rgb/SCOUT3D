@@ -1062,6 +1062,44 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   const badges = badgeStates[section] ?? badgeDefaultsFor(section, RULES);
   // 圖案要知嘅外觀設定：晚禮服季節（金屬職級肩章白／黑）、人物（女裝硬帽編號 M 改 F）
   const artPicks = useMemo(() => (section === 'leader' ? { ...picks, season: outfit.season, gender: outfit.gender } : { ...picks, level: null }), [section, picks, outfit.season, outfit.gender]);
+
+  /**
+   * 舞台模式（用戶 2026-12-06）：
+   *   current  現在 —— 原本單個 3D，完全唔變（預設）
+   *   proposal 建議 —— 同一個 3D，換成新建議制服規則
+   *   compare  比較 —— 舞台變左右兩個 3D 並排（左現有、右建議）
+   *
+   * 呢個切換掣放喺**舞台頂部正中間**（唔係側欄）：
+   * 用戶原話「1開進APP 正中間上方的白色位置就是3個分頁」。
+   */
+  const [stageMode, setStageMode] = useState('current');
+  const [proposalRules, setProposalRules] = useState(null);
+  const [proposalErr, setProposalErr] = useState(false);
+
+  /*
+   * 兩個獨立嘅公仔 state：
+   *
+   * 1 號（badgeStates／badges）係原本 App 嘅「現在」公仔。呢條 state 路徑
+   * 完全保留；建議模式絕對唔可以寫入佢。
+   *
+   * 2 號（proposalBadgeStates／proposalBadges）只屬於新建議規則。用戶喺
+   * 「建議」撳右欄，改嘅只可以係呢個 state。
+   *
+   * 「比較」另存 1 號嘅 compareBadgeStates：右欄一次操作會同時寫入比較用
+   * 1 號與 2 號，兩個公仔因而顯示同一枚章、但用各自規則嘅位置；唔會改到
+   * 主畫面原來嗰個 1 號公仔。
+   */
+  const [proposalBadgeStates, setProposalBadgeStates] = useState({});
+  const [compareBadgeStates, setCompareBadgeStates] = useState({});
+
+  // 轉支部嗰一瞬間，舊支部嘅 async 結果唔可以餵畀新支部個 2 號公仔。
+  const activeProposalRules = proposalRules?.section?.id === section ? proposalRules : null;
+  const proposalBadges = useMemo(
+    () => proposalBadgeStates[section] ?? (activeProposalRules ? badgeDefaultsFor(section, activeProposalRules) : {}),
+    [proposalBadgeStates, section, activeProposalRules],
+  );
+  // 未曾喺「比較」操作過時，左邊以現有公仔當刻狀態作為比較起點；之後獨立保存。
+  const compareBadges = compareBadgeStates[section] ?? badges;
   // 人物、外觀、宣誓各支部共用
   const setOutfit = useCallback(
     (fn) =>
@@ -1076,6 +1114,22 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     (fn) => setBadgeStates((all) => ({ ...all, [section]: typeof fn === 'function' ? fn(all[section]) : fn })),
     [section],
   );
+
+  // 2 號公仔自己嘅章 state；唔經 setBadges，保證唔會寫入原本 1 號。
+  const setProposalBadges = useCallback(
+    (fn) => setProposalBadgeStates((all) => ({ ...all, [section]: typeof fn === 'function' ? fn(all[section] ?? proposalBadges) : fn })),
+    [section, proposalBadges],
+  );
+
+  // 比較時一個右欄操作要同時加落比較用 1 號與 2 號；主畫面 1 號 state 不參與。
+  const setCompareBadges = useCallback(
+    (fn) => {
+      setCompareBadgeStates((all) => ({ ...all, [section]: typeof fn === 'function' ? fn(all[section] ?? badges) : fn }));
+      setProposalBadgeStates((all) => ({ ...all, [section]: typeof fn === 'function' ? fn(all[section] ?? proposalBadges) : fn }));
+    },
+    [section, badges, proposalBadges],
+  );
+
   const unavailable = useMemo(
     () => RULES.badges.filter((b) => b.dynamic && !resolveArt(b, artPicks, DISTRICTS, PATROLS)).map((b) => b.id),
     [RULES, artPicks],
@@ -1085,25 +1139,6 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     onSection(id);
   };
   const [tab, setTab] = useState('badges');
-  /**
-   * 舞台模式（用戶 2026-12-06）：
-   *   current  現在 —— 原本單個 3D，完全唔變（預設）
-   *   proposal 建議 —— 同一個 3D，換成新建議制服規則
-   *   compare  比較 —— 舞台變左右兩個 3D 並排（左現有、右建議）
-   *
-   * 呢個切換掣放喺**舞台頂部正中間**（唔係側欄）：
-   * 用戶原話「1開進APP 正中間上方的白色位置就是3個分頁」。
-   */
-  const [stageMode, setStageMode] = useState('current');
-  const [proposalRules, setProposalRules] = useState(null);
-  const [proposalErr, setProposalErr] = useState(false);
-  // 轉支部嗰一瞬間，舊支部嘅 async 結果唔可以餵畀新支部個 3D。
-  const activeProposalRules = proposalRules?.section?.id === section ? proposalRules : null;
-  // 新規則同現行規則各有自己嘅預設佩章；唔傳 {}，否則所有章都會被 visible() 隱藏。
-  const proposalBadges = useMemo(
-    () => (activeProposalRules ? badgeDefaultsFor(section, activeProposalRules) : {}),
-    [section, activeProposalRules],
-  );
   const [toast, setToast] = useState('');
   const [busy, setBusy] = useState(false);
   const webgl = useMemo(hasWebGL, []);
@@ -1166,6 +1201,13 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     };
   }, [stageMode, section, activeProposalRules]);
 
+  // 2 號第一次收到某支部嘅新規則時，先建立佢專屬嘅初始章狀態。
+  // 唔可以由 render 直接攞一個臨時物件，否則右欄按鈕永遠寫唔住。
+  useEffect(() => {
+    if (!activeProposalRules) return;
+    setProposalBadgeStates((all) => (all[section] ? all : { ...all, [section]: badgeDefaultsFor(section, activeProposalRules) }));
+  }, [section, activeProposalRules]);
+
   // 轉支部：清走舊嘅新建議規則（每個支部唔同）
   useEffect(() => {
     setProposalRules(null);
@@ -1178,6 +1220,12 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     ['rules', t('tab.rules')],
     ['sources', t('tab.sources')],
   ];
+
+  // 右欄「徽章」跟住而家舞台上應該畀用戶操作嘅公仔：
+  // 現在 → 1 號；建議 → 2 號；比較 → 2 號界面，但一次操作同步落比較用嘅 1 號。
+  const badgePanelRules = stageMode === 'current' ? RULES : activeProposalRules;
+  const badgePanelBadges = stageMode === 'current' ? badges : proposalBadges;
+  const badgePanelSetBadges = stageMode === 'current' ? setBadges : stageMode === 'proposal' ? setProposalBadges : setCompareBadges;
 
   return (
     <div className="app">
@@ -1264,7 +1312,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                       rules={RULES}
                       look={look}
                       outfit={outfit}
-                      badges={badges}
+                      badges={compareBadges}
                       picks={artPicks}
                       selected={selected}
                       onSelect={onSceneSelect}
@@ -1305,16 +1353,33 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 <div className="stage__msg">{t('stage.nonew')}</div>
               ) : stageMode === 'proposal' && !activeProposalRules ? (
                 <div className="stage__msg">{t('loading')}</div>
-              ) : (
+              ) : stageMode === 'proposal' ? (
+                /* 2 號：建議專用 Scene，同 1 號嘅 rules／badges state 完全分開。 */
                 <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
                   <Scene
-                    key={`${stageMode}-${section}`}
+                    key={`proposal-${section}`}
                     ref={scene}
                     section={section}
-                    rules={stageMode === 'proposal' ? activeProposalRules : RULES}
+                    rules={activeProposalRules}
                     look={look}
                     outfit={outfit}
-                    badges={stageMode === 'proposal' ? proposalBadges : badges}
+                    badges={proposalBadges}
+                    picks={artPicks}
+                    selected={selected}
+                    onSelect={onSceneSelect}
+                    onHeight={onHeight}
+                  />
+                </Suspense>
+              ) : (
+                /* 1 號：保留合併前原本 App 嘅 Scene props／state 路徑，唔經建議模式。 */
+                <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
+                  <Scene
+                    ref={scene}
+                    section={section}
+                    rules={RULES}
+                    look={look}
+                    outfit={outfit}
+                    badges={badges}
                     picks={artPicks}
                     selected={selected}
                     onSelect={onSceneSelect}
@@ -1392,20 +1457,24 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
             ))}
           </div>
           <div role="tabpanel" id={`pane-${tab}`} aria-labelledby={`tab-${tab}`}>
-            {tab === 'badges' && (
-              <BadgesTab
-                rules={RULES}
-                section={section}
-                outfit={outfit}
-                setOutfit={setOutfit}
-                badges={badges}
-                setBadges={setBadges}
-                picks={artPicks}
-                setPicks={setPicks}
-                selected={selected}
-                onPick={onPick}
-              />
-            )}
+            {tab === 'badges' &&
+              (stageMode !== 'current' && !badgePanelRules ? (
+                // 新規則未到之前，唔可以錯用 1 號嘅右欄去改壞 1 號。
+                <div className="loadingcard">{t('loading')}</div>
+              ) : (
+                <BadgesTab
+                  rules={badgePanelRules}
+                  section={section}
+                  outfit={outfit}
+                  setOutfit={setOutfit}
+                  badges={badgePanelBadges}
+                  setBadges={badgePanelSetBadges}
+                  picks={artPicks}
+                  setPicks={setPicks}
+                  selected={selected}
+                  onPick={onPick}
+                />
+              ))}
             {tab === 'outfit' &&
               (section === 'cub' ? (
                 <CubOutfitTab outfit={outfit} setOutfit={setOutfit} />
