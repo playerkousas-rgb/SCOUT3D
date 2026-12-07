@@ -9663,13 +9663,13 @@
       "group": "extra",
       "zh": {
         "name": "童軍社區參與章",
-        "place": "穿著者左袖，拯溺布章或急救章下方。",
+        "place": "穿著者左袖，於首行三枚專科章下方中央（急救／拯溺章下方；附圖所示位置）。",
         "quote": "童軍、深資童軍及樂行童軍的社區參與章統一佩戴在左袖、拯溺布章或急救章下方，直徑縮小為 4 厘米。",
         "conditions": "按童軍總會社區參與章計劃的要求考獲。"
       },
       "en": {
         "name": "Scout Community Involvement Badge",
-        "place": "Wearer's left sleeve, below the Life Saving Badge or First Aid Badge.",
+        "place": "Wearer’s left sleeve, centred below the three first-row specialty badges (below First Aid/Life Saving; as illustrated).",
         "quote": "The Community Involvement Badge for Scouts, Venture Scouts and Rover Scouts is worn on the left sleeve below the Life Saving Badge or First Aid Badge, reduced to 4 cm in diameter.",
         "conditions": "Earn it under the Scout Association Community Involvement Badge scheme."
       },
@@ -9684,8 +9684,9 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 15.5,
-        "measured": false
+        "fromShoulderCm": 4.8,
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -9705,8 +9706,8 @@
         ]
       },
       "modelNote": {
-        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；通告沒有提供厘米座標，模型的離肩座標為相片估算，待官方尺寸圖確認。",
-        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, and a 4 cm diameter; it gives no centimetre coordinate, so the model’s shoulder offset is a photo estimate pending an official dimensioned chart."
+        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；圖 3 顯示綠色童軍社區參與章固定在首行三枚章下方，模型以離肩 4.8 厘米定位。",
+        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, and a 4 cm diameter; figure 3 fixes the green Scout Community badge below the three first-row badges, modelled at 4.8 cm from the shoulder."
       },
       "sweater": false
     },

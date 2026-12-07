@@ -2206,8 +2206,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2271,8 +2271,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2336,8 +2336,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2401,8 +2401,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2466,8 +2466,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2531,8 +2531,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2596,8 +2596,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2661,8 +2661,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2726,8 +2726,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2791,8 +2791,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -2856,8 +2856,8 @@
       },
       "size": {
         "shape": "circle",
-        "wCm": 2.2,
-        "hCm": 2.2,
+        "wCm": 2.6,
+        "hCm": 2.6,
         "measured": false,
         "ref": null,
         "page": null
@@ -6236,14 +6236,14 @@
       "id": "proposalSleeveLCircles",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 8.3,
+      "fromShoulderCm": 9.8,
       "layers": [
         {
           "id": "wosm",
           "gapCm": 0,
           "max": 4,
           "cells": 4,
-          "cellCm": 2.2,
+          "cellCm": 2.6,
           "spacingCm": 0.05,
           "label": "世界童軍組織推行嘅獎章（最多 4 個）"
         },
@@ -6252,13 +6252,13 @@
           "gapCm": 0.1,
           "max": 4,
           "cells": 4,
-          "cellCm": 2.2,
+          "cellCm": 2.6,
           "spacingCm": 0.05,
           "label": "積極公民系列徽章（最多 4 個）"
         }
       ],
-      "zh": "穿著者左袖下段：世界童軍組織推行的獎章在上、積極公民系列在下，兩行各最多四個。圓章保留原有 2.2 cm 尺寸及第 18 頁相對高度，不縮小、不拉高，也不改作六角形格。超出所屬行上限的已選圓章才隨黃邊章帶處理。",
-      "en": "Lower wearer’s left sleeve: WOSM badges above Active Citizen badges, up to four in each row. Round badges retain their native 2.2 cm size and their p.18 relative height; they are neither reduced nor pulled up into hexagon cells. Only selected circular badges beyond their own row move to the yellow-edged sash.",
+      "zh": "穿著者左袖第 4、5 行：世界童軍組織推行的獎章在上、積極公民系列在下，兩行各最多四個。圓章按相片的原章面比例以 2.6 厘米排在六角章下方的來源高度，不縮小、不拉高，也不塞進六角形格。超出所屬行上限的已選圓章才隨黃邊章帶處理。",
+      "en": "Wearer’s left-sleeve rows 4 and 5: WOSM badges above Active Citizen badges, up to four in each row. The round artwork retains its photo-relative 2.6 cm patch scale at the source height below the hexagons; it is neither reduced nor pulled up into hexagon cells. Only selected circular badges beyond their own row move to the yellow-edged sash.",
       "sources": [
         {
           "ref": "PPT",
@@ -6426,6 +6426,10 @@
       "zh": "注意：p17 係舊制（三角形活動徽章、第一至三行每行 4 個），已被 p18 新制取代（六角形活動徽章：第一行核心範疇、第二及三行興趣範疇、第四行世界童軍、第五行積極公民）。",
       "en": "Note: p17 shows the old scheme (triangular activity badges, rows 1–3 four per row); it is superseded by the new scheme on p18 (hexagonal badges: row 1 core, rows 2–3 interest, row 4 WOSM, row 5 Active Citizen)."
     },
-    "missing": []
+    "missing": [],
+    "modelNote": {
+      "zh": "左袖前 3 行為六角章；第 4、5 行為相片所示的全尺寸圓章。圓章維持圓形章面，不能把「圓形」誤作縮小或上移的理由。",
+      "en": "The first three sleeve rows are hexagons; rows four and five are the photo’s full-size round badges. They retain circular badge faces; “round” is not a reason to reduce or raise them."
+    }
   }
 }

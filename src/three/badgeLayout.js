@@ -638,6 +638,10 @@ function sashSleeveKeys(list, sash) {
     && (!sash.id || p.slot.def.sash.id === sash.id);
   const grouped = new Map();
   for (const p of list.filter(inSameSash)) {
+    // Deck p.23 assigns the Scout WOSM / Active Citizen series to the sash
+    // itself. They are not sleeve overflow: retain no left-sleeve copy merely
+    // because a nominal row capacity happens to remain.
+    if (p.slot.def.sash.forceSash === true) continue;
     const key = `${p.slot.name}:${p.slot.layer}`;
     grouped.set(key, [...(grouped.get(key) ?? []), p]);
   }
@@ -819,7 +823,12 @@ export function onSash(list) {
   const mine = eligibleItems
     .filter((p) => !sleeveKeys.has(p.key))
     .filter((p) => !sash.id || p.slot.def.sash.id === sash.id)
-    .sort((a, b) => (sashLayerOrder.get(a.slot.layer) ?? 0) - (sashLayerOrder.get(b.slot.layer) ?? 0)
+    // A direct sash source must never fall back onto a sleeve merely because
+    // ordinary-proficiency overflow was sorted first. The p.23 circular set
+    // fits within the documented 16-badge sash capacity before optional
+    // diamond overflow is considered.
+    .sort((a, b) => Number(b.slot.def.sash.forceSash === true) - Number(a.slot.def.sash.forceSash === true)
+      || (sashLayerOrder.get(a.slot.layer) ?? 0) - (sashLayerOrder.get(b.slot.layer) ?? 0)
       || a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
   if (!mine.length) return list;
   const S = primary.slot.geo.sash;
@@ -895,7 +904,12 @@ export const sashActive = (rules, outfit, state = {}) => {
   // already chosen red sash.  Do not silently omit that real sleeve overflow
   // merely because it is not itself an ordinary proficiency badge.
   const sourceOverflow = sash?.def?.sash?.allowOverflowSash === true && sashOverflowCount(rules, state) > 0;
-  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && (count >= minimum || sourceOverflow));
+  // Scout V3 p.23 assigns the WOSM / Active Citizen series directly to the
+  // red-edged sash. Selecting one therefore makes the documented sash visible
+  // even before twelve ordinary specialties have been selected.
+  const directSashBadge = sash?.slots.some(({ id, def }) => def.sash.forceSash === true
+    && (rules.badges ?? []).some((b) => b.anchor?.slot === id && isOn(state, b.id))) === true;
+  return !!(sash && (outfit.sash || automatic || directSashBadge) && !outfit.sweater && !outfit.school && (count >= minimum || sourceOverflow || directSashBadge));
 };
 
 /**
