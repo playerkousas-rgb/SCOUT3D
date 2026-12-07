@@ -195,6 +195,17 @@ export function badgeDefaultsFor(section, rules) {
   }
 }
 
+/** 比較用「全章開啟」：選項式徽章採用最後一個有圖案的級別；小童軍進度章選四步。 */
+export function enableAllBadges(rules, badges = {}) {
+  const values = Object.fromEntries(
+    rules.badges.map((badge) => {
+      if (badge.choices) return [badge.id, badge.choices.findLast((choice) => choice.art)?.id ?? badge.default ?? 'none'];
+      return [badge.id, badge.id === 'progress' ? 4 : true];
+    }),
+  );
+  return { ...badges, ...values };
+}
+
 /** 未有任何支部載入之前嘅初始狀態：預設支部（小童軍）嘅固定預設，唔需要讀 JSON */
 export const DEFAULT_BADGE_STATES = { grasshopper: DEFAULT_BADGES };
 
@@ -738,7 +749,7 @@ function NamePicker({ picks, setPicks }) {
   );
 }
 
-export function BadgesTab({ rules, comparisonRules = null, section, outfit, setOutfit, badges, setBadges, picks, setPicks, selected, onPick }) {
+export function BadgesTab({ rules, comparisonRules = null, onEnableAll = null, section, outfit, setOutfit, badges, setBadges, picks, setPicks, selected, onPick }) {
   const { t } = useLang();
   const set = (k, v) => setBadges((b) => ({ ...b, [k]: v }));
   // 比較模式要把兩套規則的可選章合併。用建議版的資料優先（圖案／名稱是最新），
@@ -763,6 +774,13 @@ export function BadgesTab({ rules, comparisonRules = null, section, outfit, setO
   const row = (b) => <BadgeRow key={b.id} b={b} rules={rules} section={section} outfit={outfit} badges={badges} set={set} picks={picks} setPicks={setPicks} selected={selected} onPick={onPick} />;
   return (
     <div className="tabbody">
+      {onEnableAll && (
+        <div className="badge-actions">
+          <button type="button" className="btn btn--ghost" onClick={onEnableAll}>
+            {t('badges.compareEnableAll')}
+          </button>
+        </div>
+      )}
       {rules.levels && <LevelRankPicker rules={rules} picks={picks} setPicks={setPicks} />}
       <ul className="badgelist">{list.map(row)}</ul>
       {progressAwards.length > 0 && (
@@ -1160,6 +1178,18 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     () => RULES.badges.filter((b) => b.dynamic && !resolveArt(b, artPicks, DISTRICTS, PATROLS)).map((b) => b.id),
     [RULES, artPicks],
   );
+
+  // 比較模式有兩份獨立規則；全章開啟必須各自以自己的 choice／最新級別計，
+  // 不可把建議版選項 id 直接套到現在版。
+  const enableAllCompareBadges = useCallback(
+    () => {
+      if (!activeProposalRules) return;
+      setCompareBadgeStates((all) => ({ ...all, [section]: enableAllBadges(RULES, all[section] ?? badges) }));
+      setProposalBadgeStates((all) => ({ ...all, [section]: enableAllBadges(activeProposalRules, all[section] ?? proposalBadges) }));
+    },
+    [section, RULES, badges, activeProposalRules, proposalBadges],
+  );
+
   const switchSection = (id) => {
     setSelected(null);
     onSection(id);
@@ -1260,7 +1290,8 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   // 比較右欄不是「建議版專用」：兩邊的規則聯集才是可控制的章清單。
   // BadgesTab 保留建議資料作優先顯示，並補上現在版獨有章。
   const badgePanelComparisonRules = stageMode === 'compare' ? RULES : null;
-  const badgePanelBadges = stageMode === 'current' ? badges : proposalBadges;
+  // 比較控制項以建議版為主；現在版獨有章就用左邊 1 號的 state，避免全章開啟後視覺上仍像沒有選中。
+  const badgePanelBadges = stageMode === 'current' ? badges : stageMode === 'proposal' ? proposalBadges : { ...compareBadges, ...proposalBadges };
   const badgePanelSetBadges = stageMode === 'current' ? setBadges : stageMode === 'proposal' ? setProposalBadges : setCompareBadges;
   const selectedRules = stageMode === 'current' || !activeProposalRules || activeProposalRules.badges.some((b) => b.id === selected) ? badgePanelRules : RULES;
   const selectedBadges = stageMode === 'current' ? badges : selectedRules === RULES && stageMode === 'compare' ? compareBadges : proposalBadges;
@@ -1503,6 +1534,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 <BadgesTab
                   rules={badgePanelRules}
                   comparisonRules={badgePanelComparisonRules}
+                  onEnableAll={stageMode === 'compare' ? enableAllCompareBadges : null}
                   section={section}
                   outfit={outfit}
                   setOutfit={setOutfit}

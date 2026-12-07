@@ -81,6 +81,20 @@ test('右欄：建議只控制 2 號；比較同步控制比較用 1 號與 2 �
   assert.match(app, /setBadges=\{badgePanelSetBadges\}/, '右欄必須按舞台模式換到目標 setter');
 });
 
+test('比較右欄有全章開啟掣，會按兩邊各自規則開啟而不污染現在畫面', () => {
+  const app = rd('src/App.jsx');
+  const allOn = app.match(/const enableAllCompareBadges = useCallback\(([\s\S]*?\n {2}\);\n\n {2}const switchSection)/)?.[1] ?? '';
+  assert.match(app, /onEnableAll = null/, 'BadgesTab 必須可選擇性接收比較專用操作');
+  assert.match(app, /badges\.compareEnableAll/, '全章開啟掣缺少雙語文字');
+  assert.match(app, /onEnableAll=\{stageMode === 'compare' \? enableAllCompareBadges : null\}/, '只可在比較模式顯示全章開啟掣');
+  assert.match(allOn, /enableAllBadges\(RULES, all\[section\] \?\? badges\)/, '現在版必須按自己的規則開啟');
+  assert.match(allOn, /enableAllBadges\(activeProposalRules, all\[section\] \?\? proposalBadges\)/, '建議版必須按自己的規則開啟');
+  assert.match(allOn, /setCompareBadgeStates/, '全章開啟必須寫比較左邊 1 號 state');
+  assert.match(allOn, /setProposalBadgeStates/, '全章開啟必須寫比較右邊 2 號 state');
+  assert.ok(!/setBadgeStates/.test(allOn), '全章開啟不可改動主畫面現在 1 號 state');
+  assert.match(app, /\{ \.\.\.compareBadges, \.\.\.proposalBadges \}/, '兩邊獨有章在比較控制項中仍要顯示為已選');
+});
+
 test('側欄只保留服裝／徽章／規定／來源，沒有比較頁或舊 CompareTab', () => {
   const app = rd('src/App.jsx');
   assert.match(app, /\['outfit', t\('tab\.outfit'\)\]/);

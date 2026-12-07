@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { loadUi } from './_render.mjs';
 
 const ui = await loadUi();
-const { loadRules, loadAllRules, rulesFor, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, badgeById, badgeDefaultsFor, CUB_BADGES } = ui;
+const { loadRules, loadAllRules, rulesFor, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, badgeById, badgeDefaultsFor, enableAllBadges, CUB_BADGES } = ui;
 
 const json = (id) => JSON.parse(readFileSync(new URL(`../src/data/${id}_rules_v1.0.json`, import.meta.url), 'utf8'));
 
@@ -90,6 +90,20 @@ test('預設徽章狀態：基本章同以前一樣開住（小童軍、幼童�
   }
   for (const k of ['retiredPin', 'meritorious', 'nameTag', 'mourningBand', 'thanksBadge']) {
     assert.equal(leader[k], false, `leader.${k} 應該預設熄`);
+  }
+});
+
+test('比較全章開啟：每種徽章都打開；選項章揀最後一個有圖案的級別', () => {
+  for (const id of SECTION_IDS) {
+    const rules = rulesFor(id);
+    const previous = { keep: 'unchanged' };
+    const allOn = enableAllBadges(rules, previous);
+    assert.equal(previous.keep, 'unchanged', `${id} 不可改寫原來 state`);
+    assert.equal(allOn.keep, 'unchanged', `${id} 保留不相關 state`);
+    for (const badge of rules.badges) {
+      const expected = badge.choices ? (badge.choices.findLast((choice) => choice.art)?.id ?? badge.default ?? 'none') : badge.id === 'progress' ? 4 : true;
+      assert.equal(allOn[badge.id], expected, `${id}/${badge.id} 未完全開啟`);
+    }
   }
 });
 

@@ -289,6 +289,12 @@ a {
   font-size: 13px;
 }
 
+/* 比較模式：一鍵將現在／建議兩邊的所有可選徽章打開。 */
+.badge-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* 徽章清單 */
 .badgelist {
   list-style: none;
