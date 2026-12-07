@@ -212,6 +212,24 @@ test('建議深資與樂行的機電先鋒／國家安全大使章留在各自�
   }
 });
 
+test('建議深資及樂行把童軍世界遺產章放在地球部落的左袖世界組織行，而非右袖', () => {
+  const expectedLayer = { venture: 'row6', rover: 'row4' };
+  for (const section of ['venture', 'rover']) {
+    const rules = proposal(section);
+    const heritage = rules.badges.find((item) => item.id === 'heritage');
+    assert.ok(heritage, `${section} 必須提供童軍世界遺產章`);
+    assert.equal(heritage.side, 'left');
+    assert.equal(heritage.anchor.side, 'left');
+    assert.equal(heritage.anchor.slot, 'proposalSleeveL');
+    assert.equal(heritage.anchor.layer, expectedLayer[section]);
+    assert.match(heritage.zh.place, /左袖.*地球部落/);
+
+    const shown = visible(placeFor(rules, structuredClone(outfit)), { heritage: true }, { invested: true });
+    assert.equal(one(shown, 'heritage').mount, 'l', `${section} 的世界遺產章不可再出現在右袖`);
+    assert.equal(rules.badges.some((item) => item.anchor?.slot === 'sleeveR' && item.anchor?.layer === 'row'), false, `${section} 建議右袖不可保留世界組織／積極公民行`);
+  }
+});
+
 test('建議深資用 p.25 的圓形深資急救章與有限下段相片組合；社區章保留並容許來源重疊', () => {
   const rules = proposal('venture');
   const photoState = { firstAid: true, lifesaving: true, worldScout: true, citizenScam: true, plasticTide: true, goSolar: true, citizenChild: true, citizenNsa: true, community: true };
