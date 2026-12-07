@@ -9697,8 +9697,8 @@
         ]
       },
       "modelNote": {
-        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。",
-        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges on the left sleeve. P013/23 gives no centimetre coordinate; the model uses the Figure 3 row order with a 5.5 cm shoulder offset pending an official dimensioned chart."
+        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。圖 4 的章可與本章重疊，不為避免重疊而留空。",
+        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges. P013/23 gives no centimetre coordinate; the 5.5 cm shoulder offset is a Figure-3 photo estimate pending an official dimensioned chart. Figure-4 badges may overlap it; no blank is reserved to avoid that overlap."
       },
       "sweater": false
     }
@@ -9848,15 +9848,14 @@
       "part": "sleeve",
       "side": "left",
       "honeycomb": {
+        "aboveCuffSeamCm": 0.4,
         "rows": [
           3,
           2
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
-        "topFirst": true,
-        "origin": "shoulder",
-        "clipAtCuffWhenBelowBadge": true
+        "topFirst": true
       },
       "sash": {
         "max": 16,
@@ -9870,8 +9869,8 @@
           "from": "front"
         }
       ],
-      "zh": "穿著者左袖：社區參與章下方開始排列菱形專科徽章；沒有社區參與章時由肩膊下 2 厘米開始。每行三個、上一行兩個，咬合排列（綱要 P.12 附圖、手冊 P.169 附圖），可以一直排到袖口縫線；按教導組 → 服務組 → 技能組 → 興趣組由上排落。用專章帶就頭 16 個戴喺專章帶，第 17 個起先戴喺袖（綱要 P.15）。",
-      "en": "Wearer’s left sleeve: diamond proficiency badges begin directly below the Community Involvement Badge; without it, they begin 2 cm below the shoulder. Three alternate with two in interlocking rows (Training Scheme p.12 figure, Handbook p.169 figure) down to the cuff seam, Instructor → Service → Pursuit → Interest. With the sash the first 16 go on the sash and the 17th onwards on the sleeve (Training Scheme p.15).",
+      "zh": "穿著者左袖：專科徽章（菱形）由袖口縫線上面排起，一行三個、上一行兩個，咬合排列（綱要 P.12 附圖、手冊 P.169 附圖），可以一直排到上面排滿成隻袖（用戶指示）——模型最多七行、18 個，按教導組 → 服務組 → 技能組 → 興趣組由上排落。用專章帶就頭 16 個戴喺專章帶，第 17 個起先戴喺袖（綱要 P.15）。",
+      "en": "Wearer's left sleeve: proficiency badges (diamonds) start above the cuff seam, three in a row and two in the row above, interlocking (Training Scheme p.12 figure, Handbook p.169 figure), and may continue upwards to fill the sleeve (user instruction) — the model fits up to seven rows, 18 badges, Instructor → Service → Pursuit → Interest from the top down. With the sash the first 16 go on the sash and the 17th onwards on the sleeve (Training Scheme p.15).",
       "sources": [
         {
           "ref": "STS",
@@ -9881,9 +9880,7 @@
           "ref": "UH",
           "page": "169"
         }
-      ],
-      "belowBadge": "community",
-      "fallbackFromShoulderCm": 2
+      ]
     }
   },
   "areas": [
