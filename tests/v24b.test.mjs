@@ -164,8 +164,8 @@ test('深資右袖：世界童軍組織徽章 4 cm、最多四個，一行喺地
   assert.equal(shownReason(R.venture, OUTFIT, { ...BASE, ...Object.fromEntries(WOSM.map((id) => [id, true])) }, 'worldScout'), 'slotFull');
 });
 
-test('童軍左袖專科徽章：最多 18 個（排滿成隻袖，用戶指示）', () => {
-  assert.equal(R.scout.slots.profL.layers[0].max, 18);
+test('童軍左袖專科徽章：目前來源圖在社區章四周保留最多 7 個', () => {
+  assert.equal(R.scout.slots.profL.layers[0].max, 7);
   assert.equal(R.scout.slots.profL.sash.max, 16);
 });
 

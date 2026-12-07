@@ -4,7 +4,7 @@ import { uiSource } from './_source.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { validateRules } from '../src/data/validate.js';
-import { placeFor, visible, shownReason, sleeveFace, profOverflow, sashActive } from '../src/three/badgeLayout.js';
+import { placeFor, visible, shownReason, profOverflow, sashActive } from '../src/three/badgeLayout.js';
 import { layout, sashLayout, sashMesh, SASH } from '../src/three/body.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -71,21 +71,14 @@ test('教導組（綱要 P.146–147）：每個都有原組別嘅同名章', ()
 });
 
 for (const gender of ['boy', 'girl']) {
-  // v24b 用戶指示：童軍專科徽章可以排滿成隻袖（唔再限 8 個）
-  test(`左袖（${gender}）：揀 30 個 → 排滿成隻袖 18 個，一行三個、上一行兩個……咬合七行（綱要 P.12 附圖）`, () => {
+  test(`左袖（${gender}）：目前附圖只保留社區參與章四周七個 5 cm 專科位置（二／三／二）`, () => {
     const list = sleeveOf(show(on(PICK), { gender }));
-    assert.equal(list.length, 18);
+    assert.equal(list.length, 7);
     const rows = [...new Set(list.map((p) => Math.round(p.v * 10)))].sort((a, b) => a - b);
-    assert.equal(rows.length, 7);
-    assert.deepEqual(rows.map((r) => list.filter((p) => Math.round(p.v * 10) === r).length), [3, 2, 3, 2, 3, 2, 3]);
-    assert.ok(Math.min(...list.map((p) => p.v - p.h / 2)) >= 1, '最上一行仲喺袖上面（離膊頭 ≥ 1 cm）');
+    assert.deepEqual(rows.map((r) => list.filter((p) => Math.round(p.v * 10) === r).length), [2, 3, 2]);
+    assert.ok(list.every((p) => p.w === 5 && p.h === 5), '不可為模型袖面縮小來源大小');
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) assert.ok(diamondApart(list[i], list[j]), `${list[i].id} 同 ${list[j].id} 疊埋`);
-    const face = sleeveFace(gender, 'scout');
-    for (const p of list) {
-      assert.ok(Math.abs(p.u) + p.w / 2 <= face.width / 2 + 1e-6, `${p.id} 出咗袖面`);
-      assert.ok(p.v + p.h / 2 <= face.cuffSeam, `${p.id} 低過袖口縫線`);
-      assert.equal(p.mount, 'l');
-    }
+    for (const p of list) assert.equal(p.mount, 'l');
   });
 }
 
@@ -93,26 +86,25 @@ test('左袖排序：教導組喺最上面一行、近前面先；之後服務�
   const list = sleeveOf(show(on(PICK)));
   const topV = Math.min(...list.map((p) => p.v));
   const topRow = list.filter((p) => Math.abs(p.v - topV) < 0.05).sort((a, b) => a.u - b.u); // 左袖：u 細 = 近前面
-  assert.deepEqual(topRow.map((p) => p.id), byArea('instructor').slice(0, 3).map((b) => b.id));
+  assert.deepEqual(topRow.map((p) => p.id), byArea('instructor').slice(0, 2).map((b) => b.id));
   const shownIds = new Set(list.map((p) => p.id));
   assert.ok(byArea('instructor').slice(0, 4).every((b) => shownIds.has(b.id)), '4 個教導章都顯示');
-  assert.ok(byArea('service').slice(0, 4).every((b) => shownIds.has(b.id)));
+  assert.ok(byArea('service').slice(0, 3).every((b) => shownIds.has(b.id)));
   assert.ok(!byArea('interest').some((b) => shownIds.has(b.id)), '興趣組排最後，放唔落');
 });
 
-test('只揀 2 個：同一行、喺袖口縫線上面（由袖口排起），近前面先', () => {
+test('只揀 2 個：同一行，使用目前來源圖最上方的兩個專科位置', () => {
   const list = sleeveOf(show(on(byArea('service').slice(0, 2))));
   assert.equal(list.length, 2);
   assert.equal(list[0].v, list[1].v);
-  const face = sleeveFace('boy', 'scout');
-  for (const p of list) assert.ok(Math.abs(p.v + p.h / 2 - (face.cuffSeam - 0.4)) < 0.02);
+  for (const p of list) assert.equal(p.v, 11);
   const first = list.find((p) => p.id === byArea('service')[0].id);
   assert.ok(first.u < 0, '第一個近前面（左袖 u − = 前）');
 });
 
 test('未能顯示嘅數目（用戶指示：放唔落要講明）', () => {
-  assert.deepEqual(profOverflow(scout, on(PICK)), { on: 30, sash: 0, sleeve: 18, hidden: 12 });
-  assert.deepEqual(profOverflow(scout, on(PICK), { sash: true }), { on: 30, sash: 16, sleeve: 14, hidden: 0 });
+  assert.deepEqual(profOverflow(scout, on(PICK)), { on: 30, sash: 0, sleeve: 7, hidden: 23 });
+  assert.deepEqual(profOverflow(scout, on(PICK), { sash: true }), { on: 30, sash: 16, sleeve: 7, hidden: 7 });
   assert.deepEqual(profOverflow(scout, on(PICK.slice(0, 5))), { on: 5, sash: 0, sleeve: 5, hidden: 0 });
   assert.deepEqual(profOverflow(scout, on(PICK.slice(0, 20)), { sash: true }), { on: 20, sash: 16, sleeve: 4, hidden: 0 });
   assert.equal(shownReason(scout, OUTFIT, on(PICK), PICK[29].id), 'slotFull');
@@ -126,8 +118,8 @@ test('專章帶：頭 16 個戴喺帶上（教導 → 服務 → 技能 → 興�
   const order = PICK.slice(0, 16).map((b) => b.id);
   assert.deepEqual(onS.map((p) => p.id), order);
   const sl = sleeveOf(list);
-  assert.equal(sl.length, 14);
-  assert.deepEqual(new Set(sl.map((p) => p.id)), new Set(PICK.slice(16, 30).map((b) => b.id)));
+  assert.equal(sl.length, 7);
+  assert.deepEqual(new Set(sl.map((p) => p.id)), new Set(PICK.slice(16, 23).map((b) => b.id)));
   for (const p of onS) {
     assert.equal(p.mount, 'torso');
     assert.equal(p.slot, undefined);
