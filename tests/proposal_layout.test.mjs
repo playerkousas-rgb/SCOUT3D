@@ -329,14 +329,14 @@ test('建議童軍獨立按 p.22 相片排列優先三章及上推的十枚專�
   const field = rules.slots.scoutSleeveL2;
   assert.deepEqual(field.honeycomb.rows, [2, 3, 2, 3]);
   assert.equal(field.honeycomb.preserveSize, true);
-  assert.equal(field.fromShoulderCm, 6.4, '2323 專科字段必須回到來源相片緊接第一行的位置，不能為社區章留白而向下推');
+  assert.equal(field.fromShoulderCm, 2.9, '2323 專科字段必須以半格行距緊接第一行，不能再錯誤留出一整個社區章高度而向下推');
   assert.deepEqual(rules.slots.scoutSleeveL1.honeycomb.rows, [3], 'p.22 斜放的袖相已按袖軸校正：空、香港青年獎勵計劃、海是同一首行，而不是目前版的一上二下');
   assertScoutSourceField(rules, {
     specialtySlot: 'scoutSleeveL2',
     specialtyCount: 10,
     priorityCenters: [[-5.1, 2.8], [0, 2.8], [5.1, 2.8]],
     priorityNote: 'p.22 的斜置袖相校正後，空、香港青年獎勵計劃、海是同一首行。',
-    communityOverlapIds: ['profInstructorAngler', 'profInstructorAstronomer'],
+    communityOverlapIds: ['profInstructorBoulderer', 'profInstructorCampfireHost', 'profInstructorCommunicator'],
   });
 });
 
