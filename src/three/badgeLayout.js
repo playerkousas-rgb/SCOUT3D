@@ -102,7 +102,16 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
     const { wCm: w, hCm: h, shape } = b.size;
     const art = b.dynamic ? dynKey(b.id) : Array.isArray(b.art) ? null : b.art?.file ?? null;
     const fit = b.dynamic === 'district' || b.dynamic === 'region' || b.dynamic === 'nameTag'; // 各區圖案比例唔同：喺 w × h 入面置中縮放
-    const extra = { ...(b.needsInvestiture ? { inv: true } : {}), ...(b.levels ? { levels: b.levels } : {}), ...(b.hiddenBy ? { hiddenBy: b.hiddenBy } : {}), ...(b.limitWhen ? { limitWhen: b.limitWhen } : {}), ...(b.requires ? { requires: b.requires } : {}) };
+    const extra = {
+      ...(b.needsInvestiture ? { inv: true } : {}),
+      ...(b.levels ? { levels: b.levels } : {}),
+      ...(b.hiddenBy ? { hiddenBy: b.hiddenBy } : {}),
+      ...(b.limitWhen ? { limitWhen: b.limitWhen } : {}),
+      ...(b.requires ? { requires: b.requires } : {}),
+      // 例如童軍社區參與章：固定喺左袖較低位置，同時為專章格預留空位，
+      // 免得急救／拯溺章同社參章印喺同一塊布面。
+      ...(a.clearSlot ? { clearSlot: a.clearSlot, clearGapCm: a.clearGapCm } : {}),
+    };
     const sx = a.side === 'left' ? 1 : -1;
     const withArt = (b.choices || []).filter((c) => c.art);
     if (RB && (a.part === 'neck' || a.rack)) {
@@ -717,13 +726,18 @@ export function arrangeSlot(items, others) {
       const c = H.rows[r % H.rows.length];
       for (let j = 0; j < c && cells.length < all.length; j++) cells.push({ r, j, c });
     }
-    if (H.topFirst) cells.sort((a, b) => b.r - a.r || a.j - b.j);
+    // 現行專章由袖口向上排；V3 童軍建議則由第一行下面向下排。
+    // 兩者的 topFirst 都代表 rank 細的章在視覺最上行，惟行的數列方向相反。
+    const fromShoulder = H.origin === 'shoulder';
+    if (H.topFirst) cells.sort(fromShoulder ? (a, b) => a.r - b.r || a.j - b.j : (a, b) => b.r - a.r || a.j - b.j);
     all.forEach((p0, i) => {
       const { r, j, c } = cells[i];
       const w = Math.round(p0.w * k * 100) / 100;
       const h = Math.round(p0.h * k * 100) / 100;
       const off = ((c - 1) / 2 - j) * (w + s); // + = 近前面
-      const v = geo.cuffSeam - H.aboveCuffSeamCm - h / 2 - r * (pitch * h + s);
+      const v = fromShoulder
+        ? geo.start + h / 2 + r * (pitch * h + s)
+        : geo.cuffSeam - H.aboveCuffSeamCm - h / 2 - r * (pitch * h + s);
       kept.push({ ...p0, w, h, u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
     });
   } else {
@@ -781,6 +795,39 @@ export function arrangeSlots(list) {
     for (const p of kept) moved.set(p.key, p);
     for (const p of dropped) gone.add(p.key);
   }
+
+  // P013/23：童軍社區參與章在急救／拯溺章下方。它使用官方指定的
+  // 4 cm 圓章和既有肩膊座標；如果專章格正好佔到同一塊袖面，先向肩膊
+  // 移，必要時移除最低一行，保留社參章在袖口前的空位，而不是讓兩塊布章互相遮住。
+  for (const p of list) {
+    if (!p.clearSlot || gone.has(p.key)) continue;
+    const clear = moved.get(p.key) ?? p;
+    if (clear.mount !== 'l' && clear.mount !== 'r') continue;
+    let blocked = list
+      .filter((item) => item.slot?.name === clear.clearSlot && !gone.has(item.key))
+      .map((item) => moved.get(item.key) ?? item)
+      .filter((item) => item.mount === clear.mount);
+    if (!blocked.length) continue;
+    const clearanceTop = clear.v - clear.h / 2 - (clear.clearGapCm ?? 0.4);
+    let lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
+    let shift = lowest - clearanceTop;
+    // 全開時 18 枚專章本身已佔滿整個袖面。不能把整格推過膊頭；先按
+    // 原有 rank 移走最底一行，留出官方 4 cm 社參章需要的空位。
+    while (shift > 0 && Math.min(...blocked.map((item) => item.v - item.h / 2)) - shift < 0) {
+      const lastV = Math.max(...blocked.map((item) => item.v));
+      for (const item of blocked.filter((candidate) => candidate.v === lastV)) {
+        gone.add(item.key);
+        moved.delete(item.key);
+      }
+      blocked = blocked.filter((item) => item.v !== lastV);
+      if (!blocked.length) break;
+      lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
+      shift = lowest - clearanceTop;
+    }
+    if (shift <= 0 || !blocked.length) continue;
+    for (const item of blocked) moved.set(item.key, { ...item, v: Math.round((item.v - shift) * 100) / 100 });
+  }
+
   return list.filter((p) => !gone.has(p.key)).map((p) => moved.get(p.key) ?? p);
 }
 

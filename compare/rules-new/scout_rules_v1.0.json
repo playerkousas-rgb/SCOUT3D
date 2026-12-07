@@ -2215,7 +2215,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "wosm",
         "rank": 1,
         "side": "left",
         "measured": false
@@ -2279,7 +2279,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "wosm",
         "rank": 2,
         "side": "left",
         "measured": false
@@ -2343,7 +2343,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "wosm",
         "rank": 3,
         "side": "left",
         "measured": false
@@ -2407,7 +2407,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "wosm",
         "rank": 4,
         "side": "left",
         "measured": false
@@ -2471,7 +2471,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 5,
         "side": "left",
         "measured": false
@@ -2535,7 +2535,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 7,
         "side": "left",
         "measured": false
@@ -2599,7 +2599,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 6,
         "side": "left",
         "measured": false
@@ -2663,7 +2663,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 8,
         "side": "left",
         "measured": false
@@ -2727,7 +2727,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 14,
         "side": "left",
         "measured": false
@@ -2791,7 +2791,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 15,
         "side": "left",
         "measured": false
@@ -2851,7 +2851,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveLCircles",
-        "layer": "circle",
+        "layer": "citizen",
         "rank": 16,
         "side": "left",
         "measured": false
@@ -11072,6 +11072,8 @@
         "part": "sleeve",
         "side": "left",
         "fromShoulderCm": 15.5,
+        "clearSlot": "profL",
+        "clearGapCm": 0.4,
         "measured": false
       },
       "sources": [
@@ -11272,7 +11274,7 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 4.2,
+      "fromShoulderCm": 4.5,
       "layers": [
         {
           "id": "diamond",
@@ -11282,18 +11284,18 @@
         }
       ],
       "honeycomb": {
-        "aboveCuffSeamCm": 0.5,
+        "origin": "shoulder",
         "rows": [
-          3,
-          2
+          2,
+          3
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
         "topFirst": true,
         "overflowCm": 3
       },
-      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合）；其餘按資格佩戴綠底紅邊專章帶。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds); remaining badges use the green sash with red edges when eligible.",
+      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。",
+      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible.",
       "sources": [
         {
           "ref": "PPT",
@@ -11366,13 +11368,18 @@
       },
       "layers": [
         {
-          "id": "circle",
+          "id": "wosm",
           "gapCm": 0,
-          "max": 8
+          "max": 4
+        },
+        {
+          "id": "citizen",
+          "gapCm": 0,
+          "max": 4
         }
       ],
-      "zh": "穿著者左袖第六、七行：世界童軍組織推行及積極公民系列圓章，最多合共八個；按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
-      "en": "Wearer’s left sleeve rows 6–7: up to eight WOSM and Active Citizenship round badges; V3 p.22’s photo packs them tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
+      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
+      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). V3 p.22’s photo packs the two series tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
       "sources": [
         {
           "ref": "PPT",
