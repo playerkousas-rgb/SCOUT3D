@@ -9655,13 +9655,13 @@
       "group": "extra",
       "zh": {
         "name": "童軍社區參與章",
-        "place": "穿著者左袖，海、空及香港青年獎勵計劃徽章下方、菱形專章上方（V3 圖 3）。",
+        "place": "穿著者左袖，拯溺布章或急救章下方。",
         "quote": "童軍、深資童軍及樂行童軍的社區參與章統一佩戴在左袖、拯溺布章或急救章下方，直徑縮小為 4 厘米。",
         "conditions": "按童軍總會社區參與章計劃的要求考獲。"
       },
       "en": {
         "name": "Scout Community Involvement Badge",
-        "place": "Wearer’s left sleeve, below the Sea, Air and HKAYP badges and above the diamond proficiency badges (V3 Figure 3).",
+        "place": "Wearer's left sleeve, below the Life Saving Badge or First Aid Badge.",
         "quote": "The Community Involvement Badge for Scouts, Venture Scouts and Rover Scouts is worn on the left sleeve below the Life Saving Badge or First Aid Badge, reduced to 4 cm in diameter.",
         "conditions": "Earn it under the Scout Association Community Involvement Badge scheme."
       },
@@ -9676,7 +9676,9 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 5.5,
+        "fromShoulderCm": 15.5,
+        "clearSlot": "profL",
+        "clearGapCm": 0.4,
         "measured": false
       },
       "sources": [
@@ -9697,8 +9699,8 @@
         ]
       },
       "modelNote": {
-        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。圖 4 的章可與本章重疊，不為避免重疊而留空。",
-        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges. P013/23 gives no centimetre coordinate; the 5.5 cm shoulder offset is a Figure-3 photo estimate pending an official dimensioned chart. Figure-4 badges may overlap it; no blank is reserved to avoid that overlap."
+        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；通告沒有提供厘米座標，模型的離肩座標為相片估算，待官方尺寸圖確認。",
+        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, and a 4 cm diameter; it gives no centimetre coordinate, so the model’s shoulder offset is a photo estimate pending an official dimensioned chart."
       },
       "sweater": false
     }

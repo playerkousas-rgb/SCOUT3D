@@ -2912,7 +2912,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 301,
         "side": "left",
         "measured": false
@@ -2981,7 +2981,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 302,
         "side": "left",
         "measured": false
@@ -3050,7 +3050,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 303,
         "side": "left",
         "measured": false
@@ -3119,7 +3119,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 304,
         "side": "left",
         "measured": false
@@ -3188,7 +3188,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 305,
         "side": "left",
         "measured": false
@@ -3257,7 +3257,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 306,
         "side": "left",
         "measured": false
@@ -3326,7 +3326,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 307,
         "side": "left",
         "measured": false
@@ -3395,7 +3395,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 308,
         "side": "left",
         "measured": false
@@ -3464,7 +3464,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 309,
         "side": "left",
         "measured": false
@@ -3533,7 +3533,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 310,
         "side": "left",
         "measured": false
@@ -3602,7 +3602,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 311,
         "side": "left",
         "measured": false
@@ -3671,7 +3671,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 312,
         "side": "left",
         "measured": false
@@ -3740,7 +3740,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 313,
         "side": "left",
         "measured": false
@@ -3809,7 +3809,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 314,
         "side": "left",
         "measured": false
@@ -3878,7 +3878,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 315,
         "side": "left",
         "measured": false
@@ -3947,7 +3947,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 316,
         "side": "left",
         "measured": false
@@ -4016,7 +4016,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 317,
         "side": "left",
         "measured": false
@@ -4085,7 +4085,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 318,
         "side": "left",
         "measured": false
@@ -4154,7 +4154,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 319,
         "side": "left",
         "measured": false
@@ -4223,7 +4223,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 320,
         "side": "left",
         "measured": false
@@ -4292,7 +4292,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 321,
         "side": "left",
         "measured": false
@@ -4361,7 +4361,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 322,
         "side": "left",
         "measured": false
@@ -4430,7 +4430,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 323,
         "side": "left",
         "measured": false
@@ -4499,7 +4499,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 324,
         "side": "left",
         "measured": false
@@ -4568,7 +4568,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 325,
         "side": "left",
         "measured": false
@@ -4637,7 +4637,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 326,
         "side": "left",
         "measured": false
@@ -4706,7 +4706,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 327,
         "side": "left",
         "measured": false
@@ -4775,7 +4775,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 328,
         "side": "left",
         "measured": false
@@ -4844,7 +4844,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 329,
         "side": "left",
         "measured": false
@@ -4913,7 +4913,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 330,
         "side": "left",
         "measured": false
@@ -4982,7 +4982,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 331,
         "side": "left",
         "measured": false
@@ -5051,7 +5051,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 332,
         "side": "left",
         "measured": false
@@ -5120,7 +5120,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "interest",
+        "layer": "diamond",
         "rank": 333,
         "side": "left",
         "measured": false
@@ -5189,7 +5189,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 201,
         "side": "left",
         "measured": false
@@ -5258,7 +5258,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 202,
         "side": "left",
         "measured": false
@@ -5327,7 +5327,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 203,
         "side": "left",
         "measured": false
@@ -5396,7 +5396,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 204,
         "side": "left",
         "measured": false
@@ -5465,7 +5465,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 205,
         "side": "left",
         "measured": false
@@ -5534,7 +5534,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 206,
         "side": "left",
         "measured": false
@@ -5603,7 +5603,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 207,
         "side": "left",
         "measured": false
@@ -5672,7 +5672,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 208,
         "side": "left",
         "measured": false
@@ -5741,7 +5741,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 209,
         "side": "left",
         "measured": false
@@ -5810,7 +5810,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 210,
         "side": "left",
         "measured": false
@@ -5879,7 +5879,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 211,
         "side": "left",
         "measured": false
@@ -5948,7 +5948,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 212,
         "side": "left",
         "measured": false
@@ -6017,7 +6017,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 213,
         "side": "left",
         "measured": false
@@ -6086,7 +6086,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 214,
         "side": "left",
         "measured": false
@@ -6155,7 +6155,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 215,
         "side": "left",
         "measured": false
@@ -6224,7 +6224,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 216,
         "side": "left",
         "measured": false
@@ -6293,7 +6293,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 217,
         "side": "left",
         "measured": false
@@ -6362,7 +6362,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 218,
         "side": "left",
         "measured": false
@@ -6431,7 +6431,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 219,
         "side": "left",
         "measured": false
@@ -6500,7 +6500,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 220,
         "side": "left",
         "measured": false
@@ -6569,7 +6569,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 221,
         "side": "left",
         "measured": false
@@ -6638,7 +6638,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 222,
         "side": "left",
         "measured": false
@@ -6707,7 +6707,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 223,
         "side": "left",
         "measured": false
@@ -6776,7 +6776,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 224,
         "side": "left",
         "measured": false
@@ -6845,7 +6845,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 225,
         "side": "left",
         "measured": false
@@ -6914,7 +6914,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 226,
         "side": "left",
         "measured": false
@@ -6983,7 +6983,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 227,
         "side": "left",
         "measured": false
@@ -7052,7 +7052,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 228,
         "side": "left",
         "measured": false
@@ -7121,7 +7121,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 229,
         "side": "left",
         "measured": false
@@ -7190,7 +7190,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 230,
         "side": "left",
         "measured": false
@@ -7259,7 +7259,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 231,
         "side": "left",
         "measured": false
@@ -7328,7 +7328,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 232,
         "side": "left",
         "measured": false
@@ -7397,7 +7397,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 233,
         "side": "left",
         "measured": false
@@ -7466,7 +7466,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 234,
         "side": "left",
         "measured": false
@@ -7535,7 +7535,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "pursuit",
+        "layer": "diamond",
         "rank": 235,
         "side": "left",
         "measured": false
@@ -7604,7 +7604,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 101,
         "side": "left",
         "measured": false
@@ -7673,7 +7673,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 102,
         "side": "left",
         "measured": false
@@ -7742,7 +7742,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 103,
         "side": "left",
         "measured": false
@@ -7811,7 +7811,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 104,
         "side": "left",
         "measured": false
@@ -7880,7 +7880,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 105,
         "side": "left",
         "measured": false
@@ -7949,7 +7949,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 106,
         "side": "left",
         "measured": false
@@ -8018,7 +8018,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 107,
         "side": "left",
         "measured": false
@@ -8087,7 +8087,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 108,
         "side": "left",
         "measured": false
@@ -8156,7 +8156,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 109,
         "side": "left",
         "measured": false
@@ -8225,7 +8225,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 110,
         "side": "left",
         "measured": false
@@ -8294,7 +8294,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 111,
         "side": "left",
         "measured": false
@@ -8363,7 +8363,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 112,
         "side": "left",
         "measured": false
@@ -8432,7 +8432,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 113,
         "side": "left",
         "measured": false
@@ -8501,7 +8501,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 114,
         "side": "left",
         "measured": false
@@ -8570,7 +8570,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 115,
         "side": "left",
         "measured": false
@@ -8639,7 +8639,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 116,
         "side": "left",
         "measured": false
@@ -8708,7 +8708,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "service",
+        "layer": "diamond",
         "rank": 117,
         "side": "left",
         "measured": false
@@ -8777,7 +8777,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 1,
         "side": "left",
         "measured": false
@@ -8846,7 +8846,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 4,
         "side": "left",
         "measured": false
@@ -8915,7 +8915,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 6,
         "side": "left",
         "measured": false
@@ -8984,7 +8984,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 10,
         "side": "left",
         "measured": false
@@ -9053,7 +9053,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 17,
         "side": "left",
         "measured": false
@@ -9122,7 +9122,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 21,
         "side": "left",
         "measured": false
@@ -9191,7 +9191,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 24,
         "side": "left",
         "measured": false
@@ -9260,7 +9260,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 25,
         "side": "left",
         "measured": false
@@ -9329,7 +9329,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 2,
         "side": "left",
         "measured": false
@@ -9398,7 +9398,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 3,
         "side": "left",
         "measured": false
@@ -9467,7 +9467,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 5,
         "side": "left",
         "measured": false
@@ -9536,7 +9536,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 7,
         "side": "left",
         "measured": false
@@ -9605,7 +9605,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 8,
         "side": "left",
         "measured": false
@@ -9674,7 +9674,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 9,
         "side": "left",
         "measured": false
@@ -9743,7 +9743,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 11,
         "side": "left",
         "measured": false
@@ -9812,7 +9812,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 13,
         "side": "left",
         "measured": false
@@ -9881,7 +9881,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 14,
         "side": "left",
         "measured": false
@@ -9950,7 +9950,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 15,
         "side": "left",
         "measured": false
@@ -10019,7 +10019,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 16,
         "side": "left",
         "measured": false
@@ -10088,7 +10088,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 18,
         "side": "left",
         "measured": false
@@ -10157,7 +10157,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 19,
         "side": "left",
         "measured": false
@@ -10226,7 +10226,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 20,
         "side": "left",
         "measured": false
@@ -10295,7 +10295,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 22,
         "side": "left",
         "measured": false
@@ -10364,7 +10364,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 23,
         "side": "left",
         "measured": false
@@ -10433,7 +10433,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 26,
         "side": "left",
         "measured": false
@@ -10502,7 +10502,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "scoutSleeveL2",
-        "layer": "instructor",
+        "layer": "diamond",
         "rank": 12,
         "side": "left",
         "measured": false
@@ -10668,7 +10668,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 2,
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -10804,7 +10804,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 1,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -11050,13 +11050,13 @@
       "group": "extra",
       "zh": {
         "name": "童軍社區參與章",
-        "place": "穿著者左袖，海、空及香港青年獎勵計劃徽章下方、菱形專章上方（V3 圖 3）。",
+        "place": "穿著者左袖，拯溺布章或急救章下方。",
         "quote": "童軍、深資童軍及樂行童軍的社區參與章統一佩戴在左袖、拯溺布章或急救章下方，直徑縮小為 4 厘米。",
         "conditions": "按童軍總會社區參與章計劃的要求考獲。"
       },
       "en": {
         "name": "Scout Community Involvement Badge",
-        "place": "Wearer’s left sleeve, below the Sea, Air and HKAYP badges and above the diamond proficiency badges (V3 Figure 3).",
+        "place": "Wearer's left sleeve, below the Life Saving Badge or First Aid Badge.",
         "quote": "The Community Involvement Badge for Scouts, Venture Scouts and Rover Scouts is worn on the left sleeve below the Life Saving Badge or First Aid Badge, reduced to 4 cm in diameter.",
         "conditions": "Earn it under the Scout Association Community Involvement Badge scheme."
       },
@@ -11071,7 +11071,9 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 5.5,
+        "fromShoulderCm": 15.5,
+        "clearSlot": "profL",
+        "clearGapCm": 0.4,
         "measured": false
       },
       "sources": [
@@ -11096,8 +11098,8 @@
         ]
       },
       "modelNote": {
-        "zh": "V3 圖 3 顯示童軍社區參與章在左袖海、空及香港青年獎勵計劃徽章下方、菱形專章上方；通告 P013/23 沒有厘米座標，模型以圖 3 的行序設定 5.5 厘米離肩起點，待官方尺寸圖確認。圖 4 的章可與本章重疊，不為避免重疊而留空。",
-        "en": "V3 Figure 3 places the Scout Community Involvement Badge below the Sea, Air and HKAYP badges and above the diamond proficiency badges. P013/23 gives no centimetre coordinate; the 5.5 cm shoulder offset is a Figure-3 photo estimate pending an official dimensioned chart. Figure-4 badges may overlap it; no blank is reserved to avoid that overlap."
+        "zh": "P013/23 明定左袖、急救／拯溺章下方及直徑 4 厘米；通告沒有提供厘米座標，模型的離肩座標為相片估算，待官方尺寸圖確認。",
+        "en": "P013/23 fixes the left sleeve, below First Aid/Life Saving, and a 4 cm diameter; it gives no centimetre coordinate, so the model’s shoulder offset is a photo estimate pending an official dimensioned chart."
       },
       "sweater": false
     }
@@ -11275,42 +11277,25 @@
       "fromShoulderCm": 4.5,
       "layers": [
         {
-          "id": "instructor",
+          "id": "diamond",
           "gapCm": 0,
-          "max": 2
-        },
-        {
-          "id": "service",
-          "gapCm": 0,
-          "max": 3
-        },
-        {
-          "id": "pursuit",
-          "gapCm": 0,
-          "max": 2
-        },
-        {
-          "id": "interest",
-          "gapCm": 0,
-          "max": 3
+          "max": 10,
+          "honeycomb": true
         }
       ],
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
           2,
-          3,
-          2,
           3
         ],
         "spacingCm": 0.1,
-        "pitch": 0.25,
+        "pitch": 0.5,
         "topFirst": true,
-        "overflowCm": 3,
-        "layerRows": true
+        "overflowCm": 3
       },
-      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，依次最多 2、3、2、3 個（合共最多 10 個），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。社區參與章按圖 3 可與這些章重疊，不預留空行。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, at most 2, 3, 2 and 3 respectively (10 total), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible. The Figure-3 Community Involvement Badge may overlap these badges; no empty row is reserved.",
+      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。",
+      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible.",
       "sources": [
         {
           "ref": "PPT",
@@ -11321,8 +11306,7 @@
         "max": 16,
         "min": 12,
         "edge": "red"
-      },
-      "maxTotal": 10
+      }
     },
     "proposalSleeveR": {
       "part": "sleeve",
@@ -11371,16 +11355,16 @@
       "part": "sleeve",
       "side": "left",
       "honeycomb": {
-        "origin": "shoulder",
+        "aboveCuffSeamCm": 0.5,
         "rows": [
-          4,
-          4
+          3,
+          2,
+          3
         ],
         "spacingCm": 0.1,
-        "pitch": 1,
+        "pitch": 0.75,
         "topFirst": true,
-        "overflowCm": 1.5,
-        "layerRows": true
+        "overflowCm": 1.5
       },
       "layers": [
         {
@@ -11394,17 +11378,14 @@
           "max": 4
         }
       ],
-      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。第六、七行緊接第二至五行，完整行數為 3、2、3、2、3、4、4；間距為相片估算，待官方尺寸圖確認。",
-      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). Rows 6–7 follow rows 2–5 directly, completing the 3, 2, 3, 2, 3, 4, 4 layout; spacing is a photo estimate pending an official dimensioned chart.",
+      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
+      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). V3 p.22’s photo packs the two series tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
       "sources": [
         {
           "ref": "PPT",
           "page": "22"
         }
-      ],
-      "fromShoulderCm": 15.3,
-      "belowSlot": "scoutSleeveL2",
-      "gapCm": 0
+      ]
     }
   },
   "areas": [

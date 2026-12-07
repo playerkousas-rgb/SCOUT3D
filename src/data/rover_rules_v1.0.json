@@ -3755,13 +3755,13 @@
       "group": "extra",
       "zh": {
         "name": "樂行童軍社區參與章",
-        "place": "穿著者左袖第三行中央，在急救章／拯溺布章下方（綱要 P.12 附圖 ㉑、V3 圖 3）。",
+        "place": "穿著者左袖第三行中央（綱要 P.12 附圖 ㉑）。",
         "quote": "樂行童軍「社區參與章」計劃旨在培養助人的精神……參加者必須於 6 個月內完成專題研習班及實習部分。",
         "conditions": "6 個月內完成總會認許專題研習班同實習。"
       },
       "en": {
         "name": "Rover Scout Community Involvement Badge",
-        "place": "Centre of row 3 on the wearer’s left sleeve, below the First Aid/Life Saving Badges (Training Scheme p.12 figure ㉑; V3 Figure 3).",
+        "place": "Centre of the third row on the wearer's left sleeve (Training Scheme p.12 figure ㉑).",
         "quote": "The Rover Scout Community Involvement Badge scheme builds a spirit of service… Participants complete a recognised study course and its practical part within 6 months.",
         "conditions": "Complete a recognised study course and practical within 6 months."
       },
@@ -3775,8 +3775,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "sleeveL",
+        "layer": "low",
+        "rank": 1,
         "side": "left",
-        "fromShoulderCm": 10.6,
         "measured": true
       },
       "sources": [
@@ -3801,8 +3803,8 @@
         ]
       },
       "modelNote": {
-        "zh": "綱要 P.12 附圖及 V3 圖 3 均顯示本章固定在左袖第三行中央；不會因上面兩行未選而自動上移。",
-        "en": "The Training Scheme p.12 figure and V3 Figure 3 both fix this badge at the centre of row 3 of the left sleeve; it does not move towards the shoulder when either upper row is unselected."
+        "zh": "手冊 P.151 寫喺右袖地域章及區章下方；綱要 P.12 附圖改喺左袖，樂行童軍跟綱要。",
+        "en": "Handbook p.151 puts it below the Region and District Badges on the right sleeve; the Training Scheme p.12 figure moves it to the left sleeve, which Rover Scouts follow."
       },
       "sweater": false
     },
