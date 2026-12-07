@@ -30,7 +30,8 @@ test('規則資料通過驗證；非基本章全部有圖、喺 extra 組、圖�
   const ids = (r) => r.badges.filter((b) => b.group === 'extra').map((b) => b.id);
   for (const id of ['roverAward', 'faith', 'commemorative', 'emblemBauhinia', 'emblemChief', 'emblemScoutAward', 'wings', 'serviceStar', 'peace', 'worldScout', 'earthTribe', 'heritage', 'citizenScam', 'airCrew', 'hkayp', 'helmsman', 'firstAid', 'lifesaving', 'community', 'atas'])
     assert.ok(ids(rover).includes(id), `樂行童軍有 ${id}`);
-  for (const id of ['leaderEmblem', 'catholic', 'peace', 'commemorative', 'wings', 'worldScout', 'hkayp', 'lifesaving', 'atas']) assert.ok(ids(leader).includes(id), `成年成員有 ${id}`);
+  for (const id of ['leaderEmblem', 'catholic', 'peace', 'commemorative', 'wings', 'hkayp', 'lifesaving', 'atas']) assert.ok(ids(leader).includes(id), `成年成員有 ${id}`);
+  assert.ok(!ids(leader).includes('worldScout'), '成年成員配置不可顯示寰宇童軍章');
   // 成年成員：只限恤衫制服（編號 3–6）
   for (const b of leader.badges.filter((x) => x.group === 'extra')) assert.deepEqual(b.uniforms, ['u3', 'u4', 'u5', 'u6']);
 });
@@ -153,20 +154,13 @@ for (const gender of ['boy', 'girl']) {
     assert.ok(bottom(by(v4, 'catholic')) >= Math.max(...rib.map(top)) + 0.4 - 1e-9, '公教章喺勳條上面（手冊 P.140）');
   });
 
-  test(`成年成員（${gender}）左胸袋：飛行章／跳傘章／寰宇童軍章（手冊 P.150、P.154、P.166–167）`, () => {
+  test(`成年成員（${gender}）左胸袋：飛行章／跳傘章（手冊 P.150、P.166–167）`, () => {
     const { B, top: T } = layout(gender, 'leader');
     const flap = T - B.pocket.top;
     const outfit = { gender, invested: true, uniform: 'u4' };
     for (const w of ['flying', 'parachute']) near(bottom(by(show(leader, outfit, { ...LEADER_BASE, wings: w }), 'wings')), flap + 3, `${w} 單獨：3 cm`);
-    near(bottom(by(show(leader, outfit, { ...LEADER_BASE, worldScout: true }), 'worldScout')), flap + 3, '寰宇童軍章單獨：3 cm');
-    const fly = show(leader, outfit, { ...LEADER_BASE, wings: 'flying', worldScout: true });
-    near(bottom(by(fly, 'wings')), flap + 2, '飛行章同寰宇童軍章：飛行章 2 cm');
-    assert.ok(bottom(by(fly, 'worldScout')) >= top(by(fly, 'wings')) + 0.4 - 1e-9, '寰宇童軍章喺上面');
-    near(by(fly, 'worldScout').x, B.pocket.x, '上下排時置中');
-    const para = show(leader, outfit, { ...LEADER_BASE, wings: 'parachute', worldScout: true });
-    near(bottom(by(para, 'wings')), flap + 3, '跳傘章同寰宇童軍章並排：3 cm');
-    near(bottom(by(para, 'worldScout')), flap + 3, '並排');
-    assert.ok(by(para, 'wings').x < by(para, 'worldScout').x, '左胸袋喺 +x：跳傘章喺右（內側、x 細啲）');
+    const selected = show(leader, outfit, { ...LEADER_BASE, wings: 'flying', worldScout: true });
+    assert.ok(!by(selected, 'worldScout'), '即使舊狀態有值，成年成員配置亦不可畫寰宇童軍章');
   });
 
   test(`成年成員（${gender}）左袖：青年獎勵計劃金章喺上、拯溺布章喺下；ATAS 喺服務段章下面`, () => {

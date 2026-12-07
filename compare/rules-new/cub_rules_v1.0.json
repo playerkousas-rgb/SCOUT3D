@@ -2075,17 +2075,17 @@
     {
       "id": "leaderBar",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "隊長／副隊長章",
-        "place": "穿著者右袖（所屬單位徽章），喺童軍小隊章之後、優異旅團章之前（簡報 p10 次序：旅章、區章、地域章、小隊章、隊長章、優異旅團章）。",
+        "place": "穿著者左胸袋、會員章下面（綱要 P.7 附圖）。",
         "quote": "幼童軍副隊長／隊長佩戴相關隊長章在制服恤衫右袖縫線上方三釐米中央位置（手冊 P.132）；2026 年 8 月版綱要 P.7 附圖改為左胸袋會員章下面。",
         "conditions": "由團長委任；副隊長一條黃色橫紋（每邊）、隊長兩條（手冊 P.132）。"
       },
       "en": {
         "name": "Sixer / Second Badge",
-        "place": "Wearer’s right sleeve (unit badges), after the Patrol badge and before the Excellent Troop badge (deck p10 order: Group, District, Region, Patrol, Leader, Excellent Troop).",
+        "place": "Wearer's left chest pocket, below the Membership Badge (Training Scheme p.7 figure).",
         "quote": "Cub Scout Seconds and Sixers wear the badge centred 3 cm above the right sleeve seam (Handbook p.132); the August 2026 Training Scheme p.7 figure moves it below the Membership Badge on the left pocket.",
         "conditions": "Appointed by the Scouter; one yellow bar each side for an assistant, two for a leader (Handbook p.132)."
       },
@@ -2098,12 +2098,12 @@
         "page": null
       },
       "anchor": {
-        "part": "sleeve",
-        "slot": "proposalSleeveR",
-        "layer": "leadership",
-        "rank": 1,
-        "side": "right",
-        "measured": false
+        "part": "torso",
+        "pocket": "bottom",
+        "gapCm": 0.4,
+        "fitArt": true,
+        "side": "left",
+        "measured": true
       },
       "sources": [
         {
@@ -2116,7 +2116,7 @@
         },
         {
           "ref": "PPT",
-          "page": "10"
+          "page": "18"
         }
       ],
       "status": "verified",
@@ -2181,8 +2181,8 @@
         ]
       },
       "modelNote": {
-        "zh": "手冊 P.132 寫喺右袖縫線上方 3 cm；2026 年 8 月版綱要 P.7 附圖改喺左胸袋會員章下面——綱要較新，幼童軍跟綱要（用戶指示：綱要同手冊唔同就跟綱要）。圖案取自手冊 P.132；冇寫尺寸，模型闊 4.5 cm。",
-        "en": "Handbook p.132 puts it 3 cm above the right sleeve seam; the August 2026 Training Scheme p.7 figure moves it below the Membership Badge on the left pocket. The scheme is newer, so it is followed (user instruction: where they differ the Training Scheme wins). Artwork from Handbook p.132; no size given, the model is 4.5 cm wide."
+        "zh": "工作小組建議沒有列出隊長／副隊長章的移位，因此沿用現行綱要 P.7 附圖：戴在左胸袋會員章下面。圖案取自手冊 P.132；模型闊 4.5 cm。",
+        "en": "The Working Group proposal does not call for moving the Sixer / Second badge, so the current Training Scheme p.7 position below the Membership Badge on the left pocket is retained. Artwork is from Handbook p.132; the model is 4.5 cm wide."
       },
       "needsInvestiture": true,
       "sweater": false
@@ -2194,18 +2194,18 @@
       "group": "extra",
       "zh": {
         "name": "地球部落徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段上行：世界童軍組織推行的獎章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "地球部落計劃 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.52）。",
         "conditions": "完成地球部落任何一項挑戰；應同最少一個挑戰徽章一齊戴。"
       },
       "en": {
         "name": "Earth Tribe Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Upper lower-left-sleeve source row: WOSM badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Earth Tribe – Plastic Tide Turners, Nature Champions and Scouts Go Solar (Training Scheme p.52).",
         "conditions": "Complete any Earth Tribe challenge; wear with at least one challenge badge."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2214,9 +2214,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowW",
-        "rank": 10,
+        "slot": "proposalSleeveLCircles",
+        "layer": "wosm",
+        "rank": 1,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2259,18 +2259,18 @@
       "group": "extra",
       "zh": {
         "name": "走塑達人挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段上行：世界童軍組織推行的獎章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "地球部落計劃 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.52）。",
         "conditions": "完成走塑達人挑戰（地球部落）。"
       },
       "en": {
         "name": "Plastic Tide Turners Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Upper lower-left-sleeve source row: WOSM badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Earth Tribe – Plastic Tide Turners, Nature Champions and Scouts Go Solar (Training Scheme p.52).",
         "conditions": "Complete the Plastic Tide Turners Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2279,9 +2279,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowW",
-        "rank": 11,
+        "slot": "proposalSleeveLCircles",
+        "layer": "wosm",
+        "rank": 2,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2324,18 +2324,18 @@
       "group": "extra",
       "zh": {
         "name": "自然守護者挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段上行：世界童軍組織推行的獎章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "地球部落計劃 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.52）。",
         "conditions": "完成自然守護者挑戰（地球部落）。"
       },
       "en": {
         "name": "Champions for Nature Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Upper lower-left-sleeve source row: WOSM badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Earth Tribe – Plastic Tide Turners, Nature Champions and Scouts Go Solar (Training Scheme p.52).",
         "conditions": "Complete the Champions for Nature Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2344,9 +2344,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowW",
-        "rank": 12,
+        "slot": "proposalSleeveLCircles",
+        "layer": "wosm",
+        "rank": 3,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2389,18 +2389,18 @@
       "group": "extra",
       "zh": {
         "name": "日光善用者挑戰徽章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段上行：世界童軍組織推行的獎章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "地球部落計劃 – 走塑達人章、自然守護者章、日光善用者章（綱要 P.52）。",
         "conditions": "完成日光善用者挑戰（地球部落）。"
       },
       "en": {
         "name": "Scouts Go Solar Challenge Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Upper lower-left-sleeve source row: WOSM badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Earth Tribe – Plastic Tide Turners, Nature Champions and Scouts Go Solar (Training Scheme p.52).",
         "conditions": "Complete the Scouts Go Solar Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2409,9 +2409,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowW",
-        "rank": 13,
+        "slot": "proposalSleeveLCircles",
+        "layer": "wosm",
+        "rank": 4,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2454,18 +2454,18 @@
       "group": "extra",
       "zh": {
         "name": "防騙先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Anti-Scam Pioneer Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2474,9 +2474,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 10,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 1,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2519,18 +2519,18 @@
       "group": "extra",
       "zh": {
         "name": "禁毒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Anti-Drug Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2539,9 +2539,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 11,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 2,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2584,18 +2584,18 @@
       "group": "extra",
       "zh": {
         "name": "保護兒童章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Child Protection Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2604,9 +2604,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 12,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 3,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2649,18 +2649,18 @@
       "group": "extra",
       "zh": {
         "name": "社區應急先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Community Emergency Pioneer Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2669,9 +2669,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 13,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 4,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2714,18 +2714,18 @@
       "group": "extra",
       "zh": {
         "name": "環保先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "Green Pioneer Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2734,9 +2734,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 14,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 5,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2779,18 +2779,18 @@
       "group": "extra",
       "zh": {
         "name": "機電先鋒章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 防騙先鋒章、禁毒章、保護兒童章、社區應急先鋒章、環保先鋒章、機電先鋒章（綱要 P.35）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "E&M Pioneer Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – Anti-Scam Pioneer, Anti-Drug, Child Protection, Community Emergency Pioneer, Green Pioneer and E&M Pioneer (Training Scheme p.35).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2799,9 +2799,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 15,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 6,
         "side": "left",
         "measured": false,
         "exact": true
@@ -2844,18 +2844,18 @@
       "group": "extra",
       "zh": {
         "name": "國家安全大使章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織系列同「積極公民」獎章系列最多合共四個（綱要 P.7 附圖）。",
+        "place": "穿著者左袖下段最下行：積極公民系列徽章，最多四個；超出來源行上限的已選章才放黃邊章帶（簡報 p18、p20）。",
         "quote": "「積極公民」獎章系列 – 國家安全大使章（綱要 P.37）。",
         "conditions": "「積極公民」獎章系列。"
       },
       "en": {
         "name": "National Security Ambassador Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen series at most four in total (Training Scheme p.7 figure).",
+        "place": "Bottom lower-left-sleeve source row: Active Citizen badges, up to four; only selected badges beyond that source row go on the yellow-edged sash (deck pp.18, 20).",
         "quote": "Active Citizen series – National Security Ambassador (Training Scheme p.37).",
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 2.2,
         "hCm": 2.2,
         "measured": false,
@@ -2864,9 +2864,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "rowC",
-        "rank": 16,
+        "slot": "proposalSleeveLCircles",
+        "layer": "citizen",
+        "rank": 7,
         "side": "left",
         "measured": false,
         "exact": true
@@ -6135,24 +6135,10 @@
           "max": 4,
           "spacingCm": 0.05,
           "label": "興趣範疇徽章（第二行）"
-        },
-        {
-          "id": "rowW",
-          "gapCm": 0,
-          "max": 4,
-          "spacingCm": 0.05,
-          "label": "世界童軍組織推行嘅獎章（最多 4 個）"
-        },
-        {
-          "id": "rowC",
-          "gapCm": 0,
-          "max": 4,
-          "spacingCm": 0.05,
-          "label": "積極公民系列徽章（最多 4 個）"
         }
       ],
-      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。所有五行以原有尺寸的尖頂六角形交錯緊密排列（相鄰行半格錯開），而非疏鬆的方格行。其餘正六邊形徽章在黃邊章帶上以相同蜂巢原理排列。",
-      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four in each row. All five rows use native-size, point-up hexagons in a tight half-cell-staggered honeycomb, not loose rectangular rows. Remaining regular hexagons use the same honeycomb principle on the yellow-edged sash.",
+      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章；每行最多四個。這三行以原有尺寸的尖頂六角形交錯緊密排列（相鄰行半格錯開），而非疏鬆的方格行。其餘正六邊形徽章在黃邊章帶上以相同蜂巢原理排列。世界童軍組織及積極公民圓章另按下方兩個原尺寸來源行排列。",
+      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1 and interest-area badges in rows 2–3, up to four per row. These native-size point-up hexagons interlock in a tight half-cell-staggered honeycomb, not loose rectangular rows. Remaining regular hexagons use the same principle on the yellow-edged sash. WOSM and Active Citizen round badges use their own native-size source rows below.",
       "sash": {
         "max": 16,
         "edge": "yellow",
@@ -6160,8 +6146,8 @@
         "layers": [
           "act1",
           "act2",
-          "rowW",
-          "rowC"
+          "wosm",
+          "citizen"
         ],
         "autoEquip": true,
         "layout": "compactHoneycomb",
@@ -6178,11 +6164,13 @@
           "orientation": "point-up",
           "wCm": 2.32,
           "hCm": 2.6
-        }
+        },
+        "id": "cub-v3-yellow-sash",
+        "primary": true
       },
       "overflowNote": {
-        "zh": "左袖五行各最多四個；超出的已選興趣範疇、世界童軍組織及積極公民徽章才改放黃邊章帶（第 20 頁）。",
-        "en": "Only selected Interest-area, WOSM and Active Citizen badges beyond their four-badge sleeve rows go on the yellow-edged sash (p.20)."
+        "zh": "左袖的核心、興趣、世界童軍組織及積極公民行各最多四個；超出的已選興趣範疇、世界童軍組織及積極公民徽章才改放黃邊章帶（第 20 頁），所有章保留原有尺寸。",
+        "en": "The core, interest, WOSM and Active Citizen sleeve rows each hold up to four badges. Only selected Interest-area, WOSM and Active Citizen badges beyond their source row go on the yellow-edged sash (p.20), all at native size."
       },
       "sources": [
         {
@@ -6229,27 +6217,82 @@
           "label": "地域章、區章"
         },
         {
-          "id": "leadership",
-          "max": 1,
-          "gapCm": 1,
-          "spacingCm": 0.4,
-          "label": "幼童軍隊長章"
-        },
-        {
           "id": "meritorious",
           "max": 1,
           "gapCm": 1,
           "label": "優異旅團章"
         }
       ],
-      "zh": "穿著者右袖（建議規則）：旅章、地域章及區章；其後為小隊／隊長章，最下為優異旅團章。每一行是獨立規則行，毋須把不同尺寸的徽章壓入同一橫行。",
-      "en": "Wearer’s right sleeve (proposal): Group, Region and District badges; then patrol/leader badges; then the Meritorious Group Badge. Each is an independent rule row, so badges of different sizes are not forced into one compressed row.",
+      "zh": "穿著者右袖（建議規則）：旅章、地域章及區章；最下為優異旅團章。每一行是獨立規則行，毋須把不同尺寸的徽章壓入同一橫行。隊長／副隊長章維持左胸袋位置。",
+      "en": "Wearer’s right sleeve (proposal): Group, Region and District badges, then the Meritorious Group Badge. Each is an independent rule row, so badges of different sizes are not forced into one compressed row. The Sixer / Second badge remains on the left pocket.",
       "sources": [
         {
           "ref": "PPT",
           "page": "10"
         }
       ]
+    },
+    "proposalSleeveLCircles": {
+      "id": "proposalSleeveLCircles",
+      "part": "sleeve",
+      "side": "left",
+      "fromShoulderCm": 8.3,
+      "layers": [
+        {
+          "id": "wosm",
+          "gapCm": 0,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 2.2,
+          "spacingCm": 0.05,
+          "label": "世界童軍組織推行嘅獎章（最多 4 個）"
+        },
+        {
+          "id": "citizen",
+          "gapCm": 0.1,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 2.2,
+          "spacingCm": 0.05,
+          "label": "積極公民系列徽章（最多 4 個）"
+        }
+      ],
+      "zh": "穿著者左袖下段：世界童軍組織推行的獎章在上、積極公民系列在下，兩行各最多四個。圓章保留原有 2.2 cm 尺寸及第 18 頁相對高度，不縮小、不拉高，也不改作六角形格。超出所屬行上限的已選圓章才隨黃邊章帶處理。",
+      "en": "Lower wearer’s left sleeve: WOSM badges above Active Citizen badges, up to four in each row. Round badges retain their native 2.2 cm size and their p.18 relative height; they are neither reduced nor pulled up into hexagon cells. Only selected circular badges beyond their own row move to the yellow-edged sash.",
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "18"
+        }
+      ],
+      "sash": {
+        "max": 16,
+        "edge": "yellow",
+        "min": 1,
+        "layers": [
+          "act1",
+          "act2",
+          "wosm",
+          "citizen"
+        ],
+        "autoEquip": true,
+        "layout": "compactHoneycomb",
+        "columns": 3,
+        "gapCm": 0.05,
+        "firstCm": 10,
+        "tightPacking": true,
+        "rows": [
+          3,
+          2
+        ],
+        "overflowOnly": true,
+        "hexagon": {
+          "orientation": "point-up",
+          "wCm": 2.32,
+          "hCm": 2.6
+        },
+        "id": "cub-v3-yellow-sash"
+      }
     }
   },
   "areas": [
@@ -6312,8 +6355,8 @@
       {
         "id": "r4",
         "max": 4,
-        "zh": "第四行：世界童軍組織推行嘅獎章",
-        "en": "Row 4: WOSM badges",
+        "zh": "第四行：世界童軍組織推行嘅獎章（最多 4 個；保留原有圓章尺寸）",
+        "en": "Row 4: WOSM badges (max 4; native round-badge size retained)",
         "pages": [
           18
         ]
@@ -6321,8 +6364,8 @@
       {
         "id": "r5",
         "max": 4,
-        "zh": "第五行：積極公民系列徽章",
-        "en": "Row 5: Active Citizen series badges",
+        "zh": "第五行：積極公民系列徽章（最多 4 個；保留原有圓章尺寸）",
+        "en": "Row 5: Active Citizen series badges (max 4; native round-badge size retained)",
         "pages": [
           18
         ]
@@ -6337,22 +6380,14 @@
       },
       {
         "id": "rightSleeve",
-        "zh": "右袖：旅章、區章、地域章、幼童軍隊長章、優異旅團章",
-        "en": "Right sleeve: troop, district, region, Sixer, Meritorious Group badges",
+        "zh": "右袖：旅章、區章、地域章、優異旅團章",
+        "en": "Right sleeve: troop, district, region and Meritorious Group badges",
         "pages": [
           10
         ]
       }
     ],
     "changed": [
-      {
-        "zh": "右袖加幼童軍隊長章、優異旅團章",
-        "en": "Right sleeve gains the Sixer and Meritorious Group badges",
-        "pages": [
-          10
-        ],
-        "red": true
-      },
       {
         "zh": "左袖改五行：第一行核心範疇徽章、第二至三行興趣範疇徽章、第四行世界童軍組織推行嘅獎章、第五行積極公民系列徽章",
         "en": "Left sleeve becomes five rows: 1 core-area badges, 2–3 interest-area badges, 4 WOSM badges, 5 Active Citizen series",

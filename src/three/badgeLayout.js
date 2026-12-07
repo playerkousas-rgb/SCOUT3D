@@ -657,30 +657,37 @@ function sashSleeveKeys(list, sash) {
  * sash with a qualification group this remains the qualification count; for
  * the proposed auto-equipped Cub sash it is the post-sleeve overflow count.
  */
+const sashCandidates = (rules, sashSlot, state) => (rules.badges ?? []).filter((b) => {
+  const def = sashSlot.slots.find((slot) => slot.id === b.anchor?.slot)?.def;
+  return def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)) && state[b.id] && state[b.id] !== 'none';
+});
+
+/** Number of selected badges that are beyond their documented sleeve-row capacity. */
+function sashOverflowCount(rules, state = {}) {
+  const sashSlot = badgeSashSlot(rules);
+  if (!sashSlot?.def.sash.overflowOnly) return 0;
+  const byLayer = new Map();
+  for (const b of sashCandidates(rules, sashSlot, state)) {
+    const key = `${b.anchor.slot}:${b.anchor.layer}`;
+    byLayer.set(key, [...(byLayer.get(key) ?? []), b]);
+  }
+  return [...byLayer.values()].reduce((total, group) => {
+    const def = sashSlot.slots.find((slot) => slot.id === group[0].anchor.slot)?.def;
+    const capacity = sleeveLayerCapacity(def, group[0].anchor.layer);
+    return total + Math.max(0, group.length - capacity);
+  }, 0);
+}
+
 export const sashOnCount = (rules, state = {}) => {
   const sashSlot = badgeSashSlot(rules);
   if (!sashSlot) return 0;
   const sash = sashSlot.def.sash;
-  const candidate = (rules.badges ?? []).filter((b) => {
-    const def = sashSlot.slots.find((slot) => slot.id === b.anchor?.slot)?.def;
-    return def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)) && state[b.id] && state[b.id] !== 'none';
-  });
+  const candidate = sashCandidates(rules, sashSlot, state);
   // A manually worn proposal sash can still have a separate qualification
   // threshold (Scout: twelve proficiency badges). Its *contents* remain only
   // the post-sleeve overflow, but eligibility is based on the qualification.
   if (sash.overflowOnly && sash.qualifyingGroup) return candidate.filter((b) => b.group === sash.qualifyingGroup).length;
-  if (sash.overflowOnly) {
-    const byLayer = new Map();
-    for (const b of candidate) {
-      const key = `${b.anchor.slot}:${b.anchor.layer}`;
-      byLayer.set(key, [...(byLayer.get(key) ?? []), b]);
-    }
-    return [...byLayer.values()].reduce((total, group) => {
-      const def = sashSlot.slots.find((slot) => slot.id === group[0].anchor.slot)?.def;
-      const capacity = sleeveLayerCapacity(def, group[0].anchor.layer);
-      return total + Math.max(0, group.length - capacity);
-    }, 0);
-  }
+  if (sash.overflowOnly) return sashOverflowCount(rules, state);
   // V3 lets the Scout sash also carry WOSM/Active Citizen badges, but retains
   // the 12-specialty qualification threshold for wearing it at all.
   const qualifier = sash.qualifyingGroup;
@@ -883,7 +890,12 @@ export const sashActive = (rules, outfit, state = {}) => {
   const automatic = sash?.def?.sash?.autoEquip === true;
   const count = sashOnCount(rules, state);
   const minimum = sash?.def?.sash?.min ?? 0;
-  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && count >= minimum);
+  // The V3 Scout proposal retains the normal twelve-proficiency qualification,
+  // but explicitly puts a selected fifth WOSM/Active Citizen circle on an
+  // already chosen red sash.  Do not silently omit that real sleeve overflow
+  // merely because it is not itself an ordinary proficiency badge.
+  const sourceOverflow = sash?.def?.sash?.allowOverflowSash === true && sashOverflowCount(rules, state) > 0;
+  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && (count >= minimum || sourceOverflow));
 };
 
 /**
@@ -924,7 +936,7 @@ export function profOverflow(rules, state, { sash = false } = {}) {
 
 /**
  * v21 佩戴位置「行」（slot）：手冊 P.164–167、P.171–172；綱要 P.12。
- * 上身（胸袋）：layers 由下至上；第一層底 = 袋蓋頂 + gapCm（上面仲有層就用 gapIfAboveCm，例：飛行章同寰宇童軍章一齊戴時喺袋蓋上方 2 cm）；
+ * 上身（胸袋）：layers 由下至上；第一層底 = 袋蓋頂 + gapCm（上面仲有層就用 gapIfAboveCm，例：飛行章與上層章同戴時喺袋蓋上方 2 cm）；
  *   之後每層喺下一層頂上 0.4 cm 或者自己嘅 gapCm（取高嗰個）；clearRacks = 要喺勳章／勳條上面。
  * 袖：layers 由上至下；第一層頂 = start + gapCm，之後每層喺上一層底下面 gapCm。
  * 每層：按 rank（細 = 排先）最多 max 個；from = 'inner'（近中線先）／'outer'／'front'（袖：近前面先）；並排置中，太闊就縮細。
