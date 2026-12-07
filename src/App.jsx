@@ -3,7 +3,7 @@ import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
 import { loadNewRules } from './data/newRules.js';
-import { shownReason, ribbonsOn, profOverflow, sashActive } from './three/badgeLayout.js';
+import { shownReason, ribbonsOn, profOverflow, sashActive, proficiencySlot } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
 import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
@@ -865,20 +865,25 @@ function ProficiencyGrid({ rules, list, badges, set, setBadges, outfit, setOutfi
   const { lang, t } = useLang();
   const on = (b) => !!badges[b.id] && badges[b.id] !== 'none';
   const n = list.filter(on).length;
+  // 建議版童軍把專科徽章移到 scoutSleeveL2，並沒有沿用現行的 profL／專章帶。
+  // UI 必須從實際 anchor 找 slot，不能假定每套規則都有 current 的 profL。
+  const profSlot = proficiencySlot(rules);
+  const profLayer = profSlot?.def.layers?.find((layer) => layer.id === list[0]?.anchor?.layer) ?? profSlot?.def.layers?.[0];
+  const supportsSash = !!profSlot?.def.sash;
   const sash = sashActive(rules, outfit, badges);
-  const sashMin = rules.slots.profL.sash?.min ?? 0;
+  const sashMin = profSlot?.def.sash?.min ?? 0;
   const o = profOverflow(rules, badges, { sash });
-  const fill = (s) => s.replace('{n}', o.on).replace('{sash}', o.sash).replace('{sleeve}', o.sleeve).replace('{k}', o.hidden).replace('{max}', rules.slots.profL.layers[0].max);
+  const fill = (s) => s.replace('{n}', o.on).replace('{sash}', o.sash).replace('{sleeve}', o.sleeve).replace('{k}', o.hidden).replace('{max}', profLayer?.max ?? 0);
   const clear = () => setBadges((st) => Object.fromEntries(Object.entries(st).filter(([k]) => !list.some((b) => b.id === k))));
   return (
     <details className="awards extras prof" open={n > 0}>
       <summary className="h3">{t('badges.prof')}</summary>
       <p className="occasion__note">{t('badges.profNote')}</p>
-      {setOutfit && (
+      {supportsSash && setOutfit && (
         <Switch label={t('badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
       )}
-      {outfit.sash && outfit.sweater && <p className="muted">{t('badges.sashSweater')}</p>}
-      {outfit.sash && !outfit.sweater && n < sashMin && <p className="muted">{t('badges.sashHint').replace('{n}', n).replace('{min}', sashMin)}</p>}
+      {supportsSash && outfit.sash && outfit.sweater && <p className="muted">{t('badges.sashSweater')}</p>}
+      {supportsSash && outfit.sash && !outfit.sweater && n < sashMin && <p className="muted">{t('badges.sashHint').replace('{n}', n).replace('{min}', sashMin)}</p>}
       <p className="muted" aria-live="polite">{fill(t(sash ? 'badges.profCountSash' : 'badges.profCount'))}</p>
       {o.hidden > 0 && <p className="prof__hidden" role="status">{fill(t('badges.profHidden'))}</p>}
       {n > 0 && (

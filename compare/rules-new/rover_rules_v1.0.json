@@ -4072,7 +4072,7 @@
     {
       "id": "citizenEm",
       "required": false,
-      "side": "left",
+      "side": "right",
       "group": "extra",
       "zh": {
         "name": "機電先鋒章",
@@ -4096,11 +4096,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row5",
-        "rank": 2,
-        "side": "left",
-        "measured": false
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 12,
+        "side": "right",
+        "measured": true
       },
       "sources": [
         {
@@ -4109,7 +4109,7 @@
         },
         {
           "ref": "PPT",
-          "page": "26"
+          "page": "27"
         }
       ],
       "status": "verified",
@@ -4132,7 +4132,7 @@
     {
       "id": "citizenNsa",
       "required": false,
-      "side": "left",
+      "side": "right",
       "group": "extra",
       "zh": {
         "name": "國家安全大使章",
@@ -4156,11 +4156,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row5",
-        "rank": 3,
-        "side": "left",
-        "measured": false
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 13,
+        "side": "right",
+        "measured": true
       },
       "sources": [
         {
@@ -4169,7 +4169,7 @@
         },
         {
           "ref": "PPT",
-          "page": "26"
+          "page": "27"
         }
       ],
       "status": "verified",

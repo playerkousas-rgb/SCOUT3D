@@ -166,6 +166,21 @@ test('機電先鋒及國家安全大使章是跨支部共用的積極公民章',
   }
 });
 
+test('建議深資與樂行的機電先鋒／國家安全大使章與其他積極公民章同置右袖', () => {
+  for (const section of ['venture', 'rover']) {
+    const rules = proposal(section);
+    const green = rules.badges.find((badge) => badge.id === 'citizenGreen');
+    for (const [id, rank] of [['citizenEm', 12], ['citizenNsa', 13]]) {
+      const badge = rules.badges.find((item) => item.id === id);
+      const currentBadge = current(section).badges.find((item) => item.id === id);
+      assert.deepEqual(badge.anchor, currentBadge.anchor, `${section}/${id} 沒有 V3 紅字移位，保留現在位置`);
+      assert.equal(badge.anchor.slot, green.anchor.slot, `${section}/${id} 要與積極公民章同一右袖行`);
+      assert.equal(badge.anchor.layer, green.anchor.layer, `${section}/${id} 要與積極公民章同一右袖行`);
+      assert.equal(badge.anchor.rank, rank, `${section}/${id} 接在既有積極公民章後面`);
+    }
+  }
+});
+
 test('建議深資的社區參與章保留現在的實際左袖位置', () => {
   const state = { airCrew: 'advanced', seaBadge: 'helmsman', hkayp: 'gold', firstAid: true, lifesaving: true, community: true };
   const oldCommunity = visible(placeFor(current('venture'), structuredClone(outfit)), state, { invested: true }).find((p) => p.id === 'community');

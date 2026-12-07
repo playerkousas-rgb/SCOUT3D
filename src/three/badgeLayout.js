@@ -606,20 +606,33 @@ export function onSash(list) {
 }
 
 /** v24 專章帶有冇戴：規則有 sash 嘅 slot、揀咗、整齊制服（唔著毛衣、唔係學校運動上衣）（綱要 P.15 第 4.2 項） */
+// 專科徽章 slot 由該章實際使用的 anchor 決定。現行童軍是 profL；建議版童軍改用
+// scoutSleeveL2，並不提供專章帶。不能在 UI 或計數邏輯寫死 profL，否則載入建議 JSON
+// 會在 render 時讀取 undefined.sash。
+export function proficiencySlot(rules) {
+  const badge = rules.badges?.find((b) => b.group === 'proficiency' && b.anchor?.slot);
+  const id = badge?.anchor?.slot;
+  const def = id && rules.slots?.[id];
+  return def ? { id, def } : null;
+}
+
 // v24c：綱要 P.15 第 4.1 項 —— 考獲十二個專科徽章先可以用專章帶（state = 而家開咗嘅章；sash.min）
-export const profOn = (rules, state = {}) => rules.badges.filter((b) => b.anchor?.slot === 'profL' && state[b.id] && state[b.id] !== 'none').length;
+export const profOn = (rules, state = {}) => rules.badges.filter((b) => b.group === 'proficiency' && state[b.id] && state[b.id] !== 'none').length;
 export const sashActive = (rules, outfit, state = {}) => {
-  const def = Object.values(rules.slots || {}).find((d) => d.sash);
-  return !!(def && outfit.sash && !outfit.sweater && !outfit.school && profOn(rules, state) >= (def.sash.min ?? 0));
+  const prof = proficiencySlot(rules);
+  return !!(prof?.def.sash && outfit.sash && !outfit.sweater && !outfit.school && profOn(rules, state) >= (prof.def.sash.min ?? 0));
 };
 
 /** v24：有幾多個專科徽章顯示唔到（袖 max + 專章帶 max 之外） */
 export function profOverflow(rules, state, { sash = false } = {}) {
-  const def = rules.slots?.profL;
-  if (!def) return { on: 0, sleeve: 0, sash: 0, hidden: 0 };
-  const on = rules.badges.filter((b) => b.anchor?.slot === 'profL' && state[b.id] && state[b.id] !== 'none').length;
+  const prof = proficiencySlot(rules);
+  if (!prof) return { on: 0, sleeve: 0, sash: 0, hidden: 0 };
+  const { id, def } = prof;
+  const layerId = rules.badges.find((b) => b.group === 'proficiency' && b.anchor?.slot === id)?.anchor?.layer;
+  const layer = def.layers?.find((item) => item.id === layerId) ?? def.layers?.[0];
+  const on = profOn(rules, state);
   const onS = sash && def.sash ? Math.min(on, def.sash.max) : 0;
-  const sleeve = Math.min(on - onS, def.layers[0].max);
+  const sleeve = Math.min(on - onS, layer?.max ?? 0);
   return { on, sash: onS, sleeve, hidden: on - onS - sleeve };
 }
 
