@@ -3046,17 +3046,17 @@
     {
       "id": "heritage",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "童軍世界遺產章",
-        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章同「積極公民」獎章最多合共四個（綱要 P.12 附圖 ⑭）。",
+        "place": "穿著者左袖的世界童軍組織／地球部落來源行（簡報 p27）：按相片的有限左袖行排列，不移到右袖。",
         "quote": "⑭ 世界童軍組織推出的獎章／積極公民獎章系列（最多佩戴合共四枚）。",
         "conditions": "喺世界遺產內完成寰宇童軍章嘅自願服務，考獲寰宇童軍章時同時頒發。"
       },
       "en": {
         "name": "Scouts of the World Heritage Badge",
-        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen badges at most four in total (Training Scheme p.12 figure ⑭).",
+        "place": "Wearer’s left-sleeve WOSM / Earth Tribe source row (deck p.27): arranged in the photograph’s finite left-sleeve rows, never moved to the right sleeve.",
         "quote": "⑭ Badges launched by WOSM / Active Citizen series (at most four in total).",
         "conditions": "Awarded with the Scouts of the World Award when the voluntary service was done at a World Heritage site."
       },
@@ -3070,11 +3070,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveL",
+        "layer": "row4",
         "rank": 6,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -4241,8 +4241,8 @@
     },
     {
       "id": "v21RoverFigure",
-      "zh": "非基本章位置：手冊 P.171（2020 年版附圖）同 2026 年 5 月版綱要 P.12 附圖唔同——綱要將樂行童軍獎章／貝登堡獎章由左袖移到右胸袋中央、急救章同社區參與章由右袖移到左袖、寰宇童軍章由左胸袋上方移到右袖一行（最多四個）、和平使者章同世界童軍會員章結合。樂行童軍跟綱要（用戶指示：綱要最清楚）。",
-      "en": "Non-basic badge positions: Handbook p.171 and the May 2026 Training Scheme p.12 figure differ — the Training Scheme moves the Rover Scout / B.-P. Award from the left sleeve to the centre of the right pocket, the First Aid and Community Involvement Badges from the right sleeve to the left, the Scouts of the World Award from above the left pocket to a row on the right sleeve (at most four), and combines the Messengers of Peace Badge with the World Membership Badge. Rover Scouts follow the Training Scheme (user instruction: it is the clearest)."
+      "zh": "非基本章位置：手冊 P.171（2020 年版附圖）同 2026 年 5 月版綱要 P.12 附圖唔同——綱要將樂行童軍獎章／貝登堡獎章由左袖移到右胸袋中央、急救章同社區參與章由右袖移到左袖，並把世界童軍組織／地球部落系列（包括寰宇童軍章及童軍世界遺產章）放在左袖有限行；和平使者章同世界童軍會員章結合。樂行童軍跟綱要及建議 p27 相片（用戶指示：綱要最清楚）。",
+      "en": "Non-basic badge positions differ between Handbook p.171 and the May 2026 Training Scheme p.12 figure: the Training Scheme moves the Rover Scout / B.-P. Award from the left sleeve to the centre of the right pocket, and First Aid and Community Involvement from the right sleeve to the left. The WOSM / Earth Tribe series, including the Scouts of the World Award and Scouts of the World Heritage Badge, uses the finite left-sleeve rows in the proposal deck p.27; the Messengers of Peace Badge combines with World Membership. Rover Scouts follow the Training Scheme and proposal photograph (user instruction: it is clearest)."
     }
   ],
   "artCredit": {
@@ -4317,30 +4317,6 @@
       ],
       "preserveRows": true
     },
-    "sleeveR": {
-      "part": "sleeve",
-      "side": "right",
-      "belowBadge": "region",
-      "layers": [
-        {
-          "id": "row",
-          "gapCm": 1.5,
-          "max": 4,
-          "from": "front",
-          "cells": 4,
-          "cellCm": 3.2,
-          "spacingCm": 0.4
-        }
-      ],
-      "zh": "穿著者右袖、地域章／區章下面一行：世界童軍組織推出嘅徽章同「積極公民」獎章系列，最多合共四個（綱要 P.12 附圖 ⑭）。四個格位固定（由前面排起），只係放咩同放幾多個唔同，唔會因為得一個就置中（用戶指示）。",
-      "en": "Wearer's right sleeve, one row below the Region/District Badges: WOSM badges and the Active Citizen series, at most four in total (Training Scheme p.12 figure ⑭). The four positions are fixed (filled from the front); only what goes in them and how many change — a single badge is not centred (user instruction).",
-      "sources": [
-        {
-          "ref": "RTS",
-          "page": "12, 28–31, 37"
-        }
-      ]
-    },
     "proposalSleeveL": {
       "part": "sleeve",
       "side": "left",
@@ -4371,7 +4347,7 @@
           "gapCm": 0.8,
           "max": 4,
           "spacingCm": 0.4,
-          "label": "寰宇童軍、自然守護者、走塑達人、日光善用者（相片所示）"
+          "label": "寰宇童軍、自然守護者、走塑達人、日光善用者；地球部落及童軍世界遺產章按來源次序補位"
         },
         {
           "id": "row5",
@@ -4381,8 +4357,8 @@
           "label": "防騙、保護兒童、社區應急、國家安全大使（相片所示）"
         }
       ],
-      "zh": "穿著者左袖，由上而下五行（簡報第 27 頁，16 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行為相片所示的樂行童軍社區參與章、綠色方形急救章及拯溺章；第四、五行為相片所示的有限世界童軍組織及積極公民章位置。此安排不把所有圓章堆入同一群組。",
-      "en": "Wearer’s left sleeve, five rows from the shoulder (deck p.27, 16-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 is the photo’s navy Rover Community badge, green square First Aid and Lifesaving; rows 4–5 are the finite WOSM and Active Citizenship positions visible in the photograph. This arrangement does not put every round badge in a single cluster.",
+      "zh": "穿著者左袖，由上而下五行（簡報第 27 頁，16 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行為相片所示的樂行童軍社區參與章、綠色方形急救章及拯溺章；第四、五行為相片所示的有限世界童軍組織／地球部落及積極公民章位置。童軍世界遺產章屬世界組織／地球部落系列，放在第四行，不移回右袖。此安排不把所有圓章堆入同一群組。",
+      "en": "Wearer’s left sleeve, five rows from the shoulder (deck p.27, 16-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 is the photo’s navy Rover Community badge, green square First Aid and Lifesaving; rows 4–5 are the finite WOSM / Earth Tribe and Active Citizenship positions visible in the photograph. The Scouts of the World Heritage Badge is WOSM / Earth Tribe series and uses row 4, never the right sleeve. This arrangement does not put every round badge in a single cluster.",
       "sources": [
         {
           "ref": "PPT",
