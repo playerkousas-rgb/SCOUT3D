@@ -761,71 +761,41 @@ function compactHoneycombSashSlots(S, sash, list, count) {
   return slots;
 }
 
-/** V3 Scout p.23 photo: a documented sequence of distinct compact clusters, not a generic 16-cell grid. */
-function scoutSourceGroup(p) {
-  if (p.slot?.area) return p.slot.area;
-  if (p.slot?.layer === 'wosm' || p.slot?.layer === 'citizen') return p.slot.layer;
-  return 'other';
-}
-
-function sourceClusterPattern(count) {
+/**
+ * The Scout photo visibly shows compact four-badge clusters on the red sash,
+ * but neither the photo nor Drive V3 identifies which optional badge belongs
+ * to a colour/category cluster.  Keep only that observable geometry: selected
+ * sleeve overflow follows the source field order and is never labelled as an
+ * invented source category.
+ */
+function photoClusterPattern(count) {
   if (count === 1) return [{ row: 0, column: 0 }];
   if (count === 2) return [{ row: 0, column: -0.5 }, { row: 0, column: 0.5 }];
   if (count === 3) return [{ row: 0, column: 0 }, { row: 1, column: -0.5 }, { row: 1, column: 0.5 }];
   return [{ row: 0, column: -0.5 }, { row: 0, column: 0.5 }, { row: 1, column: -0.5 }, { row: 1, column: 0.5 }];
 }
 
-function scoutSourceSashSlots(S, sash, list) {
-  const groups = sash.sourceGroups ?? ['instructor', 'service', 'pursuit', 'interest', 'wosm', 'citizen'];
-  const groupMax = sash.sourceGroupMax ?? {};
-  const order = new Map(groups.map((id, i) => [id, i]));
-  const sorted = [...list].sort((a, b) => {
-    const ga = scoutSourceGroup(a), gb = scoutSourceGroup(b);
-    return (order.get(ga) ?? groups.length) - (order.get(gb) ?? groups.length)
-      || a.slot.rank - b.slot.rank || a.id.localeCompare(b.id);
-  });
-  const buckets = new Map(groups.map((group) => [group, sorted.filter((p) => scoutSourceGroup(p) === group)]));
-  const clusters = [];
-  // The p.23 photograph contains four diamonds in each coloured specialty
-  // cluster, then three WOSM and four Active Citizen circles.  Counts come
-  // straight from that photograph (not a guessed generic sash grouping).
-  // Extra selected badges continue below the photographed clusters in groups
-  // of four instead of silently disappearing.
-  for (const group of groups) {
-    const bucket = buckets.get(group);
-    const max = groupMax[group] ?? 4;
-    if (bucket.length) clusters.push({ group, members: bucket.splice(0, max) });
-  }
-  for (const group of groups) {
-    const bucket = buckets.get(group);
-    while (bucket.length) clusters.push({ group, members: bucket.splice(0, 4) });
-  }
+function photoClusterSashSlots(S, sash, list, count) {
+  const perCluster = sash.photoClusterSize ?? 4;
+  const alongPitch = sash.photoDiamondAlongCm ?? 3.25;
+  const acrossPitch = sash.photoDiamondAcrossCm ?? 3.65;
+  const gap = sash.photoClusterGapCm ?? 0.25;
   const slots = [];
-  const items = [];
   let along = sash.firstCm ?? 8;
-  const gap = sash.sourceGroupGapCm ?? 0.25;
-  for (let clusterIndex = 0; clusterIndex < clusters.length; clusterIndex += 1) {
-    const { group, members } = clusters[clusterIndex];
-    if (items.length >= sash.max) break;
-    const shown = members.slice(0, sash.max - items.length);
-    const diamond = ['instructor', 'service', 'pursuit', 'interest'].includes(group);
-    const alongPitch = diamond ? (sash.sourceDiamondAlongCm ?? 3.25) : (sash.sourceCircleAlongCm ?? 3.15);
-    const acrossPitch = diamond ? (sash.sourceDiamondAcrossCm ?? 3.65) : (sash.sourceCircleAcrossCm ?? 3.2);
-    const pattern = sourceClusterPattern(shown.length);
-    shown.forEach((p, i) => {
-      const cell = pattern[i];
-      items.push(p);
+  for (let start = 0, cluster = 0; start < count; start += perCluster, cluster += 1) {
+    const shown = list.slice(start, Math.min(start + perCluster, count));
+    const pattern = photoClusterPattern(shown.length);
+    pattern.forEach((cell) => {
       slots.push(sashPoint(S, along + cell.row * alongPitch, cell.column * acrossPitch, {
-        sashGroup: group,
         sashRow: cell.row,
         sashColumn: cell.column,
-        sashCluster: clusterIndex,
+        sashCluster: cluster,
       }));
     });
     const rows = Math.max(...pattern.map((cell) => cell.row)) + 1;
     along += rows * alongPitch + gap;
   }
-  return { items, slots };
+  return slots;
 }
 
 /** v24 專章帶／建議幼童軍黃邊章帶：按 rank 頭 sash.max 個章改戴喺帶前面。 */
@@ -848,7 +818,7 @@ export function onSash(list) {
   const S = primary.slot.geo.sash;
   const compact = sash.layout === 'compactGrid' || sash.layout === 'compactHoneycomb';
   const compactHoneycomb = sash.layout === 'compactHoneycomb';
-  const sourceGroups = sash.layout === 'sourceGroups';
+  const photoClusters = sash.layout === 'photoClusters';
   let items = mine;
   let slots;
   if (compact) {
@@ -857,8 +827,10 @@ export function onSash(list) {
     slots = compactHoneycomb
       ? compactHoneycombSashSlots(S, sash, items, n)
       : compactSashSlots(S, sash, items, n);
-  } else if (sourceGroups) {
-    ({ items, slots } = scoutSourceSashSlots(S, sash, mine));
+  } else if (photoClusters) {
+    const n = Math.min(sash.max, mine.length);
+    items = mine.slice(0, n);
+    slots = photoClusterSashSlots(S, sash, items, n);
   } else {
     const n = Math.min(sash.max, S.slots.length);
     items = mine.slice(0, n);
@@ -874,7 +846,12 @@ export function onSash(list) {
       mount: 'torso',
       onSash: true,
       sashIndex: i,
-      ...(q.sashRow != null ? { sashRow: q.sashRow, sashColumn: q.sashColumn, ...(q.sashGroup ? { sashGroup: q.sashGroup, sashCluster: q.sashCluster } : {}) } : {}),
+      ...(q.sashRow != null ? {
+        sashRow: q.sashRow,
+        sashColumn: q.sashColumn,
+        ...(q.sashCluster != null ? { sashCluster: q.sashCluster } : {}),
+        ...(q.sashGroup ? { sashGroup: q.sashGroup } : {}),
+      } : {}),
       // Every sash badge keeps its documented physical dimensions. In
       // particular, do not replace a 5 cm diamond with a renderer cell size.
       w: p.w,
@@ -1034,10 +1011,19 @@ export function arrangeSlot(items, others) {
       // badges among 5 cm Scout specialty diamonds), so no badge is resized.
       // The legacy path deliberately retains the historical per-art width and
       // height pitches: changing it would shift every current Cub sleeve badge.
-      const cell = cellCm * k;
-      const unitW = H.preserveSize ? cell : w;
-      const unitH = H.preserveSize ? cell : h;
-      const off = ((c - 1) / 2 - j) * (unitW + s); // + = 近前面
+      const cellW = cellCm * k;
+      // A point-up regular hexagon's horizontal width and vertical height are
+      // different.  Cub proposal supplies both native dimensions so dense rows
+      // use the true 3/4-height pitch rather than a square renderer cell.
+      const cellH = (H.cellHCm ?? cellCm) * k;
+      const unitW = H.preserveSize ? cellW : w;
+      const unitH = H.preserveSize ? cellH : h;
+      // A point-up hexagon honeycomb offsets every other row by half a
+      // native cell.  Cub proposal rows all have a capacity of four, so this
+      // explicit stagger keeps consecutive four-badge category rows tightly
+      // interlocked instead of turning them into a loose rectangular grid.
+      const stagger = H.stagger && r % 2 ? (unitW + s) / 2 : 0;
+      const off = ((c - 1) / 2 - j) * (unitW + s) + stagger; // + = 近前面
       const v = fromShoulder
         ? geo.start + unitH / 2 + r * (pitch * unitH + s)
         : geo.cuffSeam - H.aboveCuffSeamCm - unitH / 2 - r * (pitch * unitH + s);

@@ -3766,7 +3766,7 @@
         "conditions": "Complete a recognised study course and practical within 6 months."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3.5,
         "hCm": 3.5,
         "measured": false,
@@ -3779,7 +3779,8 @@
         "layer": "row3",
         "rank": 1,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -3807,8 +3808,8 @@
         ]
       },
       "modelNote": {
-        "zh": "手冊 P.151 寫喺右袖地域章及區章下方；綱要 P.12 附圖改喺左袖，樂行童軍跟綱要。",
-        "en": "Handbook p.151 puts it below the Region and District Badges on the right sleeve; the Training Scheme p.12 figure moves it to the left sleeve, which Rover Scouts follow."
+        "zh": "手冊 P.151 寫喺右袖地域章及區章下方；綱要 P.12 附圖改喺左袖，樂行童軍跟綱要。 藍色樂行童軍社區參與章按原章面繪作圓章，與綠色童軍及紅色深資童軍版本保持區分。",
+        "en": "Handbook p.151 puts it below the Region and District Badges on the right sleeve; the Training Scheme p.12 figure moves it to the left sleeve, which Rover Scouts follow. The blue Rover Community badge is rendered as its circular badge face, distinct from the green Scout and red Venture versions."
       },
       "sweater": false,
       "anchorNote": {

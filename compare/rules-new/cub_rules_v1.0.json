@@ -6117,52 +6117,42 @@
       "layers": [
         {
           "id": "rowCore",
-          "gapCm": 0.5,
+          "gapCm": 0,
           "max": 4,
-          "cells": 4,
-          "cellCm": 2.4,
-          "spacingCm": 0.4,
+          "spacingCm": 0.05,
           "label": "核心範疇徽章"
         },
         {
           "id": "act1",
-          "gapCm": 0.5,
+          "gapCm": 0,
           "max": 4,
-          "cells": 4,
-          "cellCm": 2.4,
-          "spacingCm": 0.4,
+          "spacingCm": 0.05,
           "label": "興趣範疇徽章（第一行）"
         },
         {
           "id": "act2",
-          "gapCm": 0.5,
+          "gapCm": 0,
           "max": 4,
-          "cells": 4,
-          "cellCm": 2.4,
-          "spacingCm": 0.4,
+          "spacingCm": 0.05,
           "label": "興趣範疇徽章（第二行）"
         },
         {
           "id": "rowW",
-          "gapCm": 0.5,
+          "gapCm": 0,
           "max": 4,
-          "cells": 4,
-          "cellCm": 2.4,
-          "spacingCm": 0.4,
+          "spacingCm": 0.05,
           "label": "世界童軍組織推行嘅獎章（最多 4 個）"
         },
         {
           "id": "rowC",
-          "gapCm": 0.5,
+          "gapCm": 0,
           "max": 4,
-          "cells": 4,
-          "cellCm": 2.4,
-          "spacingCm": 0.4,
+          "spacingCm": 0.05,
           "label": "積極公民系列徽章（最多 4 個）"
         }
       ],
-      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。其餘正六邊形徽章在黃邊章帶上以交錯的蜂巢格緊密排列，並保留每枚原有尺寸。",
-      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row. Remaining regular hexagonal badges form a dense alternating honeycomb on the yellow-edged sash, each at its documented size.",
+      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。所有五行以原有尺寸的尖頂六角形交錯緊密排列（相鄰行半格錯開），而非疏鬆的方格行。其餘正六邊形徽章在黃邊章帶上以相同蜂巢原理排列。",
+      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four in each row. All five rows use native-size, point-up hexagons in a tight half-cell-staggered honeycomb, not loose rectangular rows. Remaining regular hexagons use the same honeycomb principle on the yellow-edged sash.",
       "sash": {
         "max": 16,
         "edge": "yellow",
@@ -6191,8 +6181,8 @@
         }
       },
       "overflowNote": {
-        "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",
-        "en": "Interest-area, WOSM and Active Citizen badges beyond the twenty on the five rows go on the yellow-edged sash (p.20)."
+        "zh": "左袖五行各最多四個；超出的已選興趣範疇、世界童軍組織及積極公民徽章才改放黃邊章帶（第 20 頁）。",
+        "en": "Only selected Interest-area, WOSM and Active Citizen badges beyond their four-badge sleeve rows go on the yellow-edged sash (p.20)."
       },
       "sources": [
         {
@@ -6204,7 +6194,20 @@
           "page": "18"
         }
       ],
-      "proposalRows": 5
+      "proposalRows": 5,
+      "honeycomb": {
+        "origin": "shoulder",
+        "rows": [
+          4
+        ],
+        "spacingCm": 0.05,
+        "pitch": 0.75,
+        "topFirst": true,
+        "cellCm": 2.32,
+        "preserveSize": true,
+        "stagger": true,
+        "cellHCm": 2.6
+      }
     },
     "proposalSleeveR": {
       "part": "sleeve",
