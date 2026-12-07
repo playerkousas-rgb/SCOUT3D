@@ -31,7 +31,7 @@ test('呢版只有制服頁徽章（手冊 P.30：會員章、香港章、地域
     'progressAward', 'modelScout', 'leaderBar', 'serviceStar', 'serviceStarCub', 'serviceStarGrasshopper',
     // v23b：綱要 P.12 附圖嘅右袋蓋、和平使者章同右袖一行
     'emblemBauhinia', 'ventureLink', 'scoutLink', 'peace', 'earthTribe', 'plasticTide', 'natureChampions', 'goSolar',
-    'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen',
+    'citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen', 'citizenEm', 'citizenNsa',
   ]);
   for (const id of ['membership', 'hongKong', 'troop', 'region', 'district', 'patrol']) assert.equal(badge(id).required, true, `${id} 係必備`);
   assert.equal(badge('meritorious').required, false);

@@ -15,6 +15,7 @@ const one = (list, id) => list.find((b) => b.id === id);
 const ids = (s) => new Set(R[s].badges.map((b) => b.id));
 const EARTH = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar'];
 const CITIZEN = ['citizenScam', 'citizenChild', 'citizenDrug', 'citizenEmergency', 'citizenGreen'];
+const LATER_CITIZEN = ['citizenEm', 'citizenNsa'];
 
 test('v23b 童軍規則資料通過驗證；新章來源指向童軍綱要', () => {
   assert.deepEqual(validateRules(R.scout), []);
@@ -47,11 +48,14 @@ test('成人獎章領袖標誌（手冊 P.135）：一次只可以揀一個，�
   assert.equal(R.leader.slots[b.anchor.slot].layers.find((L) => L.id === b.anchor.layer).gapCm, 3);
 });
 
-test('地球部落同「積極公民」：幼童軍、童軍、深資、樂行都有；機電先鋒／國家安全大使只係幼童軍綱要有', () => {
-  for (const s of ['cub', 'scout', 'venture', 'rover']) for (const id of [...EARTH, ...CITIZEN]) assert.ok(ids(s).has(id), `${s} ${id}`);
-  for (const id of ['citizenEm', 'citizenNsa']) {
-    assert.ok(ids('cub').has(id));
-    for (const s of ['scout', 'venture', 'rover']) assert.ok(!ids(s).has(id), `${s} 綱要冇 ${id}`);
+test('地球部落同「積極公民」：四個青年支部都有；機電先鋒／國家安全大使同一圖案跨支部共用', () => {
+  for (const s of ['cub', 'scout', 'venture', 'rover']) {
+    for (const id of [...EARTH, ...CITIZEN, ...LATER_CITIZEN]) assert.ok(ids(s).has(id), `${s} ${id}`);
+    for (const id of LATER_CITIZEN) {
+      const b = R[s].badges.find((x) => x.id === id);
+      assert.equal(b.art.file, id === 'citizenEm' ? '/badges/cub/citizen_eme.webp' : '/badges/cub/citizen_nsa.webp');
+      if (s !== 'cub') assert.ok(b.sources.some((source) => source.ref === 'ACTC'), `${s}/${id} 要引官方積極公民網頁`);
+    }
   }
 });
 

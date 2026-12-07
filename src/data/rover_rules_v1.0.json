@@ -154,6 +154,15 @@
         "en": "1 May 2024; HKSAR Region Badge 7.5 × 5 cm, above the left chest pocket, top higher than every badge on the front"
       },
       "url": "https://www.scout.org.hk/uploads/tc/circulars/16350/policycircular_042024_c_v2.pdf"
+    },
+    "ACTC": {
+      "zh": "香港童軍總會「積極公民獎章系列」網頁",
+      "en": "SAHK “Active Citizenship Badge Series” website",
+      "edition": {
+        "zh": "2026-12-06 核對；列有機電先鋒章及國家安全大使章。",
+        "en": "Checked 6 Dec 2026; lists the E&M Pioneer and National Security Ambassador Badges."
+      },
+      "url": "https://sites.google.com/scouting.org.hk/activecitizenship/"
     }
   },
   "garments": [
@@ -3305,6 +3314,110 @@
         "px": [
           200,
           199
+        ]
+      },
+      "sweater": false
+    },
+    {
+      "id": "citizenEm",
+      "required": false,
+      "side": "right",
+      "group": "extra",
+      "zh": {
+        "name": "機電先鋒章",
+        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章同「積極公民」獎章最多合共四個（綱要 P.12 附圖 ⑭）。",
+        "quote": "「積極公民」獎章系列 – 機電先鋒章（官方網頁）。",
+        "conditions": "「積極公民」獎章系列。"
+      },
+      "en": {
+        "name": "E&M Pioneer Badge",
+        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen badges at most four in total (Training Scheme p.12 figure ⑭).",
+        "quote": "Active Citizenship Badge Series – E&M Pioneer Badge (official website).",
+        "conditions": "Active Citizenship Badge Series."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 3.2,
+        "hCm": 3.2,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 12,
+        "side": "right",
+        "measured": true
+      },
+      "sources": [
+        {
+          "ref": "ACTC",
+          "page": "機電先鋒章"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/cub/citizen_eme.webp",
+        "ref": "ACTC",
+        "page": "機電先鋒章",
+        "example": false,
+        "px": [
+          128,
+          127
+        ]
+      },
+      "sweater": false
+    },
+    {
+      "id": "citizenNsa",
+      "required": false,
+      "side": "right",
+      "group": "extra",
+      "zh": {
+        "name": "國家安全大使章",
+        "place": "穿著者右袖、地域章／區章下面一行；世界童軍組織徽章同「積極公民」獎章最多合共四個（綱要 P.12 附圖 ⑭）。",
+        "quote": "「積極公民」獎章系列 – 國家安全大使章（官方網頁）。",
+        "conditions": "「積極公民」獎章系列。"
+      },
+      "en": {
+        "name": "National Security Ambassador Badge",
+        "place": "Wearer's right sleeve, in the row below the Region/District Badges; WOSM and Active Citizen badges at most four in total (Training Scheme p.12 figure ⑭).",
+        "quote": "Active Citizenship Badge Series – National Security Ambassador Badge (official website).",
+        "conditions": "Active Citizenship Badge Series."
+      },
+      "size": {
+        "shape": "rect",
+        "wCm": 3.2,
+        "hCm": 3.2,
+        "measured": false,
+        "ref": null,
+        "page": null
+      },
+      "anchor": {
+        "part": "sleeve",
+        "slot": "sleeveR",
+        "layer": "row",
+        "rank": 13,
+        "side": "right",
+        "measured": true
+      },
+      "sources": [
+        {
+          "ref": "ACTC",
+          "page": "國家安全大使章"
+        }
+      ],
+      "status": "verified",
+      "art": {
+        "file": "/badges/cub/citizen_nsa.webp",
+        "ref": "ACTC",
+        "page": "國家安全大使章",
+        "example": false,
+        "px": [
+          128,
+          128
         ]
       },
       "sweater": false

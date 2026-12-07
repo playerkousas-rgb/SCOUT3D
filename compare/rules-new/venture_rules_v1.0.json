@@ -85,6 +85,15 @@
         "en": "1 May 2024; HKSAR Region Badge 7.5 × 5 cm, above the left chest pocket, top higher than every badge on the front"
       },
       "url": "https://www.scout.org.hk/uploads/tc/circulars/16350/policycircular_042024_c_v2.pdf"
+    },
+    "ACTC": {
+      "zh": "香港童軍總會「積極公民獎章系列」網頁",
+      "en": "SAHK “Active Citizenship Badge Series” website",
+      "edition": {
+        "zh": "2026-12-06 核對；列有機電先鋒章及國家安全大使章。",
+        "en": "Checked 6 Dec 2026; lists the E&M Pioneer and National Security Ambassador Badges."
+      },
+      "url": "https://sites.google.com/scouting.org.hk/activecitizenship/"
     }
   },
   "garments": [
@@ -2005,10 +2014,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveL",
-        "layer": "row5",
-        "rank": 3,
         "side": "left",
+        "fromShoulderCm": 15.2,
         "measured": false
       },
       "sources": [
@@ -2046,8 +2053,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 5 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 5 of the left sleeve."
+        "zh": "工作小組 V3 未列社區參與章為移位項目；保留現在規則在左袖的實際位置。",
+        "en": "The V3 working-group deck does not list the Community Involvement Badge as moved; its current left-sleeve placement is retained."
       }
     },
     {
@@ -4735,21 +4742,21 @@
       "side": "left",
       "group": "extra",
       "zh": {
-        "name": "關愛共融章",
+        "name": "機電先鋒章",
         "place": "穿著者左袖，積極公民系列徽章，最多四個。",
-        "conditions": "完成相關積極公民系列活動。",
-        "quote": "積極公民系列 – 關愛共融章（綱要 P.52）。"
+        "conditions": "「積極公民」獎章系列。",
+        "quote": "「積極公民」獎章系列 – 機電先鋒章（官方網頁）。"
       },
       "en": {
-        "name": "Empathy & Inclusion Badge",
-        "place": "Wearer’s left sleeve, Active Citizen series, max four.",
-        "conditions": "Complete the relevant Active Citizen activity.",
-        "quote": "Active Citizen series – Empathy & Inclusion (Training Scheme p.52)."
+        "name": "E&M Pioneer Badge",
+        "place": "Wearer’s left sleeve, Active Citizenship series, max four.",
+        "conditions": "Active Citizenship Badge Series.",
+        "quote": "Active Citizenship Badge Series – E&M Pioneer Badge (official website)."
       },
       "size": {
         "shape": "rect",
-        "wCm": 3,
-        "hCm": 3,
+        "wCm": 3.2,
+        "hCm": 3.2,
         "measured": false,
         "ref": null,
         "page": null
@@ -4764,25 +4771,29 @@
       },
       "sources": [
         {
+          "ref": "ACTC",
+          "page": "機電先鋒章"
+        },
+        {
           "ref": "PPT",
           "page": "24"
         }
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_em.webp",
-        "ref": "VTS",
-        "page": "24",
+        "file": "/badges/cub/citizen_eme.webp",
+        "ref": "ACTC",
+        "page": "機電先鋒章",
         "example": false,
         "px": [
-          200,
-          200
+          128,
+          127
         ]
       },
       "sweater": false,
       "modelNote": {
-        "zh": "綱要冇寫尺寸；模型用 3×3 cm。",
-        "en": "No size in the handbook; 3×3 cm in the model."
+        "zh": "官方網頁未列尺寸；模型沿用同系列現行 3.2 × 3.2 cm 估計。",
+        "en": "The official website gives no size; the model retains the 3.2 × 3.2 cm estimate used for the current series."
       }
     },
     {
@@ -4791,21 +4802,21 @@
       "side": "left",
       "group": "extra",
       "zh": {
-        "name": "國家安全章",
+        "name": "國家安全大使章",
         "place": "穿著者左袖，積極公民系列徽章，最多四個。",
-        "conditions": "完成相關積極公民系列活動。",
-        "quote": "積極公民系列 – 國家安全章（綱要 P.52）。"
+        "conditions": "「積極公民」獎章系列。",
+        "quote": "「積極公民」獎章系列 – 國家安全大使章（官方網頁）。"
       },
       "en": {
-        "name": "National Security Badge",
-        "place": "Wearer’s left sleeve, Active Citizen series, max four.",
-        "conditions": "Complete the relevant Active Citizen activity.",
-        "quote": "Active Citizen series – National Security (Training Scheme p.52)."
+        "name": "National Security Ambassador Badge",
+        "place": "Wearer’s left sleeve, Active Citizenship series, max four.",
+        "conditions": "Active Citizenship Badge Series.",
+        "quote": "Active Citizenship Badge Series – National Security Ambassador Badge (official website)."
       },
       "size": {
         "shape": "rect",
-        "wCm": 3,
-        "hCm": 3,
+        "wCm": 3.2,
+        "hCm": 3.2,
         "measured": false,
         "ref": null,
         "page": null
@@ -4820,25 +4831,29 @@
       },
       "sources": [
         {
+          "ref": "ACTC",
+          "page": "國家安全大使章"
+        },
+        {
           "ref": "PPT",
           "page": "24"
         }
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/citizen_nsa.webp",
-        "ref": "VTS",
-        "page": "24",
+        "file": "/badges/cub/citizen_nsa.webp",
+        "ref": "ACTC",
+        "page": "國家安全大使章",
         "example": false,
         "px": [
-          200,
-          200
+          128,
+          128
         ]
       },
       "sweater": false,
       "modelNote": {
-        "zh": "綱要冇寫尺寸；模型用 3×3 cm。",
-        "en": "No size in the handbook; 3×3 cm in the model."
+        "zh": "官方網頁未列尺寸；模型沿用同系列現行 3.2 × 3.2 cm 估計。",
+        "en": "The official website gives no size; the model retains the 3.2 × 3.2 cm estimate used for the current series."
       }
     }
   ],

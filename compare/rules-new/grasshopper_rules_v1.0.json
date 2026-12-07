@@ -370,7 +370,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "aboveCuffSeamCm": 0.4,
+        "aboveCuffSeamCm": 0.3,
         "grid": true,
         "measured": false
       },
@@ -466,7 +466,7 @@
         "part": "sleeve",
         "side": "left",
         "aboveBadge": "progress",
-        "gapCm": 1.2,
+        "gapCm": 1,
         "measured": false
       },
       "sources": [
@@ -927,6 +927,7 @@
           "page": "15"
         }
       ]
-    }
+    },
+    "schoolLayout": "gsg"
   }
 }

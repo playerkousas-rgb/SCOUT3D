@@ -57,6 +57,11 @@ for (const id of SECTIONS) {
   for (const b of rules.badges) {
     const hasPpt = (b.sources ?? []).some((x) => x.ref === 'PPT' && x.page);
     if (!hasPpt) errors.push(`${b.id}：新建議每章都要有 sources 指返 PPT 頁碼`);
+    // 建議／比較係 production fetch 嘅獨立 JSON；漏咗任何候選圖會喺 useTexture
+    // 變成 Suspense rejection，最終只會睇到整個 3D 舞台「載入失敗」。
+    // 同現行規則一樣，喺 build 前將所有靜態圖逐一擋住。
+    for (const a of Array.isArray(b.art) ? b.art : [b.art]) if (a?.file && !pub(a.file)) errors.push(`${b.id}：建議圖案 ${a.file} 唔存在`);
+    for (const c of b.choices || []) if (c.art?.file && !pub(c.art.file)) errors.push(`${b.id}：建議選項 ${c.id} 圖案 ${c.art.file} 唔存在`);
   }
   if (!rules.proposal?.changed?.length) errors.push('proposal.changed 係空：簡報嘅紅字（新增或移位）要記錄');
   if (!rules.sources?.PPT) errors.push('sources 缺 PPT（要記低簡報出處）');

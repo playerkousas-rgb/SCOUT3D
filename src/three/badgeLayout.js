@@ -425,7 +425,11 @@ export function placeFor(rules, outfit) {
     const shell = dress || sweater;
     return placeAll(R, gender, { sweater: shell, uniform: uid, occasion: outfit.occasion }).map((p) => (shell && p.mount === 'torso' && p.facing !== 'up' ? { ...p, z: p.z + VEST_T } : p));
   }
-  if (outfit.school) return placeSchool(rules, gender, outfit.schoolLayout, { vest });
+  // 建議小童軍（PPT V3 pp.14–15）：校服運動上衣冇得縫章時，團員章、小草蜢章、
+  // 進步章一律移去旅巾尖背面。現在 Figure 1 冇 proposal 設定，仍然完全跟使用者揀嘅
+  // 手冊／指引排法；Figure 2 才可由自己規則指定建議排法。
+  const schoolLayout = rules.proposal?.schoolLayout ?? outfit.schoolLayout ?? 'uh';
+  if (outfit.school) return placeSchool(rules, gender, schoolLayout, { vest });
   if (outfit.sweater && hasSweater(rules)) {
     // 制服毛衣（手冊 P.122）：只戴世界童軍會員章、香港章、旅章（「或制服毛衣相同位置」）同深資童軍肩章；
     // 其他章唔可以戴喺毛衣上。胸前章向外移一個毛衣厚度；袖章喺毛衣袖同一位置。
