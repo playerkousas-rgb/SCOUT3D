@@ -2753,7 +2753,7 @@
     {
       "id": "worldScout",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "寰宇童軍章",
@@ -2777,11 +2777,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveL",
+        "layer": "row4",
         "rank": 1,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -3399,7 +3399,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 50,
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -3575,7 +3575,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 50,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -3704,7 +3704,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 1,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -3768,7 +3768,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 50,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -4092,7 +4092,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row5",
-        "rank": 60,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -4148,7 +4148,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row5",
-        "rank": 60,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -4288,7 +4288,8 @@
           "ref": "RTS",
           "page": "12"
         }
-      ]
+      ],
+      "preserveRows": true
     },
     "sleeveR": {
       "part": "sleeve",

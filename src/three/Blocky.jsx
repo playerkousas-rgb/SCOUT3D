@@ -8,7 +8,7 @@ import { useTexture } from '@react-three/drei';
 import { SECTIONS, DISTRICTS, PATROLS } from '../data/rules.js';
 import { resolveArt, rankCap, leaderNeckwear, messCapOf } from '../lib/picks.js';
 import { neckerPalettes } from '../lib/necker.js';
-import { placeAll, placeFor, visible, dynKey, ribbonUrls, sashActive } from './badgeLayout.js';
+import { placeFor, visible, dynKey, sashActive } from './badgeLayout.js';
 import { useBadgeTextures, useDynamicTextures, TorsoBadges, SleeveBadges } from './Badges.jsx';
 import {
   headFaces, pigtailFaces, neckFaces, torsoFaces, sleeveFaces, cuffFaces, skinFaces, handFaces, legFaces, shortsFaces, shinFaces,
@@ -945,24 +945,28 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
     [outfit.neckerPattern, outfit.neckerStripes, outfit.neckerSplit, outfit.neckerMain, outfit.neckerBorder, outfit.neckerThird, outfit.neckerRMain, outfit.neckerRBorder, outfit.neckerRThird, neckerFixed], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
-  // 徽章：位置全部由規則 JSON 計出嚟（學校運動上衣、背心會改位）；區章、地域章、優異旅團章圖案跟用戶揀
-  const staticUrls = useMemo(() => [...placeAll(RULES, gender).map((p) => p.art).filter((a) => a && !a.startsWith('dyn:')), ...ribbonUrls(RULES)], [RULES, gender]); // 勳條（一般場合）預先載入
-  const fixed = useBadgeTextures(staticUrls);
+  // 徽章：位置全部由該 figure 自己嘅規則 JSON 計出嚟（學校運動上衣、背心會改位）；區章、地域章、優異旅團章圖案跟用戶揀。
+  //
+  // ⚠️ 只載入「而家真係會畫」嘅靜態圖。建議／比較模式有一套完整而獨立嘅規則，
+  // 童軍一套可有過百個候選章；以前每個 Scene 都先預載全部候選圖，兩個 Canvas
+  // 同時開時會不必要地建立大量 WebGL texture，低記憶體裝置會間歇性失敗。
+  const all = useMemo(() => placeFor(RULES, outfit), [RULES, outfit]);
   const dynArts = useMemo(() => {
     const o = {};
     for (const b of RULES.badges) if (b.dynamic) o[dynKey(b.id)] = resolveArt(b, picks, DISTRICTS, PATROLS);
     return o;
   }, [RULES, picks]);
-  const dyn = useDynamicTextures(dynArts);
-  const textures = useMemo(() => ({ ...fixed, ...dyn }), [fixed, dyn]);
   const unavailable = useMemo(() => RULES.badges.filter((b) => b.dynamic && !dynArts[dynKey(b.id)]).map((b) => b.id), [RULES, dynArts]);
-  const all = useMemo(() => placeFor(RULES, outfit), [RULES, outfit]);
   // v24 專章帶（綱要 P.15–16）：只限童軍、整齊制服（唔著毛衣）；專科徽章頭 16 個改戴喺帶上
   const sashOn = scout && sashActive(RULES, outfit, badges); // v24c：要有 12 個專科徽章
   const shown = useMemo(
     () => visible(all, badges, { invested, school: outfit.school, unavailable, level: leader ? picks.level : null, sash: sashOn }),
     [all, badges, invested, outfit.school, unavailable, leader, picks.level, sashOn],
   );
+  const staticUrls = useMemo(() => [...new Set(shown.map((p) => p.art).filter((a) => a && !a.startsWith('dyn:')))].sort(), [shown]);
+  const fixed = useBadgeTextures(staticUrls);
+  const dyn = useDynamicTextures(dynArts);
+  const textures = useMemo(() => ({ ...fixed, ...dyn }), [fixed, dyn]);
   const patchProps = { textures, painted, onSelect, registry };
   const torsoItems = shown.filter((p) => p.mount === 'torso');
   const armItems = (side) => shown.filter((p) => p.mount === side);

@@ -740,11 +740,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveR",
+        "layer": "unit",
         "rank": 1,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -805,11 +805,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 2,
+        "slot": "proposalSleeveR",
+        "layer": "territory",
+        "rank": 1,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -869,11 +869,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 3,
+        "slot": "proposalSleeveR",
+        "layer": "territory",
+        "rank": 2,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -934,11 +934,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 4,
+        "slot": "proposalSleeveR",
+        "layer": "leadership",
+        "rank": 1,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -1060,11 +1060,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 6,
+        "slot": "proposalSleeveR",
+        "layer": "meritorious",
+        "rank": 1,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -1364,11 +1364,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 5,
+        "slot": "proposalSleeveR",
+        "layer": "leadership",
+        "rank": 2,
         "side": "right",
-        "measured": true
+        "measured": false
       },
       "sources": [
         {
@@ -10993,7 +10993,8 @@
           "ref": "STS",
           "page": "12"
         }
-      ]
+      ],
+      "preserveRows": true
     },
     "pocketR": {
       "part": "torso",
@@ -11092,7 +11093,8 @@
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
-        "topFirst": true
+        "topFirst": true,
+        "overflowCm": 3
       },
       "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（3+2+3+2 菱形咬合）。",
       "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (3+2+3+2 interlocking diamonds).",
@@ -11115,7 +11117,8 @@
           "max": 4,
           "cells": 4,
           "cellCm": 3.2,
-          "spacingCm": 0.4
+          "spacingCm": 0.4,
+          "overflowCm": 1.5
         }
       ],
       "zh": "穿著者左袖第六行：世界童軍組織推行嘅獎章，最多 4 個。",
@@ -11139,7 +11142,8 @@
           "max": 4,
           "cells": 4,
           "cellCm": 3.2,
-          "spacingCm": 0.4
+          "spacingCm": 0.4,
+          "overflowCm": 1.5
         }
       ],
       "zh": "穿著者左袖第七行：積極公民系列徽章，最多 4 個。",
@@ -11148,6 +11152,48 @@
         {
           "ref": "PPT",
           "page": "22"
+        }
+      ]
+    },
+    "proposalSleeveR": {
+      "part": "sleeve",
+      "side": "right",
+      "fromShoulderCm": 2,
+      "layers": [
+        {
+          "id": "unit",
+          "max": 1,
+          "gapCm": 0,
+          "label": "旅章"
+        },
+        {
+          "id": "territory",
+          "max": 2,
+          "gapCm": 1,
+          "spacingCm": 0.4,
+          "from": "front",
+          "label": "地域章、區章"
+        },
+        {
+          "id": "leadership",
+          "max": 2,
+          "gapCm": 1,
+          "spacingCm": 0.4,
+          "label": "小隊章、隊長章"
+        },
+        {
+          "id": "meritorious",
+          "max": 1,
+          "gapCm": 1,
+          "label": "優異旅團章"
+        }
+      ],
+      "zh": "穿著者右袖（建議規則）：旅章、地域章及區章；其後為小隊／隊長章，最下為優異旅團章。每一行是獨立規則行，毋須把不同尺寸的徽章壓入同一橫行。",
+      "en": "Wearer’s right sleeve (proposal): Group, Region and District badges; then patrol/leader badges; then the Meritorious Group Badge. Each is an independent rule row, so badges of different sizes are not forced into one compressed row.",
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "10"
         }
       ]
     }

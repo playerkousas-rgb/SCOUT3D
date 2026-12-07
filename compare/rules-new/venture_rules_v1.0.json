@@ -1278,7 +1278,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 50,
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -1379,7 +1379,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row4",
-        "rank": 50,
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -1480,7 +1480,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 50,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -1577,7 +1577,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row4",
-        "rank": 50,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -1674,7 +1674,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 50,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -1739,7 +1739,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row4",
-        "rank": 50,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -1804,7 +1804,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 50,
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -1869,7 +1869,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row4",
-        "rank": 50,
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -1933,7 +1933,7 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
+        "layer": "row5",
         "rank": 1,
         "side": "left",
         "measured": false
@@ -2007,7 +2007,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row5",
-        "rank": 50,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -2393,7 +2393,7 @@
     {
       "id": "worldScout",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "寰宇童軍章",
@@ -2417,11 +2417,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 6,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 1,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -4079,7 +4079,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 50,
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -4223,7 +4223,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 50,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -4367,7 +4367,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 2,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -4506,8 +4506,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row3",
-        "rank": 1,
+        "layer": "row5",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -4758,7 +4758,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row6",
-        "rank": 60,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -4814,7 +4814,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row6",
-        "rank": 60,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -4988,7 +4988,8 @@
           "ref": "UH",
           "page": "93, 129–130, 150, 170"
         }
-      ]
+      ],
+      "preserveRows": true
     },
     "sleeveR": {
       "part": "sleeve",
@@ -5033,7 +5034,7 @@
     "proposalSleeveL": {
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 2,
+      "fromShoulderCm": 1,
       "layers": [
         {
           "id": "row1",
@@ -5043,35 +5044,36 @@
         },
         {
           "id": "row2",
-          "gapCm": 1,
+          "gapCm": 0.3,
           "max": 3,
           "spacingCm": 0.5,
           "label": "海、空及香港青年獎勵計劃徽章"
         },
         {
           "id": "row3",
-          "gapCm": 0.8,
+          "gapCm": 0.3,
           "max": 4,
           "spacingCm": 0.5,
-          "label": "段章"
+          "label": "段章",
+          "overflowCm": 3
         },
         {
           "id": "row4",
-          "gapCm": 0.5,
+          "gapCm": 0.3,
           "max": 4,
           "spacingCm": 0.5,
           "label": "金帶"
         },
         {
           "id": "row5",
-          "gapCm": 0.8,
-          "max": 2,
+          "gapCm": 0.3,
+          "max": 4,
           "spacingCm": 0.4,
           "label": "中間：急救／拯溺／世界童軍／積極公民"
         },
         {
           "id": "row6",
-          "gapCm": 0.5,
+          "gapCm": 0.3,
           "max": 4,
           "spacingCm": 0.4,
           "label": "世界童軍／積極公民"

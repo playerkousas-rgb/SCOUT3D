@@ -498,15 +498,17 @@ export function placeRegionBadge(list) {
   const region = list.find((p) => p.id === 'hktRegion');
   if (!region) return list;
   const TOP_GAP = 1.0;  // 特區章頂 同 最高其他章頂 之間嘅空隙
-  const STACK_GAP = 0.4; // 左胸同行上下疊嘅章之間嘅空隙（特區章 → 香港章 → 服務年星 → 袋蓋）
+  const STACK_GAP = 0.4; // 左胸各行之間嘅空隙（特區章 → 香港章 → 服務年星 → 袋蓋）
 
-  // 同一個胸袋（左胸）嘅章：特區章、香港章、服務年星… 簡報 p24 相片係由上至下疊埋一齊
-  // （venture／rover 嘅香港章用 slot:pocketL 嘅 upper 層；咁就成條直行一齊推）
+  // 建議規則嘅 pocketL 明確標記 preserveRows：同一 slot/layer（尤其係服務年星）
+  // 係一整行，唔可以因為特區章要排喺上面就逐粒直排。現行規則冇呢個標記，
+  // 會保留原有、已鎖定嘅擺位邏輯。
   const stack = list
     .filter(
       (p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up' && (p.stackCol || p.slot?.def?.side === 'left'),
     )
     .sort((a, b) => b.y - a.y);
+  const preserveRows = stack.some((p) => p.slot?.def?.preserveRows);
 
   // 第一步：特區章位置 —— 章頂要高過「所有」章（左右胸都計）
   const allOthers = list.filter((p) => p.id !== 'hktRegion' && p.mount === 'torso' && p.facing !== 'up');
@@ -517,7 +519,45 @@ export function placeRegionBadge(list) {
   // 上限：唔可以高過 fromTopCm 定義嘅位置（穿頸／壓領巾）
   if (Number.isFinite(region.capY)) y = Math.min(y, region.capY);
 
-  // 第二步：左胸同行向下疊（香港章喺特區章下面，服務年星再下面…），最後一個要喺袋蓋頂之上
+  if (preserveRows) {
+    // 建議係另一套完整規則：同一行嘅多個章需要一齊下移，保留原本嘅
+    // 橫向座標、尺寸同相互距離。唔會為咗塞位置縮細或拆散成直行。
+    const groups = new Map();
+    for (const p of stack) {
+      const row = p.slot?.def?.preserveRows ? `slot:${p.slot.name}:${p.slot.layer}` : `badge:${p.key}`;
+      groups.set(row, [...(groups.get(row) ?? []), p]);
+    }
+    const rows = [...groups.values()]
+      .map((items) => ({
+        items,
+        top: Math.max(...items.map((p) => p.y + p.h / 2)),
+        bottom: Math.min(...items.map((p) => p.y - p.h / 2)),
+      }))
+      .sort((a, b) => b.top - a.top);
+    const moved = new Map();
+    let cursor = y - region.h / 2 - STACK_GAP;
+    for (const row of rows) {
+      const delta = cursor - row.top;
+      for (const p of row.items) moved.set(p.key, p.y + delta);
+      cursor -= row.top - row.bottom + STACK_GAP;
+    }
+    // 最低一行仍然要留喺袋蓋之上；不足就整組上移，行內橫排不變。
+    if (rows.length && region.pocketTopY != null) {
+      const lowest = cursor + STACK_GAP;
+      if (lowest < region.pocketTopY) {
+        const lift = region.pocketTopY - lowest;
+        y += lift;
+        for (const [k, v] of moved) moved.set(k, v + lift);
+      }
+    }
+    return list.map((p) => {
+      if (p === region) return { ...p, y };
+      if (moved.has(p.key)) return { ...p, y: moved.get(p.key) };
+      return p;
+    });
+  }
+
+  // 現在（Figure 1）：舊制鎖定。以下保留既有逐章直行的邏輯，避免任何改動。
   const moved = new Map();
   let cursor = y - region.h / 2 - STACK_GAP; // 下一個章嘅「頂」
   for (const p of stack) {
@@ -635,7 +675,9 @@ export function arrangeSlot(items, others) {
     const pitch = H.pitch ?? 0.75;
     const all = byLayer.flatMap((x) => x.list);
     const cap = Math.max(...H.rows);
-    const k = Math.min(1, geo.maxW / (cap * all[0].w + (cap - 1) * s));
+    // 建議行序指定每行章數時不縮細章面；overflowCm 只由新建議規則使用，
+    // 容許菱形章的透明角位跨過袖面投影少少，保留原有尺寸。
+    const k = Math.min(1, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
     const cells = [];
     for (let r = 0; cells.length < all.length; r++) {
       const c = H.rows[r % H.rows.length];
@@ -659,7 +701,9 @@ export function arrangeSlot(items, others) {
       const t = i === 0 ? prev + (def.layers[0].gapCm ?? 0) : prev + (L.gapCm ?? 0) - (L.liftCm ?? 0);
       let bottom = t;
       // v24b marginCm：呢一行可以用到袖外側邊 marginCm 以內（例：世界童軍組織徽章 4 cm 一行四個）
-      const maxW = L.marginCm != null ? geo.faceW - 2 * L.marginCm : geo.maxW;
+      // proposal overflowCm：建議規則有明確「一行幾個」時，寧可容許章邊微微跨過
+      // 側面投影，也不可為咗硬塞落模型而縮細官方尺寸；現行規則沒有此欄位，完全不變。
+      const maxW = (L.marginCm != null ? geo.faceW - 2 * L.marginCm : geo.maxW) + (L.overflowCm ?? 0);
       // v24b pos：按 rank 固定橫向位置（cm，+ = 近前面），淨係得一個都唔會走去中間
       if (L.cells) {
         // v24c 固定格位（用戶指示：右袖圓形章嘅四個位置固定，只係放咩同放幾多個唔同，唔會因為得一個就置中）：
