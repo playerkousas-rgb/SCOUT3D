@@ -192,15 +192,20 @@ test('建議深資的社區參與章保留現在的實際左袖位置', () => {
   assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, 'V3 未指定社區參與章移位，不能因其他章改 slot 而被推到肩膊');
 });
 
-test('建議童軍的圓章恢復為 3、2、3 三行，沒有中間空行或掉出袖口', () => {
+test('建議童軍的第六、七行圓章各自上限四個，按相片交錯成 3、2、3 行且不掉出袖口', () => {
   const rules = proposal('scout');
-  const ids = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar', 'citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency'];
+  const wosm = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar'];
+  const citizen = ['citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency'];
+  const ids = [...wosm, ...citizen];
   const state = Object.fromEntries(ids.map((id) => [id, true]));
   const circles = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true })
     .filter((item) => ids.includes(item.id))
     .sort((a, b) => a.v - b.v || a.u - b.u);
   assert.equal(circles.length, 8);
   assert.ok(circles.every((item) => item.slot?.name === 'scoutSleeveLCircles'), '圓章必須共用 proposal 專用交錯行');
+  assert.ok(circles.filter((item) => wosm.includes(item.id)).every((item) => item.slot.layer === 'wosm'), '第六行必須獨立為世界童軍組織章，最多四個');
+  assert.ok(circles.filter((item) => citizen.includes(item.id)).every((item) => item.slot.layer === 'citizen'), '第七行必須獨立為積極公民章，最多四個');
+  assert.deepEqual(rules.slots.scoutSleeveLCircles.layers.map((layer) => [layer.id, layer.max]), [['wosm', 4], ['citizen', 4]]);
   const rows = [...new Map(circles.map((item) => [item.v, circles.filter((other) => other.v === item.v)])).values()];
   assert.deepEqual(rows.map((row) => row.length), [3, 2, 3], '必須完整補回中行，而不是兩條四個的孤立橫行');
   for (let i = 1; i < rows.length; i++) {
@@ -209,6 +214,20 @@ test('建議童軍的圓章恢復為 3、2、3 三行，沒有中間空行或掉
   }
   const face = { cuffSeam: 20 };
   for (const item of circles) assert.ok(item.v + item.h / 2 <= face.cuffSeam, `${item.id} 不可跌出袖口`);
+});
+
+test('建議童軍第二行緊貼第一行下方，不再從袖口倒排而撞埋第六、七行', () => {
+  const rules = proposal('scout');
+  const state = allOn(rules);
+  const shown = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true });
+  const row1 = shown.filter((item) => item.slot?.name === 'scoutSleeveL1');
+  const rows2to5 = shown.filter((item) => item.slot?.name === 'scoutSleeveL2');
+  assert.equal(rows2to5.length, 10, '第二至五行必須顯示最多十個專章');
+  assert.equal(rules.slots.scoutSleeveL2.honeycomb.origin, 'shoulder', '第二行必須由肩膊方向接第一行排落');
+  assert.deepEqual(rules.slots.scoutSleeveL2.honeycomb.rows, [2, 3]);
+  const row1Bottom = Math.max(...row1.map((item) => item.v + item.h / 2));
+  const row2Top = Math.min(...rows2to5.map((item) => item.v - item.h / 2));
+  assert.ok(Math.abs(row2Top - row1Bottom) <= 0.01, `第二行必須貼住第一行（row 1 bottom ${row1Bottom}; row 2 top ${row2Top}）`);
 });
 
 test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
@@ -241,6 +260,21 @@ test('童軍社區參與章按 P013/23 在現在及建議規則提供', () => {
     assert.match(badge.zh.place, /左袖.*急救|左袖.*拯溺/);
   }
   assert.deepEqual(proposal('scout').badges.find((item) => item.id === 'community').anchor, current('scout').badges.find((item) => item.id === 'community').anchor, 'V3 對社區參與章沒有紅字移位，保留 P013/23 左袖 anchor');
+
+  // 現在版的專章格以前會直接壓住社參章。全開時仍要留出社參章下方位置，
+  // 不可再把急救／拯溺等左袖專章和 4 cm 社參章畫在同一位置。
+  const oldRules = current('scout');
+  const full = visible(placeFor(oldRules, structuredClone(outfit)), allOn(oldRules), { invested: true });
+  const community = one(full, 'community');
+  const profs = full.filter((item) => item.slot?.name === 'profL');
+  const lowestProf = Math.max(...profs.map((item) => item.v + item.h / 2));
+  assert.ok(lowestProf <= community.v - community.h / 2 - 0.39, '社參章上方必須留出空位，不能被現在版專章覆蓋');
+  for (const parent of ['profServiceFirstAider', 'profServiceLifesaver']) {
+    const paired = visible(placeFor(oldRules, structuredClone(outfit)), { [parent]: true, community: true }, { invested: true });
+    const support = one(paired, parent);
+    const pairedCommunity = one(paired, 'community');
+    assert.ok(support.v + support.h / 2 < pairedCommunity.v - pairedCommunity.h / 2, `${parent} 必須在社參章上方`);
+  }
 });
 
 test('比較側欄使用目前與建議規則的聯集，並露出建議幼童軍黃邊章帶控制', () => {

@@ -195,11 +195,15 @@ export function badgeDefaultsFor(section, rules) {
   }
 }
 
-/** 比較用「全章開啟」：選項式徽章採用最後一個有圖案的級別；小童軍進度章選四步。 */
+/** 比較用「全章開啟」：選項式徽章採用最高／最後一個有圖案的級別；小童軍進度章選四步。 */
 export function enableAllBadges(rules, badges = {}) {
   const values = Object.fromEntries(
     rules.badges.map((badge) => {
-      if (badge.choices) return [badge.id, badge.choices.findLast((choice) => choice.art)?.id ?? badge.default ?? 'none'];
+      if (badge.choices) {
+        // 飛行章與跳傘章不能同時佩戴；全開示範選較高的飛行章，而不是 JSON 中排在最後的跳傘章。
+        const preferred = badge.id === 'wings' ? badge.choices.find((choice) => choice.id === 'flying' && choice.art) : null;
+        return [badge.id, preferred?.id ?? badge.choices.findLast((choice) => choice.art)?.id ?? badge.default ?? 'none'];
+      }
       return [badge.id, badge.id === 'progress' ? 4 : true];
     }),
   );
