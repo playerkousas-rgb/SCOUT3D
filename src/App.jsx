@@ -939,7 +939,7 @@ function ProficiencyGrid({ rules, list, badges, set, setBadges, outfit, setOutfi
         <Switch label={t('badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
       )}
       {supportsSash && outfit.sash && outfit.sweater && <p className="muted">{t('badges.sashSweater')}</p>}
-      {supportsSash && outfit.sash && !outfit.sweater && n < sashMin && <p className="muted">{t('badges.sashHint').replace('{n}', n).replace('{min}', sashMin)}</p>}
+      {supportsSash && outfit.sash && !outfit.sweater && n < sashMin && !sash && <p className="muted">{t('badges.sashHint').replace('{n}', n).replace('{min}', sashMin)}</p>}
       <p className="muted" aria-live="polite">{fill(t(sash ? 'badges.profCountSash' : 'badges.profCount'))}</p>
       {o.hidden > 0 && <p className="prof__hidden" role="status">{fill(t('badges.profHidden'))}</p>}
       {n > 0 && (

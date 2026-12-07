@@ -2205,7 +2205,7 @@
         "conditions": "Complete any Earth Tribe challenge; wear with at least one challenge badge."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2274,7 +2274,7 @@
         "conditions": "Complete the Plastic Tide Turners Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2343,7 +2343,7 @@
         "conditions": "Complete the Champions for Nature Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2412,7 +2412,7 @@
         "conditions": "Complete the Scouts Go Solar Challenge (Earth Tribe)."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2481,7 +2481,7 @@
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2550,7 +2550,7 @@
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2619,7 +2619,7 @@
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2688,7 +2688,7 @@
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2757,7 +2757,7 @@
         "conditions": "Active Citizen series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2826,7 +2826,7 @@
         "conditions": "Active Citizenship Badge Series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -2891,7 +2891,7 @@
         "conditions": "Active Citizenship Badge Series."
       },
       "size": {
-        "shape": "rect",
+        "shape": "circle",
         "wCm": 3,
         "hCm": 3,
         "measured": false,
@@ -10812,13 +10812,13 @@
       "group": "extra",
       "zh": {
         "name": "航空活動徽章（空勤員章）",
-        "place": "穿著者左袖第一行前方（簡報第 22 頁）。",
+        "place": "穿著者左袖第一行前方（簡報第 22 頁；第一優先位置）。",
         "quote": "「空勤員章課程」分為初級空勤員章、中級空勤員章及高級空勤員章三個階段課程，為深資童軍成員提供全面而富趣味的航空培訓。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Air Activity Badge (Aircrew Badge)",
-        "place": "Wearer’s left sleeve row 1, towards the front (V3 p.22).",
+        "place": "Front of wearer’s left-sleeve row 1 (deck p.22; first priority position).",
         "quote": "The Aircrew Syllabus has three stages — Elementary, Intermediate and Advanced Aircrew Badge — giving Venture Scouts comprehensive and enjoyable aviation training.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10834,7 +10834,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 2,
+        "rank": 1,
         "side": "left",
         "measured": false,
         "exact": true
@@ -10949,13 +10949,13 @@
       "group": "extra",
       "zh": {
         "name": "海上活動徽章",
-        "place": "穿著者左袖第一行後方（簡報第 22 頁）。",
+        "place": "穿著者左袖第一行後方（簡報第 22 頁；第三優先位置）。",
         "quote": "「童軍標準艇課程（深資童軍支部課程）」分為水手長章（三級童軍標準艇證書）、副舵手章（四級童軍標準艇證書）及舵手章（五級童軍標準艇證書）三個階段課程。如由童軍支部成員晉升為深資童軍支部成員，並已考獲三級童軍標準艇證書，在晉升為深資童軍支部成員後，可直接佩戴深資童軍水手長章。",
         "conditions": "完成相應階段課程；只戴最高嗰級。深資童軍同樂行童軍用同一個章（用戶確認）。"
       },
       "en": {
         "name": "Sea Activity Badge",
-        "place": "Wearer’s left sleeve row 1, towards the back (V3 p.22).",
+        "place": "Back of wearer’s left-sleeve row 1 (deck p.22; third priority position).",
         "quote": "The Scout Standard Boat Syllabus (Venture Scout Section) has three stages: Boatswain (Level 3 certificate), Coxswain's Mate (Level 4) and Coxswain (Level 5). A Scout who already holds the Level 3 certificate may wear the Venture Scout Boatswain Badge directly after moving up.",
         "conditions": "Complete the matching stage; wear the highest only. Venture and Rover Scouts wear the same badge (user confirmed)."
       },
@@ -10971,7 +10971,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 1,
+        "rank": 3,
         "side": "left",
         "measured": false,
         "exact": true
@@ -11086,13 +11086,13 @@
       "group": "extra",
       "zh": {
         "name": "香港青年獎勵計劃獎章",
-        "place": "穿著者左袖第一行中央（簡報第 22 頁）。",
+        "place": "穿著者左袖第一行中央（簡報第 22 頁；第二優先位置）。",
         "quote": "佩戴在制服恤衫左袖上方中央位置。假若與深資童軍急救章一起佩戴，獎章在其下方位置。童軍、深資童軍及樂行童軍假若曾考獲不同等級的獎章，只可佩戴最高等級的一個。",
         "conditions": "只戴最高嗰個（銅、銀、金）。"
       },
       "en": {
         "name": "Hong Kong Award for Young People",
-        "place": "Wearer’s left sleeve row 1, in the centre (V3 p.22).",
+        "place": "Centre of wearer’s left-sleeve row 1 (deck p.22; second priority position).",
         "quote": "Worn at the upper centre of the left sleeve; with the Venture Scout First Aid Badge it goes below it. Members holding awards of different levels wear only the highest.",
         "conditions": "Highest only (Bronze, Silver, Gold)."
       },
@@ -11108,7 +11108,7 @@
         "part": "sleeve",
         "slot": "scoutSleeveL1",
         "layer": "r1",
-        "rank": 3,
+        "rank": 2,
         "side": "left",
         "measured": false,
         "exact": true
@@ -11438,8 +11438,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖第一行（由前至後）：海、空、香港青年獎勵計劃徽章（簡報 p.22）。三個位置只預留給這三枚章，並按普通專科徽章的原有尺寸顯示。",
-      "en": "Wearer’s left-sleeve first row, front to back: Sea, Air and HKAYP badges (deck p.22). These three reserved positions retain the ordinary proficiency-badge size.",
+      "zh": "穿著者左袖第一行（由前至後）：空、香港青年獎勵計劃、海徽章（簡報 p.22）。三個位置只預留給這三枚普通專科章，並按原有尺寸顯示。",
+      "en": "Wearer’s left-sleeve first row, front to back: Air, HKAYP and Sea badges (deck p.22). These three reserved ordinary-proficiency positions retain native size.",
       "sources": [
         {
           "ref": "PPT",
@@ -11463,10 +11463,10 @@
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
-          3,
           2,
           3,
-          2
+          2,
+          3
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
@@ -11474,8 +11474,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖第二至五行：教導、服務、技能及興趣組專科章，以三、二、三、二梅花間竹排列，合共最多十枚並保留原有尺寸。放不下的已選專科章才移到紅邊章帶；章帶沿用相片可見的緊密四枚群組外觀，但來源沒有把指定徽章分類到各群組。社區參與章按相片與這些格位重疊。",
-      "en": "Wearer’s left-sleeve rows 2–5: Instructor, Service, Pursuit and Interest proficiency badges in a 3, 2, 3, 2 staggered field, ten in total at native size. Only selected overflow transfers to the red-edged sash; it keeps the photo’s compact four-badge cluster appearance without claiming unsourced category membership. The Community Involvement Badge overlaps this field as photographed.",
+      "zh": "穿著者左袖第二至五行：教導、服務、技能及興趣組普通專科章，以二、三、二、三梅花間竹排列，合共最多十枚並保留原有尺寸。放不下的已選專科章才移到紅邊章帶；章帶沿用相片可見的緊密四枚群組外觀，但來源沒有把指定徽章分類到各群組。社區參與章按相片與這些格位重疊。",
+      "en": "Wearer’s left-sleeve rows 2–5: Instructor, Service, Pursuit and Interest proficiency badges in a 2, 3, 2, 3 staggered field, ten in total at native size. Only selected overflow transfers to the red-edged sash; it keeps the photo’s compact four-badge cluster appearance without claiming unsourced category membership. The Community Involvement Badge overlaps this field as photographed.",
       "sources": [
         {
           "ref": "PPT",
@@ -11504,7 +11504,8 @@
           "wosm",
           "citizen"
         ],
-        "overflowOnly": true
+        "overflowOnly": true,
+        "allowOverflowSash": true
       }
     },
     "proposalSleeveR": {
@@ -11600,7 +11601,8 @@
           "wosm",
           "citizen"
         ],
-        "overflowOnly": true
+        "overflowOnly": true,
+        "allowOverflowSash": true
       }
     }
   },
@@ -11636,8 +11638,8 @@
       {
         "id": "r1",
         "max": 3,
-        "zh": "第一行：海、空及香港青年獎勵計劃徽章（按圖左至右為海、空、香港青年獎勵計劃；三個保留的普通專科章位）",
-        "en": "Row 1: Sea, Air and HKAYP badges (Sea, Air, HKAYP left to right in the source; three reserved ordinary-proficiency positions)",
+        "zh": "第一行：空、香港青年獎勵計劃、海徽章（由前至後；三個保留的普通專科章位）",
+        "en": "Row 1: Air, HKAYP and Sea badges (front to back; three reserved ordinary-proficiency positions)",
         "pages": [
           22
         ]
@@ -11645,8 +11647,8 @@
       {
         "id": "r2345",
         "max": 10,
-        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 三、二、三、二梅花間竹，合共最多 10 個",
-        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 3, 2, 3, 2, 10 in total",
+        "zh": "第二至五行：教導組／服務組／技能組／興趣組專章 —— 二、三、二、三梅花間竹，合共最多 10 個",
+        "en": "Rows 2–5: instructional / service / skill / interest badges — staggered 2, 3, 2, 3, 10 in total",
         "pages": [
           22
         ]
@@ -11712,8 +11714,8 @@
         "red": true
       },
       {
-        "zh": "左袖第一行：海、空及香港青年獎勵計劃徽章；第二行教導組；第三行服務組；第四行技能組；第五行興趣組",
-        "en": "Left sleeve row 1: Sea, Air and HKYA badges; row 2 instructional; row 3 service; row 4 skill; row 5 interest",
+        "zh": "左袖第一行：空、香港青年獎勵計劃及海徽章；第二至五行教導組、服務組、技能組、興趣組（普通專科章二、三、二、三排列）",
+        "en": "Left sleeve row 1: Air, HKAYP and Sea badges; rows 2–5: Instructor, Service, Pursuit and Interest ordinary proficiency badges in a 2, 3, 2, 3 pattern",
         "pages": [
           22
         ],
@@ -11725,8 +11727,8 @@
       "photoClusters": 4
     },
     "overflowNote": {
-      "zh": "所有章均按原有尺寸顯示。海、空及香港青年獎勵計劃佔第一行三個保留的專科章位；世界童軍組織及積極公民章各佔一行四個位置。紅邊章帶只接收已選而未能留在左袖的徽章，並保留相片所示的緊密群組外觀，不會虛構其分類。",
-      "en": "Every badge stays at its documented size. Sea, Air and HKAYP occupy the three reserved first-row proficiency positions; WOSM and Active Citizen badges each occupy one four-badge row. The red-edged sash receives only selected left-sleeve overflow and keeps the photo’s compact cluster appearance without inventing category membership."
+      "zh": "所有章均按原有尺寸顯示。空、香港青年獎勵計劃及海徽章佔第一行三個保留的普通專科章位；世界童軍組織及積極公民圓章各佔一行四個位置。超出任一圓章行上限的已選圓章會放到已佩戴的紅邊專章帶，而不是省略。紅邊章帶只接收已選而未能留在左袖的徽章，並保留相片所示的緊密群組外觀，不會虛構其分類。",
+      "en": "Every badge stays at its documented size. Air, HKAYP and Sea occupy the three reserved first-row ordinary-proficiency positions; WOSM and Active Citizen round badges each occupy one four-badge row. Selected round-badge overflow goes on the worn red-edged sash rather than being omitted. The sash receives only selected left-sleeve overflow and keeps the photo’s compact cluster appearance without inventing category membership."
     },
     "note": {
       "zh": "第 22 頁規定七行和數量，沒有 cm 尺寸。模型按已確認資料以 5 cm 顯示普通專科章及海／空／香港青年獎勵計劃章、以 3 cm 顯示世界／積極公民圓章；若原尺寸超出 14 吋領袖面的物理範圍，畫面會如實顯示而不縮小。",

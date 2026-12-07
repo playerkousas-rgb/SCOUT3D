@@ -7245,13 +7245,13 @@
       "group": "extra",
       "zh": {
         "name": "飛行章／跳傘章",
-        "place": "穿著者左胸袋袋蓋上方 3 cm；飛行章同寰宇童軍章一齊戴時改喺 2 cm、寰宇童軍章喺上面；跳傘章同寰宇童軍章並排（跳傘章喺右）。",
+        "place": "穿著者左袖第一行：飛行章或跳傘章（簡報 p9）；只可選擇佩戴其中一項。",
         "quote": "符合相關資格的深資童軍、樂行童軍及成年成員可佩戴在制服上。樂行童軍及成年成員佩戴在制服恤衫左胸袋袋蓋上方三釐米中央位置。飛行章與跳傘章不可同時佩戴在制服上，只可選擇佩戴其中一項。",
         "conditions": "只可以戴其中一個。"
       },
       "en": {
         "name": "Flying Badge / Parachute Badge",
-        "place": "3 cm above the wearer's left pocket flap; with the Scouts of the World Award the Flying Badge moves to 2 cm with the award above it, while the Parachute Badge sits beside the award (Parachute on the right).",
+        "place": "Wearer’s left-sleeve first row: the Flying or Parachute Badge (deck p.9); only one may be worn.",
         "quote": "Qualified Venture Scouts, Rover Scouts and adults may wear it. Rover Scouts and adults wear it centred 3 cm above the left pocket flap. The Flying and Parachute Badges may not be worn together.",
         "conditions": "Only one of the two."
       },
@@ -7360,75 +7360,6 @@
         "en": "The deck places this badge in row 1 of the left sleeve."
       },
       "redText": true
-    },
-    {
-      "id": "worldScout",
-      "required": false,
-      "side": "left",
-      "group": "extra",
-      "zh": {
-        "name": "寰宇童軍章",
-        "place": "穿著者左胸袋袋蓋上方 3 cm；同跳傘章並排時喺左；同飛行章一齊戴時喺飛行章上面。",
-        "quote": "完成「世界童軍組織」寰宇童軍計劃的樂行童軍及成年成員可佩戴在制服上，直至年滿二十六歲為止。樂行童軍及成年成員佩戴在制服恤衫左胸袋袋蓋上方三釐米中央位置。假若與跳傘章一起佩戴，兩章並行排列，寰宇童軍章在其左方位置。假若與飛行章一起佩戴，飛行章佩戴在袋蓋上方二釐米中央位置，寰宇童軍章在其上方位置。",
-        "conditions": "完成寰宇童軍計劃；戴到 26 歲為止。"
-      },
-      "en": {
-        "name": "Scouts of the World Award",
-        "place": "3 cm above the wearer's left pocket flap; left of the Parachute Badge; above the Flying Badge.",
-        "quote": "Rover Scouts and adults who complete the WOSM Scouts of the World programme may wear it until age 26, centred 3 cm above the left pocket flap. With the Parachute Badge the two sit side by side, the award on the left. With the Flying Badge, the wings go 2 cm above the flap and the award above them.",
-        "conditions": "Completed the Scouts of the World programme; until age 26."
-      },
-      "size": {
-        "shape": "rect",
-        "wCm": 5,
-        "hCm": 5,
-        "measured": false,
-        "ref": null,
-        "page": null
-      },
-      "anchor": {
-        "part": "torso",
-        "slot": "pocketL",
-        "layer": "upper",
-        "rank": 2,
-        "side": "left",
-        "measured": true
-      },
-      "sources": [
-        {
-          "ref": "UH",
-          "page": "154, 166–167"
-        },
-        {
-          "ref": "RTS",
-          "page": "29"
-        },
-        {
-          "ref": "PPT",
-          "page": "5"
-        }
-      ],
-      "status": "verified",
-      "art": {
-        "file": "/badges/extra/world_scout.webp",
-        "ref": "RTS",
-        "page": "29",
-        "example": false,
-        "px": [
-          200,
-          200
-        ]
-      },
-      "modelNote": {
-        "zh": "圖案取自綱要 P.29（同手冊 P.154 一樣，較清晰）；手冊冇寫尺寸，模型用直徑 5 cm。",
-        "en": "Artwork from Training Scheme p.29 (same as Handbook p.154, clearer); no size in the Handbook, the model uses 5 cm diameter."
-      },
-      "uniforms": [
-        "u3",
-        "u4",
-        "u5",
-        "u6"
-      ]
     },
     {
       "id": "hkayp",
@@ -8072,12 +8003,12 @@
           "from": "inner"
         }
       ],
-      "zh": "穿著者左胸袋袋蓋上方：飛行章、跳傘章或寰宇童軍章單獨戴喺袋蓋上方 3 cm；跳傘章同寰宇童軍章並排（跳傘章喺右、內側）；飛行章同寰宇童軍章一齊戴時飛行章喺袋蓋上方 2 cm、寰宇童軍章喺佢上面（手冊 P.150、P.154、P.166–167）。",
-      "en": "Above the wearer's left pocket flap: the Flying, Parachute or Scouts of the World badge alone sits 3 cm above the flap; the Parachute Badge and Scouts of the World Award sit side by side (Parachute on the right, inner side); with the Flying Badge and the Scouts of the World Award, the wings go 2 cm above the flap and the award above them (Handbook pp.150, 154, 166–167).",
+      "zh": "穿著者左胸袋袋蓋上方：飛行章或跳傘章單獨戴喺袋蓋上方 3 cm（手冊 P.150、P.166–167）。",
+      "en": "Above the wearer’s left pocket flap: the Flying or Parachute Badge alone sits 3 cm above the flap (Handbook pp.150 and 166–167).",
       "sources": [
         {
           "ref": "UH",
-          "page": "150, 154, 166–167, 172"
+          "page": "150, 166–167, 172"
         }
       ]
     },
