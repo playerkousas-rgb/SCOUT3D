@@ -3755,13 +3755,13 @@
       "group": "extra",
       "zh": {
         "name": "樂行童軍社區參與章",
-        "place": "穿著者左袖急救章／拯溺布章下方中央（V3 圖 3；建議左袖第三行下方）。",
+        "place": "穿著者左袖第三行中央（綱要 P.12 附圖 ㉑）。",
         "quote": "樂行童軍「社區參與章」計劃旨在培養助人的精神……參加者必須於 6 個月內完成專題研習班及實習部分。",
         "conditions": "6 個月內完成總會認許專題研習班同實習。"
       },
       "en": {
         "name": "Rover Scout Community Involvement Badge",
-        "place": "Centred below the First Aid/Life Saving Badges on the wearer’s left sleeve (V3 Figure 3; below proposal row 3).",
+        "place": "Centre of the third row on the wearer's left sleeve (Training Scheme p.12 figure ㉑).",
         "quote": "The Rover Scout Community Involvement Badge scheme builds a spirit of service… Participants complete a recognised study course and its practical part within 6 months.",
         "conditions": "Complete a recognised study course and practical within 6 months."
       },
@@ -3776,7 +3776,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 14.4,
+        "fromShoulderCm": 10.6,
         "measured": false
       },
       "sources": [
@@ -3805,8 +3805,8 @@
         ]
       },
       "modelNote": {
-        "zh": "V3 圖 3 把本章放在急救／拯溺章下方中央。建議排法把急救／拯溺移至第三行，故社區參與章以 14.4 厘米離肩座標直接接在該行下方，而非沿用會重疊的舊座標。",
-        "en": "V3 Figure 3 places this badge centred below First Aid/Life Saving. The proposal puts those badges in row 3, so the 14.4 cm shoulder coordinate follows that row rather than retaining the old, overlapping coordinate."
+        "zh": "手冊 P.151 寫喺右袖地域章及區章下方；綱要 P.12 附圖改喺左袖，樂行童軍跟綱要。",
+        "en": "Handbook p.151 puts it below the Region and District Badges on the right sleeve; the Training Scheme p.12 figure moves it to the left sleeve, which Rover Scouts follow."
       },
       "sweater": false,
       "anchorNote": {
