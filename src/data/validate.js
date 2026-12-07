@@ -138,10 +138,13 @@ export function validateRules(rules) {
     // v23 honeycomb（六角形活動徽章）：通常由袖口縫線向上排；V3 童軍建議的第二行例外，從第一行下方（肩膊方向）向下排。
     // 同一交錯格可以承載多個具獨立上限的系列，例如第六行 WOSM 與第七行積極公民章。
     const honeycombFromShoulder = d.honeycomb?.origin === 'shoulder';
-    const honeycombStartOk = honeycombFromShoulder ? d.fromShoulderCm >= 0 : d.honeycomb?.aboveCuffSeamCm >= 0;
+    const honeycombStartOk = honeycombFromShoulder
+      ? d.fromShoulderCm >= 0 || (badgeIds.has(d.belowBadge) && d.fallbackFromShoulderCm >= 0)
+      : d.honeycomb?.aboveCuffSeamCm >= 0;
     if (d.honeycomb && (d.part !== 'sleeve' || !honeycombStartOk || !Array.isArray(d.honeycomb.rows) || !d.honeycomb.rows.length || d.honeycomb.rows.some((n) => !(Number.isInteger(n) && n > 0)) || !d.layers?.length)) errors.push(`${w}：六角形排法（honeycomb）設定錯`);
     // v24：菱形咬合（pitch = 行距 / 章高，0–1）、topFirst（排先嘅章喺最上）；sash = 專章帶（max 正整數）
-    if (d.honeycomb && ((d.honeycomb.origin != null && d.honeycomb.origin !== 'shoulder') || (d.honeycomb.pitch != null && !(d.honeycomb.pitch > 0 && d.honeycomb.pitch <= 1)) || (d.honeycomb.topFirst != null && typeof d.honeycomb.topFirst !== 'boolean'))) errors.push(`${w}：六角形排法（honeycomb）嘅距離／起排方向設定錯`);
+    if (d.honeycomb && ((d.honeycomb.origin != null && d.honeycomb.origin !== 'shoulder') || (d.honeycomb.pitch != null && !(d.honeycomb.pitch > 0 && d.honeycomb.pitch <= 1)) || (d.honeycomb.topFirst != null && typeof d.honeycomb.topFirst !== 'boolean') || (d.honeycomb.layerRows != null && typeof d.honeycomb.layerRows !== 'boolean') || (d.honeycomb.clipAtCuffWhenBelowBadge != null && typeof d.honeycomb.clipAtCuffWhenBelowBadge !== 'boolean'))) errors.push(`${w}：六角形排法（honeycomb）嘅距離／起排方向設定錯`);
+    if ((d.maxTotal != null && !(Number.isInteger(d.maxTotal) && d.maxTotal > 0)) || (d.belowSlot != null && !(rules.slots || {})[d.belowSlot]) || (d.fallbackFromShoulderCm != null && !(d.fallbackFromShoulderCm >= 0))) errors.push(`${w}：總數／接續位置設定錯`);
     if (d.sash && (d.part !== 'sleeve' || !(Number.isInteger(d.sash.max) && d.sash.max > 0) || (d.sash.min != null && !(Number.isInteger(d.sash.min) && d.sash.min > 0 && d.sash.min <= d.sash.max)))) errors.push(`${w}: sash 設定錯`);
     if (!d.zh || !d.en) errors.push(`${w}: 缺中英說明`);
     checkSources(d.sources, sources, w, errors);

@@ -108,9 +108,6 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
       ...(b.hiddenBy ? { hiddenBy: b.hiddenBy } : {}),
       ...(b.limitWhen ? { limitWhen: b.limitWhen } : {}),
       ...(b.requires ? { requires: b.requires } : {}),
-      // 例如童軍社區參與章：固定喺左袖較低位置，同時為專章格預留空位，
-      // 免得急救／拯溺章同社參章印喺同一塊布面。
-      ...(a.clearSlot ? { clearSlot: a.clearSlot, clearGapCm: a.clearGapCm } : {}),
     };
     const sx = a.side === 'left' ? 1 : -1;
     const withArt = (b.choices || []).filter((c) => c.art);
@@ -140,11 +137,18 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
         geo = { kind: 'torso', cx: s2 * P.x, inward: -s2, maxW: P.w, flapTop: top - P.top, z: B.torso.d / 2 };
       } else {
         let start;
+        let startsBelowBadge = false;
         if (def.fromShoulderCm != null) start = def.fromShoulderCm;
-        else if (def.belowBadge && box[def.belowBadge]) start = box[def.belowBadge].bottom;
+        else if (def.belowBadge && box[def.belowBadge]) {
+          start = box[def.belowBadge].bottom + (def.gapCm ?? 0);
+          startsBelowBadge = true;
+        } else if (def.fallbackFromShoulderCm != null) start = def.fallbackFromShoulderCm;
         else if (def.honeycomb) start = 0; // v23 六角形活動徽章：由袖口縫線上面排起（arrangeSlot）
         else continue; // 嗰個章唔戴喺呢套制服
-        geo = { kind: 'sleeve', start, frontSign: def.side === 'right' ? 1 : -1, maxW: face.width - 1, faceW: face.width, cuffSeam: face.cuffSeam };
+        geo = {
+          kind: 'sleeve', start, startsBelowBadge, frontSign: def.side === 'right' ? 1 : -1,
+          maxW: face.width - 1, faceW: face.width, cuffSeam: face.cuffSeam,
+        };
         if (def.sash) geo.sash = sashGeo ??= sashLayout(L); // v24 專章帶：頭 sash.max 個章改戴喺帶上（visible 先分）
       }
       const opts = b.choices ? withArt.map((c) => ({ choice: c.id, art: c.art, layer: c.layer ?? a.layer, rank: c.rank ?? a.rank })) : [{ art: b.art, layer: a.layer, rank: a.rank }];
@@ -674,14 +678,29 @@ export function arrangeSlot(items, others) {
   const GAP0 = 0.4;
   let GAP = GAP0;
   if (!items.length) return { kept: [], dropped: [] };
-  const { def, geo } = items[0].slot;
+  const { def } = items[0].slot;
+  // placeAll() deliberately projects every candidate so controls can focus it,
+  // while arrangeSlot() receives only the badges that are actually enabled.
+  // Resolve an optional predecessor here, not during projection: otherwise an
+  // unchecked Community Involvement Badge would still push proficiency rows
+  // down and recreate the central sleeve gap.
+  let geo = items[0].slot.geo;
+  if (def.belowBadge && !others.some((item) => item.id === def.belowBadge) && def.fallbackFromShoulderCm != null) {
+    geo = { ...geo, start: def.fallbackFromShoulderCm, startsBelowBadge: false };
+  }
   const kept = [];
   const dropped = [];
+  // 一個 slot 可以同時限制每一行及全個區域。V3 童軍左袖第二至五行
+  // 分別是教導、服務、技能、興趣組；每行最多三枚，但四行合共不可超過十枚。
+  // 先按行序扣除總額，避免舊式「每層各自 max」令總數悄悄超標。
+  let remaining = def.maxTotal ?? Infinity;
   const byLayer = def.layers.map((L) => {
     const mine = items.filter((p) => p.slot.layer === L.id).sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
-    const n = L.max ?? mine.length;
+    const n = Math.min(L.max ?? mine.length, remaining);
+    const list = mine.slice(0, n);
     dropped.push(...mine.slice(n));
-    return { L, list: mine.slice(0, n) };
+    remaining -= list.length;
+    return { L, list };
   }).filter((x) => x.list.length);
   const rowX = (list, from, maxW) => {
     const k = Math.min(1, maxW / (list.reduce((s, p) => s + p.w, 0) + GAP * (list.length - 1)));
@@ -717,6 +736,42 @@ export function arrangeSlot(items, others) {
     const s = H.spacingCm ?? GAP0;
     const pitch = H.pitch ?? 0.75;
     const all = byLayer.flatMap((x) => x.list);
+    const fromShoulder = H.origin === 'shoulder';
+    const clipAtCuff = () => {
+      if (!H.clipAtCuffWhenBelowBadge || !geo.startsBelowBadge) return;
+      for (let i = kept.length - 1; i >= 0; i--) {
+        if (kept[i].v + kept[i].h / 2 > geo.cuffSeam + 1e-6) dropped.push(...kept.splice(i, 1));
+      }
+    };
+
+    // V3 Scout p.22 identifies actual rows rather than one undifferentiated
+    // honeycomb: Instructor, Service, Pursuit and Interest occupy rows 2–5;
+    // WOSM and Active Citizenship occupy their own rows 6 and 7. Keep each
+    // layer intact so badges from two series can never be silently mixed into
+    // a visual row. Empty groups compact upwards, rather than leaving a false
+    // gap in the sleeve.
+    if (H.layerRows) {
+      const cap = Math.max(...byLayer.map(({ list }) => list.length));
+      const k = Math.min(1, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
+      byLayer.forEach(({ list }, r) => {
+        // The printed art crops differ by a few pixels; one named row still
+        // needs one common centreline rather than visibly stepping within it.
+        const rowH = Math.max(...list.map((p) => p.h * k));
+        const v = fromShoulder
+          ? geo.start + rowH / 2 + r * (pitch * rowH + s)
+          : geo.cuffSeam - H.aboveCuffSeamCm - rowH / 2 - r * (pitch * rowH + s);
+        list.forEach((p0, j) => {
+          const w = Math.round(p0.w * k * 100) / 100;
+          const h = Math.round(p0.h * k * 100) / 100;
+          const c = list.length;
+          const off = ((c - 1) / 2 - j) * (w + s); // + = 近前面
+          kept.push({ ...p0, w, h, u: geo.frontSign * off, v: Math.round(v * 100) / 100 });
+        });
+      });
+      clipAtCuff();
+      return { kept, dropped };
+    }
+
     const cap = Math.max(...H.rows);
     // 建議行序指定每行章數時不縮細章面；overflowCm 只由新建議規則使用，
     // 容許菱形章的透明角位跨過袖面投影少少，保留原有尺寸。
@@ -728,7 +783,6 @@ export function arrangeSlot(items, others) {
     }
     // 現行專章由袖口向上排；V3 童軍建議則由第一行下面向下排。
     // 兩者的 topFirst 都代表 rank 細的章在視覺最上行，惟行的數列方向相反。
-    const fromShoulder = H.origin === 'shoulder';
     if (H.topFirst) cells.sort(fromShoulder ? (a, b) => a.r - b.r || a.j - b.j : (a, b) => b.r - a.r || a.j - b.j);
     all.forEach((p0, i) => {
       const { r, j, c } = cells[i];
@@ -740,6 +794,7 @@ export function arrangeSlot(items, others) {
         : geo.cuffSeam - H.aboveCuffSeamCm - h / 2 - r * (pitch * h + s);
       kept.push({ ...p0, w, h, u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
     });
+    clipAtCuff();
   } else {
     let prev = geo.start;
     byLayer.forEach(({ L, list }, i) => {
@@ -796,36 +851,19 @@ export function arrangeSlots(list) {
     for (const p of dropped) gone.add(p.key);
   }
 
-  // P013/23：童軍社區參與章在急救／拯溺章下方。它使用官方指定的
-  // 4 cm 圓章和既有肩膊座標；如果專章格正好佔到同一塊袖面，先向肩膊
-  // 移，必要時移除最低一行，保留社參章在袖口前的空位，而不是讓兩塊布章互相遮住。
-  for (const p of list) {
-    if (!p.clearSlot || gone.has(p.key)) continue;
-    const clear = moved.get(p.key) ?? p;
-    if (clear.mount !== 'l' && clear.mount !== 'r') continue;
-    let blocked = list
-      .filter((item) => item.slot?.name === clear.clearSlot && !gone.has(item.key))
-      .map((item) => moved.get(item.key) ?? item)
-      .filter((item) => item.mount === clear.mount);
-    if (!blocked.length) continue;
-    const clearanceTop = clear.v - clear.h / 2 - (clear.clearGapCm ?? 0.4);
-    let lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
-    let shift = lowest - clearanceTop;
-    // 全開時 18 枚專章本身已佔滿整個袖面。不能把整格推過膊頭；先按
-    // 原有 rank 移走最底一行，留出官方 4 cm 社參章需要的空位。
-    while (shift > 0 && Math.min(...blocked.map((item) => item.v - item.h / 2)) - shift < 0) {
-      const lastV = Math.max(...blocked.map((item) => item.v));
-      for (const item of blocked.filter((candidate) => candidate.v === lastV)) {
-        gone.add(item.key);
-        moved.delete(item.key);
-      }
-      blocked = blocked.filter((item) => item.v !== lastV);
-      if (!blocked.length) break;
-      lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
-      shift = lowest - clearanceTop;
-    }
-    if (shift <= 0 || !blocked.length) continue;
-    for (const item of blocked) moved.set(item.key, { ...item, v: Math.round((item.v - shift) * 100) / 100 });
+  // 某些 V3 袖位是一段接一段的獨立區域：童軍第六、七行要由第二至五行
+  // 的最後一枚專章直接接續，而不是各自由袖口或肩膊量起，否則選少章時會
+  // 在袖中央留下人為空白。
+  for (const items of groups.values()) {
+    const { def } = items[0].slot;
+    if (!def.belowSlot) continue;
+    const above = [...moved.values()].filter((item) => item.slot?.name === def.belowSlot && !gone.has(item.key));
+    const own = items.map((item) => moved.get(item.key)).filter(Boolean);
+    if (!above.length || !own.length) continue;
+    const top = Math.min(...own.map((item) => item.v - item.h / 2));
+    const next = Math.max(...above.map((item) => item.v + item.h / 2)) + (def.gapCm ?? 0);
+    const delta = next - top;
+    for (const item of own) moved.set(item.key, { ...item, v: Math.round((item.v + delta) * 100) / 100 });
   }
 
   return list.filter((p) => !gone.has(p.key)).map((p) => moved.get(p.key) ?? p);
