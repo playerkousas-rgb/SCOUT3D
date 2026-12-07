@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { placeFor, visible } from '../src/three/badgeLayout.js';
+import { placeFor, visible, sashActive } from '../src/three/badgeLayout.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const proposal = (section) => load(`../compare/rules-new/${section}_rules_v1.0.json`);
@@ -67,16 +67,19 @@ test('建議幼童軍／童軍右袖按獨立行排列，原尺寸不會被塞�
   }
 });
 
-test('建議服務年星保持一條橫行，並以 proposal 專用 preserveRows 規則處理', () => {
+test('現在與建議的服務年星都保持一條橫行', () => {
   for (const section of ['cub', 'scout', 'venture', 'rover']) {
-    const rules = proposal(section);
-    assert.equal(rules.slots.pocketL.preserveRows, true, `${section} 缺少建議胸前行保留設定`);
-    const stars = proposedVisible(section).filter((p) => p.id.startsWith('serviceStar'));
-    assert.ok(stars.length >= 2, `${section} 需要至少兩枚服務年星測試橫排`);
-    const y = stars[0].y;
-    for (const star of stars) assert.ok(Math.abs(star.y - y) < 1e-9, `${section}/${star.id} 被錯誤拆到另一行`);
-    const xs = stars.map((star) => star.x);
-    assert.equal(new Set(xs).size, stars.length, `${section} 每枚服務年星要有自己的橫向位置`);
+    const proposedRules = proposal(section);
+    assert.equal(proposedRules.slots.pocketL.preserveRows, true, `${section} 缺少建議胸前行保留設定`);
+    for (const [kind, rules] of [['現在', current(section)], ['建議', proposedRules]]) {
+      const state = allOn(rules);
+      const stars = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true }).filter((p) => p.id.startsWith('serviceStar'));
+      assert.ok(stars.length >= 2, `${section}/${kind} 需要至少兩枚服務年星測試橫排`);
+      const y = stars[0].y;
+      for (const star of stars) assert.ok(Math.abs(star.y - y) < 1e-9, `${section}/${kind}/${star.id} 被錯誤拆到另一行`);
+      const xs = stars.map((star) => star.x);
+      assert.equal(new Set(xs).size, stars.length, `${section}/${kind} 每枚服務年星要有自己的橫向位置`);
+    }
   }
 });
 
@@ -189,6 +192,65 @@ test('建議深資的社區參與章保留現在的實際左袖位置', () => {
   assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, 'V3 未指定社區參與章移位，不能因其他章改 slot 而被推到肩膊');
 });
 
+test('建議童軍的圓章恢復為 3、2、3 三行，沒有中間空行或掉出袖口', () => {
+  const rules = proposal('scout');
+  const ids = ['earthTribe', 'plasticTide', 'natureChampions', 'goSolar', 'citizenScam', 'citizenDrug', 'citizenChild', 'citizenEmergency'];
+  const state = Object.fromEntries(ids.map((id) => [id, true]));
+  const circles = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true })
+    .filter((item) => ids.includes(item.id))
+    .sort((a, b) => a.v - b.v || a.u - b.u);
+  assert.equal(circles.length, 8);
+  assert.ok(circles.every((item) => item.slot?.name === 'scoutSleeveLCircles'), '圓章必須共用 proposal 專用交錯行');
+  const rows = [...new Map(circles.map((item) => [item.v, circles.filter((other) => other.v === item.v)])).values()];
+  assert.deepEqual(rows.map((row) => row.length), [3, 2, 3], '必須完整補回中行，而不是兩條四個的孤立橫行');
+  for (let i = 1; i < rows.length; i++) {
+    const gap = rows[i][0].v - rows[i - 1][0].v - (rows[i][0].h + rows[i - 1][0].h) / 2;
+    assert.ok(gap <= 0.4, `第 ${i + 1} 行與上一行不可留下中央空隙（${gap} cm）`);
+  }
+  const face = { cuffSeam: 20 };
+  for (const item of circles) assert.ok(item.v + item.h / 2 <= face.cuffSeam, `${item.id} 不可跌出袖口`);
+});
+
+test('建議童軍恢復紅邊專章帶；建議幼童軍獨有黃邊章帶，核心章不會被移走', () => {
+  const scout = proposal('scout');
+  assert.deepEqual(scout.slots.scoutSleeveL2.sash, { max: 16, min: 12, edge: 'red' });
+  const prof = scout.badges.filter((badge) => badge.group === 'proficiency').slice(0, 12);
+  const scoutState = Object.fromEntries(prof.map((badge) => [badge.id, true]));
+  const sashOutfit = { ...outfit, sash: true };
+  assert.equal(sashActive(scout, sashOutfit, scoutState), true, '12 個童軍專章時建議版必須可戴專章帶');
+  assert.equal(visible(placeFor(scout, sashOutfit), scoutState, { invested: true, sash: true }).filter((item) => item.onSash).length, 12);
+
+  const cub = proposal('cub');
+  assert.equal(cub.slots.proposalSleeveL.sash.edge, 'yellow');
+  const cubState = { coreSkills: 'gold', actCamper: true, earthTribe: true };
+  assert.equal(sashActive(cub, sashOutfit, cubState), true, '建議幼童軍有已選可上帶徽章時必須可戴黃邊章帶');
+  const cubShown = visible(placeFor(cub, sashOutfit), cubState, { invested: true, sash: true });
+  assert.ok(cubShown.some((item) => item.id === 'actCamper' && item.onSash), '興趣範疇章要上黃邊章帶');
+  assert.ok(cubShown.some((item) => item.id === 'earthTribe' && item.onSash), '世界童軍組織章要上黃邊章帶');
+  assert.ok(cubShown.some((item) => item.id === 'coreSkills' && !item.onSash), '核心範疇章必須留在左袖第一行');
+});
+
+test('童軍社區參與章按 P013/23 在現在及建議規則提供', () => {
+  for (const rules of [current('scout'), proposal('scout')]) {
+    const badge = rules.badges.find((item) => item.id === 'community');
+    assert.ok(badge, '必須提供 Scout Community Involvement Badge 開關');
+    assert.equal(badge.size.shape, 'circle');
+    assert.deepEqual([badge.size.wCm, badge.size.hCm], [4, 4]);
+    assert.ok(badge.sources.some((source) => source.ref === 'P013/23' && source.page === '6'));
+    assert.ok(existsSync(new URL(`../public${badge.art.file}`, import.meta.url)), '社區參與章圖案必須已發佈');
+    assert.match(badge.zh.place, /左袖.*急救|左袖.*拯溺/);
+  }
+  assert.deepEqual(proposal('scout').badges.find((item) => item.id === 'community').anchor, current('scout').badges.find((item) => item.id === 'community').anchor, 'V3 對社區參與章沒有紅字移位，保留 P013/23 左袖 anchor');
+});
+
+test('比較側欄使用目前與建議規則的聯集，並露出建議幼童軍黃邊章帶控制', () => {
+  const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+  assert.match(app, /comparisonRules = null/, 'BadgesTab 必須可收到另一邊規則');
+  assert.match(app, /new Map\(\[\.\.\.comparisonRules\.badges, \.\.\.rules\.badges\]/, '比較側欄必須合併兩套 badge availability');
+  assert.match(app, /comparisonRules=\{badgePanelComparisonRules\}/, '比較模式必須把現在規則傳入右欄');
+  assert.match(app, /badges\.sashCub/, '建議幼童軍黃邊章帶必須有明確右欄控制標籤');
+});
+
 test('建議童軍規則可由 production JSON 完整投影，沒有漏圖或 slot 例外', () => {
   const source = proposal('scout');
   const publicRules = load('../public/rules-new/scout_rules_v1.0.json');
@@ -201,7 +263,7 @@ test('建議童軍規則可由 production JSON 完整投影，沒有漏圖或 sl
 test('Drive V3 審計：未列入建議袖位的章保留現在 anchor，所有建議靜態圖均存在', () => {
   const allowedSlots = {
     cub: /^(proposalSleeveL|proposalSleeveR)$/,
-    scout: /^(proposalSleeveR|scoutSleeveL[1-7])$/,
+    scout: /^(proposalSleeveR|scoutSleeveL(?:[1-7]|Circles))$/,
     venture: /^proposalSleeveL$/,
     rover: /^proposalSleeveL$/,
   };

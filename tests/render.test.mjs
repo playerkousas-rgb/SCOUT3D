@@ -108,6 +108,30 @@ test('建議童軍徽章分頁可真實 render：專科章 slot 改為 scoutSlee
   assertAriaRefs(html, 'BadgesTab/proposal-scout/zh');
 });
 
+test('比較徽章分頁：兩邊全章開啟掣有雙語標籤，平時徽章分頁不會出現', async () => {
+  for (const [lang, label] of [['zh', '比較兩邊全章開啟'], ['en', 'Turn on all badges on both sides']]) {
+    const html = await wrap(
+      lang,
+      el(ui.BadgesTab, {
+        rules: PROPOSED_SCOUT,
+        comparisonRules: R('scout'),
+        onEnableAll: noop,
+        section: 'scout',
+        outfit: ui.DEFAULT_OUTFITS.scout,
+        setOutfit: noop,
+        badges: B('scout'),
+        setBadges: noop,
+        picks: ui.DEFAULT_PICKS,
+        setPicks: noop,
+        selected: null,
+        onPick: noop,
+      }),
+    );
+    assert.ok(html.includes(label), `${lang}：比較全章開啟掣冇 render`);
+    assertCleanText(html, `BadgesTab/compare-scout/${lang}`);
+  }
+});
+
 test('幼童軍活動徽章同童軍專科徽章：格仔數同分組都 render 到', async () => {
   const cub = await wrap(
     'zh',

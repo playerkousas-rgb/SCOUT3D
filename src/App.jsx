@@ -3,7 +3,7 @@ import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
 import { loadNewRules } from './data/newRules.js';
-import { shownReason, ribbonsOn, profOverflow, sashActive, proficiencySlot } from './three/badgeLayout.js';
+import { shownReason, ribbonsOn, profOverflow, sashActive, proficiencySlot, badgeSashSlot } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
 import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
@@ -193,6 +193,17 @@ export function badgeDefaultsFor(section, rules) {
     default:
       return DEFAULT_BADGES;
   }
+}
+
+/** 比較用「全章開啟」：選項式徽章採用最後一個有圖案的級別；小童軍進度章選四步。 */
+export function enableAllBadges(rules, badges = {}) {
+  const values = Object.fromEntries(
+    rules.badges.map((badge) => {
+      if (badge.choices) return [badge.id, badge.choices.findLast((choice) => choice.art)?.id ?? badge.default ?? 'none'];
+      return [badge.id, badge.id === 'progress' ? 4 : true];
+    }),
+  );
+  return { ...badges, ...values };
 }
 
 /** 未有任何支部載入之前嘅初始狀態：預設支部（小童軍）嘅固定預設，唔需要讀 JSON */
@@ -738,26 +749,38 @@ function NamePicker({ picks, setPicks }) {
   );
 }
 
-export function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges, picks, setPicks, selected, onPick }) {
+export function BadgesTab({ rules, comparisonRules = null, onEnableAll = null, section, outfit, setOutfit, badges, setBadges, picks, setPicks, selected, onPick }) {
   const { t } = useLang();
   const set = (k, v) => setBadges((b) => ({ ...b, [k]: v }));
+  // 比較模式要把兩套規則的可選章合併。用建議版的資料優先（圖案／名稱是最新），
+  // 再補現在版獨有的章，讓只在其中一邊存在或換了位置的章也有同一個控制項。
+  const candidates = comparisonRules
+    ? [...new Map([...comparisonRules.badges, ...rules.badges].map((b) => [b.id, b])).values()]
+    : rules.badges;
   // 成年成員：只列呢套制服戴嘅章（手冊 P.57、P.60：禮服／晚禮服只戴指定嘅章）；勳章及獎勵另外一組（編號 1–6 都戴得，用戶 2026-11-15）
   const uid = section === 'leader' ? leaderUniform(outfit.gender, outfit.uniform) : null;
   // 唔適用（呢套制服唔戴、呢個層級唔戴）嘅章直接唔列出（用戶指示：唔應該出現就冇開關）
   const level = levelOf(section, picks);
   const applies = (b) => (!uid || !b.uniforms || b.uniforms.includes(uid)) && (!level || !b.levels || b.levels.includes(level));
-  const list = rules.badges.filter((b) => applies(b) && !b.group);
-  const awards = rules.badges.filter((b) => applies(b) && b.group === 'awards');
+  const list = candidates.filter((b) => applies(b) && !b.group);
+  const awards = candidates.filter((b) => applies(b) && b.group === 'awards');
   // v21：其他獎章及徽章（樂行童軍非基本章；成年成員獎章領袖標誌、公教章、飛行章等）
-  const progressAwards = rules.badges.filter((b) => applies(b) && isProgressAward(b));
-  const extras = rules.badges.filter((b) => applies(b) && b.group === 'extra' && !isProgressAward(b));
+  const progressAwards = candidates.filter((b) => applies(b) && isProgressAward(b));
+  const extras = candidates.filter((b) => applies(b) && b.group === 'extra' && !isProgressAward(b));
   // v23：幼童軍活動徽章（綱要 P.25–67）：數目多，用細格仔揀
-  const activity = rules.badges.filter((b) => applies(b) && b.group === 'activity');
+  const activity = candidates.filter((b) => applies(b) && b.group === 'activity');
   // v24：童軍專科徽章（綱要 P.45–147）：四組細格仔 + 專章帶
-  const prof = rules.badges.filter((b) => applies(b) && b.group === 'proficiency');
+  const prof = candidates.filter((b) => applies(b) && b.group === 'proficiency');
   const row = (b) => <BadgeRow key={b.id} b={b} rules={rules} section={section} outfit={outfit} badges={badges} set={set} picks={picks} setPicks={setPicks} selected={selected} onPick={onPick} />;
   return (
     <div className="tabbody">
+      {onEnableAll && (
+        <div className="badge-actions">
+          <button type="button" className="btn btn--ghost" onClick={onEnableAll}>
+            {t('badges.compareEnableAll')}
+          </button>
+        </div>
+      )}
       {rules.levels && <LevelRankPicker rules={rules} picks={picks} setPicks={setPicks} />}
       <ul className="badgelist">{list.map(row)}</ul>
       {progressAwards.length > 0 && (
@@ -773,7 +796,7 @@ export function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges
           <ul className="badgelist">{extras.map(row)}</ul>
         </details>
       )}
-      {activity.length > 0 && <ActivityGrid rules={rules} list={activity} badges={badges} set={set} />}
+      {activity.length > 0 && <ActivityGrid rules={rules} list={activity} badges={badges} set={set} outfit={outfit} setOutfit={setOutfit} />}
       {prof.length > 0 && <ProficiencyGrid rules={rules} list={prof} badges={badges} set={set} setBadges={setBadges} outfit={outfit} setOutfit={setOutfit} />}
       {awards.length > 0 && (
         <details className="awards" open={awards.some((b) => badges[b.id] && badges[b.id] !== 'none')}>
@@ -800,11 +823,26 @@ export function BadgesTab({ rules, section, outfit, setOutfit, badges, setBadges
   );
 }
 
+/** 章帶開關由資料定義：建議幼童軍黃邊帶和童軍紅邊帶共用這個安全的側欄控制。 */
+function SashControl({ rules, outfit, setOutfit }) {
+  const { lang, t } = useLang();
+  const sash = badgeSashSlot(rules);
+  if (!sash || !setOutfit) return null;
+  const yellow = sash.def.sash.edge === 'yellow';
+  return (
+    <>
+      <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
+      {outfit.sash && outfit.sweater && <p className="muted">{t('badges.sashSweater')}</p>}
+      {yellow && rules.proposal?.overflowNote && <p className="muted">{pick(lang, rules.proposal.overflowNote)}</p>}
+    </>
+  );
+}
+
 /**
  * v23 幼童軍活動徽章（綱要 P.25–67）：按學習範疇分組嘅細格仔；撳一下開／熄，
  * 三級制度章（音樂、射箭……）撳一下就初級 → 中級 → 高級 → 冇。
  */
-function ActivityGrid({ rules, list, badges, set }) {
+function ActivityGrid({ rules, list, badges, set, outfit, setOutfit }) {
   const { lang, t } = useLang();
   const on = (b) => !!badges[b.id] && badges[b.id] !== 'none';
   const n = list.filter(on).length;
@@ -819,6 +857,7 @@ function ActivityGrid({ rules, list, badges, set }) {
     <details className="awards extras" open={n > 0}>
       <summary className="h3">{t('badges.activity')}</summary>
       <p className="occasion__note">{t('badges.activityNote')}</p>
+      <SashControl rules={rules} outfit={outfit} setOutfit={setOutfit} />
       <p className="muted">{t('badges.activityCount').replace('{n}', n).replace('{max}', max)}</p>
       {(rules.areas || []).map((a) => {
         const items = list.filter((b) => b.area === a.id);
@@ -865,7 +904,7 @@ function ProficiencyGrid({ rules, list, badges, set, setBadges, outfit, setOutfi
   const { lang, t } = useLang();
   const on = (b) => !!badges[b.id] && badges[b.id] !== 'none';
   const n = list.filter(on).length;
-  // 建議版童軍把專科徽章移到 scoutSleeveL2，並沒有沿用現行的 profL／專章帶。
+  // 建議版童軍把專科徽章移到 scoutSleeveL2，並恢復該位置的專章帶設定。
   // UI 必須從實際 anchor 找 slot，不能假定每套規則都有 current 的 profL。
   const profSlot = proficiencySlot(rules);
   const profLayer = profSlot?.def.layers?.find((layer) => layer.id === list[0]?.anchor?.layer) ?? profSlot?.def.layers?.[0];
@@ -1139,6 +1178,18 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     () => RULES.badges.filter((b) => b.dynamic && !resolveArt(b, artPicks, DISTRICTS, PATROLS)).map((b) => b.id),
     [RULES, artPicks],
   );
+
+  // 比較模式有兩份獨立規則；全章開啟必須各自以自己的 choice／最新級別計，
+  // 不可把建議版選項 id 直接套到現在版。
+  const enableAllCompareBadges = useCallback(
+    () => {
+      if (!activeProposalRules) return;
+      setCompareBadgeStates((all) => ({ ...all, [section]: enableAllBadges(RULES, all[section] ?? badges) }));
+      setProposalBadgeStates((all) => ({ ...all, [section]: enableAllBadges(activeProposalRules, all[section] ?? proposalBadges) }));
+    },
+    [section, RULES, badges, activeProposalRules, proposalBadges],
+  );
+
   const switchSection = (id) => {
     setSelected(null);
     onSection(id);
@@ -1236,8 +1287,14 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   // 右欄「徽章」跟住而家舞台上應該畀用戶操作嘅公仔：
   // 現在 → 1 號；建議 → 2 號；比較 → 2 號界面，但一次操作同步落比較用嘅 1 號。
   const badgePanelRules = stageMode === 'current' ? RULES : activeProposalRules;
-  const badgePanelBadges = stageMode === 'current' ? badges : proposalBadges;
+  // 比較右欄不是「建議版專用」：兩邊的規則聯集才是可控制的章清單。
+  // BadgesTab 保留建議資料作優先顯示，並補上現在版獨有章。
+  const badgePanelComparisonRules = stageMode === 'compare' ? RULES : null;
+  // 比較控制項以建議版為主；現在版獨有章就用左邊 1 號的 state，避免全章開啟後視覺上仍像沒有選中。
+  const badgePanelBadges = stageMode === 'current' ? badges : stageMode === 'proposal' ? proposalBadges : { ...compareBadges, ...proposalBadges };
   const badgePanelSetBadges = stageMode === 'current' ? setBadges : stageMode === 'proposal' ? setProposalBadges : setCompareBadges;
+  const selectedRules = stageMode === 'current' || !activeProposalRules || activeProposalRules.badges.some((b) => b.id === selected) ? badgePanelRules : RULES;
+  const selectedBadges = stageMode === 'current' ? badges : selectedRules === RULES && stageMode === 'compare' ? compareBadges : proposalBadges;
 
   return (
     <div className="app">
@@ -1442,10 +1499,10 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           {selected && (
             <InfoCard
               key={`${section}-${selected}`}
-              rules={RULES}
+              rules={selectedRules}
               id={selected}
               outfit={outfit}
-              badges={badges}
+              badges={selectedBadges}
               picks={artPicks}
               unavailable={unavailable}
               onClose={() => setSelected(null)}
@@ -1476,6 +1533,8 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
               ) : (
                 <BadgesTab
                   rules={badgePanelRules}
+                  comparisonRules={badgePanelComparisonRules}
+                  onEnableAll={stageMode === 'compare' ? enableAllCompareBadges : null}
                   section={section}
                   outfit={outfit}
                   setOutfit={setOutfit}

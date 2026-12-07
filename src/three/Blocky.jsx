@@ -8,7 +8,7 @@ import { useTexture } from '@react-three/drei';
 import { SECTIONS, DISTRICTS, PATROLS } from '../data/rules.js';
 import { resolveArt, rankCap, leaderNeckwear, messCapOf } from '../lib/picks.js';
 import { neckerPalettes } from '../lib/necker.js';
-import { placeFor, visible, dynKey, sashActive } from './badgeLayout.js';
+import { placeFor, visible, dynKey, sashActive, badgeSashSlot } from './badgeLayout.js';
 import { useBadgeTextures, useDynamicTextures, TorsoBadges, SleeveBadges } from './Badges.jsx';
 import {
   headFaces, pigtailFaces, neckFaces, torsoFaces, sleeveFaces, cuffFaces, skinFaces, handFaces, legFaces, shortsFaces, shinFaces,
@@ -766,10 +766,10 @@ function Lanyard({ p, paths, colours, thick, painted, selected, onSelect, regist
   );
 }
 /**
- * v24 童軍專科徽章肩帶（綱要 P.15–16）：綠底紅邊斜布，由左肩斜落右腰；旅巾喺帶外面（帶嘅 z 低過旅巾）。
- * 幾何由 body.js sashMesh 計；貼圖橫向 紅 0.75 | 綠 11.5 | 紅 0.75 cm。
+ * 童軍專科／建議幼童軍章帶：綠底斜布，由左肩斜落右腰；旅巾喺帶外面（帶嘅 z 低過旅巾）。
+ * 童軍用紅邊；V3 建議幼童軍用黃邊。幾何由 body.js sashMesh 計。
  */
-function Sash({ L, painted, surf = null }) {
+function Sash({ L, painted, surf = null, edge = 'red' }) {
   const geo = useMemo(() => {
     const m = sashMesh(sashLayout(L));
     const g = new THREE.BufferGeometry();
@@ -817,14 +817,15 @@ function Sash({ L, painted, surf = null }) {
     const ctx = cv.getContext('2d');
     ctx.fillStyle = C.sashGreen;
     ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = C.sashRed;
+    // 工作小組建議的幼童軍章帶跟童軍專章帶同尺寸，但兩側是黃色而不是紅色。
+    ctx.fillStyle = edge === 'yellow' ? '#f2c53d' : C.sashRed;
     ctx.fillRect(0, 0, SASH.edgeCm * px, cv.height);
     ctx.fillRect(cv.width - SASH.edgeCm * px, 0, SASH.edgeCm * px, cv.height);
     const t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace;
     t.magFilter = THREE.NearestFilter;
     return t;
-  }, []);
+  }, [edge]);
   useEffect(() => () => {
     geo.dispose();
     tex.dispose();
@@ -957,8 +958,10 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
     return o;
   }, [RULES, picks]);
   const unavailable = useMemo(() => RULES.badges.filter((b) => b.dynamic && !dynArts[dynKey(b.id)]).map((b) => b.id), [RULES, dynArts]);
-  // v24 專章帶（綱要 P.15–16）：只限童軍、整齊制服（唔著毛衣）；專科徽章頭 16 個改戴喺帶上
-  const sashOn = scout && sashActive(RULES, outfit, badges); // v24c：要有 12 個專科徽章
+  // 章帶：現行／建議童軍用紅邊專章帶；建議幼童軍可用同尺寸的黃邊章帶。
+  // 規則本身決定是否支援，避免將建議獨有的章帶誤畫到現在幼童軍。
+  const sashConfig = badgeSashSlot(RULES);
+  const sashOn = sashActive(RULES, outfit, badges);
   const shown = useMemo(
     () => visible(all, badges, { invested, school: outfit.school, unavailable, level: leader ? picks.level : null, sash: sashOn }),
     [all, badges, invested, outfit.school, unavailable, leader, picks.level, sashOn],
@@ -1022,7 +1025,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   // 衫腳摺入褲／裙（用戶 2026-12-06）：恤衫盒底 = 褲／裙腰。
   // 童軍專章帶最低點喺褲腰下面（貼住右褲袋口），所以嗰陣連褲腰一齊落低包住條帶尾。
   const waistLow = L.top - B.leg.top;
-  const sashLow = scout && sashOn ? L.top - sashBottom(L) : 0;
+  const sashLow = sashOn ? L.top - sashBottom(L) : 0;
   const waistTop = Math.min(B.leg.top, B.leg.top - Math.max(0, sashLow - waistLow)); // 褲／裙腰
 
   // 恤衫盒（用戶 2026-12-06：衣服摺入褲／裙）：盒底 = 褲／裙腰，唔會露腰。
@@ -1190,7 +1193,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
         {lanyardsShown.map((q) => (
           <Lanyard key={q.p.key} p={q.p} paths={q.paths} colours={q.colours} thick={q.thick} painted={painted} selected={selected === q.p.id} onSelect={onSelect} registry={registry} />
         ))}
-        {sashOn && <Sash L={L} painted={painted} surf={smooth ? torsoSurf : null} />}
+        {sashOn && <Sash L={L} painted={painted} surf={smooth ? torsoSurf : null} edge={sashConfig?.def.sash.edge} />}
         {vest && <Box part="torso" size={vestBox} faces={vestF} painted={painted} alpha position={[0, t.y - 1 + vestBox[1] / 2, 0]} />}
         {/* 企領（有領上衣先有；前面開口） */}
         {hasCollar && (
