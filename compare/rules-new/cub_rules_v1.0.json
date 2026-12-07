@@ -6121,7 +6121,11 @@
           "rowW",
           "rowC"
         ],
-        "autoEquip": true
+        "autoEquip": true,
+        "layout": "compactGrid",
+        "columns": 3,
+        "gapCm": 0.15,
+        "firstCm": 10
       },
       "overflowNote": {
         "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",

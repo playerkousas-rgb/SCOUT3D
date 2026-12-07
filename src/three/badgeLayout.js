@@ -108,12 +108,6 @@ export function placeAll(rules, gender, { sweater = false, uniform = null, occas
       ...(b.hiddenBy ? { hiddenBy: b.hiddenBy } : {}),
       ...(b.limitWhen ? { limitWhen: b.limitWhen } : {}),
       ...(b.requires ? { requires: b.requires } : {}),
-      // 例如童軍社區參與章：固定喺左袖較低位置，同時為專章格預留空位，
-      // 免得急救／拯溺章同社參章印喺同一塊布面。
-      ...(a.clearSlot ? { clearSlot: a.clearSlot, clearGapCm: a.clearGapCm } : {}),
-      // Current Scout 的海、空、香港青年獎勵計劃一行在專科格上方；
-      // 只有這些章真的顯示時才移除相撞的舊制專科格。
-      ...(a.clearBelowSlot ? { clearBelowSlot: a.clearBelowSlot, clearBelowGapCm: a.clearBelowGapCm } : {}),
     };
     const sx = a.side === 'left' ? 1 : -1;
     const withArt = (b.choices || []).filter((c) => c.art);
@@ -618,20 +612,60 @@ export const sashOnCount = (rules, state = {}) => {
   return sash ? sash.badges.filter((b) => state[b.id] && state[b.id] !== 'none').length : 0;
 };
 
+/**
+ * 建議幼童軍章帶（PPT p.20）係細六角／圓章密集排法，唔係童軍 5 cm
+ * 菱形專章嘅 2×2 格。保留章本身尺寸、以三欄排喺帶面；否則把 5 cm
+ * 菱形格硬套落去，章會超出 13 cm 闊帶邊，畫面上看似「飛咗出街」。
+ */
+function compactSashSlots(S, sash, list, count) {
+  const columns = Math.min(Math.max(1, sash.columns ?? 4), count);
+  const gap = sash.gapCm ?? 0.15;
+  const cell = Math.max(...list.slice(0, count).map((p) => Math.max(p.w, p.h)));
+  const firstCm = sash.firstCm ?? 10;
+  const pitch = cell + gap;
+  const slots = [];
+  for (let i = 0; i < count; i++) {
+    const row = Math.floor(i / columns);
+    const column = i % columns;
+    const along = firstCm + row * pitch;
+    const across = ((columns - 1) / 2 - column) * pitch;
+    slots.push({
+      x: Math.round((S.cTop - Math.sin(S.theta) * along - Math.cos(S.theta) * across) * 100) / 100,
+      y: Math.round((S.top - Math.cos(S.theta) * along + Math.sin(S.theta) * across) * 100) / 100,
+    });
+  }
+  return slots;
+}
+
 /** v24 專章帶／建議幼童軍黃邊章帶：按 rank 頭 sash.max 個章改戴喺帶前面。 */
 export function onSash(list) {
   const eligible = (p) => p.slot?.def?.sash && p.slot.geo?.sash && (!p.slot.def.sash.layers || p.slot.def.sash.layers.includes(p.slot.layer));
   const mine = list.filter(eligible).sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
   if (!mine.length) return list;
   const S = mine[0].slot.geo.sash;
-  const n = Math.min(mine[0].slot.def.sash.max, S.slots.length);
+  const sash = mine[0].slot.def.sash;
+  const n = Math.min(sash.max, S.slots.length);
+  const compact = sash.layout === 'compactGrid';
+  const slots = compact ? compactSashSlots(S, sash, mine, n) : S.slots;
   const moved = new Map();
   mine.slice(0, n).forEach((p, i) => {
-    const q = S.slots[i];
+    const q = slots[i];
     const d = S.badgeDiag;
     const rest = { ...p };
     delete rest.slot; delete rest.u; delete rest.v; // 唔再需要（已經搬去 sash 座標）
-    moved.set(p.key, { ...rest, mount: 'torso', onSash: true, sashIndex: i, w: d, h: d, x: q.x, y: q.y, z: S.z, rot: [0, 0, S.rotZ] });
+    moved.set(p.key, {
+      ...rest,
+      mount: 'torso',
+      onSash: true,
+      sashIndex: i,
+      // 童軍專章 = 5 cm 菱形；幼童軍保留細六角／圓章實際尺寸。
+      w: compact ? p.w : d,
+      h: compact ? p.h : d,
+      x: q.x,
+      y: q.y,
+      z: S.z,
+      rot: [0, 0, S.rotZ],
+    });
   });
   return list.map((p) => moved.get(p.key) ?? p);
 }
@@ -803,55 +837,9 @@ export function arrangeSlots(list) {
     for (const p of dropped) gone.add(p.key);
   }
 
-  // P013/23：童軍社區參與章在急救／拯溺章下方。它使用官方指定的
-  // 4 cm 圓章和既有肩膊座標；如果專章格正好佔到同一塊袖面，先向肩膊
-  // 移，必要時移除最低一行，保留社參章在袖口前的空位，而不是讓兩塊布章互相遮住。
-  for (const p of list) {
-    if (!p.clearSlot || gone.has(p.key)) continue;
-    const clear = moved.get(p.key) ?? p;
-    if (clear.mount !== 'l' && clear.mount !== 'r') continue;
-    let blocked = list
-      .filter((item) => item.slot?.name === clear.clearSlot && !gone.has(item.key))
-      .map((item) => moved.get(item.key) ?? item)
-      .filter((item) => item.mount === clear.mount);
-    if (!blocked.length) continue;
-    const clearanceTop = clear.v - clear.h / 2 - (clear.clearGapCm ?? 0.4);
-    let lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
-    let shift = lowest - clearanceTop;
-    // 全開時 18 枚專章本身已佔滿整個袖面。不能把整格推過膊頭；先按
-    // 原有 rank 移走最底一行，留出官方 4 cm 社參章需要的空位。
-    while (shift > 0 && Math.min(...blocked.map((item) => item.v - item.h / 2)) - shift < 0) {
-      const lastV = Math.max(...blocked.map((item) => item.v));
-      for (const item of blocked.filter((candidate) => candidate.v === lastV)) {
-        gone.add(item.key);
-        moved.delete(item.key);
-      }
-      blocked = blocked.filter((item) => item.v !== lastV);
-      if (!blocked.length) break;
-      lowest = Math.max(...blocked.map((item) => item.v + item.h / 2));
-      shift = lowest - clearanceTop;
-    }
-    if (shift <= 0 || !blocked.length) continue;
-    for (const item of blocked) moved.set(item.key, { ...item, v: Math.round((item.v - shift) * 100) / 100 });
-  }
-
-  // Current Scout：海、空、香港青年獎勵計劃係左袖最高一行。現行專科格
-  // 原本由袖口一路排到肩膊；選中這一行時，移除只有同它重疊的最頂格，
-  // 而不是推動／重排其餘鎖定的現行位置。這一步必須在社區參與章的
-  // clearance 後進行，避免該章的既有防撞調整把專科格推回最高一行。
-  for (const p of list) {
-    if (!p.clearBelowSlot || gone.has(p.key)) continue;
-    const clear = moved.get(p.key) ?? p;
-    if (clear.mount !== 'l' && clear.mount !== 'r') continue;
-    const clearanceBottom = clear.v + clear.h / 2 + (clear.clearBelowGapCm ?? 0);
-    for (const item of list) {
-      if (item.slot?.name !== clear.clearBelowSlot || gone.has(item.key)) continue;
-      const placed = moved.get(item.key) ?? item;
-      if (placed.mount !== clear.mount || placed.v - placed.h / 2 >= clearanceBottom) continue;
-      gone.add(item.key);
-      moved.delete(item.key);
-    }
-  }
+  // P013/23 fixes the Community Involvement Badge below First Aid/Life Saving.
+  // Its fixed source-backed anchor remains visible even where a full preview
+  // makes two badge outlines touch; do not delete or shift a current-layout row.
 
   return list.filter((p) => !gone.has(p.key)).map((p) => moved.get(p.key) ?? p);
 }

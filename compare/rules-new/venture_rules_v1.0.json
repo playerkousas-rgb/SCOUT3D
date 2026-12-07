@@ -2060,7 +2060,7 @@
     {
       "id": "earthTribe",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "地球部落徽章",
@@ -2084,11 +2084,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
         "rank": 1,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2128,7 +2128,7 @@
     {
       "id": "plasticTide",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "走塑達人挑戰徽章",
@@ -2152,11 +2152,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
         "rank": 2,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2196,7 +2196,7 @@
     {
       "id": "natureChampions",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "自然守護者挑戰徽章",
@@ -2220,11 +2220,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
         "rank": 3,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2264,7 +2264,7 @@
     {
       "id": "goSolar",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "日光善用者挑戰徽章",
@@ -2288,11 +2288,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
         "rank": 4,
-        "side": "right",
-        "measured": true
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2400,7 +2400,7 @@
     {
       "id": "worldScout",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "寰宇童軍章",
@@ -2424,11 +2424,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 6,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 1,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2468,7 +2468,7 @@
     {
       "id": "citizenScam",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "防騙先鋒章",
@@ -2492,11 +2492,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 7,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 5,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2528,7 +2528,7 @@
     {
       "id": "citizenChild",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "保護兒童章",
@@ -2552,11 +2552,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 8,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 6,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2588,7 +2588,7 @@
     {
       "id": "citizenDrug",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "禁毒章",
@@ -2612,11 +2612,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 9,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 7,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2648,7 +2648,7 @@
     {
       "id": "citizenEmergency",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "社區應急先鋒章",
@@ -2672,11 +2672,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 10,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 8,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -2708,7 +2708,7 @@
     {
       "id": "citizenGreen",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "環保先鋒章",
@@ -2732,11 +2732,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 11,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 9,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -4739,7 +4739,7 @@
     {
       "id": "citizenEm",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "機電先鋒章",
@@ -4763,11 +4763,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 12,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 10,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -4799,7 +4799,7 @@
     {
       "id": "citizenNsa",
       "required": false,
-      "side": "right",
+      "side": "left",
       "group": "extra",
       "zh": {
         "name": "國家安全大使章",
@@ -4823,11 +4823,11 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "sleeveR",
-        "layer": "row",
-        "rank": 13,
-        "side": "right",
-        "measured": true
+        "slot": "proposalSleeveLCircles",
+        "layer": "circles",
+        "rank": 11,
+        "side": "left",
+        "measured": false
       },
       "sources": [
         {
@@ -5117,6 +5117,39 @@
         }
       ],
       "proposalRows": 6
+    },
+    "proposalSleeveLCircles": {
+      "part": "sleeve",
+      "side": "left",
+      "fromShoulderCm": 15.8,
+      "honeycomb": {
+        "origin": "shoulder",
+        "rows": [
+          3,
+          2,
+          3
+        ],
+        "spacingCm": 0.1,
+        "pitch": 0.3,
+        "topFirst": true,
+        "overflowCm": 1.5
+      },
+      "layers": [
+        {
+          "id": "circles",
+          "gapCm": 0,
+          "max": 12
+        }
+      ],
+      "zh": "穿著者左袖第五、六行的世界童軍組織推行獎章及積極公民系列徽章，按簡報第 25 頁緊密交錯排列。",
+      "en": "Wearer’s left sleeve rows 5–6: WOSM awards and Active Citizenship badges, tightly interlocked per deck p.25.",
+      "sources": [
+        {
+          "ref": "PPT",
+          "page": "25"
+        }
+      ],
+      "proposalRows": 2
     }
   },
   "proposal": {

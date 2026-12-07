@@ -9685,8 +9685,6 @@
         "part": "sleeve",
         "side": "left",
         "fromShoulderCm": 15.5,
-        "clearSlot": "profL",
-        "clearGapCm": 0.4,
         "measured": false
       },
       "sources": [
@@ -9743,9 +9741,7 @@
         "layer": "r1",
         "rank": 1,
         "side": "left",
-        "measured": false,
-        "clearBelowSlot": "profL",
-        "clearBelowGapCm": 0
+        "measured": false
       },
       "sources": [
         {
@@ -9881,9 +9877,7 @@
         "layer": "r1",
         "rank": 2,
         "side": "left",
-        "measured": false,
-        "clearBelowSlot": "profL",
-        "clearBelowGapCm": 0
+        "measured": false
       },
       "sources": [
         {
@@ -10015,9 +10009,7 @@
         "layer": "r1",
         "rank": 3,
         "side": "left",
-        "measured": false,
-        "clearBelowSlot": "profL",
-        "clearBelowGapCm": 0
+        "measured": false
       },
       "sources": [
         {

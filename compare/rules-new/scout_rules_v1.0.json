@@ -11072,8 +11072,6 @@
         "part": "sleeve",
         "side": "left",
         "fromShoulderCm": 15.5,
-        "clearSlot": "profL",
-        "clearGapCm": 0.4,
         "measured": false
       },
       "sources": [
