@@ -81,11 +81,12 @@ test('右袖：地域章／區章喺旅章下 2 cm；下面一行世界童軍組
   assert.equal(shownReason(venture, OUTFIT, ALL, 'citizenGreen'), 'slotFull');
 });
 
-test('急救章：只戴左袖、樂行童軍新圖案（深資童軍議會附圖）', () => {
+test('急救章：只戴左袖、採 p.25 所示圓形深資童軍圖案', () => {
   const on = visible(placeFor(venture, OUTFIT), ALL, { invested: true });
   const aid = by(on, 'firstAid');
   assert.deepEqual(aid.map((p) => p.mount), ['l']);
-  assert.equal(aid[0].art, '/badges/extra/rover_first_aid.webp');
+  assert.equal(aid[0].art, '/badges/extra/venture_first_aid.webp');
+  assert.equal(aid[0].shape, 'circle');
   assert.equal(one(venture.badges, 'firstAid').alsoAnchor, undefined);
   const L = aid[0];
   assert.ok(Math.abs(L.u) < 0.05, '左袖中間');

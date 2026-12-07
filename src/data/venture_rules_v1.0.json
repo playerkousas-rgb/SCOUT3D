@@ -184,6 +184,15 @@
         "en": "Checked 6 Dec 2026; lists the E&M Pioneer and National Security Ambassador Badges."
       },
       "url": "https://sites.google.com/scouting.org.hk/activecitizenship/"
+    },
+    "PPT": {
+      "zh": "檢視制服佩戴布章位置工作小組簡報（2026-12-01）",
+      "en": "Uniform Badge Placement Working Group deck (1 Dec 2026)",
+      "edition": {
+        "zh": "PPT_CCC_R2_20261202 V3；第 25 頁深資童軍建議左袖相片。",
+        "en": "PPT_CCC_R2_20261202 V3; p.25 Venture Scout proposal left-sleeve photo."
+      },
+      "url": null
     }
   },
   "garments": [
@@ -1802,8 +1811,8 @@
         "conditions": "Valid first aid certificate; while valid."
       },
       "size": {
-        "shape": "rect",
-        "wCm": 3,
+        "shape": "circle",
+        "wCm": 3.6,
         "hCm": 3.6,
         "measured": false,
         "ref": null,
@@ -1829,22 +1838,26 @@
         {
           "ref": "UH",
           "page": "148, 170"
+        },
+        {
+          "ref": "PPT",
+          "page": "25"
         }
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/rover_first_aid.webp",
-        "ref": "RTS",
-        "page": "33",
+        "file": "/badges/extra/venture_first_aid.webp",
+        "ref": "PPT",
+        "page": "25",
         "example": false,
         "px": [
-          160,
-          200
+          256,
+          256
         ]
       },
       "modelNote": {
-        "zh": "手冊 P.148／P.170 附圖同綱要 P.50 係舊安排（左右兩袖都戴、圓形圖案）；深資童軍議會最新附圖改為同樂行童軍一樣嘅新圖案（樂行童軍綱要 P.33），只戴左袖。模型用 3 × 3.6 cm（同樂行童軍）。",
-        "en": "Handbook p.148, the p.170 figure and the Training Scheme p.50 show the old arrangement (both sleeves, round artwork); the latest Venture Scout Council graphic switches to the Rover Scouts' new design (Rover Training Scheme p.33), on the left sleeve only. The model uses 3 × 3.6 cm (as for Rover Scouts)."
+        "zh": "簡報 V3 第 25 頁相片清楚顯示白底、綠色圓環、紅十字及「VENTURE SCOUTS」字樣的圓形深資童軍急救章。倉庫原有的 rover_first_aid 是綠色長方形樂行童軍章，不能替代；此圖按該來源相片重建為方形貼圖。模型採 3.6 × 3.6 cm 圓章。",
+        "en": "The V3 deck p.25 photo clearly shows a round white Venture Scouts First Aid badge with a green ring, red cross and “VENTURE SCOUTS” wording. The repository’s rover_first_aid asset is a green rectangular Rover badge and cannot substitute for it; this square texture is reconstructed from that source photo. The model uses a 3.6 × 3.6 cm round badge."
       },
       "sweater": false
     },

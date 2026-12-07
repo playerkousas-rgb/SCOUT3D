@@ -11071,7 +11071,7 @@
       "anchor": {
         "part": "sleeve",
         "side": "left",
-        "fromShoulderCm": 15.5,
+        "fromShoulderCm": 4.8,
         "measured": false
       },
       "sources": [
@@ -11272,28 +11272,29 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 4.5,
+      "fromShoulderCm": 9,
       "layers": [
         {
           "id": "diamond",
           "gapCm": 0,
-          "max": 10,
+          "max": 8,
           "honeycomb": true
         }
       ],
       "honeycomb": {
         "origin": "shoulder",
         "rows": [
+          3,
           2,
           3
         ],
         "spacingCm": 0.1,
         "pitch": 0.5,
         "topFirst": true,
-        "overflowCm": 3
+        "scale": 0.4
       },
-      "zh": "穿著者左袖第二至五行：教導／服務／技能／興趣組專章，最多 10 個（2+3+2+3 菱形咬合），第二行緊貼第一行下方；其餘按資格佩戴綠底紅邊專章帶。",
-      "en": "Wearer’s left sleeve rows 2–5: Instructor/Service/Pursuit/Interest proficiency badges, max 10 (2+3+2+3 interlocking diamonds), with row 2 directly below row 1; remaining badges use the green sash with red edges when eligible.",
+      "zh": "穿著者左袖：社區參與章下方的專科徽章，按圖例只設 3、2、3 共 8 個較小菱形位；三個最上方活動／獎勵章維持同尺寸。其餘合資格專章佩戴綠底紅邊專章帶。",
+      "en": "Wearer’s left sleeve: below the Community Involvement Badge, the source diagram has only eight smaller proficiency-diamond positions in a 3, 2, 3 layout; the three activity/award badges above remain equal in size. Further eligible proficiency badges use the green sash with red edges.",
       "sources": [
         {
           "ref": "PPT",
@@ -11353,16 +11354,16 @@
       "part": "sleeve",
       "side": "left",
       "honeycomb": {
-        "aboveCuffSeamCm": 0.5,
+        "origin": "shoulder",
         "rows": [
           3,
           2,
           3
         ],
         "spacingCm": 0.1,
-        "pitch": 0.75,
+        "pitch": 1,
         "topFirst": true,
-        "overflowCm": 1.5
+        "scale": 0.7
       },
       "layers": [
         {
@@ -11376,14 +11377,15 @@
           "max": 4
         }
       ],
-      "zh": "穿著者左袖第六行：世界童軍組織推行獎章（最多 4 個）；第七行：積極公民系列徽章（最多 4 個）。按簡報 p.22 相片以 3、2、3 交錯三行緊密排列（間距為相片估算，待官方尺寸圖確認）。",
-      "en": "Wearer’s left sleeve row 6: WOSM badges (max 4); row 7: Active Citizenship badges (max 4). V3 p.22’s photo packs the two series tightly in three interlocking 3, 2, 3 rows (spacing is a photo estimate pending an official dimensioned chart).",
+      "zh": "穿著者左袖下段：相片所示的世界童軍組織／積極公民章，於 8 個獨立的下段位置按 3、2、3 排列，不與上方專章格重疊。",
+      "en": "Lower wearer’s left sleeve: the WOSM and Active Citizenship badges shown in the photo occupy eight separate lower-sleeve positions in a 3, 2, 3 pattern, clear of the proficiency diamonds above.",
       "sources": [
         {
           "ref": "PPT",
           "page": "22"
         }
-      ]
+      ],
+      "fromShoulderCm": 13.5
     }
   },
   "areas": [

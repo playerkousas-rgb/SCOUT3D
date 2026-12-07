@@ -1932,8 +1932,8 @@
         "conditions": "Valid first aid certificate; while valid."
       },
       "size": {
-        "shape": "rect",
-        "wCm": 3,
+        "shape": "circle",
+        "wCm": 3.6,
         "hCm": 3.6,
         "measured": false,
         "ref": null,
@@ -1967,18 +1967,18 @@
       ],
       "status": "verified",
       "art": {
-        "file": "/badges/extra/rover_first_aid.webp",
-        "ref": "RTS",
-        "page": "33",
+        "file": "/badges/extra/venture_first_aid.webp",
+        "ref": "PPT",
+        "page": "25",
         "example": false,
         "px": [
-          160,
-          200
+          256,
+          256
         ]
       },
       "modelNote": {
-        "zh": "手冊 P.148／P.170 附圖同綱要 P.50 係舊安排（左右兩袖都戴、圓形圖案）；深資童軍議會最新附圖改為同樂行童軍一樣嘅新圖案（樂行童軍綱要 P.33），只戴左袖。模型用 3 × 3.6 cm（同樂行童軍）。",
-        "en": "Handbook p.148, the p.170 figure and the Training Scheme p.50 show the old arrangement (both sleeves, round artwork); the latest Venture Scout Council graphic switches to the Rover Scouts' new design (Rover Training Scheme p.33), on the left sleeve only. The model uses 3 × 3.6 cm (as for Rover Scouts)."
+        "zh": "簡報 V3 第 25 頁相片清楚顯示白底、綠色圓環、紅十字及「VENTURE SCOUTS」字樣的圓形深資童軍急救章。倉庫原有的 rover_first_aid 是綠色長方形樂行童軍章，不能替代；此圖按該來源相片重建為方形貼圖。模型採 3.6 × 3.6 cm 圓章。",
+        "en": "The V3 deck p.25 photo clearly shows a round white Venture Scouts First Aid badge with a green ring, red cross and “VENTURE SCOUTS” wording. The repository’s rover_first_aid asset is a green rectangular Rover badge and cannot substitute for it; this square texture is reconstructed from that source photo. The model uses a 3.6 × 3.6 cm round badge."
       },
       "sweater": false,
       "anchorNote": {
@@ -2053,9 +2053,17 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "工作小組 V3 未列社區參與章為移位項目；保留現在規則在左袖的實際位置。",
-        "en": "The V3 working-group deck does not list the Community Involvement Badge as moved; its current left-sleeve placement is retained."
-      }
+        "zh": "深資童軍社區參與章保留已確認的獨立左袖位置；簡報 p.25 的滿袖示例沒有同時展示它，因此選用相片所示下段章時不疊印社區參與章。",
+        "en": "The accepted, independent left-sleeve Community Involvement position is retained. Deck p.25’s full-sleeve example does not show it together with the pictured lower badges, so it is not overprinted when those photo badges are selected."
+      },
+      "hiddenBy": [
+        "worldScout",
+        "plasticTide",
+        "goSolar",
+        "citizenScam",
+        "citizenChild",
+        "citizenNsa"
+      ]
     },
     {
       "id": "earthTribe",
@@ -2084,9 +2092,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 1,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 5,
         "side": "left",
         "measured": false
       },
@@ -2152,9 +2160,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 2,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -2220,9 +2228,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 3,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 6,
         "side": "left",
         "measured": false
       },
@@ -2288,9 +2296,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 4,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -2425,8 +2433,8 @@
       "anchor": {
         "part": "sleeve",
         "slot": "proposalSleeveL",
-        "layer": "row6",
-        "rank": 1,
+        "layer": "row5",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -2492,9 +2500,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 5,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -2552,9 +2560,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 6,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -2612,8 +2620,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
         "rank": 7,
         "side": "left",
         "measured": false
@@ -2672,8 +2680,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
         "rank": 8,
         "side": "left",
         "measured": false
@@ -2732,8 +2740,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
         "rank": 9,
         "side": "left",
         "measured": false
@@ -4230,7 +4238,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 2,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -4374,7 +4382,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row2",
-        "rank": 3,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -4763,8 +4771,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
+        "slot": "proposalSleeveL",
+        "layer": "row6",
         "rank": 10,
         "side": "left",
         "measured": false
@@ -4823,9 +4831,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 11,
+        "slot": "proposalSleeveL",
+        "layer": "row6",
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -5084,18 +5092,18 @@
           "gapCm": 0.3,
           "max": 4,
           "spacingCm": 0.4,
-          "label": "中間：急救／拯溺／世界童軍／積極公民"
+          "label": "急救、拯溺、寰宇童軍、防騙先鋒（相片所示）"
         },
         {
           "id": "row6",
           "gapCm": 0.3,
           "max": 4,
           "spacingCm": 0.4,
-          "label": "世界童軍／積極公民"
+          "label": "走塑達人、日光善用者、保護兒童、國家安全大使（相片所示）"
         }
       ],
-      "zh": "穿著者左袖，由上而下六行（簡報第 25 頁，14 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行段章；第四行金帶；第五行中間急救章、拯溺章、世界童軍組織推行的獎章／積極公民系列徽章；第六行世界童軍組織推行的獎章／積極公民系列徽章。",
-      "en": "Wearer’s left sleeve, six rows from the shoulder (deck p.25, 14-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 Stage badges; row 4 Gold bars; row 5 First Aid/Lifesaving/WOSM/Active Citizen in the middle; row 6 WOSM/Active Citizen.",
+      "zh": "穿著者左袖，由上而下六行（簡報第 25 頁，14 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行段章；第四行金帶；第五、六行只按相片所示的急救、拯溺、寰宇童軍、積極公民章各自位置排列。其他已考獲章仍屬左袖系列，但相片的有限位置已滿時不會重疊或另移回右袖。",
+      "en": "Wearer’s left sleeve, six rows from the shoulder (deck p.25, 14-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 stage badges; row 4 gold bars; rows 5–6 use the individually shown First Aid, Lifesaving, Scouts of the World and Active Citizenship badges from the photograph. Other earned badges remain left-sleeve series, but are not overprinted or moved back to the right sleeve after the finite photo positions are full.",
       "stageVariants": {
         "A": {
           "zh": "新式 1×4：段章一行、金帶一行",
@@ -5117,39 +5125,6 @@
         }
       ],
       "proposalRows": 6
-    },
-    "proposalSleeveLCircles": {
-      "part": "sleeve",
-      "side": "left",
-      "fromShoulderCm": 15.8,
-      "honeycomb": {
-        "origin": "shoulder",
-        "rows": [
-          3,
-          2,
-          3
-        ],
-        "spacingCm": 0.1,
-        "pitch": 0.3,
-        "topFirst": true,
-        "overflowCm": 1.5
-      },
-      "layers": [
-        {
-          "id": "circles",
-          "gapCm": 0,
-          "max": 12
-        }
-      ],
-      "zh": "穿著者左袖第五、六行的世界童軍組織推行獎章及積極公民系列徽章，按簡報第 25 頁緊密交錯排列。",
-      "en": "Wearer’s left sleeve rows 5–6: WOSM awards and Active Citizenship badges, tightly interlocked per deck p.25.",
-      "sources": [
-        {
-          "ref": "PPT",
-          "page": "25"
-        }
-      ],
-      "proposalRows": 2
     }
   },
   "proposal": {

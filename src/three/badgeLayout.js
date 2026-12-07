@@ -761,7 +761,12 @@ export function arrangeSlot(items, others) {
     const cap = Math.max(...H.rows);
     // 建議行序指定每行章數時不縮細章面；overflowCm 只由新建議規則使用，
     // 容許菱形章的透明角位跨過袖面投影少少，保留原有尺寸。
-    const k = Math.min(1, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
+    // A proposal can provide a source-chart scale for a compact sleeve layout.
+    // arrangeSlot runs first for each badge and then again for the whole slot;
+    // mark the first pass so the documented scale is not applied twice. Current
+    // layouts do not set it, so their established geometry remains 1:1.
+    const sourceScale = all[0]._honeycombSourceScaled ? 1 : (H.scale ?? 1);
+    const k = Math.min(sourceScale, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
     const cells = [];
     for (let r = 0; cells.length < all.length; r++) {
       const c = H.rows[r % H.rows.length];
@@ -779,7 +784,7 @@ export function arrangeSlot(items, others) {
       const v = fromShoulder
         ? geo.start + h / 2 + r * (pitch * h + s)
         : geo.cuffSeam - H.aboveCuffSeamCm - h / 2 - r * (pitch * h + s);
-      kept.push({ ...p0, w, h, u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
+      kept.push({ ...p0, w, h, ...(H.scale != null ? { _honeycombSourceScaled: true } : {}), u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
     });
   } else {
     let prev = geo.start;

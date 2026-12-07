@@ -2846,9 +2846,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 1,
+        "slot": "proposalSleeveL",
+        "layer": "row4",
+        "rank": 5,
         "side": "left",
         "measured": false
       },
@@ -2902,9 +2902,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 2,
+        "slot": "proposalSleeveL",
+        "layer": "row4",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -2958,9 +2958,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 3,
+        "slot": "proposalSleeveL",
+        "layer": "row4",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -3014,8 +3014,8 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
+        "slot": "proposalSleeveL",
+        "layer": "row4",
         "rank": 4,
         "side": "left",
         "measured": false
@@ -3126,9 +3126,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 5,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 1,
         "side": "left",
         "measured": false
       },
@@ -3182,9 +3182,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 6,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -3238,9 +3238,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 7,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 5,
         "side": "left",
         "measured": false
       },
@@ -3294,9 +3294,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 8,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -3350,9 +3350,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 9,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 6,
         "side": "left",
         "measured": false
       },
@@ -3644,7 +3644,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 1,
+        "rank": 2,
         "side": "left",
         "measured": false
       },
@@ -3713,7 +3713,7 @@
         "part": "sleeve",
         "slot": "proposalSleeveL",
         "layer": "row3",
-        "rank": 2,
+        "rank": 3,
         "side": "left",
         "measured": false
       },
@@ -3775,8 +3775,10 @@
       },
       "anchor": {
         "part": "sleeve",
+        "slot": "proposalSleeveL",
+        "layer": "row3",
+        "rank": 1,
         "side": "left",
-        "fromShoulderCm": 10.6,
         "measured": false
       },
       "sources": [
@@ -3810,8 +3812,8 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "工作小組 V3 未列社區參與章為移位項目；保留現在規則在左袖的實際位置。",
-        "en": "The V3 working-group deck does not list the Community Involvement Badge as moved; its current left-sleeve placement is retained."
+        "zh": "簡報 p.27 相片把藍色樂行童軍社區參與章放在急救／拯溺同一左袖來源行的前端；此建議位置取代現行的獨立第三行。",
+        "en": "The p.27 photo places the navy Rover Community badge at the front of the same source left-sleeve row as First Aid and Lifesaving; this proposal position replaces the current independent third row."
       }
     },
     {
@@ -3877,10 +3879,21 @@
       },
       "sweater": false,
       "anchorNote": {
-        "zh": "簡報將此章放喺左袖第 5 行（第 9／25／27 頁）。",
-        "en": "The deck places this badge in row 5 of the left sleeve."
+        "zh": "ATAS 保留綱要袖口中央位置；簡報 p.27 的滿袖示例（社區、世界童軍或積極公民章已選）沒有額外空位，故不重疊印上。",
+        "en": "ATAS retains its Training Scheme cuff-centre position. The full p.27 sleeve example has no extra position once Community, WOSM or Active Citizenship badges are selected, so it is not overprinted."
       },
-      "redText": true
+      "redText": true,
+      "hiddenBy": [
+        "community",
+        "worldScout",
+        "natureChampions",
+        "plasticTide",
+        "goSolar",
+        "citizenScam",
+        "citizenChild",
+        "citizenEmergency",
+        "citizenNsa"
+      ]
     },
     {
       "id": "modelScout",
@@ -4096,9 +4109,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 10,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 7,
         "side": "left",
         "measured": false
       },
@@ -4156,9 +4169,9 @@
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "proposalSleeveLCircles",
-        "layer": "circles",
-        "rank": 11,
+        "slot": "proposalSleeveL",
+        "layer": "row5",
+        "rank": 4,
         "side": "left",
         "measured": false
       },
@@ -4350,27 +4363,27 @@
         {
           "id": "row3",
           "gapCm": 0.8,
-          "max": 2,
+          "max": 3,
           "spacingCm": 0.5,
-          "label": "急救章、拯溺章"
+          "label": "社區參與、急救、拯溺（相片所示）"
         },
         {
           "id": "row4",
           "gapCm": 0.8,
           "max": 4,
           "spacingCm": 0.4,
-          "label": "世界童軍組織推行的獎章"
+          "label": "寰宇童軍、自然守護者、走塑達人、日光善用者（相片所示）"
         },
         {
           "id": "row5",
           "gapCm": 0.5,
           "max": 4,
           "spacingCm": 0.4,
-          "label": "積極公民系列徽章"
+          "label": "防騙、保護兒童、社區應急、國家安全大使（相片所示）"
         }
       ],
-      "zh": "穿著者左袖，由上而下五行（簡報第 27 頁，16 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行急救章、拯溺章；第四行世界童軍組織推行的獎章；第五行積極公民系列徽章。備註（第 28 頁）：榮譽童軍獎章持有人可佩戴 ATAS 標誌，惟手袖已無位置。",
-      "en": "Wearer’s left sleeve, five rows from the shoulder (deck p.27, 16-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 First Aid/Lifesaving; row 4 WOSM awards; row 5 Active Citizen series. Note (p.28): ATAS holders may wear it but the sleeve is already full.",
+      "zh": "穿著者左袖，由上而下五行（簡報第 27 頁，16 吋領童軍衫）：第一行飛行章／跳傘章（或取消佩戴於制服上）；第二行海、空及香港青年獎勵計劃徽章；第三行為相片所示的樂行童軍社區參與章、綠色方形急救章及拯溺章；第四、五行為相片所示的有限世界童軍組織及積極公民章位置。此安排不把所有圓章堆入同一群組。",
+      "en": "Wearer’s left sleeve, five rows from the shoulder (deck p.27, 16-inch collar shirt): row 1 Flying/Parachute (or removed); row 2 Sea/Air/HKAYP; row 3 is the photo’s navy Rover Community badge, green square First Aid and Lifesaving; rows 4–5 are the finite WOSM and Active Citizenship positions visible in the photograph. This arrangement does not put every round badge in a single cluster.",
       "sources": [
         {
           "ref": "PPT",
@@ -4382,39 +4395,6 @@
         }
       ],
       "proposalRows": 5
-    },
-    "proposalSleeveLCircles": {
-      "part": "sleeve",
-      "side": "left",
-      "fromShoulderCm": 14,
-      "honeycomb": {
-        "origin": "shoulder",
-        "rows": [
-          3,
-          2,
-          3
-        ],
-        "spacingCm": 0.1,
-        "pitch": 0.5,
-        "topFirst": true,
-        "overflowCm": 1.5
-      },
-      "layers": [
-        {
-          "id": "circles",
-          "gapCm": 0,
-          "max": 12
-        }
-      ],
-      "zh": "穿著者左袖第四、五行的世界童軍組織推行獎章及積極公民系列徽章，按簡報第 27 頁緊密交錯排列。",
-      "en": "Wearer’s left sleeve rows 4–5: WOSM awards and Active Citizenship badges, tightly interlocked per deck p.27.",
-      "sources": [
-        {
-          "ref": "PPT",
-          "page": "27"
-        }
-      ],
-      "proposalRows": 2
     }
   },
   "proposal": {
