@@ -3233,8 +3233,7 @@
         "part": "torso",
         "side": "left",
         "pocket": "flap",
-        "measured": true,
-        "flapDropCm": 0.9
+        "measured": true
       },
       "sources": [
         {
@@ -6783,7 +6782,7 @@
         "part": "torso",
         "side": "left",
         "pocket": "flap",
-        "flapInnerCm": 0.8,
+        "flapInnerCm": 1.8,
         "measured": true
       },
       "sources": [

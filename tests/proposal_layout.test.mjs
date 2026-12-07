@@ -4,7 +4,7 @@
 // 不可為了塞進同一行而把不同尺寸的右袖章縮小，也不可把服務年星拆成直行。
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { placeFor, visible } from '../src/three/badgeLayout.js';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -116,4 +116,97 @@ test('建議規則短暫載入失敗後可以重試，切換模式／支部會�
   assert.match(app, /setProposalErr\(false\);\s*setProposalRules\(r\)/, '成功後必須清除舊失敗狀態');
   assert.match(app, /key=\{`compare-current-\$\{section\}-\$\{look\}`\}/, '比較現在 figure 必須在切換時重設錯誤邊界');
   assert.match(app, /key=\{`compare-proposal-\$\{section\}-\$\{look\}`\}/, '比較建議 figure 必須在切換時重設錯誤邊界');
+});
+
+// Drive V3 pp.14–15: with a school sports top, the three Grasshopper badge types go on
+// the neckerchief. Proposal rules deliberately use the guide's rear-point arrangement;
+// Figure 1 retains the Handbook arrangement selected by the user.
+test('建議小童軍校服運動上衣全部指定章移到旅巾尖背面，現在規則不變', () => {
+  const schoolOutfit = { ...outfit, school: true, schoolLayout: 'uh' };
+  const states = { membership: true, grasshopperAward: true, progress: 4 };
+  const proposed = visible(placeFor(proposal('grasshopper'), schoolOutfit), states, { invested: true, school: true });
+  assert.equal(proposal('grasshopper').proposal.schoolLayout, 'gsg');
+  assert.deepEqual(new Set(proposed.map((p) => p.id)), new Set(['membership', 'grasshopperAward', 'progress']));
+  assert.ok(proposed.every((p) => p.facing === 'back'), '建議章應全部在旅巾尖背面');
+
+  const currentShown = visible(placeFor(current('grasshopper'), schoolOutfit), states, { invested: true, school: true });
+  assert.ok(currentShown.some((p) => p.id === 'progress' && p.facing === 'front'), '鎖定的現在規則仍跟手冊把進步章放前巾尾');
+});
+
+test('建議樂行的社區參與、ATAS、急救與拯溺章均可顯示', () => {
+  const rules = proposal('rover');
+  const state = { community: true, firstAid: true, lifesaving: true, atas: true };
+  const shown = visible(placeFor(rules, structuredClone(outfit)), state, { invested: true });
+  for (const id of Object.keys(state)) assert.ok(shown.some((p) => p.id === id), `${id} 不可被 proposal 行容量錯誤隱藏`);
+  // 社區參與章以前依賴同一 slot 的上面幾行；那些章在 V3 已改用新 slot，不能讓它
+  // 因 slot 自動補位而向肩膊跳。新規則用等效固定座標保留它原本的實際位置。
+  const oldState = { ...state, airCrew: 'advanced', hkayp: 'gold', helmsman: true };
+  const oldCommunity = visible(placeFor(current('rover'), structuredClone(outfit)), oldState, { invested: true }).find((p) => p.id === 'community');
+  const newCommunity = shown.find((p) => p.id === 'community');
+  assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, '社區參與章保留現在的實際左袖位置');
+  assert.deepEqual(rules.badges.find((b) => b.id === 'atas').anchor, current('rover').badges.find((b) => b.id === 'atas').anchor, 'ATAS 沒有在 V3 指定新位置，保留現在位置');
+});
+
+test('機電先鋒及國家安全大使章是跨支部共用的積極公民章', () => {
+  const expected = {
+    citizenEm: { zh: '機電先鋒章', en: 'E&M Pioneer Badge', file: '/badges/cub/citizen_eme.webp' },
+    citizenNsa: { zh: '國家安全大使章', en: 'National Security Ambassador Badge', file: '/badges/cub/citizen_nsa.webp' },
+  };
+  for (const section of ['cub', 'scout', 'venture', 'rover']) {
+    for (const rules of [current(section), proposal(section)]) {
+      for (const [id, want] of Object.entries(expected)) {
+        const badge = rules.badges.find((b) => b.id === id);
+        assert.ok(badge, `${section}/${id} 必須在現在與建議規則中提供`);
+        assert.equal(badge.zh.name, want.zh);
+        assert.equal(badge.en.name, want.en);
+        assert.equal(badge.art.file, want.file, `${section}/${id} 使用同一張官方積極公民章圖案`);
+        assert.ok(existsSync(new URL(`../public${want.file}`, import.meta.url)), `${section}/${id} 圖案必須已發佈`);
+      }
+    }
+  }
+});
+
+test('建議深資的社區參與章保留現在的實際左袖位置', () => {
+  const state = { airCrew: 'advanced', seaBadge: 'helmsman', hkayp: 'gold', firstAid: true, lifesaving: true, community: true };
+  const oldCommunity = visible(placeFor(current('venture'), structuredClone(outfit)), state, { invested: true }).find((p) => p.id === 'community');
+  const newCommunity = visible(placeFor(proposal('venture'), structuredClone(outfit)), state, { invested: true }).find((p) => p.id === 'community');
+  assert.ok(newCommunity, '社區參與章必須仍在建議深資制服上');
+  assert.ok(Math.abs(oldCommunity.v - newCommunity.v) < 1e-9, 'V3 未指定社區參與章移位，不能因其他章改 slot 而被推到肩膊');
+});
+
+test('建議童軍規則可由 production JSON 完整投影，沒有漏圖或 slot 例外', () => {
+  const source = proposal('scout');
+  const publicRules = load('../public/rules-new/scout_rules_v1.0.json');
+  assert.deepEqual(publicRules, source, 'production fetch 的童軍 JSON 必須是已審計來源的同步副本');
+  const state = allOn(source);
+  assert.doesNotThrow(() => placeFor(source, structuredClone(outfit)));
+  assert.ok(visible(placeFor(source, structuredClone(outfit)), state, { invested: true }).length > 0, '童軍建議要有可畫出的章');
+});
+
+test('Drive V3 審計：未列入建議袖位的章保留現在 anchor，所有建議靜態圖均存在', () => {
+  const allowedSlots = {
+    cub: /^(proposalSleeveL|proposalSleeveR)$/,
+    scout: /^(proposalSleeveR|scoutSleeveL[1-7])$/,
+    venture: /^proposalSleeveL$/,
+    rover: /^proposalSleeveL$/,
+  };
+  for (const section of ['grasshopper', 'cub', 'scout', 'venture', 'rover', 'leader']) {
+    const oldRules = current(section);
+    const newRules = proposal(section);
+    for (const badge of newRules.badges) {
+      const old = oldRules.badges.find((item) => item.id === badge.id);
+      if (old && JSON.stringify(old.anchor) !== JSON.stringify(badge.anchor)) {
+        if (section === 'leader') {
+          assert.ok(badge.id === 'leaderEmblem' || badge.anchor.slot === 'proposalSleeveL', `${section}/${badge.id} 並非 V3 列明的移位`);
+        } else if ((section === 'venture' || section === 'rover') && badge.id === 'community') {
+          assert.equal(badge.anchor.fromShoulderCm != null, true, `${section}/community 必須保留現在的實際位置，不可因新 slot 補位而上移`);
+        } else {
+          assert.match(badge.anchor.slot ?? '', allowedSlots[section] ?? /^$/, `${section}/${badge.id} 並非 V3 列明的移位`);
+        }
+      }
+      for (const art of [...(Array.isArray(badge.art) ? badge.art : [badge.art]), ...(badge.choices ?? []).map((choice) => choice.art)]) {
+        if (art?.file) assert.ok(existsSync(new URL(`../public${art.file}`, import.meta.url)), `${section}/${badge.id} 引用不存在的圖案`);
+      }
+    }
+  }
 });
