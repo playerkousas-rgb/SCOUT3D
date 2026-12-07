@@ -25,13 +25,15 @@ test('舞台頂部正中間有「現在／建議／比較」三個模式掣', ()
   assert.match(css, /\.stage__modes\s*\{[\s\S]*?position:\s*absolute[\s\S]*?left:\s*50%/, '模式掣必須置於舞台正中上方');
 });
 
-test('「建議」讀取新建議規則；未載入時不可冒充現有制服', () => {
+test('「建議」讀取新建議規則；未載入時不可冒充或操作 1 號', () => {
   const app = rd('src/App.jsx');
   assert.match(app, /import \{ loadNewRules \} from '\.\/data\/newRules\.js'/, '冇載入新建議規則入口');
   assert.match(app, /loadNewRules\(section\)/, '冇按當前支部載入新建議規則');
   assert.match(app, /stageMode === 'proposal' && !activeProposalRules/, '建議規則未到時必須顯示載入狀態');
-  assert.match(app, /rules=\{stageMode === 'proposal' \? activeProposalRules : RULES\}/, '建議模式必須餵新規則，不能餵現有規則');
-  assert.match(app, /badgeDefaultsFor\(section, activeProposalRules\)/, '新建議制服必須使用其預設徽章狀態');
+  assert.match(app, /rules=\{activeProposalRules\}/, '2 號必須餵新建議規則');
+  assert.match(app, /badges=\{proposalBadges\}/, '2 號必須使用自己的章 state');
+  assert.match(app, /badgeDefaultsFor\(section, activeProposalRules\)/, '2 號必須使用新規則的初始章狀態');
+  assert.match(app, /stageMode !== 'current' && !badgePanelRules/, '新規則未到時右欄必須鎖住');
 });
 
 test('「比較」在舞台並排兩個 app 原生 3D：左現有、右建議', () => {
@@ -42,7 +44,9 @@ test('「比較」在舞台並排兩個 app 原生 3D：左現有、右建議', 
   assert.match(app, /stage\.oldCap/, '左邊冇標明現有');
   assert.match(app, /stage\.newCap/, '右邊冇標明建議');
   assert.match(app, /rules=\{RULES\}/, '左邊必須使用現有規則');
+  assert.match(app, /badges=\{compareBadges\}/, '比較左邊必須使用比較專用 1 號章 state');
   assert.match(app, /rules=\{activeProposalRules\}/, '右邊必須使用新建議規則');
+  assert.match(app, /badges=\{proposalBadges\}/, '比較右邊必須使用 2 號章 state');
   assert.match(css, /\.stage__pair\s*\{[\s\S]*?grid-template-columns:\s*1fr 1fr/, '比較模式必須兩欄並排');
   assert.match(
     css,
@@ -51,19 +55,30 @@ test('「比較」在舞台並排兩個 app 原生 3D：左現有、右建議', 
   );
 });
 
-test('所有舞台 Scene 均傳完整外觀 props，防止 outfit.invested 崩潰', () => {
+test('1 號原本 Scene 保持原 state；所有舞台 Scene 都傳完整 props，防止 outfit.invested 崩潰', () => {
   const scenes = sceneTags(rd('src/App.jsx'));
-  assert.equal(scenes.length, 3, '現在／比較左／比較右應剛好共有三個 Scene');
+  assert.equal(scenes.length, 4, '現在 1 號、建議 2 號、比較左 1 號、比較右 2 號共四個 Scene');
   for (const [i, tag] of scenes.entries()) {
     for (const prop of ['look={look}', 'outfit={outfit}', 'picks={artPicks}', 'selected={selected}', 'onSelect={onSceneSelect}']) {
       assert.ok(tag.includes(prop), `第 ${i + 1} 個 Scene 缺少 ${prop}`);
     }
-    assert.match(
-      tag,
-      /badges=\{(?:badges|proposalBadges|stageMode === 'proposal' \? proposalBadges : badges)\}/,
-      `第 ${i + 1} 個 Scene 缺少徽章狀態`,
-    );
+    assert.match(tag, /badges=\{(?:badges|compareBadges|proposalBadges)\}/, `第 ${i + 1} 個 Scene 缺少徽章狀態`);
   }
+  const current = scenes.find((tag) => tag.includes('ref={scene}') && tag.includes('rules={RULES}') && tag.includes('badges={badges}'));
+  assert.ok(current, '「現在」必須保留原來 1 號 rules／badges state 路徑');
+});
+
+test('右欄：建議只控制 2 號；比較同步控制比較用 1 號與 2 號，不污染現在 1 號', () => {
+  const app = rd('src/App.jsx');
+  const proposalSetter = app.match(/const setProposalBadges = useCallback\(([\s\S]*?\n {2}\);\n\n {2}\/\/ 比較時)/)?.[1] ?? '';
+  const compareSetter = app.match(/const setCompareBadges = useCallback\(([\s\S]*?\n {2}\);\n\n {2}const unavailable)/)?.[1] ?? '';
+  assert.match(proposalSetter, /setProposalBadgeStates/, '建議右欄必須寫 2 號 state');
+  assert.ok(!/setBadgeStates/.test(proposalSetter), '建議右欄不可寫原本 1 號 state');
+  assert.match(compareSetter, /setCompareBadgeStates/, '比較右欄必須寫比較用 1 號 state');
+  assert.match(compareSetter, /setProposalBadgeStates/, '比較右欄必須同步寫 2 號 state');
+  assert.ok(!/setBadgeStates/.test(compareSetter), '比較右欄不可寫主畫面 1 號 state');
+  assert.match(app, /rules=\{badgePanelRules\}/, '右欄必須按舞台模式換到目標公仔規則');
+  assert.match(app, /setBadges=\{badgePanelSetBadges\}/, '右欄必須按舞台模式換到目標 setter');
 });
 
 test('側欄只保留服裝／徽章／規定／來源，沒有比較頁或舊 CompareTab', () => {
