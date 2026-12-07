@@ -616,19 +616,75 @@ export function badgeSashSlot(rules) {
   const bySlot = new Map(slots.map(({ id, def }) => [id, def]));
   const badges = (rules.badges ?? []).filter((b) => {
     const def = bySlot.get(b.anchor?.slot);
-    return !!def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer));
+    return !!def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)) && !def.sash.excludeIds?.includes(b.id);
   });
   return { ...root, slots, badges };
 }
 
-/** 有章帶的可選章數（有 choices 的章只計現時揀咗的款式）。 */
+/** A slot/layer's documented sleeve capacity. */
+function sleeveLayerCapacity(def, layer) {
+  return def.layers?.find((item) => item.id === layer)?.max ?? Infinity;
+}
+
+/**
+ * The V3 proposal uses its sash only for badges left after the source-defined
+ * sleeve rows. Keep those rows filled first; a sash is not a command to move
+ * every badge off the sleeve. Existing rules retain their legacy all-on-sash
+ * behaviour unless they explicitly set `overflowOnly`.
+ */
+function sashSleeveKeys(list, sash) {
+  if (!sash.overflowOnly) return new Set();
+  const inSameSash = (p) => p.slot?.def?.sash
+    && (!sash.id || p.slot.def.sash.id === sash.id);
+  const grouped = new Map();
+  for (const p of list.filter(inSameSash)) {
+    const key = `${p.slot.name}:${p.slot.layer}`;
+    grouped.set(key, [...(grouped.get(key) ?? []), p]);
+  }
+  const kept = new Set();
+  for (const group of grouped.values()) {
+    const limit = sleeveLayerCapacity(group[0].slot.def, group[0].slot.layer);
+    group
+      .sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id))
+      .slice(0, limit)
+      .forEach((p) => kept.add(p.key));
+  }
+  return kept;
+}
+
+/**
+ * Number of selected badges which would actually reach the sash. For a manual
+ * sash with a qualification group this remains the qualification count; for
+ * the proposed auto-equipped Cub sash it is the post-sleeve overflow count.
+ */
 export const sashOnCount = (rules, state = {}) => {
-  const sash = badgeSashSlot(rules);
-  if (!sash) return 0;
+  const sashSlot = badgeSashSlot(rules);
+  if (!sashSlot) return 0;
+  const sash = sashSlot.def.sash;
+  const candidate = (rules.badges ?? []).filter((b) => {
+    const def = sashSlot.slots.find((slot) => slot.id === b.anchor?.slot)?.def;
+    return def && (!def.sash.layers || def.sash.layers.includes(b.anchor.layer)) && state[b.id] && state[b.id] !== 'none';
+  });
+  // A manually worn proposal sash can still have a separate qualification
+  // threshold (Scout: twelve proficiency badges). Its *contents* remain only
+  // the post-sleeve overflow, but eligibility is based on the qualification.
+  if (sash.overflowOnly && sash.qualifyingGroup) return candidate.filter((b) => b.group === sash.qualifyingGroup).length;
+  if (sash.overflowOnly) {
+    const byLayer = new Map();
+    for (const b of candidate) {
+      const key = `${b.anchor.slot}:${b.anchor.layer}`;
+      byLayer.set(key, [...(byLayer.get(key) ?? []), b]);
+    }
+    return [...byLayer.values()].reduce((total, group) => {
+      const def = sashSlot.slots.find((slot) => slot.id === group[0].anchor.slot)?.def;
+      const capacity = sleeveLayerCapacity(def, group[0].anchor.layer);
+      return total + Math.max(0, group.length - capacity);
+    }, 0);
+  }
   // V3 lets the Scout sash also carry WOSM/Active Citizen badges, but retains
   // the 12-specialty qualification threshold for wearing it at all.
-  const qualifier = sash.def.sash.qualifyingGroup;
-  return sash.badges.filter((b) => (!qualifier || b.group === qualifier) && state[b.id] && state[b.id] !== 'none').length;
+  const qualifier = sash.qualifyingGroup;
+  return candidate.filter((b) => !qualifier || b.group === qualifier).length;
 };
 
 /**
@@ -673,7 +729,39 @@ function compactSashSlots(S, sash, list, count) {
   return slots;
 }
 
-/** V3 Scout photo: the sash is a sequence of distinct compact clusters, not a generic 16-cell grid. */
+/**
+ * V3 Cub photo: regular point-up hexagons interlock in alternating 3/2 rows.
+ * For a regular point-up hexagon, adjacent centres are one native width apart
+ * on a row and three quarters of its native height apart between staggered
+ * rows.  The 0.05 cm source gap is added to those geometric pitches; it is not
+ * a rectangular-grid cell padding and no badge is resized.
+ */
+function compactHoneycombSashSlots(S, sash, list, count) {
+  const rowPattern = sash.rows?.length ? sash.rows : [3, 2];
+  const gap = sash.gapCm ?? 0.05;
+  const firstCm = sash.firstCm ?? 10;
+  const hex = sash.hexagon ?? { wCm: list[0].w, hCm: list[0].h };
+  const pitchW = hex.wCm + gap;
+  const pitchH = hex.hCm * 0.75 + gap;
+  const slots = [];
+  let start = 0;
+  let row = 0;
+  while (start < count) {
+    const cells = Math.min(rowPattern[row % rowPattern.length], count - start);
+    const items = list.slice(start, start + cells);
+    // Row 3: -W, 0, +W. Row 2: -W/2, +W/2. This half-cell offset
+    // is the actual point-up hexagon tessellation shown in the photograph.
+    items.forEach((p, column) => {
+      const across = (column - (cells - 1) / 2) * pitchW;
+      slots.push(sashPoint(S, firstCm + row * pitchH, across, { sashRow: row, sashColumn: column }));
+    });
+    start += cells;
+    row += 1;
+  }
+  return slots;
+}
+
+/** V3 Scout p.23 photo: a documented sequence of distinct compact clusters, not a generic 16-cell grid. */
 function scoutSourceGroup(p) {
   if (p.slot?.area) return p.slot.area;
   if (p.slot?.layer === 'wosm' || p.slot?.layer === 'citizen') return p.slot.layer;
@@ -698,10 +786,11 @@ function scoutSourceSashSlots(S, sash, list) {
   });
   const buckets = new Map(groups.map((group) => [group, sorted.filter((p) => scoutSourceGroup(p) === group)]));
   const clusters = [];
-  // These leading clusters reproduce the V3 sash photograph: three Instructor
-  // diamonds, then four each for Service/Pursuit/Interest, three WOSM badges
-  // and four Active Citizen badges. Extra selected badges continue below those
-  // photo-defined clusters in groups of four instead of silently disappearing.
+  // The p.23 photograph contains four diamonds in each coloured specialty
+  // cluster, then three WOSM and four Active Citizen circles.  Counts come
+  // straight from that photograph (not a guessed generic sash grouping).
+  // Extra selected badges continue below the photographed clusters in groups
+  // of four instead of silently disappearing.
   for (const group of groups) {
     const bucket = buckets.get(group);
     const max = groupMax[group] ?? 4;
@@ -741,24 +830,33 @@ function scoutSourceSashSlots(S, sash, list) {
 
 /** v24 專章帶／建議幼童軍黃邊章帶：按 rank 頭 sash.max 個章改戴喺帶前面。 */
 export function onSash(list) {
-  const eligible = (p) => p.slot?.def?.sash && p.slot.geo?.sash && (!p.slot.def.sash.layers || p.slot.def.sash.layers.includes(p.slot.layer));
+  const eligible = (p) => p.slot?.def?.sash && p.slot.geo?.sash
+    && (!p.slot.def.sash.layers || p.slot.def.sash.layers.includes(p.slot.layer))
+    && !p.slot.def.sash.excludeIds?.includes(p.id);
   const eligibleItems = list.filter(eligible);
   if (!eligibleItems.length) return list;
   const primary = eligibleItems.find((p) => p.slot.def.sash.primary) ?? eligibleItems[0];
   const sash = primary.slot.def.sash;
+  const sleeveKeys = sashSleeveKeys(list, sash);
+  const sashLayerOrder = new Map((sash.layers ?? []).map((layer, index) => [layer, index]));
   const mine = eligibleItems
+    .filter((p) => !sleeveKeys.has(p.key))
     .filter((p) => !sash.id || p.slot.def.sash.id === sash.id)
-    .sort((a, b) => a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
+    .sort((a, b) => (sashLayerOrder.get(a.slot.layer) ?? 0) - (sashLayerOrder.get(b.slot.layer) ?? 0)
+      || a.slot.rank - b.slot.rank || a.id.localeCompare(b.id));
   if (!mine.length) return list;
   const S = primary.slot.geo.sash;
-  const compact = sash.layout === 'compactGrid';
+  const compact = sash.layout === 'compactGrid' || sash.layout === 'compactHoneycomb';
+  const compactHoneycomb = sash.layout === 'compactHoneycomb';
   const sourceGroups = sash.layout === 'sourceGroups';
   let items = mine;
   let slots;
   if (compact) {
     const n = Math.min(sash.max, mine.length);
     items = mine.slice(0, n);
-    slots = compactSashSlots(S, sash, items, n);
+    slots = compactHoneycomb
+      ? compactHoneycombSashSlots(S, sash, items, n)
+      : compactSashSlots(S, sash, items, n);
   } else if (sourceGroups) {
     ({ items, slots } = scoutSourceSashSlots(S, sash, mine));
   } else {
@@ -769,19 +867,18 @@ export function onSash(list) {
   const moved = new Map();
   items.forEach((p, i) => {
     const q = slots[i];
-    const d = S.badgeDiag;
     const rest = { ...p };
     delete rest.slot; delete rest.u; delete rest.v; // 唔再需要（已經搬去 sash 座標）
-    const specialtyDiamond = sourceGroups && ['instructor', 'service', 'pursuit', 'interest'].includes(scoutSourceGroup(p));
     moved.set(p.key, {
       ...rest,
       mount: 'torso',
       onSash: true,
       sashIndex: i,
       ...(q.sashRow != null ? { sashRow: q.sashRow, sashColumn: q.sashColumn, ...(q.sashGroup ? { sashGroup: q.sashGroup, sashCluster: q.sashCluster } : {}) } : {}),
-      // 童軍專章 = 5 cm 菱形；幼童軍同 V3 圓章保留實際尺寸。
-      w: compact || (sourceGroups && !specialtyDiamond) ? p.w : d,
-      h: compact || (sourceGroups && !specialtyDiamond) ? p.h : d,
+      // Every sash badge keeps its documented physical dimensions. In
+      // particular, do not replace a 5 cm diamond with a renderer cell size.
+      w: p.w,
+      h: p.h,
       x: q.x,
       y: q.y,
       z: S.z,
@@ -804,12 +901,30 @@ export const profOn = (rules, state = {}) => rules.badges.filter((b) => b.group 
 /** 有章帶的規則、整齊制服、並達到該規則指定的最低已選章數才會畫出章帶。 */
 export const sashActive = (rules, outfit, state = {}) => {
   const sash = badgeSashSlot(rules);
-  // The proposed Cub yellow-edged sash is worn automatically as soon as an
-  // eligible overflow badge is selected.  Existing/manual Scout sashes retain
-  // their explicit outfit switch.
+  // The proposed Cub yellow-edged sash appears when an actual post-sleeve
+  // overflow exists. Existing/manual Scout sashes retain their explicit switch.
   const automatic = sash?.def?.sash?.autoEquip === true;
-  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && sashOnCount(rules, state) >= (sash.def.sash.min ?? 0));
+  const count = sashOnCount(rules, state);
+  const minimum = sash?.def?.sash?.min ?? 0;
+  return !!(sash && (outfit.sash || automatic) && !outfit.sweater && !outfit.school && count >= minimum);
 };
+
+/**
+ * Report source-sized placements that cross a physical sleeve boundary.  This
+ * intentionally does not treat documented overlaps (such as Scout Community
+ * Involvement) as failures.  Consumers can tell the wearer that the model is
+ * showing a real no-fit condition rather than disguising it by scaling art.
+ */
+export function physicalFit(rules, outfit, state = {}, { invested = outfit.invested !== false, sash = sashActive(rules, outfit, state) } = {}) {
+  const gender = outfit.gender === 'girl' ? 'girl' : 'boy';
+  const face = sleeveFace(gender, sectionOf(rules));
+  const shown = visible(placeFor(rules, outfit), state, { invested, school: outfit.school, sash });
+  const sleeve = shown.filter((p) => (p.mount === 'l' || p.mount === 'r')
+    && (Math.abs(p.u) + p.w / 2 > face.width / 2 + 1e-6
+      || p.v - p.h / 2 < -1e-6
+      || p.v + p.h / 2 > face.cuffSeam + 1e-6));
+  return { sleeve, sash: [] };
+}
 
 /** v24：有幾多個專科徽章顯示唔到（袖 max + 專章帶 max 之外） */
 export function profOverflow(rules, state, { sash = false } = {}) {
@@ -819,8 +934,14 @@ export function profOverflow(rules, state, { sash = false } = {}) {
   const layerId = rules.badges.find((b) => b.group === 'proficiency' && b.anchor?.slot === id)?.anchor?.layer;
   const layer = def.layers?.find((item) => item.id === layerId) ?? def.layers?.[0];
   const on = profOn(rules, state);
-  const onS = sash && def.sash ? Math.min(on, def.sash.max) : 0;
-  const sleeve = Math.min(on - onS, layer?.max ?? 0);
+  const sleeveMax = layer?.max ?? 0;
+  const overflowOnly = def.sash?.overflowOnly === true;
+  const sleeve = overflowOnly
+    ? Math.min(on, sleeveMax)
+    : Math.min(on - (sash && def.sash ? Math.min(on, def.sash.max) : 0), sleeveMax);
+  const onS = sash && def.sash
+    ? Math.min(overflowOnly ? Math.max(0, on - sleeve) : on, def.sash.max)
+    : 0;
   return { on, sash: onS, sleeve, hidden: on - onS - sleeve };
 }
 
@@ -887,7 +1008,14 @@ export function arrangeSlot(items, others) {
     // mark the first pass so the documented scale is not applied twice. Current
     // layouts do not set it, so their established geometry remains 1:1.
     const sourceScale = all[0]._honeycombSourceScaled ? 1 : (H.scale ?? 1);
-    const k = Math.min(sourceScale, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * all[0].w + (cap - 1) * s));
+    // A source image may use a diamond's diagonal as its stated size. It can
+    // interlock at the transparent corners even when its square canvas is wider
+    // than a sleeve projection. Preserve that documented physical size instead
+    // of silently shrinking it to force a row into the 3D sleeve.
+    const cellCm = H.cellCm ?? all[0].w;
+    const k = H.preserveSize
+      ? sourceScale
+      : Math.min(sourceScale, (geo.maxW + (H.overflowCm ?? def.overflowCm ?? 0)) / (cap * cellCm + (cap - 1) * s));
     const cells = [];
     for (let r = 0; cells.length < all.length; r++) {
       const c = H.rows[r % H.rows.length];
@@ -901,10 +1029,18 @@ export function arrangeSlot(items, others) {
       const { r, j, c } = cells[i];
       const w = Math.round(p0.w * k * 100) / 100;
       const h = Math.round(p0.h * k * 100) / 100;
-      const off = ((c - 1) / 2 - j) * (w + s); // + = 近前面
+      // `cellCm` describes the source chart's shared honeycomb centres. Items
+      // keep their own physical w/h (for example the 3.2 cm Air/HKAYP/Sea
+      // badges among 5 cm Scout specialty diamonds), so no badge is resized.
+      // The legacy path deliberately retains the historical per-art width and
+      // height pitches: changing it would shift every current Cub sleeve badge.
+      const cell = cellCm * k;
+      const unitW = H.preserveSize ? cell : w;
+      const unitH = H.preserveSize ? cell : h;
+      const off = ((c - 1) / 2 - j) * (unitW + s); // + = 近前面
       const v = fromShoulder
-        ? geo.start + h / 2 + r * (pitch * h + s)
-        : geo.cuffSeam - H.aboveCuffSeamCm - h / 2 - r * (pitch * h + s);
+        ? geo.start + unitH / 2 + r * (pitch * unitH + s)
+        : geo.cuffSeam - H.aboveCuffSeamCm - unitH / 2 - r * (pitch * unitH + s);
       kept.push({ ...p0, w, h, ...(H.scale != null ? { _honeycombSourceScaled: true } : {}), u: geo.frontSign * off + 0, v: Math.round(v * 100) / 100 });
     });
   } else {

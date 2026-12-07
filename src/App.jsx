@@ -3,7 +3,7 @@ import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
 import { loadNewRules } from './data/newRules.js';
-import { shownReason, ribbonsOn, profOverflow, sashActive, sashOnCount, proficiencySlot, badgeSashSlot } from './three/badgeLayout.js';
+import { shownReason, ribbonsOn, profOverflow, sashActive, sashOnCount, proficiencySlot, badgeSashSlot, physicalFit } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
 import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
@@ -836,6 +836,8 @@ function SashControl({ rules, outfit, badges, setOutfit }) {
   const automatic = sash.def.sash.autoEquip === true;
   const automaticEligible = automatic && sashOnCount(rules, badges) >= (sash.def.sash.min ?? 0);
   const active = sashActive(rules, outfit, badges);
+  const noFit = physicalFit(rules, outfit, badges, { sash: active });
+  const noFitCount = noFit.sleeve.length + noFit.sash.length;
   return (
     <>
       {automatic ? (
@@ -847,7 +849,8 @@ function SashControl({ rules, outfit, badges, setOutfit }) {
         <Switch label={t(yellow ? 'badges.sashCub' : 'badges.sash')} checked={!!outfit.sash} disabled={!!outfit.sweater} onChange={(v) => setOutfit((x) => ({ ...x, sash: v }))} />
       )}
       {outfit.sweater && (outfit.sash || automaticEligible) && <p className="muted">{t('badges.sashSweater')}</p>}
-      {yellow && rules.proposal?.overflowNote && <p className="muted">{pick(lang, rules.proposal.overflowNote)}</p>}
+      {rules.proposal?.overflowNote && <p className="muted">{pick(lang, rules.proposal.overflowNote)}</p>}
+      {noFitCount > 0 && <p className="prof__hidden" role="status">{t('badges.nativeNoFit').replace('{n}', noFitCount)}</p>}
     </>
   );
 }
@@ -926,7 +929,7 @@ function ProficiencyGrid({ rules, list, badges, set, setBadges, outfit, setOutfi
   const sash = sashActive(rules, outfit, badges);
   const sashMin = profSlot?.def.sash?.min ?? 0;
   const o = profOverflow(rules, badges, { sash });
-  const fill = (s) => s.replace('{n}', o.on).replace('{sash}', o.sash).replace('{sleeve}', o.sleeve).replace('{k}', o.hidden).replace('{max}', profLayer?.max ?? 0);
+  const fill = (s) => s.replace('{n}', o.on).replace('{sash}', o.sash).replace('{sleeve}', o.sleeve).replace('{k}', o.hidden).replace('{max}', profLayer?.max ?? 0).replace('{sashMax}', profSlot?.def.sash?.max ?? 0);
   const clear = () => setBadges((st) => Object.fromEntries(Object.entries(st).filter(([k]) => !list.some((b) => b.id === k))));
   return (
     <details className="awards extras prof" open={n > 0}>

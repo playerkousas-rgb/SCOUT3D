@@ -890,7 +890,8 @@
         "layer": "rowCore",
         "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -1030,7 +1031,8 @@
         "layer": "rowCore",
         "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -1170,7 +1172,8 @@
         "layer": "rowCore",
         "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -1310,7 +1313,8 @@
         "layer": "rowCore",
         "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2214,7 +2218,8 @@
         "layer": "rowW",
         "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2278,7 +2283,8 @@
         "layer": "rowW",
         "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2342,7 +2348,8 @@
         "layer": "rowW",
         "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2406,7 +2413,8 @@
         "layer": "rowW",
         "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2470,7 +2478,8 @@
         "layer": "rowC",
         "rank": 10,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2534,7 +2543,8 @@
         "layer": "rowC",
         "rank": 11,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2598,7 +2608,8 @@
         "layer": "rowC",
         "rank": 12,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2662,7 +2673,8 @@
         "layer": "rowC",
         "rank": 13,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2726,7 +2738,8 @@
         "layer": "rowC",
         "rank": 14,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2790,7 +2803,8 @@
         "layer": "rowC",
         "rank": 15,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2854,7 +2868,8 @@
         "layer": "rowC",
         "rank": 16,
         "side": "left",
-        "measured": false
+        "measured": false,
+        "exact": true
       },
       "sources": [
         {
@@ -2919,7 +2934,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 0
+        "tier": 0,
+        "exact": true
       },
       "sources": [
         {
@@ -2985,7 +3001,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 1
+        "tier": 1,
+        "exact": true
       },
       "sources": [
         {
@@ -3051,7 +3068,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 2
+        "tier": 2,
+        "exact": true
       },
       "sources": [
         {
@@ -3117,7 +3135,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 3
+        "tier": 3,
+        "exact": true
       },
       "sources": [
         {
@@ -3183,7 +3202,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 4
+        "tier": 4,
+        "exact": true
       },
       "sources": [
         {
@@ -3249,7 +3269,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 5
+        "tier": 5,
+        "exact": true
       },
       "sources": [
         {
@@ -3315,7 +3336,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 6
+        "tier": 6,
+        "exact": true
       },
       "sources": [
         {
@@ -3381,7 +3403,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 7
+        "tier": 7,
+        "exact": true
       },
       "sources": [
         {
@@ -3447,7 +3470,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 8
+        "tier": 8,
+        "exact": true
       },
       "sources": [
         {
@@ -3513,7 +3537,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 9
+        "tier": 9,
+        "exact": true
       },
       "sources": [
         {
@@ -3579,7 +3604,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 10
+        "tier": 10,
+        "exact": true
       },
       "sources": [
         {
@@ -3645,7 +3671,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 11
+        "tier": 11,
+        "exact": true
       },
       "sources": [
         {
@@ -3711,7 +3738,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 12
+        "tier": 12,
+        "exact": true
       },
       "sources": [
         {
@@ -3777,7 +3805,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 13
+        "tier": 13,
+        "exact": true
       },
       "sources": [
         {
@@ -3843,7 +3872,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 14
+        "tier": 14,
+        "exact": true
       },
       "sources": [
         {
@@ -3909,7 +3939,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 15
+        "tier": 15,
+        "exact": true
       },
       "sources": [
         {
@@ -4047,7 +4078,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 16
+        "tier": 16,
+        "exact": true
       },
       "sources": [
         {
@@ -4113,7 +4145,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 17
+        "tier": 17,
+        "exact": true
       },
       "sources": [
         {
@@ -4179,7 +4212,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 18
+        "tier": 18,
+        "exact": true
       },
       "sources": [
         {
@@ -4245,7 +4279,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 19
+        "tier": 19,
+        "exact": true
       },
       "sources": [
         {
@@ -4311,7 +4346,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 20
+        "tier": 20,
+        "exact": true
       },
       "sources": [
         {
@@ -4377,7 +4413,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 21
+        "tier": 21,
+        "exact": true
       },
       "sources": [
         {
@@ -4443,7 +4480,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 22
+        "tier": 22,
+        "exact": true
       },
       "sources": [
         {
@@ -4581,7 +4619,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 23
+        "tier": 23,
+        "exact": true
       },
       "sources": [
         {
@@ -4719,7 +4758,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 24
+        "tier": 24,
+        "exact": true
       },
       "sources": [
         {
@@ -4785,7 +4825,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 25
+        "tier": 25,
+        "exact": true
       },
       "sources": [
         {
@@ -4923,7 +4964,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 26
+        "tier": 26,
+        "exact": true
       },
       "sources": [
         {
@@ -4989,7 +5031,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 27
+        "tier": 27,
+        "exact": true
       },
       "sources": [
         {
@@ -5055,7 +5098,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 28
+        "tier": 28,
+        "exact": true
       },
       "sources": [
         {
@@ -5121,7 +5165,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 29
+        "tier": 29,
+        "exact": true
       },
       "sources": [
         {
@@ -5259,7 +5304,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 30
+        "tier": 30,
+        "exact": true
       },
       "sources": [
         {
@@ -5325,7 +5371,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 31
+        "tier": 31,
+        "exact": true
       },
       "sources": [
         {
@@ -5463,7 +5510,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 32
+        "tier": 32,
+        "exact": true
       },
       "sources": [
         {
@@ -5529,7 +5577,8 @@
         "rank": 11,
         "side": "left",
         "measured": false,
-        "tier": 33
+        "tier": 33,
+        "exact": true
       },
       "sources": [
         {
@@ -5595,7 +5644,8 @@
         "rank": 12,
         "side": "left",
         "measured": false,
-        "tier": 34
+        "tier": 34,
+        "exact": true
       },
       "sources": [
         {
@@ -5661,7 +5711,8 @@
         "rank": 13,
         "side": "left",
         "measured": false,
-        "tier": 35
+        "tier": 35,
+        "exact": true
       },
       "sources": [
         {
@@ -5799,7 +5850,8 @@
         "rank": 10,
         "side": "left",
         "measured": false,
-        "tier": 36
+        "tier": 36,
+        "exact": true
       },
       "sources": [
         {
@@ -6109,8 +6161,8 @@
           "label": "積極公民系列徽章（最多 4 個）"
         }
       ],
-      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。其餘章在黃邊章帶上依徽章實際尺寸緊密排列，不留四方格的空隙。",
-      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row. Remaining badges are tightly packed on the yellow-edged sash at their native dimensions, without empty square-grid cells.",
+      "zh": "穿著者左袖（建議規則）：第一行核心範疇徽章、第二及第三行興趣範疇徽章、第四行世界童軍組織推行的獎章、第五行積極公民系列徽章；每行最多四個。其餘正六邊形徽章在黃邊章帶上以交錯的蜂巢格緊密排列，並保留每枚原有尺寸。",
+      "en": "Wearer’s left sleeve (proposal): core-area badges in row 1; interest-area badges in rows 2–3; WOSM awards in row 4; Active Citizen badges in row 5; up to four per row. Remaining regular hexagonal badges form a dense alternating honeycomb on the yellow-edged sash, each at its documented size.",
       "sash": {
         "max": 16,
         "edge": "yellow",
@@ -6122,11 +6174,21 @@
           "rowC"
         ],
         "autoEquip": true,
-        "layout": "compactGrid",
+        "layout": "compactHoneycomb",
         "columns": 3,
         "gapCm": 0.05,
         "firstCm": 10,
-        "tightPacking": true
+        "tightPacking": true,
+        "rows": [
+          3,
+          2
+        ],
+        "overflowOnly": true,
+        "hexagon": {
+          "orientation": "point-up",
+          "wCm": 2.32,
+          "hCm": 2.6
+        }
       },
       "overflowNote": {
         "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",
@@ -6319,8 +6381,8 @@
       "edge": "yellow"
     },
     "overflowNote": {
-      "zh": "五行二十個以外嘅興趣範疇徽章、世界童軍組織推行的獎章及積極公民系列徽章改放黃邊章帶（第 20 頁）。",
-      "en": "Interest-area, WOSM and Active Citizen badges beyond the twenty on the five rows go on the yellow-edged sash (p.20)."
+      "zh": "黃邊章帶上的興趣範疇六角形章按原來 2.32 × 2.60 cm 尺寸以尖頂六角蜂巢緊密互鎖；不會為塞入章帶而縮小。",
+      "en": "Interest-area hexagons on the yellow-edged sash retain their native 2.32 × 2.60 cm size and interlock in a point-up honeycomb; they are never reduced to force a fit."
     },
     "note": {
       "zh": "注意：p17 係舊制（三角形活動徽章、第一至三行每行 4 個），已被 p18 新制取代（六角形活動徽章：第一行核心範疇、第二及三行興趣範疇、第四行世界童軍、第五行積極公民）。",
