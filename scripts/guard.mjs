@@ -146,14 +146,14 @@ function checkHygiene() {
 /**
  * dist 總量上限。
  *
- * 2026-12-06 由 5 MB 調去 6.5 MB：用戶指示「超過 5MB 也可以」。
- * 原因：三格比較頁要喺生產環境讀到「新建議」6 份規則（`compare/rules-new` → `public/rules-new`，
- * minified 合計 0.74 MB）。呢啲規則本來就係產品內容（用戶要比較新舊），唔係可以砍嘅裝飾。
- * 5 MB 時代 main 本身已經用咗 4.99 MB、只剩 13 KB 餘裕 —— 上限本身已經太貼。
- * 調高前實測：6.34 MB（見下方 S7 輸出），所以 6.5 MB 留約 0.16 MB 呼吸位。
- * **唔好再若無其事咁加圖**：`HEADROOM_WARN` 仍然會喺貼線時出 warning。
+ * 2026-12-06 由 5 MB 調去 6 MB。原因：app 要內建「現有／建議／比較」三個分頁，
+ * 「建議」同「比較」要喺生產環境讀到新建議 6 份規則（`compare/rules-new` → `public/rules-new`，
+ * minified 合計 0.74 MB）。呢啲係產品內容（用戶要比較新舊），唔係可以砍嘅裝飾。
+ *
+ * ⚠️ 調高唔等於可以亂加圖：`HEADROOM_WARN` 仍然會喺貼線時出 warning。
+ * 如果之後又貼線，先跑 `scripts/check_rules_v1.0.mjs` 睇有冇孤兒圖，再考慮拆 bundle。
  */
-export const DIST_LIMIT = 6.5 * 1024 * 1024;
+export const DIST_LIMIT = 6 * 1024 * 1024;
 /** 單一 bundle 上限（docs/01-slim S7：唔好一個檔食晒個額度） */
 export const BUNDLE_LIMIT = 2 * 1024 * 1024;
 /**

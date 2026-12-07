@@ -8,8 +8,8 @@ import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
 import { isProgressAward } from './lib/progressAwards.js';
 import ErrorBoundary from './ui/ErrorBoundary.jsx';
-import CompareThree from './ui/CompareThree.jsx';
-import { loadNewRules } from './data/newRules.js';
+import CompareTab from './ui/CompareTab.jsx';
+
 import { safeGet, safeSet } from './lib/safeStorage.js';
 import ExportPanel from './ExportPanel.jsx';
 import { Segmented, Switch, Sources } from './ui/controls.jsx';
@@ -1309,7 +1309,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
               </>
             )}
             {tab === 'compare' && (
-              <CompareTab section={section} gender={outfit.gender} rules={RULES} lang={lang} />
+              <CompareTab section={section} rules={RULES} lang={lang} />
             )}
             {tab === 'sources' && <SourcesTab />}
           </div>
@@ -1354,38 +1354,3 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
  * （`compare/` 唔會入 dist、`tools/` 喺 .vercelignore 被排除）→ 用戶喺正式網址只見到白畫面。
  * 而家做成 app 內一個正式分頁，用 CPU 光柵化出圖（唔靠 WebGL，手機都出得到）。
  */
-function CompareTab({ section, gender = 'boy', rules, lang }) {
-  const { t } = useLang();
-  const [newRules, setNewRules] = useState(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let live = true;
-    setFailed(false);
-    setNewRules(null);
-    loadNewRules(section)
-      .then((r) => live && setNewRules(r))
-      .catch(() => live && setFailed(true));
-    return () => {
-      live = false;
-    };
-  }, [section]);
-
-  return (
-    <div className="cmpanel">
-      <div className="cmpanel__head">
-        <h2 className="cmpanel__title">{t('cmp.title')}</h2>
-        <p className="cmpanel__sub">{t('cmp.sub')}</p>
-      </div>
-      <ErrorBoundary lang={lang} className="boundary boundary--full">
-        {failed ? (
-          <p className="cmpanel__msg">{t('cmp.nonew')}</p>
-        ) : newRules ? (
-          <CompareThree section={section} gender={gender} lang={lang} oldRules={rules} newRules={newRules} />
-        ) : (
-          <p className="cmpanel__msg">{t('cmp.loading')}</p>
-        )}
-      </ErrorBoundary>
-    </div>
-  );
-}

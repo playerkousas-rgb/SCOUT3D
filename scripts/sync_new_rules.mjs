@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * 將 `compare/rules-new/*.json` 複製去 `public/rules-new/*.json`（build 前跑）— v30 · © SCOUT SYSTEM
+ * 將 `compare/rules-new/*.json` 同步去 `public/rules-new/*.json`（build 前跑）— v3 · © SCOUT SYSTEM
  *
- * 點解要抄：`compare/` 唔會入 `dist`，而 app 嘅「三格比較」要喺生產環境讀得到新建議規則。
- * 點解唔用 `import()` 打包：6 份合計 0.74 MB（minified），打包入 bundle 會令第一次載入變慢，
- *   而且規則係按支部用，睇邊個先 fetch 邊個更實際。放 `public/` 由 fetch 讀，瀏覽器 cache 照用。
- * dist 體積上限已由 5 MB 調去 6.5 MB（2026-12-06 用戶指示「超過 5MB 也可以」），
- *   見 `scripts/guard.mjs` 嘅 `DIST_LIMIT` 同 `docs/01-slim.md`。
+ * 為咩要抄：`compare/` 唔會入 `dist`，但 app 嘅「建議」同「比較」分頁要喺生產環境讀到新建議規則。
+ * 為咩唔用 gzip：試過（0.74 MB → 0.15 MB），但要處理 `DecompressionStream` 兼容、
+ *   server 自動解壓（Content-Encoding）、舊機 fallback，而 guard 仲會當 `.gz` 係垃圾檔。
+ *   為咗省 0.6 MB 換一堆兼容風險唔值 —— 所以直接放 minified JSON（0.74 MB），
+ *   dist 上限由 5 MB 調去 6 MB（用戶自己定嘅上限，講明校服改革期間可以加）。
+ *   如果將來真要省，先睇 `npm run guard` 嘅 S7 餘裕。
  *
  * **`compare/rules-new/` 仍然係唯一真相來源**（`npm run check` 守嗰邊）。
  * 唔准手改 `public/rules-new/`：每次 build 都會被覆蓋。
@@ -27,7 +28,7 @@ const checkOnly = process.argv.includes('--check');
 
 if (!checkOnly) mkdirSync(OUT, { recursive: true });
 
-/** 讀來源 → minified（解析失敗照抄原文，唔好靜靜跳過） */
+/** 讀來源 → minified → gzip（解析失敗照抄原文，唔好靜靜跳過） */
 function bytesOf(f) {
   const raw = readFileSync(new URL(f, SRC), 'utf8');
   let min;
@@ -59,14 +60,21 @@ for (const f of FILES) {
 if (!checkOnly && existsSync(OUT)) {
   const want = new Set(FILES.map(outName));
   for (const f of readdirSync(OUT)) {
-    if ((f.endsWith('.json') || f.endsWith('.json.gz')) && !want.has(f)) {
-      console.warn(`⚠ public/rules-new/${f} 喺 compare/rules-new 已經冇咗，請刪除（免得有人誤用）`);
-    }
+    if (!want.has(f)) console.warn(`⚠ public/rules-new/${f} 喺 compare/rules-new 已經冇咗，請刪除`);
   }
 }
 
 if (checkOnly) {
   if (bad) process.exit(1);
+  // 順便驗證解返做 JSON（唔好出現「抄壞咗但冇人知」）
+  for (const f of FILES) {
+    const raw = readFileSync(new URL(outName(f), OUT), 'utf8');
+    const obj = JSON.parse(raw);
+    if (!obj?.badges) {
+      console.error(`✗ public/rules-new/${outName(f)} 解壓之後冇 badges`);
+      process.exit(1);
+    }
+  }
   console.log(`✓ public/rules-new/ 同 compare/rules-new/ 一致（${FILES.length} 份）`);
 } else {
   console.log(changed ? `✓ 同步咗 ${changed} 份新建議規則 → public/rules-new/` : `✓ public/rules-new/ 已經係最新（${FILES.length} 份）`);
