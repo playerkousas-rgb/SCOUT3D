@@ -1193,8 +1193,15 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
   useEffect(() => {
     if (stageMode === 'current' || activeProposalRules) return;
     let live = true;
+    // 每次切入建議／比較都容許重新嘗試；一次短暫網絡失敗唔可以令之後
+    // 已經成功載入嘅規則仍然被 proposalErr 遮住。
+    setProposalErr(false);
     loadNewRules(section)
-      .then((r) => live && setProposalRules(r))
+      .then((r) => {
+        if (!live) return;
+        setProposalErr(false);
+        setProposalRules(r);
+      })
       .catch(() => live && setProposalErr(true));
     return () => {
       live = false;
@@ -1305,7 +1312,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
             <div className="stage__pair">
               <div className="stage__cell">
                 <span className="stage__cellcap">{t('stage.oldCap')}</span>
-                <ErrorBoundary lang={lang} className="stage__msg boundary--stage">
+                <ErrorBoundary key={`compare-current-${section}-${look}`} lang={lang} className="stage__msg boundary--stage">
                   <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
                     <Scene
                       section={section}
@@ -1325,7 +1332,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 {proposalErr ? (
                   <div className="stage__msg">{t('stage.nonew')}</div>
                 ) : activeProposalRules ? (
-                  <ErrorBoundary lang={lang} className="stage__msg boundary--stage">
+                  <ErrorBoundary key={`compare-proposal-${section}-${look}`} lang={lang} className="stage__msg boundary--stage">
                     <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
                       <Scene
                         key={`new-${section}`}
@@ -1348,7 +1355,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           ) : (
             // 3D 係最容易因為驅動／WebGL 擴充而 throw 嘅部分：壞就收埋呢塊，
             // 設定面板同資料卡照用（唔會全站白屏）。
-            <ErrorBoundary lang={lang} className="stage__msg boundary--stage" onReset={() => scene.current?.view('front')}>
+            <ErrorBoundary key={`${stageMode}-${section}-${look}`} lang={lang} className="stage__msg boundary--stage" onReset={() => scene.current?.view('front')}>
               {stageMode === 'proposal' && proposalErr ? (
                 <div className="stage__msg">{t('stage.nonew')}</div>
               ) : stageMode === 'proposal' && !activeProposalRules ? (
