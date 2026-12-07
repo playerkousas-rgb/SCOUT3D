@@ -10824,17 +10824,17 @@
       },
       "size": {
         "shape": "rect",
-        "wCm": 3.2,
-        "hCm": 3.2,
+        "wCm": 5,
+        "hCm": 5,
         "measured": false,
         "ref": null,
         "page": null
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL2",
-        "layer": "diamond",
-        "rank": -2,
+        "slot": "scoutSleeveL1",
+        "layer": "r1",
+        "rank": 2,
         "side": "left",
         "measured": false,
         "exact": true
@@ -10878,7 +10878,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "intermediate",
@@ -10898,7 +10898,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "advanced",
@@ -10918,7 +10918,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         }
       ],
       "default": "none",
@@ -10961,17 +10961,17 @@
       },
       "size": {
         "shape": "rect",
-        "wCm": 3.2,
-        "hCm": 3.2,
+        "wCm": 5,
+        "hCm": 5,
         "measured": false,
         "ref": null,
         "page": null
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL2",
-        "layer": "diamond",
-        "rank": -3,
+        "slot": "scoutSleeveL1",
+        "layer": "r1",
+        "rank": 1,
         "side": "left",
         "measured": false,
         "exact": true
@@ -11015,7 +11015,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "coxswainMate",
@@ -11035,7 +11035,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "coxswain",
@@ -11055,7 +11055,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         }
       ],
       "default": "none",
@@ -11098,17 +11098,17 @@
       },
       "size": {
         "shape": "rect",
-        "wCm": 3.2,
-        "hCm": 3.2,
+        "wCm": 5,
+        "hCm": 5,
         "measured": false,
         "ref": null,
         "page": null
       },
       "anchor": {
         "part": "sleeve",
-        "slot": "scoutSleeveL2",
-        "layer": "diamond",
-        "rank": -1,
+        "slot": "scoutSleeveL1",
+        "layer": "r1",
+        "rank": 3,
         "side": "left",
         "measured": false,
         "exact": true
@@ -11152,7 +11152,7 @@
               255
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "silver",
@@ -11172,7 +11172,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         },
         {
           "id": "gold",
@@ -11192,7 +11192,7 @@
               200
             ]
           },
-          "layer": "diamond"
+          "layer": "r1"
         }
       ],
       "default": "none",
@@ -11424,13 +11424,22 @@
           "id": "r1",
           "gapCm": 0,
           "max": 3,
-          "cells": 3,
-          "cellCm": 3.4,
-          "spacingCm": 0.4
+          "honeycomb": true
         }
       ],
-      "zh": "穿著者左袖第一行（由前至後）：空、香港青年獎勵計劃、海上活動徽章（簡報 p.22）。",
-      "en": "Wearer’s left sleeve row 1, front to back: air activity, HKAYP, then sea activity badges (deck p.22).",
+      "honeycomb": {
+        "origin": "shoulder",
+        "rows": [
+          3
+        ],
+        "spacingCm": 0.1,
+        "pitch": 0.5,
+        "topFirst": true,
+        "cellCm": 5,
+        "preserveSize": true
+      },
+      "zh": "穿著者左袖第一行（由前至後）：海、空、香港青年獎勵計劃徽章（簡報 p.22）。三個位置只預留給這三枚章，並按普通專科徽章的原有尺寸顯示。",
+      "en": "Wearer’s left-sleeve first row, front to back: Sea, Air and HKAYP badges (deck p.22). These three reserved positions retain the ordinary proficiency-badge size.",
       "sources": [
         {
           "ref": "PPT",
@@ -11442,7 +11451,7 @@
       "id": "scoutSleeveL2",
       "part": "sleeve",
       "side": "left",
-      "fromShoulderCm": 1.2,
+      "fromShoulderCm": 6.4,
       "layers": [
         {
           "id": "diamond",
@@ -11465,8 +11474,8 @@
         "cellCm": 5,
         "preserveSize": true
       },
-      "zh": "穿著者左袖：海、空及香港青年獎勵計劃徽章先佔普通專科徽章格位；其後是教導、服務、技能及興趣組專科徽章。第二至五行合共最多十個，所有徽章保留原有尺寸；社區參與章依相片與這些格位重疊。其餘章按第 23 頁紅邊章帶相片的實際群組佩戴。",
-      "en": "Wearer’s left sleeve: Sea, Air and HKAYP badges take the first ordinary proficiency-honeycomb positions, followed by Instructor, Service, Pursuit and Interest badges. Rows 2–5 hold at most ten in total and preserve every badge’s documented size; the Community Involvement Badge overlaps these positions as shown in the photo. Remaining badges use the exact red-edged sash groups photographed on p.23.",
+      "zh": "穿著者左袖第二至五行：教導、服務、技能及興趣組專科章，以三、二、三、二梅花間竹排列，合共最多十枚並保留原有尺寸。放不下的已選專科章才移到紅邊章帶；章帶沿用相片可見的緊密四枚群組外觀，但來源沒有把指定徽章分類到各群組。社區參與章按相片與這些格位重疊。",
+      "en": "Wearer’s left-sleeve rows 2–5: Instructor, Service, Pursuit and Interest proficiency badges in a 3, 2, 3, 2 staggered field, ten in total at native size. Only selected overflow transfers to the red-edged sash; it keeps the photo’s compact four-badge cluster appearance without claiming unsourced category membership. The Community Involvement Badge overlaps this field as photographed.",
       "sources": [
         {
           "ref": "PPT",
@@ -11478,40 +11487,24 @@
         }
       ],
       "sash": {
-        "id": "scout-v3-source-sash",
+        "id": "scout-v3-photo-sash",
         "primary": true,
-        "max": 23,
+        "max": 16,
         "min": 12,
         "qualifyingGroup": "proficiency",
         "edge": "red",
-        "layout": "sourceGroups",
+        "layout": "photoClusters",
         "firstCm": 5.5,
-        "sourceGroups": [
-          "instructor",
-          "service",
-          "pursuit",
-          "interest",
+        "photoClusterSize": 4,
+        "photoDiamondAlongCm": 3.25,
+        "photoDiamondAcrossCm": 3.65,
+        "photoClusterGapCm": 0.25,
+        "layers": [
+          "diamond",
           "wosm",
           "citizen"
         ],
-        "sourceGroupMax": {
-          "instructor": 4,
-          "service": 4,
-          "pursuit": 4,
-          "interest": 4,
-          "wosm": 3,
-          "citizen": 4
-        },
-        "sourceDiamondAlongCm": 3.25,
-        "sourceDiamondAcrossCm": 3.65,
-        "sourceCircleAlongCm": 3.15,
-        "sourceCircleAcrossCm": 3.2,
-        "sourceGroupGapCm": 0.25,
-        "excludeIds": [
-          "airCrew",
-          "hkayp",
-          "seaBadge"
-        ]
+        "overflowOnly": true
       }
     },
     "proposalSleeveR": {
@@ -11560,33 +11553,27 @@
       "id": "scoutSleeveLCircles",
       "part": "sleeve",
       "side": "left",
-      "honeycomb": {
-        "origin": "shoulder",
-        "rows": [
-          3,
-          2,
-          3
-        ],
-        "spacingCm": 0.1,
-        "pitch": 1,
-        "topFirst": true,
-        "cellCm": 3,
-        "preserveSize": true
-      },
+      "fromShoulderCm": 13.5,
       "layers": [
         {
           "id": "wosm",
           "gapCm": 0,
-          "max": 4
+          "max": 4,
+          "cells": 4,
+          "cellCm": 3,
+          "spacingCm": 0.1
         },
         {
           "id": "citizen",
-          "gapCm": 0,
-          "max": 4
+          "gapCm": 0.1,
+          "max": 4,
+          "cells": 4,
+          "cellCm": 3,
+          "spacingCm": 0.1
         }
       ],
-      "zh": "穿著者左袖下段：相片所示的世界童軍組織／積極公民章，於 8 個獨立的下段位置按 3、2、3 排列，不與上方專章格重疊。V3 第 23 頁指定其餘已選章隨專科章帶分組佩戴。",
-      "en": "Lower wearer’s left sleeve: the WOSM and Active Citizenship badges shown in the photo occupy eight separate lower-sleeve positions in a 3, 2, 3 pattern, clear of the proficiency diamonds above. V3 p.23 sends the remaining selected badges to the same grouped proficiency sash.",
+      "zh": "穿著者左袖下段：第六行世界童軍組織推行的獎章（最多四個），第七行積極公民系列徽章（最多四個）。兩行各四個，不能改排成三行或把尚可放在左袖的圓章搬到章帶。超出所屬行上限的已選章，才隨紅邊章帶處理。",
+      "en": "Lower wearer’s left sleeve: row 6 holds up to four WOSM awards and row 7 up to four Active Citizen badges. They are two four-badge rows, never a three-row honeycomb and never moved to the sash while a sleeve position remains. Only selected overflow beyond its own row goes to the red-edged sash.",
       "sources": [
         {
           "ref": "PPT",
@@ -11597,36 +11584,23 @@
           "page": "23"
         }
       ],
-      "fromShoulderCm": 13.5,
       "sash": {
-        "id": "scout-v3-source-sash",
-        "max": 23,
+        "id": "scout-v3-photo-sash",
+        "max": 16,
         "min": 12,
         "qualifyingGroup": "proficiency",
         "edge": "red",
-        "layout": "sourceGroups",
+        "layout": "photoClusters",
         "firstCm": 5.5,
-        "sourceGroups": [
-          "instructor",
-          "service",
-          "pursuit",
-          "interest",
+        "photoClusterSize": 4,
+        "photoDiamondAlongCm": 3.25,
+        "photoDiamondAcrossCm": 3.65,
+        "photoClusterGapCm": 0.25,
+        "layers": [
           "wosm",
           "citizen"
         ],
-        "sourceGroupMax": {
-          "instructor": 4,
-          "service": 4,
-          "pursuit": 4,
-          "interest": 4,
-          "wosm": 3,
-          "citizen": 4
-        },
-        "sourceDiamondAlongCm": 3.25,
-        "sourceDiamondAcrossCm": 3.65,
-        "sourceCircleAlongCm": 3.15,
-        "sourceCircleAcrossCm": 3.2,
-        "sourceGroupGapCm": 0.25
+        "overflowOnly": true
       }
     }
   },
@@ -11662,8 +11636,8 @@
       {
         "id": "r1",
         "max": 3,
-        "zh": "第一行：海、空及香港青年獎勵計劃徽章（按圖左至右為海、空、香港青年獎勵計劃）",
-        "en": "Row 1: Sea, Air and HKAYP badges (left to right in the source: Sea, Air, HKAYP)",
+        "zh": "第一行：海、空及香港青年獎勵計劃徽章（按圖左至右為海、空、香港青年獎勵計劃；三個保留的普通專科章位）",
+        "en": "Row 1: Sea, Air and HKAYP badges (Sea, Air, HKAYP left to right in the source; three reserved ordinary-proficiency positions)",
         "pages": [
           22
         ]
@@ -11697,8 +11671,8 @@
       },
       {
         "id": "sash",
-        "zh": "放唔落嘅專章放專章帶",
-        "en": "Proficiency badges that do not fit go on the sash",
+        "zh": "左袖放不下的已選專科／圓章才放紅邊專章帶",
+        "en": "Only selected proficiency or round-badge overflow from the left sleeve goes on the red-edged sash",
         "pages": [
           23
         ]
@@ -11747,15 +11721,16 @@
       }
     ],
     "sash": {
-      "max": 23
+      "max": 16,
+      "photoClusters": 4
     },
     "overflowNote": {
-      "zh": "所有章均按資料列明的原有尺寸顯示：左袖或紅邊章帶不足以承載時，畫面會保留超出位置而不會縮章。紅邊章帶相片的群組為 4／4／4／4／3／4。",
-      "en": "Every badge stays at its documented size. When the sleeve or red-edged sash lacks physical room, the preview leaves the true overflow visible instead of shrinking the badge. The photographed sash groups are 4/4/4/4/3/4."
+      "zh": "所有章均按原有尺寸顯示。海、空及香港青年獎勵計劃佔第一行三個保留的專科章位；世界童軍組織及積極公民章各佔一行四個位置。紅邊章帶只接收已選而未能留在左袖的徽章，並保留相片所示的緊密群組外觀，不會虛構其分類。",
+      "en": "Every badge stays at its documented size. Sea, Air and HKAYP occupy the three reserved first-row proficiency positions; WOSM and Active Citizen badges each occupy one four-badge row. The red-edged sash receives only selected left-sleeve overflow and keeps the photo’s compact cluster appearance without inventing category membership."
     },
     "note": {
-      "zh": "第 22 頁只規定七行及數量，沒有 cm 尺寸。模型沿用資料列明的 5 cm 專科菱形、3.2 cm 海／空／香港青年獎勵計劃章和 3 cm 世界／積極公民圓章；因此全開時超出 14 吋領袖面的部分會如實顯示，並不縮小。",
-      "en": "Page 22 specifies seven rows and counts, not centimetre dimensions. The model retains the documented 5 cm proficiency diamonds, 3.2 cm Sea/Air/HKAYP badges and 3 cm WOSM/Active Citizen circles; any full-selection overflow beyond a 14-inch-collar sleeve is shown faithfully rather than scaled down."
+      "zh": "第 22 頁規定七行和數量，沒有 cm 尺寸。模型按已確認資料以 5 cm 顯示普通專科章及海／空／香港青年獎勵計劃章、以 3 cm 顯示世界／積極公民圓章；若原尺寸超出 14 吋領袖面的物理範圍，畫面會如實顯示而不縮小。",
+      "en": "Page 22 specifies seven rows and counts, not centimetres. The model uses the confirmed 5 cm ordinary proficiency and Sea/Air/HKAYP badge size and 3 cm WOSM/Active Citizen round-badge size; any physical overflow beyond a 14-inch-collar sleeve remains visible rather than being scaled down."
     },
     "missing": []
   }
