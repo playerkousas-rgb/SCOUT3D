@@ -31,10 +31,12 @@ const MAX_DIST = 3.9;
 export const HEIGHT_MIN = 0.1;
 export const heightMax = (lift) => 1.35 + lift;
 
-const Rig = forwardRef(function Rig({ lift: liftProp = 0, zoom: zoomProp = 1, onHeight }, ref) {
+const Rig = forwardRef(function Rig({ lift: liftProp = 0, zoom: zoomProp = 1, onHeight, onCameraChange }, ref) {
   const controls = useRef();
   const goal = useRef(null);
   const lastH = useRef(null);
+  // 比較模式由另一個 Canvas 套入鏡頭位置時，唔可以反向再觸發一次同步。
+  const suppressCameraChange = useRef(false);
   const { camera } = useThree();
 
   useImperativeHandle(ref, () => ({
@@ -55,6 +57,22 @@ const Rig = forwardRef(function Rig({ lift: liftProp = 0, zoom: zoomProp = 1, on
       c.target.y += dy;
       camera.position.y += dy;
       c.update();
+    },
+    /** 比較模式：把另一邊 Canvas 的相機位置、望住點一併套入。 */
+    setCamera(snapshot) {
+      const c = controls.current;
+      if (!c || !Array.isArray(snapshot?.position) || !Array.isArray(snapshot?.target)) return false;
+      if (snapshot.position.length !== 3 || snapshot.target.length !== 3) return false;
+      goal.current = null;
+      suppressCameraChange.current = true;
+      camera.position.fromArray(snapshot.position);
+      c.target.fromArray(snapshot.target);
+      c.update();
+      // OrbitControls 的 change event 係同步派發；保護只需留到呢個 call 完。
+      queueMicrotask(() => {
+        suppressCameraChange.current = false;
+      });
+      return true;
     },
     focus(point, normal) {
       const target = point.clone();
@@ -105,11 +123,14 @@ const Rig = forwardRef(function Rig({ lift: liftProp = 0, zoom: zoomProp = 1, on
       panSpeed={0.6}
       zoomToCursor
       onChange={() => {
-        const y = controls.current?.target.y;
+        const c = controls.current;
+        const y = c?.target.y;
         if (y != null && Math.abs(y - (lastH.current ?? -9)) > 0.005) {
           lastH.current = y;
           onHeight?.(y);
         }
+        if (!c || suppressCameraChange.current) return;
+        onCameraChange?.({ position: camera.position.toArray(), target: c.target.toArray() });
       }}
       onStart={() => {
         goal.current = null;
@@ -195,7 +216,7 @@ function StudioLights() {
   );
 }
 
-const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight }, ref) {
+const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look = DEFAULT_LOOK, outfit, badges, picks, selected, onSelect, onReady, onHeight, onCameraChange }, ref) {
   const rig = useRef();
   const lift = LIFT[section] ?? 0;
   const zoom = ZOOM[section] ?? 1;
@@ -230,6 +251,7 @@ const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look =
     },
     canvas: () => glRef.current?.domElement ?? null,
     setHeight: (y) => rig.current?.setHeight(y),
+    setCamera: (snapshot) => rig.current?.setCamera(snapshot),
     heightRange: () => [HEIGHT_MIN, heightMax(lift)],
     /** 公仔 group（GLB／STL 匯出用；唔包燈、地影） */
     figure: () => figure.current ?? null,
@@ -305,7 +327,7 @@ const Scene = forwardRef(function Scene({ section = 'grasshopper', rules, look =
         ) : (
           <ContactShadows position={[0, 0.001, 0]} scale={1.8} blur={2.6} opacity={0.4} far={0.5} />
         )}
-        <Rig ref={rig} lift={lift} zoom={zoom} onHeight={onHeight} />
+        <Rig ref={rig} lift={lift} zoom={zoom} onHeight={onHeight} onCameraChange={onCameraChange} />
         <Grab into={getState} />
       </Canvas>
       <Loading />

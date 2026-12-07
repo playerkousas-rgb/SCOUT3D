@@ -68,6 +68,23 @@ test('1 號原本 Scene 保持原 state；所有舞台 Scene 都傳完整 props�
   assert.ok(current, '「現在」必須保留原來 1 號 rules／badges state 路徑');
 });
 
+test('比較鏡頭：任一邊轉動、縮放或平移都同步到另一邊，且不會回送成循環', () => {
+  const app = rd('src/App.jsx');
+  const scene = rd('src/three/Scene.jsx');
+  assert.match(app, /const compareCurrentScene = useRef\(\)/, '比較左邊需要獨立 Scene ref');
+  assert.match(app, /const compareProposalScene = useRef\(\)/, '比較右邊需要獨立 Scene ref');
+  assert.match(app, /ref=\{compareCurrentScene\}/, '現在版 Scene 要掛比較 ref');
+  assert.match(app, /ref=\{compareProposalScene\}/, '建議版 Scene 要掛比較 ref');
+  assert.match(app, /onCameraChange=\{onCompareCurrentCamera\}/, '現在版鏡頭變動必須送到建議版');
+  assert.match(app, /onCameraChange=\{onCompareProposalCamera\}/, '建議版鏡頭變動必須送到現在版');
+  assert.match(app, /compareProposalScene\.current\?\.setCamera\(snapshot\)/, '現在版需實際更新建議版鏡頭');
+  assert.match(app, /compareCurrentScene\.current\?\.setCamera\(snapshot\)/, '建議版需實際更新現在版鏡頭');
+  assert.match(scene, /setCamera\(snapshot\)/, 'Scene 必須提供套用同步鏡頭的 API');
+  assert.match(scene, /position: camera\.position\.toArray\(\), target: c\.target\.toArray\(\)/, '同步必須包含旋轉／縮放位置和望住點（平移）');
+  assert.match(scene, /suppressCameraChange/, '程式套用同步鏡頭時要抑制反向 event，避免無限循環');
+  assert.match(app, /hint\.dragCompare/, '比較模式必須提示使用者鏡頭會同步');
+});
+
 test('右欄：建議只控制 2 號；比較同步控制比較用 1 號與 2 號，不污染現在 1 號', () => {
   const app = rd('src/App.jsx');
   const proposalSetter = app.match(/const setProposalBadges = useCallback\(([\s\S]*?\n {2}\);\n\n {2}\/\/ 比較時)/)?.[1] ?? '';

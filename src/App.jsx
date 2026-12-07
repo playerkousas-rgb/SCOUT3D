@@ -1205,6 +1205,11 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     return gate ? gate.getAppStoreUrl('scout3d') : '';
   }, []);
   const scene = useRef();
+  // 比較畫面兩個 Canvas 各有自己的 imperative Scene API；鏡頭變動會即時複製到另一邊。
+  const compareCurrentScene = useRef();
+  const compareProposalScene = useRef();
+  const onCompareCurrentCamera = useCallback((snapshot) => compareProposalScene.current?.setCamera(snapshot), []);
+  const onCompareProposalCamera = useCallback((snapshot) => compareCurrentScene.current?.setCamera(snapshot), []);
   const heightBar = useRef();
   const onHeight = useCallback((y) => heightBar.current?.set(y), []);
   const [exportOpen, setExportOpen] = useState(false);
@@ -1370,13 +1375,14 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           {!webgl ? (
             <div className="stage__msg">{t('nowebgl')}</div>
           ) : stageMode === 'compare' ? (
-            /* 比較：左現有、右建議（兩個獨立 Canvas，各自可拖動轉角度） */
+            /* 比較：左現有、右建議；任何一邊的旋轉／縮放／平移都同步到另一個 Canvas。 */
             <div className="stage__pair">
               <div className="stage__cell">
                 <span className="stage__cellcap">{t('stage.oldCap')}</span>
                 <ErrorBoundary key={`compare-current-${section}-${look}`} lang={lang} className="stage__msg boundary--stage">
                   <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
                     <Scene
+                      ref={compareCurrentScene}
                       section={section}
                       rules={RULES}
                       look={look}
@@ -1385,6 +1391,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                       picks={artPicks}
                       selected={selected}
                       onSelect={onSceneSelect}
+                      onCameraChange={onCompareCurrentCamera}
                     />
                   </Suspense>
                 </ErrorBoundary>
@@ -1398,6 +1405,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                     <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
                       <Scene
                         key={`new-${section}`}
+                        ref={compareProposalScene}
                         section={section}
                         rules={activeProposalRules}
                         look={look}
@@ -1406,6 +1414,7 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                         picks={artPicks}
                         selected={selected}
                         onSelect={onSceneSelect}
+                        onCameraChange={onCompareProposalCamera}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1458,8 +1467,8 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
               )}
             </ErrorBoundary>
           )}
-          <p className="hint hint--mouse">{t('hint.drag')}</p>
-          <p className="hint hint--touch">{t('hint.touch')}</p>
+          <p className="hint hint--mouse">{t(stageMode === 'compare' ? 'hint.dragCompare' : 'hint.drag')}</p>
+          <p className="hint hint--touch">{t(stageMode === 'compare' ? 'hint.touchCompare' : 'hint.touch')}</p>
           {webgl && stageMode !== 'compare' && <HeightBar ref={heightBar} scene={scene} />}
           {webgl && stageMode !== 'compare' && exportOpen && <ExportPanel scene={scene} variantTag={variantTag} onClose={() => setExportOpen(false)} toast={setToast} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} />}
           {webgl && stageMode !== 'compare' && (

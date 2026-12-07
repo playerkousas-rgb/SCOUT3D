@@ -116,7 +116,8 @@ test('手機：3D 區上下掃可以捲頁；打橫時面板喺右邊；觸控�
   assert.match(css, /@media \(min-width: 600px\) and \(max-width: 1023px\) and \(max-height: 560px\) and \(orientation: landscape\)/);
   assert.match(css, /@media \(pointer: coarse\)/);
   const app = uiSource();
-  assert.match(app, /className="hint hint--touch">\{t\('hint\.touch'\)\}/);
+  assert.match(app, /className="hint hint--touch">\{t\(stageMode === 'compare' \? 'hint\.touchCompare' : 'hint\.touch'\)\}/);
   const i18n = src('src/i18n.jsx');
   assert.equal((i18n.match(/'hint\.touch'/g) || []).length, 2);
+  assert.equal((i18n.match(/'hint\.touchCompare'/g) || []).length, 2);
 });
