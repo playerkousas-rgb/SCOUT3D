@@ -2,13 +2,13 @@
 import { Suspense, forwardRef, lazy, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { useLang, LangToggle, bi, pick } from './i18n.jsx';
 import { loadRules, SECTIONS, SECTION_IDS, SECTION_NAMES, DEFAULT_SECTION, DISTRICTS, PATROLS, RULE_ERRORS, badgeById } from './data/rules.js';
+import { loadNewRules } from './data/newRules.js';
 import { shownReason, ribbonsOn, profOverflow, sashActive } from './three/badgeLayout.js';
 import { resolveArt, meritYearOk, findDistrict, findPatrol, ranksFor, fixRank, rankRowOf, messCapOf, troopNumber, ordinalSuffix } from './lib/picks.js';
 import { leaderUniform, isDress, isSenior } from './three/body.js';
 import { APP_VERSION } from './version.js';
 import { isProgressAward } from './lib/progressAwards.js';
 import ErrorBoundary from './ui/ErrorBoundary.jsx';
-import CompareTab from './ui/CompareTab.jsx';
 
 import { safeGet, safeSet } from './lib/safeStorage.js';
 import ExportPanel from './ExportPanel.jsx';
@@ -1085,6 +1085,25 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     onSection(id);
   };
   const [tab, setTab] = useState('badges');
+  /**
+   * 舞台模式（用戶 2026-12-06）：
+   *   current  現在 —— 原本單個 3D，完全唔變（預設）
+   *   proposal 建議 —— 同一個 3D，換成新建議制服規則
+   *   compare  比較 —— 舞台變左右兩個 3D 並排（左現有、右建議）
+   *
+   * 呢個切換掣放喺**舞台頂部正中間**（唔係側欄）：
+   * 用戶原話「1開進APP 正中間上方的白色位置就是3個分頁」。
+   */
+  const [stageMode, setStageMode] = useState('current');
+  const [proposalRules, setProposalRules] = useState(null);
+  const [proposalErr, setProposalErr] = useState(false);
+  // 轉支部嗰一瞬間，舊支部嘅 async 結果唔可以餵畀新支部個 3D。
+  const activeProposalRules = proposalRules?.section?.id === section ? proposalRules : null;
+  // 新規則同現行規則各有自己嘅預設佩章；唔傳 {}，否則所有章都會被 visible() 隱藏。
+  const proposalBadges = useMemo(
+    () => (activeProposalRules ? badgeDefaultsFor(section, activeProposalRules) : {}),
+    [section, activeProposalRules],
+  );
   const [toast, setToast] = useState('');
   const [busy, setBusy] = useState(false);
   const webgl = useMemo(hasWebGL, []);
@@ -1135,10 +1154,27 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     }
   };
 
+  // 新建議規則：只有切到「建議」或「比較」才載（唔會拖慢首屏）
+  useEffect(() => {
+    if (stageMode === 'current' || activeProposalRules) return;
+    let live = true;
+    loadNewRules(section)
+      .then((r) => live && setProposalRules(r))
+      .catch(() => live && setProposalErr(true));
+    return () => {
+      live = false;
+    };
+  }, [stageMode, section, activeProposalRules]);
+
+  // 轉支部：清走舊嘅新建議規則（每個支部唔同）
+  useEffect(() => {
+    setProposalRules(null);
+    setProposalErr(false);
+  }, [section]);
+
   const tabs = [
     ['outfit', t('tab.outfit')],
     ['badges', t('tab.badges')],
-    ['compare', t('tab.compare')],
     ['rules', t('tab.rules')],
     ['sources', t('tab.sources')],
   ];
@@ -1194,22 +1230,105 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
 
       <main className="main">
         <section className="stage" aria-label={t('app.title')}>
-          {webgl ? (
+          {/* 舞台模式：現在 / 建議 / 比較（用戶要求放喺舞台頂部正中間） */}
+          <div className="stage__modes" role="tablist" aria-label={t('stage.mode')}>
+            {[
+              ['current', t('stage.current')],
+              ['proposal', t('stage.proposal')],
+              ['compare', t('stage.compare')],
+            ].map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={stageMode === id}
+                className={`stage__mode${stageMode === id ? ' is-on' : ''}`}
+                onClick={() => setStageMode(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {!webgl ? (
+            <div className="stage__msg">{t('nowebgl')}</div>
+          ) : stageMode === 'compare' ? (
+            /* 比較：左現有、右建議（兩個獨立 Canvas，各自可拖動轉角度） */
+            <div className="stage__pair">
+              <div className="stage__cell">
+                <span className="stage__cellcap">{t('stage.oldCap')}</span>
+                <ErrorBoundary lang={lang} className="stage__msg boundary--stage">
+                  <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
+                    <Scene
+                      section={section}
+                      rules={RULES}
+                      look={look}
+                      outfit={outfit}
+                      badges={badges}
+                      picks={artPicks}
+                      selected={selected}
+                      onSelect={onSceneSelect}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              </div>
+              <div className="stage__cell">
+                <span className="stage__cellcap">{t('stage.newCap')}</span>
+                {proposalErr ? (
+                  <div className="stage__msg">{t('stage.nonew')}</div>
+                ) : activeProposalRules ? (
+                  <ErrorBoundary lang={lang} className="stage__msg boundary--stage">
+                    <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
+                      <Scene
+                        key={`new-${section}`}
+                        section={section}
+                        rules={activeProposalRules}
+                        look={look}
+                        outfit={outfit}
+                        badges={proposalBadges}
+                        picks={artPicks}
+                        selected={selected}
+                        onSelect={onSceneSelect}
+                      />
+                    </Suspense>
+                  </ErrorBoundary>
+                ) : (
+                  <div className="stage__msg">{t('loading')}</div>
+                )}
+              </div>
+            </div>
+          ) : (
             // 3D 係最容易因為驅動／WebGL 擴充而 throw 嘅部分：壞就收埋呢塊，
             // 設定面板同資料卡照用（唔會全站白屏）。
             <ErrorBoundary lang={lang} className="stage__msg boundary--stage" onReset={() => scene.current?.view('front')}>
-              <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
-                <Scene ref={scene} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} selected={selected} onSelect={onSceneSelect} onHeight={onHeight} />
-              </Suspense>
+              {stageMode === 'proposal' && proposalErr ? (
+                <div className="stage__msg">{t('stage.nonew')}</div>
+              ) : stageMode === 'proposal' && !activeProposalRules ? (
+                <div className="stage__msg">{t('loading')}</div>
+              ) : (
+                <Suspense fallback={<div className="stage__msg">{t('loading')}</div>}>
+                  <Scene
+                    key={`${stageMode}-${section}`}
+                    ref={scene}
+                    section={section}
+                    rules={stageMode === 'proposal' ? activeProposalRules : RULES}
+                    look={look}
+                    outfit={outfit}
+                    badges={stageMode === 'proposal' ? proposalBadges : badges}
+                    picks={artPicks}
+                    selected={selected}
+                    onSelect={onSceneSelect}
+                    onHeight={onHeight}
+                  />
+                </Suspense>
+              )}
             </ErrorBoundary>
-          ) : (
-            <div className="stage__msg">{t('nowebgl')}</div>
           )}
           <p className="hint hint--mouse">{t('hint.drag')}</p>
           <p className="hint hint--touch">{t('hint.touch')}</p>
-          {webgl && <HeightBar ref={heightBar} scene={scene} />}
-          {webgl && exportOpen && <ExportPanel scene={scene} variantTag={variantTag} onClose={() => setExportOpen(false)} toast={setToast} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} />}
-          {webgl && (
+          {webgl && stageMode !== 'compare' && <HeightBar ref={heightBar} scene={scene} />}
+          {webgl && stageMode !== 'compare' && exportOpen && <ExportPanel scene={scene} variantTag={variantTag} onClose={() => setExportOpen(false)} toast={setToast} section={section} rules={RULES} look={look} outfit={outfit} badges={badges} picks={artPicks} />}
+          {webgl && stageMode !== 'compare' && (
             <div className="views" role="toolbar" aria-label={t('view.group')}>
               {['front', 'back', 'left', 'right'].map((v) => (
                 <button key={v} type="button" className="chipbtn" onClick={() => scene.current?.view(v)}>
@@ -1308,9 +1427,6 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
                 <RulesTab section={section} rules={RULES} variant={outfit.variant} outfit={outfit} badges={badges} picks={artPicks} />
               </>
             )}
-            {tab === 'compare' && (
-              <CompareTab section={section} rules={RULES} lang={lang} />
-            )}
             {tab === 'sources' && <SourcesTab />}
           </div>
         </aside>
@@ -1329,11 +1445,6 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
           {lang === 'en' ? ' · ' : '・'}
           {t('lr.note')}
         </p>
-        <p className="foot__meta">
-          <a className="foot__link" href="/compare/index.html">
-            {t('foot.compare')} →
-          </a>
-        </p>
         <p className="foot__copy">{t('footer.copy')}</p>
       </footer>
 
@@ -1345,12 +1456,3 @@ export function AppBody({ section, onSection, rules: RULES, pending = false }) {
     </div>
   );
 }
-
-/* ---------- 比較分頁：現有 · 新建議 · 比較（v30） ---------- */
-/**
- * 用戶 2026-12-06：「我就係要比較新建議同現有既分別」「直接出三格 現有 新建議 比較，好似D人買IPHONE甘」
- *
- * 之前個比對頁係 `compare/index.html`（dev-only 靜態頁），Vercel 生產環境根本冇嗰個目錄
- * （`compare/` 唔會入 dist、`tools/` 喺 .vercelignore 被排除）→ 用戶喺正式網址只見到白畫面。
- * 而家做成 app 內一個正式分頁，用 CPU 光柵化出圖（唔靠 WebGL，手機都出得到）。
- */
