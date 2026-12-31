@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { smoothBox, partShape, surfaceOf, snapToSurface, profileAt, SLEEVE_PROFILE, SLEEVE_RC_K, SLEEVE_CAP_POP, sleeveCapWeight } from '../src/three/look.js';
+import { smoothBox, partShape, surfaceOf, snapToSurface, profileAt, SLEEVE_PROFILE, SLEEVE_RC_K, SLEEVE_CAP_POP, SLEEVE_GROW_POP, sleeveCapWeight } from '../src/three/look.js';
 import { sculptBox, sculptSurface, profilePart } from '../src/three/sculpt.js';
 import { BODIES } from '../src/three/body.js';
 
@@ -56,32 +56,46 @@ test('smoothBox 衫袖（空筒）：筒口開、手臂穿出位、筒壁存在�
   assert.ok(cuffHalf > shoulderHalf + 0.05, `袖口 ${cuffHalf.toFixed(2)} 應闊過膊頭 ${shoulderHalf.toFixed(2)}`);
 });
 
-test('袖頂向內移（capShift）：頂部筒中心移向內、袖口唔移；snap 跟移位（唔浮起）', () => {
+test('袖頂向內生長（ADR-0037）：內側伸長、外側唔變、前幅深度唔變；snap 同幾何吻合', () => {
   const [w, h, d] = sizeOf(SCOUT);
-  const CAP = -1.2; // 左袖向內（−x）
-  const g = smoothBox(w, h, d, { ...partShape('sleeve', w, h, d), capShift: CAP });
+  const GROW = 3.0;
+  const DIR = -1; // 內側係 −x（模擬一邊袖）
+  const g = smoothBox(w, h, d, { ...partShape('sleeve', w, h, d), growInner: GROW, growDir: DIR });
+  assert.ok(Math.abs(g.userData.growInner - GROW) < 1e-9);
   const V = vertsOf(g);
-  const topVerts = V.filter(([, y]) => y > h / 2 - 0.6);
-  assert.ok(Math.max(...topVerts.map(([x]) => x)) < w / 2 - 2.0, '近頂部嘅外邊已移向內');
+  // 膊頭收圓起點一帶（tt≈0.15）：內側邊界伸出全闊以外（包入上身輪廓填罅），外側邊界保留喺全闊
+  const reT = 0.32 * Math.min(w, d);
+  const topVerts = V.filter(([, y]) => y > h / 2 - reT - 0.8);
+  const topMin = Math.min(...topVerts.map(([x]) => x));
+  const topMax = Math.max(...topVerts.map(([x]) => x));
+  assert.ok(topMin < -w / 2 - 1.5, `頂部內側應伸出（min x ${topMin.toFixed(2)} < ${(-w / 2 - 1.5).toFixed(2)}）`);
+  assert.ok(topMax > w / 2 * 0.9, `頂部外側保留全闊（max x ${topMax.toFixed(2)}）`);
+  // 袖口（tt 高）：生長權重 = 0，兩邊維持置中全闊
   const cuffVerts = V.filter(([, y]) => Math.abs(y + h / 2) < 0.05);
   const cmax = Math.max(...cuffVerts.map(([x]) => x));
   const cmin = Math.min(...cuffVerts.map(([x]) => x));
   assert.ok(Math.abs(cmax + cmin) < 0.05 && Math.abs(cmax - w / 2) < 0.05, '袖口維持置中全闊');
-  // snap：近膊點跟移位入，同時保留離表面嘅 eps
-  const S0 = surfaceOf('sleeve', [w, h, d], [0, 0, 0]);
+  // snap：用幾何表面點（+eps 向外）做輸入，snapped 點應貼返生長後表面（唔浮起、唔沉入）
   const S = surfaceOf('sleeve', [w, h, d], [0, 0, 0]);
-  S.capShift = CAP;
-  S.capPop = SLEEVE_CAP_POP;
+  S.growInner = GROW;
+  S.growDir = DIR;
+  S.growPop = SLEEVE_GROW_POP;
   const eps = 0.12;
   const tt = 0.15;
   const y = h / 2 - tt * h;
-  const q0 = snapToSurface([w / 2 + eps, y, 0], S0);
-  const q = snapToSurface([w / 2 + eps, y, 0], S);
-  const expected0 = (w / 2) * profileAt(SLEEVE_PROFILE, tt) + eps;
-  assert.ok(Math.abs(q0[0] - expected0) < 0.06, `冇移位時 snap x ${q0[0].toFixed(2)} ≈ ${expected0.toFixed(2)}`);
-  const expected = expected0 + CAP * sleeveCapWeight(tt);
-  assert.ok(Math.abs(q[0] - expected) < 0.06, `跟移位 snap x ${q[0].toFixed(2)} ≈ ${expected.toFixed(2)}（唔會浮起）`);
-  // 袖口行（tt=0.92）：超出移位範圍，snap 返全闊表面
+  const aT = (w / 2) * profileAt(SLEEVE_PROFILE, tt);
+  const bT = (d / 2) * profileAt(SLEEVE_PROFILE, tt);
+  const gw = GROW * sleeveCapWeight(tt, SLEEVE_GROW_POP);
+  // 內側弧面（z=0）：表面 x = −(aT + gw)
+  const qi = snapToSurface([-(aT + gw) - eps, y, 0], S);
+  assert.ok(Math.abs(qi[0] - (-(aT + gw) - eps)) < 0.15, `內側 snap x ${qi[0].toFixed(2)} ≈ ${(-(aT + gw) - eps).toFixed(2)}（跟生長表面）`);
+  // 外側弧面（z=0）：生長唔郁外側，表面 x = +aT
+  const qo = snapToSurface([aT + eps, y, 0], S);
+  assert.ok(Math.abs(qo[0] - (aT + eps)) < 0.15, `外側 snap x ${qo[0].toFixed(2)} ≈ ${(aT + eps).toFixed(2)}（外側唔變）`);
+  // 前幅（x=0）：深度唔受生長影響（輸入用方塊座標 b0+eps，snap 推返縮放後表面外 eps）
+  const qf = snapToSurface([0, y, d / 2 + eps], S);
+  assert.ok(Math.abs(qf[2] - (bT + eps)) < 0.15, `前幅 snap z ${qf[2].toFixed(2)} ≈ ${(bT + eps).toFixed(2)}（深度唔放大）`);
+  // 袖口行（tt=0.92）：超出影響範圍，snap 返全闊表面
   const qc = snapToSurface([w / 2 + eps, h / 2 - 0.92 * h, 0], S);
   const expectedCuff = (w / 2) * profileAt(SLEEVE_PROFILE, 0.92) + eps;
   assert.ok(Math.abs(qc[0] - expectedCuff) < 0.06, `袖口 snap x ${qc[0].toFixed(2)} ≈ ${expectedCuff.toFixed(2)}`);
@@ -99,14 +113,16 @@ test('全部支部衫袖尺寸：smoothBox（空筒）＋snap 冇 NaN、唔爆�
       const B = set[g];
       if (!B) continue;
       for (const len of [B.sleeve.len, B.sleeve.len + 16]) { // 短袖＋長袖
-        const geo = smoothBox(B.sleeve.w, len, B.sleeve.d, { ...partShape('sleeve', B.sleeve.w, len, B.sleeve.d) });
+        const grow = B.sleeve.w * 0.3; // 同 Blocky 流線模式一樣：幾何＋snap 用同一生長量
+        const geo = smoothBox(B.sleeve.w, len, B.sleeve.d, { ...partShape('sleeve', B.sleeve.w, len, B.sleeve.d), growInner: grow, growDir: -1 });
         geo.computeBoundingBox();
         const bb = geo.boundingBox;
         assert.ok(Number.isFinite(bb.max.x + bb.max.z), `${sec}/${g} 有 NaN`);
-        assert.ok(bb.max.x <= B.sleeve.w / 2 + 1e-6 && bb.max.z <= B.sleeve.d / 2 + 1e-6, `${sec}/${g} len${len} 爆框`);
+        assert.ok(bb.max.x <= B.sleeve.w / 2 + 1e-6 && bb.max.z <= B.sleeve.d / 2 + 1e-6, `${sec}/${g} len${len} 爆框（內側向入伸除外側唔爆）`);
         const S = surfaceOf('sleeve', [B.sleeve.w, len, B.sleeve.d], [0, 0, 0]);
-        S.capShift = -(B.upperArm.w / 2 + 0.3) * 0.28;
-        S.capPop = SLEEVE_CAP_POP;
+        S.growInner = grow;
+        S.growDir = -1;
+        S.growPop = SLEEVE_GROW_POP;
         const q = snapToSurface([B.sleeve.w / 2 + 0.12, len * 0.3, 0], S);
         assert.ok(q.every(Number.isFinite), `${sec}/${g} snap 有 NaN`);
       }
@@ -146,12 +162,19 @@ test('「人物」sculpt 衫袖空筒：筒口開、頂部向內移、共用輪�
   assert.ok(Math.abs(q2[0] - expectedTop) < 0.12, `近頂 snap x ${q2[0].toFixed(2)} ≈ 移位表面 ${expectedTop.toFixed(2)}`);
 });
 
-test('接線：Blocky 兩邊袖各自 capShift（幾何＋表面同數）、黑布跟 profile、badgeLayout 唔理外觀', () => {
+test('接線：Blocky 流線袖兩邊各自 growInner（幾何＋表面同數）＋人物模式 capShift、黑布跟 profile、badgeLayout 唔理外觀', () => {
   const b = src('src/three/Blocky.jsx');
   assert.match(b, /capShift=\{capShift\}/);
+  assert.match(b, /growInner=\{growInner\}/);
+  assert.match(b, /surf\.growInner = grow/);
+  assert.match(b, /surf\.growDir = -ss/);
+  assert.match(b, /surf\.growPop = SLEEVE_GROW_POP/);
   assert.match(b, /surf\.capShift = -ss \* capIn \* SLEEVE_CAP_K/);
   assert.match(b, /surf=\{sleeveSurfs\[side\]\}/);
   assert.match(b, /tube: true, capShift/);
+  assert.match(b, /effPart === 'sleeve' \? \{ growInner, growDir, growZ \}/);
+  assert.match(b, /surf\.growZ = Math\.max\(0, \(B\.torso\.d - B\.sleeve\.d\) \/ 2 \+ SLEEVE_GROW_Z_OVER\)/);
+  assert.match(b, /growZ=\{growZ\}/);
   const badges = src('src/three/Badges.jsx');
   assert.match(badges, /smoothBox\(w, p\.h, d/);
   assert.match(badges, /SLEEVE_PROFILE/);

@@ -9,7 +9,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import * as THREE from 'three';
 import { render, encodePNG } from './proto_body.mjs';
-import { smoothBox, partShape, surfaceOf, bendGeometry, SLEEVE_CAP_K, SLEEVE_CAP_POP } from '../src/three/look.js';
+import { smoothBox, partShape, surfaceOf, bendGeometry, SLEEVE_CAP_K, SLEEVE_CAP_POP, SLEEVE_GROW_K, SLEEVE_GROW_POP, SLEEVE_GROW_Z_OVER } from '../src/three/look.js';
 import { sculptBox } from '../src/three/sculpt.js'; // 順手註冊 sculptSurface 工廠
 import { layout } from '../src/three/body.js';
 import { sleevePose } from '../src/three/badgeLayout.js';
@@ -38,9 +38,9 @@ function tris(geo, colour, offset = [0, 0, 0]) {
   return out;
 }
 
-function boxGeo(look, part, [w, h, d], capShift = 0) {
+function boxGeo(look, part, [w, h, d], capShift = 0, grow = null) {
   if (look === 'figure') return sculptBox(w, h, d, { part, ...(part === 'sleeve' ? { tube: true, capShift } : {}) });
-  return smoothBox(w, h, d, { ...partShape(part, w, h, d), ...(part === 'sleeve' ? { capShift } : {}) });
+  return smoothBox(w, h, d, { ...partShape(part, w, h, d), ...(part === 'sleeve' && grow ? { growInner: grow.v, growDir: grow.dir, growZ: grow.z } : {}) });
 }
 
 /** 砌一副「上半身＋兩袖＋手臂＋左袖色片章」嘅三角陣列（cm，世界座標） */
@@ -56,9 +56,10 @@ function buildScene(look) {
   const seam = top - L.shoulderY; // 肩膊縫線（手臂座標，臂支點起計）
   for (const s of [1, -1]) {
     const ax = s * L.armX;
-    const capShift = -s * (L.armX - B.torso.w / 2) * SLEEVE_CAP_K; // 同 Blocky Arm 一樣
-    // 衫袖：頂貼膊頭線（top），中心喺 top − len/2；空筒＋袖頂向內移（ADR-0036）
-    out.push(...tris(boxGeo(look, 'sleeve', [B.sleeve.w, B.sleeve.len, B.sleeve.d], capShift), SHIRT, [ax, top - B.sleeve.len / 2, 0]));
+    const capShift = -s * (L.armX - B.torso.w / 2) * SLEEVE_CAP_K; // 同 Blocky Arm 一樣（人物模式）
+    const grow = { v: (L.armX - B.torso.w / 2) * SLEEVE_GROW_K, dir: -s, z: Math.max(0, (B.torso.d - B.sleeve.d) / 2 + SLEEVE_GROW_Z_OVER) }; // 流線模式：袖頂向內生長＋前後包覆（ADR-0037）
+    // 衫袖：頂貼膊頭線（top），中心喺 top − len/2；空筒＋袖頂連膊頭（人物 capShift／流線生長）
+    out.push(...tris(boxGeo(look, 'sleeve', [B.sleeve.w, B.sleeve.len, B.sleeve.d], capShift, grow), SHIRT, [ax, top - B.sleeve.len / 2, 0]));
     // 上臂（袖入面，露出袖口以下一截）＋前臂＋手
     out.push(...tris(boxGeo(look, 'limb', [B.upperArm.w, B.upperArm.h, B.upperArm.d]), SKIN, [ax, L.shoulderY - B.upperArm.h / 2, 0]));
     out.push(...tris(boxGeo(look, 'limb', [B.lowerArm.w, B.lowerArm.h, B.lowerArm.d]), SKIN, [ax, L.elbowY - B.lowerArm.h / 2, 0]));
@@ -66,8 +67,15 @@ function buildScene(look) {
   }
   // 左袖色片章：同 app SleeveBadge 一樣行 sleevePose + bendGeometry
   const surf = surfaceOf('sleeve', [B.sleeve.w, B.sleeve.len, B.sleeve.d], [0, seam - B.sleeve.len / 2, 0], figure);
-  surf.capShift = -(L.armX - B.torso.w / 2) * SLEEVE_CAP_K; // 左袖（s=+1）向內，同 Blocky sleeveSurfs.l 一樣
-  surf.capPop = SLEEVE_CAP_POP;
+  if (figure) {
+    surf.capShift = -(L.armX - B.torso.w / 2) * SLEEVE_CAP_K; // 左袖（s=+1）向內，同 Blocky sleeveSurfs.l 一樣
+    surf.capPop = SLEEVE_CAP_POP;
+  } else {
+    surf.growInner = (L.armX - B.torso.w / 2) * SLEEVE_GROW_K;
+    surf.growDir = -1; // 左袖向內（−x），同 Blocky sleeveSurfs.l 一樣
+    surf.growPop = SLEEVE_GROW_POP;
+    surf.growZ = Math.max(0, (B.torso.d - B.sleeve.d) / 2 + SLEEVE_GROW_Z_OVER);
+  }
   const patches = [
     { v: 3.2, u: 0, w: 8.5, h: 2.2, colour: BADGE_COLOURS.wide }, // 闊章（近膊）
     { v: 10, u: -2.9, w: 3.8, h: 5, colour: BADGE_COLOURS.midL },
@@ -98,7 +106,8 @@ function rotY(trisArr, ang) {
 }
 
 const PANELS = [
-  ['smooth', 0, '流線·正面'],
+  ['smooth', 0, '流線·正面', 95, 0.9],
+  ['smooth', 0, '流線·正面（遠鏡頭）', 280, 0.45],
   ['smooth', -Math.PI / 2, '流線·外側'],
   ['figure', -Math.PI / 2, '人物·外側'],
   ['smooth', -0.7, '流線·四分三'],
@@ -106,9 +115,9 @@ const PANELS = [
 
 const W = 360,
   H = 520;
-const imgs = PANELS.map(([look, ang]) => {
+const imgs = PANELS.map(([look, ang, , camZ = 95, fov = 0.9]) => {
   const { tris: scene, target } = buildScene(look);
-  return render(rotY(scene, ang), W, H, { camZ: 95, fov: 0.9, target });
+  return render(rotY(scene, ang), W, H, { camZ, fov, target });
 });
 
 const GAP = 8;

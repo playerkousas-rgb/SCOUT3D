@@ -18,7 +18,7 @@ import {
 } from './pixels.js';
 import { COLOURS as C } from './body.js';
 import { SmoothHand, SmoothHead } from './Anatomy.jsx';
-import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS, SLEEVE_CAP_K, SLEEVE_CAP_POP } from './look.js';
+import { useDetailed, useSmooth, useFigure, roundedBox, plainBox, smoothBox, partShape, surfaceOf, snapToSurface, MAX_RADIUS, SLEEVE_RADIUS, SLEEVE_CAP_K, SLEEVE_CAP_POP, SLEEVE_GROW_K, SLEEVE_GROW_POP, SLEEVE_GROW_Z_OVER } from './look.js';
 import { sculptBox } from './sculpt.js';
 import { crownGeometry, brimGeometry, crownTopAt, crownFrontAt } from './hatShape.js';
 import { skullAt } from './sculpt.js';
@@ -67,7 +67,7 @@ const PIGTAIL_TIE = '#5b3fa0';
  * 一個方塊。v25 精緻模式：圓角（平面部分 UV 同普通方塊一樣，貼喺面上嘅章位置唔變）＋布紋材質；
  * taper = 底面闊度比例（只用喺冇章嘅褲腳、裙腳）；radius = 最大圓角（衫袖用 SLEEVE_RADIUS）。
  */
-function Box({ size, faces, painted, position, rotation, alpha = false, taper = 1, radius = MAX_RADIUS, part = null, capShift = 0 }) {
+function Box({ size, faces, painted, position, rotation, alpha = false, taper = 1, radius = MAX_RADIUS, part = null, capShift = 0, growInner = 0, growDir = -1, growZ = 0 }) {
   const detailed = useDetailed();
   const smooth = useSmooth();
   const figure = useFigure(); // v29「人物」模式：解剖曲面
@@ -78,9 +78,9 @@ function Box({ size, faces, painted, position, rotation, alpha = false, taper = 
     const [w, h, d] = [sizeW, sizeH, sizeD];
     const effPart = part ?? (radius < MAX_RADIUS ? 'sleeve' : null);
     if (figure) return sculptBox(w, h, d, { part: effPart ?? 'limb', taper, ...(effPart === 'sleeve' ? { tube: true, capShift } : {}) });
-    if (smooth) return smoothBox(w, h, d, { ...partShape(effPart, w, h, d), taper, ...(effPart === 'sleeve' ? { capShift } : {}) });
+    if (smooth) return smoothBox(w, h, d, { ...partShape(effPart, w, h, d), taper, ...(effPart === 'sleeve' ? { growInner, growDir, growZ } : {}) });
     return detailed ? roundedBox(w, h, d, taper, radius) : plainBox(w, h, d);
-  }, [figure, smooth, detailed, sizeW, sizeH, sizeD, taper, radius, part, capShift]);
+  }, [figure, smooth, detailed, sizeW, sizeH, sizeD, taper, radius, part, capShift, growInner, growDir, growZ]);
   return <mesh position={position} rotation={rotation} material={mats} geometry={geo} castShadow receiveShadow />;
 }
 
@@ -122,12 +122,17 @@ function Arm({ L, side, painted, faces, long, children }) {
   const soft = smooth || figure; // 流線／人物都要關節冇坑、有手指
   const ov = soft ? 2 : 0;
   const ovH = soft ? 1 : 0;
-  // 袖頂連膊頭（ADR-0036）：筒頂中心向內（上身方向）移少少，同徽章表面（sleeveSurfs）用返同一個數
+  // 袖頂連膊頭：流線模式用「向內生長」（ADR-0037，growDir = 向內嗰邊嘅本地 x 方向）；
+  // 「人物」模式沿用舊中心移 capShift（ADR-0036）。兩者同徽章表面用返同一組數（見 sleeveSurfs）。
   const capShift = -s * (L.armX - B.torso.w / 2) * SLEEVE_CAP_K;
+  const growInner = (L.armX - B.torso.w / 2) * SLEEVE_GROW_K;
+  const growDir = -s;
+  // 袖頂前後包覆（ADR-0037）：深度差一半 + 越過量，令袖前幅凸過上身前面少少（交界變斜縫、冇罅）
+  const growZ = Math.max(0, (B.torso.d - B.sleeve.d) / 2 + SLEEVE_GROW_Z_OVER);
   return (
     <group position={[s * L.armX, L.shoulderY, 0]} rotation={[0, 0, s * 0.045]}>
       <Box part="limb" size={[B.upperArm.w, B.upperArm.h, B.upperArm.d]} faces={faces.upper} painted={painted} position={[0, -B.upperArm.h / 2, 0]} taper={soft ? 0.9 : 1} />
-      <Box part="sleeve" size={sl} faces={long ? faces.sleeveLong : faces.sleeve} painted={painted} position={[0, seam - len / 2, 0]} radius={SLEEVE_RADIUS} capShift={capShift} />
+      <Box part="sleeve" size={sl} faces={long ? faces.sleeveLong : faces.sleeve} painted={painted} position={[0, seam - len / 2, 0]} radius={SLEEVE_RADIUS} capShift={capShift} growInner={growInner} growDir={growDir} growZ={growZ} />
       <group position={[0, -B.upperArm.h, 0]}>
         {long ? (
           <Box part="limb" size={[cuff[0], cuff[1] + ov, cuff[2]]} faces={faces.cuff} painted={painted} position={[0, -(B.lowerArm.h - ov) / 2, 0]} taper={soft ? 0.9 : 1} />
@@ -1095,15 +1100,25 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
   const sleeveLen = long ? L.top - L.shoulderY + B.upperArm.h : B.sleeve.len; // 同 Arm 入面衫袖 Box 同一條長度（SleeveBand 跟收窄線用）
   const sleeveSurfs = useMemo(() => {
     const seam = L.top - L.shoulderY;
-    const capIn = L.armX - B.torso.w / 2; // 臂中軸離上身邊嘅距離（袖頂向內移用，同 Arm 入面同一個公式）
+    const capIn = L.armX - B.torso.w / 2; // 臂中軸離上身邊嘅距離（袖頂連膊頭用，同 Arm 入面同一個公式）
     const mk = (ss) => {
+      if (useSmooth) {
+        // 流線模式：袖頂向內生長（ADR-0037）——growInner/growDir 貼落表面，snapToSurface 做等價變換
+        const grow = capIn * SLEEVE_GROW_K;
+        const surf = surfaceOf('sleeve', [B.sleeve.w, sleeveLen, B.sleeve.d], [0, seam - sleeveLen / 2, 0], figure);
+        surf.growInner = grow;
+        surf.growDir = -ss;
+        surf.growPop = SLEEVE_GROW_POP;
+        surf.growZ = Math.max(0, (B.torso.d - B.sleeve.d) / 2 + SLEEVE_GROW_Z_OVER);
+        return surf;
+      }
       const surf = surfaceOf('sleeve', [B.sleeve.w, sleeveLen, B.sleeve.d], [0, seam - sleeveLen / 2, 0], figure);
       surf.capShift = -ss * capIn * SLEEVE_CAP_K;
       surf.capPop = SLEEVE_CAP_POP;
       return surf;
     };
     return { l: mk(1), r: mk(-1) };
-  }, [L, B, sleeveLen, figure]);
+  }, [L, B, sleeveLen, figure, useSmooth]); // eslint-disable-line react-hooks/exhaustive-deps
   // v27：有冇戴帽（同下面畫帽嘅條件一樣）— 戴帽時立體頭髮壓薄啲
   const hatOn = !!outfit.hat && (
     (!cub && outfit.hat !== 'none') ||
