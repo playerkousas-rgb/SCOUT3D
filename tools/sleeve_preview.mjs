@@ -111,6 +111,7 @@ const PANELS = [
   ['smooth', -Math.PI / 2, '流線·外側'],
   ['figure', -Math.PI / 2, '人物·外側'],
   ['smooth', -0.7, '流線·四分三'],
+  ['smooth', Math.PI, '流線·背面'],
 ];
 
 const W = 360,

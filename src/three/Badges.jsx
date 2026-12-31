@@ -389,7 +389,7 @@ function SleeveBand({ p, sleeveW, sleeveD, sleeveLen = null, seamY, painted, sel
         profile = [[0, profileAt(SLEEVE_PROFILE, tTop)], ...mid, [1, profileAt(SLEEVE_PROFILE, tBot)]];
       }
     }
-    return smoothBox(w, p.h, d, { rc: SLEEVE_RC_K * Math.min(w, d), reTop: 0.35, reBot: 0.35, profile });
+    return smoothBox(w, p.h, d, { rc: SLEEVE_RC_K * Math.min(w, d), reTop: 0.35, reBot: 0.35, profile, ellipse: smooth });
   }, [smooth, figure, sleeveW, sleeveD, sleeveLen, p.v, p.h]);
   const mat = <meshStandardMaterial color={selected ? '#3a2a1c' : painted ? '#141416' : '#8d9094'} roughness={0.9} />;
   const meshProps = {
