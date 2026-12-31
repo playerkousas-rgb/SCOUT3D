@@ -7,7 +7,7 @@ import { meritCanvas } from '../lib/meritCanvas.js';
 import { nameTagCanvas } from '../lib/nameTagCanvas.js';
 import { troopTapeCanvas } from '../lib/troopTapeCanvas.js';
 import { sleevePose } from './badgeLayout.js';
-import { useDetailed, useSmooth, isMetalBadge, badgeEdge, stitchNormal, bendGeometry, BEND_MIN, BADGE_THICK, BADGE_LIFT } from './look.js';
+import { useDetailed, useSmooth, useFigure, isMetalBadge, badgeEdge, stitchNormal, bendGeometry, BEND_MIN, BADGE_THICK, BADGE_LIFT, smoothBox, profileAt, SLEEVE_PROFILE, SLEEVE_RC_K } from './look.js';
 
 const EPS = 0.06; // 離布面 0.06 cm，避免閃
 const ACCENT = '#f2791c';
@@ -342,9 +342,9 @@ function TorsoBadge({ p, tex, surf, ...rest }) {
  * 袖嘅章（喺手臂 group 入面；原點 = 膊頭支點，肩膊縫線喺 y = seamY）。
  * 左袖外側 = +x 面：望住佢時右手邊 = -z。右袖外側 = -x 面：右手邊 = +z。
  */
-export function SleeveBadges({ items, textures, side, sleeveW, sleeveD, seamY, surf = null, ...rest }) {
+export function SleeveBadges({ items, textures, side, sleeveW, sleeveD, sleeveLen = null, seamY, surf = null, ...rest }) {
   return items.map((p) => {
-    if (p.kind === 'band') return <SleeveBand key={p.key} p={p} sleeveW={sleeveW} sleeveD={sleeveD} seamY={seamY} {...rest} />;
+    if (p.kind === 'band') return <SleeveBand key={p.key} p={p} sleeveW={sleeveW} sleeveD={sleeveD} sleeveLen={sleeveLen} seamY={seamY} {...rest} />;
     return <SleeveBadge key={p.key} p={p} tex={textures[p.art]} side={side} sleeveW={sleeveW} seamY={seamY} surf={surf} {...rest} />;
   });
 }
@@ -365,25 +365,50 @@ function SleeveBadge({ p, tex, side, sleeveW, seamY, surf, ...rest }) {
 }
 
 /** 喪禮黑布（手冊 P.162）：一圈套住衫袖（闊 = p.h），可以撳嚟揀 */
-function SleeveBand({ p, sleeveW, sleeveD, seamY, painted, selected, onSelect, registry }) {
+function SleeveBand({ p, sleeveW, sleeveD, sleeveLen = null, seamY, painted, selected, onSelect, registry }) {
   const ref = useRef();
+  const smooth = useSmooth();
+  const figure = useFigure();
   useEffect(() => {
     if (!registry || !ref.current) return undefined;
     registry.set(p.key, ref.current);
     return () => registry.delete(p.key);
   }, [registry, p.key]);
-  return (
-    <mesh
-      ref={ref}
-      position={[0, seamY - p.v, 0]}
-      onClick={(e) => {
-        e.stopPropagation();
-        onSelect?.(p.id);
-      }}
-      castShadow
-    >
+  // 流線／人物模式：黑布跟衫袖曲面（圓筒橫切面＋沿袖收窄線），唔可以再係方盒，否則前後角會離開袖面浮空。
+  // profile 段 = 喪禮帶喺整條袖入面嗰段嘅 SLEEVE_PROFILE（p.v = 帶中心離肩膊縫線嘅距離）
+  const geo = useMemo(() => {
+    if (!smooth && !figure) return null;
+    const w = sleeveW + 0.36,
+      d = sleeveD + 0.36;
+    let profile = null;
+    if (sleeveLen) {
+      const tTop = Math.min(1, Math.max(0, (p.v - p.h / 2) / sleeveLen));
+      const tBot = Math.min(1, Math.max(0, (p.v + p.h / 2) / sleeveLen));
+      if (tBot > tTop) {
+        const mid = SLEEVE_PROFILE.filter(([tt]) => tt > tTop && tt < tBot).map(([tt, k]) => [(tt - tTop) / (tBot - tTop), k]);
+        profile = [[0, profileAt(SLEEVE_PROFILE, tTop)], ...mid, [1, profileAt(SLEEVE_PROFILE, tBot)]];
+      }
+    }
+    return smoothBox(w, p.h, d, { rc: SLEEVE_RC_K * Math.min(w, d), reTop: 0.35, reBot: 0.35, profile });
+  }, [smooth, figure, sleeveW, sleeveD, sleeveLen, p.v, p.h]);
+  const mat = <meshStandardMaterial color={selected ? '#3a2a1c' : painted ? '#141416' : '#8d9094'} roughness={0.9} />;
+  const meshProps = {
+    ref,
+    position: [0, seamY - p.v, 0],
+    onClick: (e) => {
+      e.stopPropagation();
+      onSelect?.(p.id);
+    },
+    castShadow: true,
+  };
+  return geo ? (
+    <mesh {...meshProps} geometry={geo}>
+      {mat}
+    </mesh>
+  ) : (
+    <mesh {...meshProps}>
       <boxGeometry args={[sleeveW + 0.3, p.h, sleeveD + 0.3]} />
-      <meshStandardMaterial color={selected ? '#3a2a1c' : painted ? '#141416' : '#8d9094'} roughness={0.9} />
+      {mat}
     </mesh>
   );
 }

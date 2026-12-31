@@ -1089,11 +1089,11 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
     if (sweater || vest) return surfaceOf('torso', vestBox, [0, t.y - 1 + vestBox[1] / 2, 0], figure);
     return surfaceOf('torso', [SB.w, SB.h, SB.d], [0, SB.y + SB.h / 2, 0], figure);
   }, [D, dressF, sweater, vest, SB.w, SB.h, SB.d, SB.y, figure]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sleeveLen = long ? L.top - L.shoulderY + B.upperArm.h : B.sleeve.len; // 同 Arm 入面衫袖 Box 同一條長度（SleeveBand 跟收窄線用）
   const sleeveSurf = useMemo(() => {
     const seam = L.top - L.shoulderY;
-    const len = long ? seam + B.upperArm.h : B.sleeve.len;
-    return surfaceOf('sleeve', [B.sleeve.w, len, B.sleeve.d], [0, seam - len / 2, 0], figure);
-  }, [L, B, long, figure]);
+    return surfaceOf('sleeve', [B.sleeve.w, sleeveLen, B.sleeve.d], [0, seam - sleeveLen / 2, 0], figure);
+  }, [L, B, sleeveLen, figure]);
   // v27：有冇戴帽（同下面畫帽嘅條件一樣）— 戴帽時立體頭髮壓薄啲
   const hatOn = !!outfit.hat && (
     (!cub && outfit.hat !== 'none') ||
@@ -1207,7 +1207,7 @@ export default function Blocky({ section = 'grasshopper', rules, outfit, badges 
         {['l', 'r'].map((side) => (
           <Arm key={side} L={L} side={side} painted={painted} faces={armFaces} long={long}>
             {armItems(side).map((p) => (
-              <SleeveBadges key={p.key} items={[p]} side={side} sleeveW={B.sleeve.w} sleeveD={B.sleeve.d} seamY={seamY} surf={sleeveSurf} selected={selected === p.id} {...patchProps} />
+              <SleeveBadges key={p.key} items={[p]} side={side} sleeveW={B.sleeve.w} sleeveD={B.sleeve.d} sleeveLen={sleeveLen} seamY={seamY} surf={sleeveSurf} selected={selected === p.id} {...patchProps} />
             ))}
           </Arm>
         ))}

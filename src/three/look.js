@@ -338,8 +338,14 @@ export const useSmooth = () => useContext(LookContext) === 'smooth';
 /** 上身、衫袖橫切面圓角：章、專章帶、笛繩用 snapToSurface 貼返落圓滑表面（平面部分位置唔變） */
 export const TORSO_RC_K = 0.42; // 上身圓角 = 0.42 × 厚度（側面差唔多半圓）
 export const TORSO_RE_TOP = 2.5; // 膊頭收圓
-export const SLEEVE_RC_K = 0.42;
+export const SLEEVE_RC_K = 0.5; // 橫切面圓角 = 半個袖闊：前後變半圓（成條圓筒），唔再係圓角方塊；外側中央仲有窄平帶放章
 export const SLEEVE_RE_TOP = 0.32; // 膊頭（袖頂）收圓 = 0.32 × 袖闊；袖章喺圓位會屈返貼住
+/**
+ * 衫袖縱向輪廓（t = 0 膊頭 → 1 袖口）：膊頭最闊，沿袖長輕輕收窄到袖口 0.92。
+ * 之前係「同一截面由頭伸到尾」所以成條直筒方角。章用 snapToSurface 跟返同一條線
+ * （近袖口嘅章會跟收窄向入移 ≤0.4 cm，係真衫貼身嘅效果；badgeLayout 厘米座標唔變）。
+ */
+export const SLEEVE_PROFILE = [[0, 1], [0.4, 0.995], [0.75, 0.96], [1, 0.92]];
 /** 上身闊度（由頂 t = 0 到底 t = 1）：胸口最闊、腰收窄、下擺少少放返 */
 export const TORSO_PROFILE = [[0, 1], [0.3, 1], [0.72, 0.93], [1, 0.95]];
 /** 闊度比例 k(t)：profile 線性插值 */
@@ -360,7 +366,7 @@ export function partShape(part, w, h, d) {
   const m = Math.min(w, d);
   switch (part) {
     case 'torso': return { rc: TORSO_RC_K * Math.min(w, d), reTop: TORSO_RE_TOP, reBot: 0.6, profile: TORSO_PROFILE };
-    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 0.5 };
+    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 1.1, profile: SLEEVE_PROFILE };
     case 'head': return { rc: 0.47 * m, reTop: 0.42 * h, reBot: 0.26 * h };
     case 'neck': return { rc: 0.48 * m, reTop: 0.3, reBot: 0.3 };
     case 'limb': return { rc: 0.47 * m, reTop: Math.min(1, 0.2 * m), reBot: Math.min(1, 0.2 * m) };
