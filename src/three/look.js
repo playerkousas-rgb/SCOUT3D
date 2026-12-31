@@ -341,11 +341,23 @@ export const TORSO_RE_TOP = 2.5; // 膊頭收圓
 export const SLEEVE_RC_K = 0.5; // 橫切面圓角 = 半個袖闊：前後變半圓（成條圓筒），唔再係圓角方塊；外側中央仲有窄平帶放章
 export const SLEEVE_RE_TOP = 0.32; // 膊頭（袖頂）收圓 = 0.32 × 袖闊；袖章喺圓位會屈返貼住
 /**
- * 衫袖縱向輪廓（t = 0 膊頭 → 1 袖口）：膊頭最闊，沿袖長輕輕收窄到袖口 0.92。
+ * 衫袖縱向輪廓（t = 0 膊頭 → 1 袖口）：膊頭貼身、沿袖長放闊到袖口（ADR-0036 微喇叭；之前 0035 係收窄到 0.92，已改）。
  * 之前係「同一截面由頭伸到尾」所以成條直筒方角。章用 snapToSurface 跟返同一條線
  * （近袖口嘅章會跟收窄向入移 ≤0.4 cm，係真衫貼身嘅效果；badgeLayout 厘米座標唔變）。
  */
-export const SLEEVE_PROFILE = [[0, 1], [0.4, 0.995], [0.75, 0.96], [1, 0.92]];
+export const SLEEVE_PROFILE = [[0, 0.97], [0.4, 0.985], [0.75, 0.995], [1, 1.0]]; // 膊頭貼膊 0.97 → 袖口放闊 1.0（空筒微喇叭口，ADR-0036）
+/** 袖筒（ADR-0036）：空筒套住手臂——筒壁厚、袖口入面返上嘅高度（cm） */
+export const SLEEVE_WALL_T = 0.35;
+export const SLEEVE_INNER_UP = 2.4;
+/** 袖頂連膊頭（ADR-0036）：頂部幾多袖長範圍內，筒中心向內（上身方向）移 */
+export const SLEEVE_CAP_POP = 0.22; // 佔袖長比例（由膊頭數落 22%）
+export const SLEEVE_CAP_K = 0.28; // 向內移量 =（臂中軸離上身邊距離）× 0.28（Blocky 計，約 1.1–1.2 cm）
+/** 袖頂向內移權重：tt = 由膊頭起計嘅比例（0 = 膊頭、1 = 袖口）；膊頭 1 → pop 之後 0（cosine 平滑） */
+export function sleeveCapWeight(tt, pop = SLEEVE_CAP_POP) {
+  if (tt <= 0) return 1;
+  if (tt >= pop) return 0;
+  return 0.5 * (1 + Math.cos((Math.PI * tt) / pop));
+}
 /** 上身闊度（由頂 t = 0 到底 t = 1）：胸口最闊、腰收窄、下擺少少放返 */
 export const TORSO_PROFILE = [[0, 1], [0.3, 1], [0.72, 0.93], [1, 0.95]];
 /** 闊度比例 k(t)：profile 線性插值 */
@@ -366,7 +378,7 @@ export function partShape(part, w, h, d) {
   const m = Math.min(w, d);
   switch (part) {
     case 'torso': return { rc: TORSO_RC_K * Math.min(w, d), reTop: TORSO_RE_TOP, reBot: 0.6, profile: TORSO_PROFILE };
-    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 1.1, profile: SLEEVE_PROFILE };
+    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 1.1, profile: SLEEVE_PROFILE, tube: true };
     case 'head': return { rc: 0.47 * m, reTop: 0.42 * h, reBot: 0.26 * h };
     case 'neck': return { rc: 0.48 * m, reTop: 0.3, reBot: 0.3 };
     case 'limb': return { rc: 0.47 * m, reTop: Math.min(1, 0.2 * m), reBot: Math.min(1, 0.2 * m) };
@@ -405,8 +417,8 @@ const smoothCache = new Map();
  * 每個三角形按法線揀返方塊六面其中一面（材質陣列次序一樣），UV 用平面投影（planarUV），
  * 所以原本畫喺方塊面上嘅貼圖照用，正面中間位置一樣。taper = 底面闊度比例。
  */
-export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1, profile = null } = {}) {
-  const key = [w, h, d, rc, reTop, reBot, taper].map((v) => v.toFixed(3)).join('|') + JSON.stringify(profile);
+export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1, profile = null, tube = false, wallT = SLEEVE_WALL_T, innerUp = SLEEVE_INNER_UP, capShift = 0, capPop = SLEEVE_CAP_POP } = {}) {
+  const key = [w, h, d, rc, reTop, reBot, taper].map((v) => v.toFixed(3)).join('|') + JSON.stringify(profile) + `|${tube ? 1 : 0}|${wallT.toFixed(3)}|${innerUp.toFixed(3)}|${capShift.toFixed(3)}|${capPop.toFixed(3)}`;
   const hit = smoothCache.get(key);
   if (hit) return hit;
   const half = h / 2;
@@ -414,23 +426,36 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
   const reB = Math.max(0.2, Math.min(reBot, h * 0.49, Math.min(w, d) / 2 - 0.01));
   const nf = 3, na = 6, K = 6, MID = 10;
   const rings = [];
-  for (let i = 0; i <= K; i++) { const al = -Math.PI / 2 + (i / K) * (Math.PI / 2); rings.push([-half + reB + reB * Math.sin(al), reB * (1 - Math.cos(al))]); }
-  for (let i = 1; i < MID; i++) rings.push([-half + reB + ((h - reB - reT) * i) / MID, 0]);
-  for (let i = 0; i <= K; i++) { const al = (i / K) * (Math.PI / 2); rings.push([half - reT + reT * Math.sin(al), reT * (1 - Math.cos(al))]); }
+  if (tube) {
+    // 空筒路徑（ADR-0036）：筒入面由上界落到袖口內圈 → 筒口邊向外 → 外壁上到膊頭收圓。
+    // 連續摺頁，法線喺筒口摺位平滑轉向；底面唔封，手臂由筒口穿出。
+    const NI = 3;
+    for (let i = 0; i <= NI; i++) { const f = i / NI; rings.push([-half + innerUp * (1 - f), wallT]); }
+    rings.push([-half, 0]);
+    for (let i = 1; i < MID; i++) rings.push([-half + ((h - reT) * i) / MID, 0]);
+    for (let i = 0; i <= K; i++) { const al = (i / K) * (Math.PI / 2); rings.push([half - reT + reT * Math.sin(al), reT * (1 - Math.cos(al))]); }
+  } else {
+    for (let i = 0; i <= K; i++) { const al = -Math.PI / 2 + (i / K) * (Math.PI / 2); rings.push([-half + reB + reB * Math.sin(al), reB * (1 - Math.cos(al))]); }
+    for (let i = 1; i < MID; i++) rings.push([-half + reB + ((h - reB - reT) * i) / MID, 0]);
+    for (let i = 0; i <= K; i++) { const al = (i / K) * (Math.PI / 2); rings.push([half - reT + reT * Math.sin(al), reT * (1 - Math.cos(al))]); }
+  }
   const pos = [];
   let N = 0;
   for (const [y, inset] of rings) {
-    const k = (1 + (taper - 1) * ((half - y) / h)) * profileAt(profile, (half - y) / h);
+    const ttTop = (half - y) / h;
+    const cx = capShift * sleeveCapWeight(ttTop, capPop); // 袖頂向內移（連膊頭，ADR-0036）
+    const k = (1 + (taper - 1) * ttTop) * profileAt(profile, ttTop);
     const A = (w / 2) * k, Bz = (d / 2) * k;
     const a = Math.max(0.01, A - inset), b = Math.max(0.01, Bz - inset);
     const r = Math.max(0.01, Math.min(rc * k - inset, a, b));
     const pts = ringPoints(a, b, r, nf, na);
     N = pts.length;
-    for (const [x, z] of pts) pos.push(x, y, z);
+    for (const [x, z] of pts) pos.push(x + cx, y, z);
   }
   const R = rings.length;
-  const botC = pos.length / 3; pos.push(0, -half, 0);
-  const topC = botC + 1; pos.push(0, half, 0);
+  let botC = -1;
+  if (!tube) { botC = pos.length / 3; pos.push(0, -half, 0); }
+  const topC = pos.length / 3; pos.push(capShift, half, 0);
   const idx = [];
   for (let j = 0; j < R - 1; j++) {
     for (let i = 0; i < N; i++) {
@@ -441,7 +466,7 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
   }
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
-    idx.push(botC, i2, i);
+    if (!tube) idx.push(botC, i2, i);
     idx.push(topC, (R - 1) * N + i, (R - 1) * N + i2);
   }
   const ig = new THREE.BufferGeometry();
@@ -481,6 +506,8 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
   g.setAttribute('normal', new THREE.Float32BufferAttribute(outN, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(outU, 2));
   ig.dispose();
+  g.userData.tube = tube;
+  g.userData.innerUp = tube ? innerUp : 0;
   smoothCache.set(key, g);
   return g;
 }
@@ -497,6 +524,9 @@ export function snapToSurface([x, y, z], S, maxT = 2.5) {
   const Y = y - S.cy;
   let X = x - S.cx;
   let Z = z - S.cz;
+  // 袖頂向內移（ADR-0036）：成個橫切面平移咗 shX——照舊框架貼好，尾段成個結果加返 shX
+  // （唔可以頭先扣尾先加：外側中央點嘅 ramp 會 clamp，移位會被抵消，章會浮起）
+  const shX = (S.capShift || 0) * sleeveCapWeight(Math.min(1, Math.max(0, (hh - Y) / S.h)), S.capPop ?? SLEEVE_CAP_POP);
   const a0 = S.w / 2, b0 = S.d / 2, r0 = Math.min(S.rc, a0, b0);
   // 有 profile（上身腰位收窄）：嗰個高度嘅橫切面細咗 k 倍；近正面／側面嘅點向入移返同樣距離（離表面 t 唔變）
   const k = profileAt(S.profile, Math.min(1, Math.max(0, (hh - Y) / S.h)));
@@ -521,7 +551,7 @@ export function snapToSurface([x, y, z], S, maxT = 2.5) {
   // 2. 頂／底收圓：喺（離橫切面邊界距離, Y）平面做
   const sd = roundRectDist(X, Z, a, b, r);
   let newY = Y;
-  for (const [re, top] of [[S.reTop, true], [S.reBot, false]]) {
+  for (const [re, top] of [[S.reTop, true], [S.tube ? 0 : S.reBot, false]]) { // 空筒袖口係直邊（reBot 只用喺封閉款）
     if (!(re > 0)) continue;
     const yc = top ? hh - re : -hh + re;
     const dy = top ? Y - yc : yc - Y;
@@ -536,7 +566,7 @@ export function snapToSurface([x, y, z], S, maxT = 2.5) {
     Z += sd.nz * (nu - sd.dist);
     newY = top ? yc + ndy : yc - ndy;
   }
-  return [X + S.cx, newY + S.cy, Z + S.cz];
+  return [X + shX + S.cx, newY + S.cy, Z + S.cz];
 }
 
 /** 點去圓角長方形（半闊 a、半深 b、圓角 r）邊界嘅有號距離（外面 = 正）同向外法線 */

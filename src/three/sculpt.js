@@ -11,7 +11,7 @@
 // 同 smoothBox 嘅分別：smoothBox 係「圓角方塊」（同一截面由頭伸到尾），
 // sculptBox 係「沿高度換截面」——膊頭闊扁、腰窄、胸圓，呢個就係「人」同「箱」嘅分別。
 import * as THREE from 'three';
-import { planarUV, registerSculptSurface, partShape, profileAt } from './look.js';
+import { planarUV, registerSculptSurface, partShape, profileAt, sleeveCapWeight, SLEEVE_CAP_POP, SLEEVE_WALL_T, SLEEVE_INNER_UP } from './look.js';
 
 /**
  * 人體部件輪廓：t ∈ [0,1]（0 = 底、1 = 頂）。
@@ -100,24 +100,35 @@ export function profilePart(part, t) {
  * 所以貼圖同材質陣列唔使改。
  * @param {(x,y,z)=>void} onVertex 選填：每個頂點出嚟時回報（量度用）
  */
-export function sculptBox(w, h, d, { part = 'limb', segs = 44, rings = 24, taper = 1 } = {}) {
+export function sculptBox(w, h, d, { part = 'limb', segs = 44, rings = 24, taper = 1, tube = false, capShift = 0, capPop = SLEEVE_CAP_POP, wallT = SLEEVE_WALL_T, innerUp = SLEEVE_INNER_UP } = {}) {
   const nPart = part && PROFILES[part] ? part : 'limb';
-  const pos = [];
-  for (let j = 0; j <= rings; j++) {
-    const t = j / rings;
+  // 先砌每環規格（y / 半闊 / 半深 / 圓角 / 中心橫移）；空筒就喺外壁之前加筒入面（由上界落到袖口）
+  const specs = [];
+  const specAt = (t, inset = 0) => {
     const y = -h / 2 + h * t;
     const { a: ka, b: kb, rc } = profilePart(nPart, t);
     const k = 1 + (taper - 1) * (1 - t);
-    const A = (w / 2) * ka * k,
-      Bz = (d / 2) * kb * k;
-    const r = Math.max(0.01, Math.min(((rc * Math.min(w, d)) / 2) * k, A, Bz));
-    // 圓角矩形周邊（同 look.js ringPoints 同一個概念：前面中間開始，向 +x 行一圈）
-    const pts = ringXY(A, Bz, r, segs);
-    for (const [x, z] of pts) pos.push(x, y, z);
+    const A = Math.max(0.01, (w / 2) * ka * k - inset),
+      Bz = Math.max(0.01, (d / 2) * kb * k - inset);
+    const r = Math.max(0.01, Math.min(((rc * Math.min(w, d)) / 2) * k - inset, A, Bz));
+    const cx = capShift * sleeveCapWeight(1 - t, capPop); // 袖頂向內移（連膊頭，ADR-0036；t=1 頂最大）
+    specs.push({ y, A, Bz, r, cx });
+  };
+  if (tube) {
+    const NI = 3;
+    for (let i = 0; i <= NI; i++) specAt((innerUp * (1 - i / NI)) / h, wallT); // 筒入面：t 由 innerUp/h 落到 0
   }
-  const N = pos.length / 3 / (rings + 1);
+  for (let j = 0; j <= rings; j++) specAt(j / rings, 0);
+  const pos = [];
+  for (const s of specs) {
+    // 圓角矩形周邊（同 look.js ringPoints 同一個概念：前面中間開始，向 +x 行一圈）
+    const pts = ringXY(s.A, s.Bz, s.r, segs);
+    for (const [x, z] of pts) pos.push(x + s.cx, s.y, z);
+  }
+  const N = segs;
+  const R = specs.length;
   const idx = [];
-  for (let j = 0; j < rings; j++) {
+  for (let j = 0; j < R - 1; j++) {
     for (let i = 0; i < N; i++) {
       const i2 = (i + 1) % N;
       const p00 = j * N + i,
@@ -127,16 +138,20 @@ export function sculptBox(w, h, d, { part = 'limb', segs = 44, rings = 24, taper
       idx.push(p00, p01, p10, p01, p11, p10);
     }
   }
-  const botC = pos.length / 3;
-  pos.push(0, -h / 2, 0);
-  const topC = botC + 1;
-  pos.push(0, h / 2, 0);
+  let botC = -1;
+  if (!tube) { botC = pos.length / 3; pos.push(0, -h / 2, 0); }
+  const topC = pos.length / 3;
+  pos.push(capShift, h / 2, 0);
+  const topRow = tube ? R - 1 : R - 2; // 封閉款沿用舊接法（倒數第二環接頂心），空筒接最頂環
   for (let i = 0; i < N; i++) {
     const i2 = (i + 1) % N;
-    idx.push(botC, i2, i);
-    idx.push(topC, (rings - 1) * N + i, (rings - 1) * N + i2);
+    if (!tube) idx.push(botC, i2, i);
+    idx.push(topC, topRow * N + i, topRow * N + i2);
   }
-  return buildGeometry(pos, idx, w, h, d);
+  const g = buildGeometry(pos, idx, w, h, d);
+  g.userData.tube = tube;
+  g.userData.innerUp = tube ? innerUp : 0;
+  return g;
 }
 
 /** 圓角矩形上 n 點（由前面中間 [0, +b] 開始，向 +x 方向行一圈） */
@@ -243,7 +258,8 @@ export function sculptSurface(part, [w, h, d], [cx, cy, cz]) {
   const legacy = part === 'torso' ? { cx, cy, cz, w, h, d, ...partShape('torso', w, h, d) } : null;
   const BAND_LO = 0.42,
     BAND_HI = 0.97;
-  const snapFn = ([x, y, z], maxT = 2.5) => {
+  const S = { cx, cy, cz, w, h, d, part: nPart };
+  S.snapFn = ([x, y, z], maxT = 2.5) => {
     const Y = Math.min(hh, Math.max(-hh, y - cy));
     const t = (Y + hh) / h;
     if (legacy && t >= BAND_LO && t <= BAND_HI) return snapLegacyTorso([x, y, z], legacy, maxT);
@@ -251,7 +267,9 @@ export function sculptSurface(part, [w, h, d], [cx, cy, cz]) {
     const A = Math.max(1e-4, (w / 2) * ka);
     const Bz = Math.max(1e-4, (d / 2) * kb);
     const r = Math.max(0.01, Math.min((rc * Math.min(w, d)) / 2, A, Bz));
-    const X = x - cx,
+    // 袖頂向內移（capShift 由 Blocky 喺 surfaceOf 之後貼上嚟，ADR-0036）：先扣起嗰個高度嘅中心偏移
+    const shX = (S.capShift || 0) * sleeveCapWeight(1 - t, S.capPop ?? SLEEVE_CAP_POP);
+    const X = x - cx - shX,
       Z = z - cz;
     // 圓角矩形嘅有號距離（外面正數）
     const qx = Math.abs(X) - (A - r),
@@ -276,9 +294,9 @@ export function sculptSurface(part, [w, h, d], [cx, cy, cz]) {
       nx = 0;
       nz = sz;
     }
-    return [cx + X - nx * sd, y, cz + Z - nz * sd];
+    return [cx + shX + X - nx * sd, y, cz + Z - nz * sd];
   };
-  return { cx, cy, cz, w, h, d, part: nPart, snapFn };
+  return S;
 }
 
 /** 註冊俾 look.js 嘅 surfaceOf(part, size, centre, true) 用 */

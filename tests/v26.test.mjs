@@ -30,7 +30,11 @@ test('smoothBox：所有三角形向外（唔會反轉變「入面睇出嚟」�
           const c = v[0].clone().add(v[1]).add(v[2]).divideScalar(3);
           const nrm = v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0]));
           if (nrm.lengthSq() < 1e-12) continue;
-          if (nrm.dot(c) < 0) bad++;
+          if (nrm.dot(c) < 0) {
+            // 袖筒內壁（ADR-0036 空筒）：三角喺袖口入面嗰段，法線指向中軸係正常（要由筒入面見到）
+            const innerWall = part === 'sleeve' && c.y < -h / 2 + 2.6 && nrm.x * c.x + nrm.z * c.z < 0;
+            if (!innerWall) bad++;
+          }
         }
         assert.equal(bad, 0, `${part} ${w}×${h}×${d} taper ${taper}`);
       }
@@ -113,7 +117,7 @@ test('接線：Box 用 part；章、專章帶、笛繩喺流線模式先貼；ba
   assert.match(b, /<Box part="torso"/);
   assert.match(b, /<Box part="head"/);
   assert.match(b, /surf=\{torsoSurf\}/);
-  assert.match(b, /surf=\{sleeveSurf\}/);
+  assert.match(b, /surf=\{sleeveSurfs\[side\]\}/);
   assert.match(b, /lanyardsShown = useMemo\(/);
   const badges = src('src/three/Badges.jsx');
   assert.match(badges, /bendGeometry/);

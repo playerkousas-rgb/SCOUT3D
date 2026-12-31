@@ -1,6 +1,6 @@
 # ADR 0035 — 衫袖改曲面：圓筒橫切面＋縱向收窄（只改袖）
 
-Status: accepted · 2026-12-31
+Status: accepted · 2026-12-31（縱向收窄／袖口收圓兩點由 ADR-0036 修訂：改微喇叭口＋空筒）
 
 用戶 2026-12-31：「我可否只是將袖改成曲面，這是最重要的大躍進」。
 範圍定死：**只改衫袖**，上身、頭、手腳、帽全部唔郁；`body.js`、`badgeLayout.js`、規則 JSON 一行唔改，
@@ -26,4 +26,4 @@ Status: accepted · 2026-12-31
 
 - `tests/sleeve_curve.test.mjs`（6 條）：圓筒 rc／profile 數值、前面全曲（離平面 ≥1 cm）、縱向收窄、snap 近膊唔郁／袖口行向入 0.25–0.5 cm／邊角屈入、全部支部＋長袖唔爆框無 NaN、sculpt 共用輪廓、黑布接線。
 - 全套 476 tests（471 pass / 5 skip / 0 fail）、guard 27 PASS、lint 0。
-- 近鏡預覽 `tools/sleeve_preview.mjs`（`public/preview/sleeve-curve-before.png`／`sleeve-curve-after.png`）：正面弧面、袖口捲邊、外側沿袖收窄，色片章貼住曲面。
+- 近鏡預覽 `tools/sleeve_preview.mjs`（`docs/ref/sleeve-curve-before.png`／`sleeve-curve-after.png`）：正面弧面、袖口捲邊、外側沿袖收窄，色片章貼住曲面。注意：圖放 `docs/ref/`，唔好入 `public/`——入咗 dist 會推大過 guard S7 嘅 6MB 上限（試過一次）。

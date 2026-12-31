@@ -1,17 +1,18 @@
 # 變更紀錄
 
-## 2026-12-31 — 衫袖改曲面（只改袖，見 ADR-0035）
+## 2026-12-31 — 衫袖改曲面（只改袖，見 ADR-0035＋0036）
 
-用戶：「我可否只是將袖改成曲面，這是最重要的大躍進」。範圍定死只改衫袖，其他部位唔郁：
+用戶：「我可否只是將袖改成曲面，這是最重要的大躍進」，其後睇真衫相再定重點：**空筒套住手臂＋袖頂連膊頭**。範圍定死只改衫袖，其他部位唔郁：
 
 - **橫切面變圓筒**：`SLEEVE_RC_K` 0.42 → 0.5，前後由平面變半圓；外側中央保留窄平帶放章，近膊章位移 ≈ 0
-- **縱向收窄**：新增 `SLEEVE_PROFILE`（膊頭 1.0 → 袖口 0.92），幾何同 `snapToSurface` 共用；袖口行章跟收窄向入 ≤0.4 cm
-- **袖口收圓**：`reBot` 0.5 → 1.1 cm，直切邊變捲邊；膊頭收圓唔變
-- **「人物」模式**：`PROFILES.sleeve` rc 0.43–0.5 → 0.92–1.0，袖口 a/b 0.90 放闊到膊頭 1.0
-- **喪禮黑布**：由獨立方盒改做跟曲面嘅圓筒殼（取整條袖收窄線入面嗰段）
+- **空筒（ADR-0036）**：袖口唔再封底——外壁、筒口摺邊、入面筒壁返上 2.4 cm，手臂由筒口穿出，正面只見筒嘅前半弧面；「人物」模式同步
+- **微喇叭口**：`SLEEVE_PROFILE` 膊頭 0.97 貼身 → 袖口 1.0 放闊（取代 ADR-0035 初版嘅收窄方向），幾何同 `snapToSurface` 共用；袖口直邊（空筒跳過底收圓）
+- **袖頂連膊頭**：筒頂部 22% 向內移約 1.1–1.2 cm（兩邊各計、幾何同徽章表面共用），袖頂內角收埋入上身輪廓，冇罅、正面淨見凸出嗰半
+- **「人物」模式**：`PROFILES.sleeve` rc 0.43–0.5 → 0.92–1.0，袖口 a/b 0.90 放闊到膊頭 1.0，今次再加空筒＋頂移
+- **喪禮黑布**：由獨立方盒改做跟曲面嘅圓筒殼（取整條袖 profile 入面嗰段）
 - `body.js`／`badgeLayout.js`／規則 JSON 冇郁，舊制鎖定唔使重鎖；簡約模式維持方塊
-- 驗證：`tests/sleeve_curve.test.mjs` 6 條；全套 476 tests（471 pass）、guard PASS 27、lint 0
-- 預覽：`public/preview/sleeve-curve-before.png`、`sleeve-curve-after.png`（工具 `tools/sleeve_preview.mjs`）
+- 驗證：`tests/sleeve_curve.test.mjs` 6 條；全套 476 tests（471 pass / 0 fail）、guard PASS、lint 0
+- 預覽：`docs/ref/sleeve-curve-before.png`、`sleeve-curve-after.png`（工具 `tools/sleeve_preview.mjs`；放 docs/ref 唔好入 public，費事 dist 超 6MB 上限）
 
 ## 2026-12-06 — 新建議上線：由官方簡報重建「新」規則，比較頁新舊並排
 
