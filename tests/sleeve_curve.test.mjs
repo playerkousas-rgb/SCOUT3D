@@ -141,6 +141,21 @@ test('袖章弧長 wrap（ADR-0038）：章前半屈入正面弧面，前半投�
   }
   // 法線投影（舊 snap）前半跌幅得約 0.21 cm；弧長 wrap 應 >= 0.7 cm（8.5 cm 章）
   assert.ok(maxX - minX >= 0.7, `wrap 前半 x 跌幅 ${(maxX - minX).toFixed(2)} 應 >= 0.7（正面見到半個章）`);
+  // 地域章尺碼（3.8 cm 細章）：中心偏向正面後成個落入正面可見區（所有頂點 z >= -0.05）
+  const pSmall = { v: 8, u: 0, w: 3.8, h: 5 };
+  const poseS = sleevePose('l', w, h / 2, pSmall, 0.12);
+  const mS = new THREE.Matrix4().compose(
+    new THREE.Vector3(...poseS.position),
+    new THREE.Quaternion().setFromEuler(new THREE.Euler(0, poseS.rotY, 0)),
+    new THREE.Vector3(1, 1, 1),
+  );
+  const gS = new THREE.PlaneGeometry(pSmall.w, pSmall.h, 12, 8);
+  bendGeometry(gS, mS, S);
+  const PS = gS.attributes.position;
+  for (let i = 0; i < PS.count; i++) {
+    const vtx = new THREE.Vector3().fromBufferAttribute(PS, i).applyMatrix4(mS);
+    assert.ok(vtx.z > -0.05, `地域章細章應成個入正面可見區（點 z=${vtx.z.toFixed(2)}）`);
+  }
 });
 
 test('全部支部衫袖尺寸：smoothBox（空筒）＋snap 冇 NaN、唔爆框', () => {

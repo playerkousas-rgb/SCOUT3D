@@ -367,6 +367,12 @@ export const SLEEVE_GROW_POP = 0.46;
  * 袖前幅越過上身前面，交界變斜縫線。越過量 1.2 cm，唔會腫包。
  */
 export const SLEEVE_GROW_Z_OVER = 1.2;
+/**
+ * 袖章中心角度偏置（ADR-0038）：章中心由正側面（θ=0/π）偏向正面 π/2 約 16°，
+ * 細章（地域章 3.8 cm，半闊弧長約 16°）成個落入正面可見區，闊章（旅團章 9 cm）見約七成。
+ * 淨係 bend 呈現偏置，sleevePose 平面座標唔郁（章位鎖定唔使重鎖）。
+ */
+export const SLEEVE_WRAP_BIAS = 0.28; // rad ≈ 16°
 /** 袖頂向內移權重：tt = 由膊頭起計嘅比例（0 = 膊頭、1 = 袖口）；膊頭 1 → pop 之後 0（cosine 平滑） */
 export function sleeveCapWeight(tt, pop = SLEEVE_CAP_POP) {
   if (tt <= 0) return 1;
@@ -758,7 +764,8 @@ export function bendGeometry(geo, matrix, S) {
       const off = dvx * nzA.x + dvy * nzA.y + dvz * nzA.z;
       const { aE, bE, cxE } = ellipseParams(v.y);
       const cpC = ellipseParams(cw.y);
-      const thC = Math.atan2((cw.z - S.cz) / Math.max(cpC.bE, 1e-6), (cw.x - cpC.cxE) / Math.max(cpC.aE, 1e-6));
+      const thC0 = Math.atan2((cw.z - S.cz) / Math.max(cpC.bE, 1e-6), (cw.x - cpC.cxE) / Math.max(cpC.aE, 1e-6));
+      const thC = thC0 + (thC0 < Math.PI / 2 ? 1 : -1) * SLEEVE_WRAP_BIAS; // 中心偏向正面（π/2）：成個細章入正面可見區
       let tx = -cpC.aE * Math.sin(thC), tz = cpC.bE * Math.cos(thC);
       const tl = Math.hypot(tx, tz) || 1;
       tx /= tl; tz /= tl;
