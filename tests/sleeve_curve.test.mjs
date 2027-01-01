@@ -25,7 +25,7 @@ test('partShape sleeve：圓筒（rc = 半個袖闊）＋空筒＋喇叭口 prof
   assert.equal(SLEEVE_RC_K, 0.5);
   assert.ok(Math.abs(sh.rc - 0.5 * Math.min(SCOUT.w, SCOUT.d)) < 1e-9, 'rc = 0.5 × min(w,d)：前後變半圓');
   assert.equal(sh.tube, true, '衫袖係空筒（ADR-0036）');
-  assert.equal(sh.ellipse, true, '流線衫袖截面係橢圓（ADR-0038，章弧長 wrap 用）');
+  assert.equal(sh.triSec, true, '流線衫袖截面係三角（ADR-0039 熨骨尖稜）');
   assert.deepEqual(sh.profile, SLEEVE_PROFILE);
   assert.ok(profileAt(SLEEVE_PROFILE, 0) >= 0.94 && profileAt(SLEEVE_PROFILE, 0) < 1, '膊頭貼身少少');
   assert.equal(profileAt(SLEEVE_PROFILE, 1), 1, '袖口放闊到全闊（喇叭口）');
@@ -43,7 +43,7 @@ test('smoothBox 衫袖（空筒）：筒口開、手臂穿出位、筒壁存在�
   const V = vertsOf(g);
   // 筒口開：底面（y = −h/2）附近冇任何近中軸嘅頂點（舊封閉款有底心扇）
   const bottom = V.filter(([, y]) => Math.abs(y + h / 2) < 0.05);
-  assert.ok(bottom.length > 0 && bottom.every(([x, , z]) => Math.hypot(x, z) > 3.5), '筒口中央係空（手臂穿出）');
+  assert.ok(bottom.length > 0 && bottom.every(([x, , z]) => Math.hypot(x, z) > 3.0), '筒口中央係空（手臂穿出，三角邊中點最近約 3.5）');
   // 筒壁：袖口入面有返上嘅內壁頂點（前壁內側 z ≈ d/2 − 0.35）
   const innerWall = V.some(([x, y, z]) => Math.abs(x) < 0.6 && z > 6.3 && z < 6.9 && y > -h / 2 + 1.2 && y < -h / 2 + 2.0);
   assert.ok(innerWall, '袖口入面有筒壁（內壁前點）');
@@ -87,7 +87,6 @@ test('袖頂向內生長（ADR-0037）：內側伸長、外側唔變、前幅深
   const tt = 0.15;
   const y = h / 2 - tt * h;
   const aT = (w / 2) * profileAt(SLEEVE_PROFILE, tt);
-  const bT = (d / 2) * profileAt(SLEEVE_PROFILE, tt);
   const gw = GROW * sleeveCapWeight(tt, SLEEVE_GROW_POP);
   // 內側弧面（z=0）：表面 x = −(aT + gw)
   const qi = snapToSurface([-(aT + gw) - eps, y, 0], S);
@@ -95,32 +94,38 @@ test('袖頂向內生長（ADR-0037）：內側伸長、外側唔變、前幅深
   // 外側弧面（z=0）：生長唔郁外側，表面 x = +aT
   const qo = snapToSurface([aT + eps, y, 0], S);
   assert.ok(Math.abs(qo[0] - (aT + eps)) < 0.15, `外側 snap x ${qo[0].toFixed(2)} ≈ ${(aT + eps).toFixed(2)}（外側唔變）`);
-  // 前幅（x=0）：深度唔受生長影響（輸入用方塊座標 b0+eps，snap 推返縮放後表面外 eps）
-  const qf = snapToSurface([0, y, d / 2 + eps], S);
-  assert.ok(Math.abs(qf[2] - (bT + eps)) < 0.15, `前幅 snap z ${qf[2].toFixed(2)} ≈ ${(bT + eps).toFixed(2)}（深度唔放大）`);
+  // 前斜面中點（未縮放三角邊界 + 外法線 eps）：snap 後仍貼前斜面外 eps 附近（深度唔放大）
+  const gwHalfF = (GROW / 2) * sleeveCapWeight(tt, SLEEVE_GROW_POP);
+  const a0gF = w / 2 + gwHalfF;
+  const midX = 0, midZ = (d / 2) / 2; // X' 座標：尖 (a0g,0) → 前角 (-a0g, d/2) 中點
+  let fnx = d / 2, fnz = 2 * a0gF; // 邊法線（指向形外，朝前+外）
+  const fnl = Math.hypot(fnx, fnz); fnx /= fnl; fnz /= fnl;
+  const inF = [midX + fnx * eps + DIR * gwHalfF, y, midZ + fnz * eps]; // 轉返原座標 X = X' + gdir*gwHalf（DIR=gdir）
+  const qf = snapToSurface(inF, S);
+  assert.ok(Math.hypot(qf[0] - inF[0], qf[2] - inF[2]) < 0.2, `前斜面 snap 應貼返表面（${qf.map((v) => v.toFixed(2)).join(',')}）`);
   // 袖口行（tt=0.92）：超出影響範圍，snap 返全闊表面
   const qc = snapToSurface([w / 2 + eps, h / 2 - 0.92 * h, 0], S);
   const expectedCuff = (w / 2) * profileAt(SLEEVE_PROFILE, 0.92) + eps;
-  assert.ok(Math.abs(qc[0] - expectedCuff) < 0.06, `袖口 snap x ${qc[0].toFixed(2)} ≈ ${expectedCuff.toFixed(2)}`);
-  // 闊章邊角：橢圓分支保持法線距離（唔係圓角矩形版沿圓心推入）；radial 應貼近 1（表面附近）
+  assert.ok(Math.abs(qc[0] - expectedCuff) < 0.13, `袖口 snap x ${qc[0].toFixed(2)} ≈ ${expectedCuff.toFixed(2)}（三角尖稜沿斜面法線推，少少差）`);
+  // 闊章邊角：菱形版落最近斜面 + 足跡法線距離（輸入離方塊面 eps 左右，章角唔浮起、收返入斜面）
   const corner = snapToSurface([w / 2 + eps, 0, d / 4], S);
   const kC = profileAt(SLEEVE_PROFILE, 0.5);
-  const radC = Math.hypot(corner[0] / ((w / 2) * kC), corner[2] / ((d / 2) * kC));
-  assert.ok(radC > 1 && radC < 1.25, `邊角 radial ${radC.toFixed(2)} 應貼橢圓面附近`);
-  assert.ok(corner[2] < d / 4, '邊角跟曲面收返入');
+  const outD = Math.abs(corner[0] / ((w / 2) * kC) + corner[2] / ((d / 2) * kC) - 1) / Math.hypot(1 / ((w / 2) * kC), 1 / ((d / 2) * kC));
+  assert.ok(outD > 0.1 && outD < 0.6, `邊角離斜面 ${outD.toFixed(2)} 應係足跡距離附近（唔浮）`);
+  assert.ok(corner[0] < w / 2 && corner[2] < d / 4, '邊角跟曲面收返入');
   // 太遠嘅點唔郁
   const far = [w / 2 + 6, 0, 0];
   assert.deepEqual(snapToSurface(far, S), far);
 });
 
-test('袖章弧長 wrap（ADR-0038）：章前半屈入正面弧面，前半投影闊度達標', () => {
+test('袖章貼三角斜面（ADR-0039）：章中心騎尖稜，左右各半；左袖鏡像一致', () => {
   const [w, h, d] = sizeOf(SCOUT);
   const S = surfaceOf('sleeve', [w, h, d], [0, 0, 0]);
   S.growInner = 3.0;
   S.growDir = -1;
   S.growPop = SLEEVE_GROW_POP;
   S.growZ = 2.7;
-  assert.equal(S.ellipse, true, '流線衫袖表面係橢圓截面');
+  assert.equal(S.triSec, true, '流線衫袖表面係三角截面');
   // 左袖外側闊章（8.5 cm）：中心喺側面正中（u=0），wrap 按弧長展開，前半入正面
   const p = { v: 8, u: 0, w: 8.5, h: 2.2 };
   const pose = sleevePose('l', w, h / 2, p, 0.12);
@@ -139,23 +144,36 @@ test('袖章弧長 wrap（ADR-0038）：章前半屈入正面弧面，前半投�
     minX = Math.min(minX, vtx.x);
     maxX = Math.max(maxX, vtx.x);
   }
-  // 法線投影（舊 snap）前半跌幅得約 0.21 cm；弧長 wrap 應 >= 0.7 cm（8.5 cm 章）
-  assert.ok(maxX - minX >= 0.7, `wrap 前半 x 跌幅 ${(maxX - minX).toFixed(2)} 應 >= 0.7（正面見到半個章）`);
-  // 地域章尺碼（3.8 cm 細章）：中心偏向正面後成個落入正面可見區（所有頂點 z >= -0.05）
-  const pSmall = { v: 8, u: 0, w: 3.8, h: 5 };
-  const poseS = sleevePose('l', w, h / 2, pSmall, 0.12);
-  const mS = new THREE.Matrix4().compose(
-    new THREE.Vector3(...poseS.position),
-    new THREE.Quaternion().setFromEuler(new THREE.Euler(0, poseS.rotY, 0)),
-    new THREE.Vector3(1, 1, 1),
-  );
-  const gS = new THREE.PlaneGeometry(pSmall.w, pSmall.h, 12, 8);
-  bendGeometry(gS, mS, S);
-  const PS = gS.attributes.position;
-  for (let i = 0; i < PS.count; i++) {
-    const vtx = new THREE.Vector3().fromBufferAttribute(PS, i).applyMatrix4(mS);
-    assert.ok(vtx.z > -0.05, `地域章細章應成個入正面可見區（點 z=${vtx.z.toFixed(2)}）`);
-  }
+  // 旅團章（9 cm）：中心騎尖稜（u=0），點分佈兩邊斜面應各約一半
+  const countSides = (side, W2) => {
+    const Sx = surfaceOf('sleeve', [w, h, d], [0, 0, 0]);
+    Sx.growInner = 3.0;
+    Sx.growDir = side === 'l' ? -1 : 1;
+    Sx.growPop = SLEEVE_GROW_POP;
+    Sx.growZ = 2.7;
+    const pp = { v: 8, u: 0, w: W2, h: 2.2 };
+    const ps = sleevePose(side, w, h / 2, pp, 0.12);
+    const mm = new THREE.Matrix4().compose(
+      new THREE.Vector3(...ps.position),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ps.rotY, 0)),
+      new THREE.Vector3(1, 1, 1),
+    );
+    const gg = new THREE.PlaneGeometry(W2, 2.2, 36, 2);
+    bendGeometry(gg, mm, Sx);
+    const PP = gg.attributes.position;
+    let f = 0, bk = 0;
+    for (let i = 0; i < PP.count; i++) {
+      const vtx = new THREE.Vector3().fromBufferAttribute(PP, i).applyMatrix4(mm);
+      assert.ok(Number.isFinite(vtx.x + vtx.y + vtx.z), '三角 bend 唔可以有 NaN');
+      if (vtx.z > 0.3) f++;
+      else if (vtx.z < -0.3) bk++;
+    }
+    return [f, bk];
+  };
+  const [fl, bl] = countSides('l', 9);
+  const [fr, br] = countSides('r', 9);
+  assert.ok(fl > 0 && Math.abs(fl - bl) <= Math.max(2, fl * 0.15), `左袖旅團章兩面應各半 (${fl}/${bl})`);
+  assert.ok(fr > 0 && Math.abs(fr - br) <= Math.max(2, fr * 0.15), `右袖旅團章兩面應各半 (${fr}/${br})`);
 });
 
 test('全部支部衫袖尺寸：smoothBox（空筒）＋snap 冇 NaN、唔爆框', () => {
@@ -228,9 +246,9 @@ test('接線：Blocky 流線袖兩邊各自 growInner（幾何＋表面同數）
   assert.match(b, /growZ=\{growZ\}/);
   const badges = src('src/three/Badges.jsx');
   assert.match(badges, /smoothBox\(w, p\.h, d/);
-  assert.match(badges, /ellipse: smooth/);
-  assert.match(src('src/three/look.js'), /ringPointsEllipse/);
-  assert.match(src('src/three/look.js'), /wrapE/);
+  assert.match(badges, /triSec: smooth/);
+  assert.match(src('src/three/look.js'), /ringPointsTri/);
+  assert.match(src('src/three/look.js'), /S\.triSec/);
   assert.match(badges, /SLEEVE_PROFILE/);
   assert.doesNotMatch(src('src/three/badgeLayout.js'), /SLEEVE_PROFILE|smoothBox|sculpt|capShift/);
 });

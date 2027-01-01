@@ -368,11 +368,10 @@ export const SLEEVE_GROW_POP = 0.46;
  */
 export const SLEEVE_GROW_Z_OVER = 1.2;
 /**
- * 袖章中心角度偏置（ADR-0038）：章中心由正側面（θ=0/π）偏向正面 π/2 約 16°，
- * 細章（地域章 3.8 cm，半闊弧長約 16°）成個落入正面可見區，闊章（旅團章 9 cm）見約七成。
- * 淨係 bend 呈現偏置，sleevePose 平面座標唔郁（章位鎖定唔使重鎖）。
+ * 袖骨三角截面（ADR-0039）：尖朝外側正中（中線 u=0 = 熨骨稜線），章中心騎喺尖稜，
+ * 左右兩半分貼前後斜面——正面見一半、背面見一半、側面見全個。取代橢圓＋弧長 wrap（ADR-0038），
+ * 三角係平面，bend 行簡單法線投影，唔使弧長積分。
  */
-export const SLEEVE_WRAP_BIAS = 0.28; // rad ≈ 16°
 /** 袖頂向內移權重：tt = 由膊頭起計嘅比例（0 = 膊頭、1 = 袖口）；膊頭 1 → pop 之後 0（cosine 平滑） */
 export function sleeveCapWeight(tt, pop = SLEEVE_CAP_POP) {
   if (tt <= 0) return 1;
@@ -399,7 +398,7 @@ export function partShape(part, w, h, d) {
   const m = Math.min(w, d);
   switch (part) {
     case 'torso': return { rc: TORSO_RC_K * Math.min(w, d), reTop: TORSO_RE_TOP, reBot: 0.6, profile: TORSO_PROFILE };
-    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 1.1, profile: SLEEVE_PROFILE, tube: true, ellipse: true };
+    case 'sleeve': return { rc: SLEEVE_RC_K * Math.min(w, d), reTop: SLEEVE_RE_TOP * Math.min(w, d), reBot: 1.1, profile: SLEEVE_PROFILE, tube: true, triSec: true };
     case 'head': return { rc: 0.47 * m, reTop: 0.42 * h, reBot: 0.26 * h };
     case 'neck': return { rc: 0.48 * m, reTop: 0.3, reBot: 0.3 };
     case 'limb': return { rc: 0.47 * m, reTop: Math.min(1, 0.2 * m), reBot: Math.min(1, 0.2 * m) };
@@ -462,16 +461,28 @@ function ringPointsAsym(aNeg, aPos, b, r, nf, na) {
  * （前面中間起、向 +x 行一圈，nf×8 + na×4 點），所以放樣接線／法線分組唔使改。
  * 側面中間係弧面（冇平面帶）——袖章沿弧面 bend 展開，前半入正面、後半入背面。
  */
-function ringPointsEllipse(aNeg, aPos, b, nf, na) {
-  const N = nf * 8 + na * 4;
+function ringPointsTri(aNeg, aPos, bF, bB, outDir, inset, nf, na) {
+  // 三角頂點（x,z）：尖朝外側（outDir 嗰邊正中），底邊兩角喺內側（近身）
+  // inset 已喺 caller 扣咗 a/b（同 ringPoints 一樣），唔使再縮（雙重縮細會令筒口太細）
+  // 菱形頂點：外尖（袖骨稜，outDir 正中）、前角、內尖（近身）、後角。
+  // 三角底邊直線內接圓太細（2.87cm，筒口穿唔過手臂），菱形內接圓 a*b/sqrt(a^2+b^2) 夠大。
+  const T = [outDir * aPos0(aNeg, aPos, outDir), 0];
+  const F = [0, bF];
+  const I = [-outDir * aIn0(aNeg, aPos, outDir), 0];
+  const Bk = [0, -bB];
   const pts = [];
-  for (let i = 0; i < N; i++) {
-    const th = Math.PI / 2 - (i / N) * Math.PI * 2;
-    const c = Math.cos(th), sn = Math.sin(th);
-    pts.push([(c >= 0 ? aPos : aNeg) * c, b * sn]);
-  }
+  const edge = (P0, P1, n) => { for (let i = 0; i < n; i++) pts.push([P0[0] + ((P1[0] - P0[0]) * i) / n, P0[1] + ((P1[1] - P0[1]) * i) / n]); };
+  const NT = Math.round((nf * 8 + na * 4) / 4); // 每邊點數：總數同 ringPoints 一樣（48）
+  // 繞向要同 ringPoints 一致（由尖起、經後面行）：outDir +/- 順序相反先啱，法線先向外
+  const seq = outDir >= 0 ? [T, Bk, I, F] : [T, F, I, Bk];
+  edge(seq[0], seq[1], NT);
+  edge(seq[1], seq[2], NT);
+  edge(seq[2], seq[3], NT);
+  edge(seq[3], seq[0], NT);
   return pts;
 }
+function aPos0(aNeg, aPos, outDir) { return outDir >= 0 ? aPos : aNeg; }
+function aIn0(aNeg, aPos, outDir) { return outDir >= 0 ? aNeg : aPos; }
 
 const smoothCache = new Map();
 /**
@@ -479,8 +490,8 @@ const smoothCache = new Map();
  * 每個三角形按法線揀返方塊六面其中一面（材質陣列次序一樣），UV 用平面投影（planarUV），
  * 所以原本畫喺方塊面上嘅貼圖照用，正面中間位置一樣。taper = 底面闊度比例。
  */
-export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1, profile = null, tube = false, wallT = SLEEVE_WALL_T, innerUp = SLEEVE_INNER_UP, growInner = 0, growDir = -1, growPop = SLEEVE_GROW_POP, growZ = 0, ellipse = false } = {}) {
-  const key = [w, h, d, rc, reTop, reBot, taper].map((v) => v.toFixed(3)).join('|') + JSON.stringify(profile) + `|${tube ? 1 : 0}|${wallT.toFixed(3)}|${innerUp.toFixed(3)}|${growInner.toFixed(3)}|${growDir}|${growPop.toFixed(3)}|${growZ.toFixed(3)}|${ellipse ? 1 : 0}`;
+export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1, profile = null, tube = false, wallT = SLEEVE_WALL_T, innerUp = SLEEVE_INNER_UP, growInner = 0, growDir = -1, growPop = SLEEVE_GROW_POP, growZ = 0, triSec = false } = {}) {
+  const key = [w, h, d, rc, reTop, reBot, taper].map((v) => v.toFixed(3)).join('|') + JSON.stringify(profile) + `|${tube ? 1 : 0}|${wallT.toFixed(3)}|${innerUp.toFixed(3)}|${growInner.toFixed(3)}|${growDir}|${growPop.toFixed(3)}|${growZ.toFixed(3)}|${triSec ? 1 : 0}`;
   const hit = smoothCache.get(key);
   if (hit) return hit;
   const half = h / 2;
@@ -515,8 +526,8 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
     const growW = growInner * growWt;
     const growZW = growZ * growWt;
     const aNegE = a + (growDir < 0 ? growW : 0), aPosE = a + (growDir > 0 ? growW : 0);
-    const pts = ellipse
-      ? ringPointsEllipse(aNegE, aPosE, b + growZW, nf, na)
+    const pts = triSec
+      ? ringPointsTri(aNegE, aPosE, b + growZW, b + growZW, -growDir, inset, nf, na)
       : growW > 1e-9 || growZW > 1e-9
         ? ringPointsAsym(aNegE, aPosE, b + growZW, r, nf, na)
         : ringPoints(a, b, r, nf, na);
@@ -580,7 +591,7 @@ export function smoothBox(w, h, d, { rc = 1, reTop = 0.6, reBot = 0.6, taper = 1
   g.userData.tube = tube;
   g.userData.growInner = growInner;
   g.userData.growZ = growZ;
-  g.userData.ellipse = ellipse;
+  g.userData.triSec = triSec;
   g.userData.innerUp = tube ? innerUp : 0;
   smoothCache.set(key, g);
   return g;
@@ -615,43 +626,68 @@ export function snapToSurface([x, y, z], S, maxT = 2.5) {
   const b0g = b0 + gwZ; // 未縮放半深（前後加咗 gwZ）
   // 有 profile（上身腰位收窄）：嗰個高度嘅橫切面細咗 k 倍；近正面／側面嘅點向入移返同樣距離（離表面 t 唔變）
   const k = profileAt(S.profile, tt);
-  // 橢圓截面（ADR-0038 衫袖）：同方向徑向邊界點 + 法線距離做 sd，餵返同一套頂／底收圓；
-  // profile 縮放已入 aE/bE（輸入點未縮放，距離差自然落入 tE，同 ramp 一樣保持等距）
-  if (S.ellipse) {
-    const aE = a0 * k + gwHalf, bE = b0 * k + gwZ;
-    // t 用未縮放橢圓（a0g/b0g）計（輸入係方塊座標，離表面 eps 先係真 t）；
-    // 邊界點用縮放後橢圓（同一 θ），同舊版 ramp 保持等距嘅語意一致
-    const thE = Math.atan2(Z / Math.max(b0g, 1e-6), X / Math.max(a0g, 1e-6));
-    const cE = Math.cos(thE), sE = Math.sin(thE);
-    const qx0 = a0g * cE, qz0 = b0g * sE;
-    let n0x = cE / a0g, n0z = sE / b0g;
-    const nl0 = Math.hypot(n0x, n0z) || 1;
-    n0x /= nl0; n0z /= nl0;
-    const tE = (X - qx0) * n0x + (Z - qz0) * n0z; // 法線有號距離（近似最近距離）
-    const qx2 = aE * cE, qz2 = bE * sE;
-    let nx2 = cE / aE, nz2 = sE / bE;
-    const nl2 = Math.hypot(nx2, nz2) || 1;
-    nx2 /= nl2; nz2 /= nl2;
+  // 三角截面（ADR-0039 衫袖熨骨）：尖朝外側中線，點落最近邊平面（法線投影）；
+  // t 用未縮放方塊足跡計（輸入係方塊座標），邊界點用縮放後三角，頂／底收圓鏡像幾何環 inset
+  if (S.triSec) {
+    const outS = -(S.growDir || -1); // 外側方向（X' 座標，中心已移對稱位；growDir 係本地 x 方向）
+    // 前/後角喺原座標 x=0（同幾何 ringPointsTri 一樣），X' 座標要減 gdir*gwHalf——放錯（x'=0）斜面會轉 Angle、章角沉面（raycast 量度證實）
+    const fOff = -gdir * gwHalf;
+    const triVerts = (aS, bS) => [[outS * aS, 0], [fOff, bS], [-outS * aS, 0], [fOff, -bS]]; // [外尖, 前角, 內尖, 後角]
+    const nearestEdge = (V) => {
+      // 最近邊用歐氏距離揀：頂點區用夾咗嘅法線分量 dist 會揀錯邊（闊章角被推入袖），符號用凸多邊形內外定
+      let best = null, maxS = -Infinity;
+      for (let e = 0; e < 4; e++) {
+        const [x0, z0] = V[e], [x1, z1] = V[(e + 1) % 4];
+        const ex = x1 - x0, ez = z1 - z0;
+        const L2 = ex * ex + ez * ez || 1e-9;
+        let t = ((X - x0) * ex + (Z - z0) * ez) / L2;
+        t = Math.min(1, Math.max(0, t));
+        const qx = x0 + ex * t, qz = z0 + ez * t;
+        const dd = Math.hypot(X - qx, Z - qz);
+        // 外法線：邊向量垂直 + 以形心側定符號（形心 = 四頂點平均，菱形前後角偏咗 fOff）
+        let px = -ez / Math.sqrt(L2), pz = ex / Math.sqrt(L2);
+        const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+        const ccx = (V[0][0] + V[1][0] + V[2][0] + V[3][0]) / 4, ccz = (V[0][1] + V[1][1] + V[2][1] + V[3][1]) / 4;
+        if (px * (mx - ccx) + pz * (mz - ccz) < 0) { px = -px; pz = -pz; }
+        const sLine = (X - mx) * px + (Z - mz) * pz; // 離邊線嘅有號距離（外正）
+        if (sLine > maxS) maxS = sLine;
+        if (!best || dd < best.dd) best = { dd, nx: px, nz: pz, e };
+      }
+      best.dist = maxS > 0 ? best.dd : -best.dd; // 凸多邊形外 = 正，入面 = 負
+      return best;
+    };
+    // t = 點離「未縮放」圓角矩形足跡嘅有號距離（章原本貼方塊面，t ≈ eps）：
+    // 菱形斜面離方塊面好遠，若用菱形邊界計 t，闊章角會浮起 1-2cm（量度證實）。
+    // 落點 = 縮放後菱形最近邊點 + 邊法線 × t，章角貼實斜面。
+    const tE = roundRectDist(X, Z, a0g, b0g, r0).dist;
     if (Math.abs(tE) > maxT) return [x, y, z]; // 太遠嘅點唔郁
-    let eX = qx2 + nx2 * tE, eZ = qz2 + nz2 * tE;
-    let newYE = Y;
-    const sdE = { dist: tE, nx: nx2, nz: nz2 };
-    for (const [re, top] of [[S.reTop, true], [S.tube ? 0 : S.reBot, false]]) { // 空筒袖口係直邊（reBot 只用喺封閉款）
-      if (!(re > 0)) continue;
-      const yc = top ? hh - re : -hh + re;
-      const dy = top ? Y - yc : yc - Y;
-      const u = sdE.dist + re;
-      if (dy <= 0 || u <= 0) continue;
-      const t = Math.max(sdE.dist, dy - re);
-      if (t < -0.01 || t > maxT) continue;
-      const l = Math.hypot(u, dy);
-      const nu = (u / l) * (re + Math.max(0, t)) - re;
-      const ndy = (dy / l) * (re + Math.max(0, t));
-      eX += sdE.nx * (nu - sdE.dist);
-      eZ += sdE.nz * (nu - sdE.dist);
-      newYE = top ? yc + ndy : yc - ndy;
+    const V1 = triVerts(a0 * k + gwHalf, b0 * k + gwZ);
+    const b1E = nearestEdge(V1);
+    const [ex0, ez0] = V1[b1E.e], [ex1, ez1] = V1[(b1E.e + 1) % 4];
+    const eL2 = (ex1 - ex0) ** 2 + (ez1 - ez0) ** 2 || 1e-9;
+    const tt2 = Math.min(1, Math.max(0, ((X - ex0) * (ex1 - ex0) + (Z - ez0) * (ez1 - ez0)) / eL2));
+    let eX = ex0 + (ex1 - ex0) * tt2 + b1E.nx * tE;
+    let eZ = ez0 + (ez1 - ez0) * tt2 + b1E.nz * tE;
+    // 袖頂收圓鏡像幾何（smoothBox 環 inset）：同高度菱形 a/b 各縮 inset、唔郁 Y。
+    // 之前用 sd 迴圈推 Y 嗰套（圓角矩形慣例）同菱形環唔夾，近頂章點沉入面 0.26cm（raycast 量度證實）。
+    const capInset = (re, top) => {
+      if (!(re > 0)) return 0;
+      const sp = top ? (Y - (hh - re)) / re : ((-hh + re) - Y) / re;
+      if (sp <= 0) return 0;
+      const sc = Math.min(1, sp);
+      return re * (1 - Math.sqrt(Math.max(0, 1 - sc * sc)));
+    };
+    const insetE = Math.max(capInset(S.reTop, true), S.tube ? 0 : capInset(S.reBot, false)); // 空筒袖口係直邊（reBot 只用喺封閉款）
+    if (insetE > 0) {
+      const Vs = triVerts(Math.max(0.05, a0 * k + gwHalf - insetE), Math.max(0.05, b0 * k + gwZ - insetE));
+      const bsE = nearestEdge(Vs);
+      const [sx0, sz0] = Vs[bsE.e], [sx1, sz1] = Vs[(bsE.e + 1) % 4];
+      const sL2 = (sx1 - sx0) ** 2 + (sz1 - sz0) ** 2 || 1e-9;
+      const stE = Math.min(1, Math.max(0, ((X - sx0) * (sx1 - sx0) + (Z - sz0) * (sz1 - sz0)) / sL2));
+      eX = sx0 + (sx1 - sx0) * stE + bsE.nx * tE;
+      eZ = sz0 + (sz1 - sz0) * stE + bsE.nz * tE;
     }
-    return [eX + gdir * gwHalf + shX + S.cx, newYE + S.cy, eZ + S.cz];
+    return [eX + gdir * gwHalf + shX + S.cx, Y + S.cy, eZ + S.cz];
   }
   if (k !== 1 && Math.max(Math.abs(X) - a0g, Math.abs(Z) - b0g) < maxT) {
     // 喺圓角範圍入面逐步加（連續，唔會一級級），到咗平面位就成個收窄量
@@ -730,71 +766,10 @@ export function bendGeometry(geo, matrix, S) {
   const o = new THREE.Vector3();
   const deltas = [];
   const shift = new THREE.Vector3();
-  // 橢圓截面（ADR-0038）：章按弧長 wrap 貼弧面——法線投影（snap）會壓縮弧長，
-  // 章前半屈唔入正面，效果出唔到「正面見半個章」。wrap 用章中心角度 + 局部曲率半徑換算弧長→角度。
-  const wrapE = !!(S && S.ellipse);
-  const cw = wrapE ? new THREE.Vector3().setFromMatrixPosition(matrix) : null;
-  const nzA = wrapE ? new THREE.Vector3(0, 0, 1).transformDirection(matrix) : null;
-  const ellipseParams = (wy) => {
-    const hh2 = S.h / 2;
-    const Y2 = wy - S.cy;
-    const tt2 = Math.min(1, Math.max(0, (hh2 - Y2) / S.h));
-    const gwH = ((S.growInner || 0) / 2) * sleeveCapWeight(tt2, S.growPop ?? SLEEVE_GROW_POP);
-    const gwZ2 = (S.growZ || 0) * sleeveCapWeight(tt2, S.growPop ?? SLEEVE_GROW_POP);
-    const k2 = profileAt(S.profile, tt2);
-    // 頂／底收圓段 inset（同 smoothBox rings 同一條公式；空筒袖口直邊，底唔收）
-    let inset = 0;
-    const reT2 = Math.max(0.2, Math.min(S.reTop ?? 0.6, S.h * 0.49, Math.min(S.w, S.d) / 2 - 0.01));
-    const reB2 = Math.max(0.2, Math.min(S.reBot ?? 0.6, S.h * 0.49, Math.min(S.w, S.d) / 2 - 0.01));
-    if (Y2 > hh2 - reT2) {
-      const al = Math.asin(Math.min(1, (Y2 - (hh2 - reT2)) / reT2));
-      inset = reT2 * (1 - Math.cos(al));
-    } else if (!S.tube && Y2 < -hh2 + reB2) {
-      const al = Math.asin(Math.min(1, ((-hh2 + reB2) - Y2) / reB2));
-      inset = reB2 * (1 - Math.cos(al));
-    }
-    return { aE: Math.max(0.05, (S.w / 2) * k2 + gwH - inset), bE: Math.max(0.05, (S.d / 2) * k2 + gwZ2 - inset), cxE: S.cx + (S.growDir || -1) * gwH };
-  };
   for (let i = 0; i < P.count; i++) {
     o.fromBufferAttribute(P, i);
     v.copy(o).applyMatrix4(matrix);
-    let q;
-    if (wrapE) {
-      const dvx = v.x - cw.x, dvy = v.y - cw.y, dvz = v.z - cw.z;
-      const off = dvx * nzA.x + dvy * nzA.y + dvz * nzA.z;
-      const { aE, bE, cxE } = ellipseParams(v.y);
-      const cpC = ellipseParams(cw.y);
-      const thC0 = Math.atan2((cw.z - S.cz) / Math.max(cpC.bE, 1e-6), (cw.x - cpC.cxE) / Math.max(cpC.aE, 1e-6));
-      const thC = thC0 + (thC0 < Math.PI / 2 ? 1 : -1) * SLEEVE_WRAP_BIAS; // 中心偏向正面（π/2）：成個細章入正面可見區
-      let tx = -cpC.aE * Math.sin(thC), tz = cpC.bE * Math.cos(thC);
-      const tl = Math.hypot(tx, tz) || 1;
-      tx /= tl; tz /= tl;
-      const sTan = dvx * tx + dvz * tz;
-      // 弧長反查角度（局部曲率半徑近似會低估展開：行遠咗曲率半徑變細，要轉更多）
-      const arcTo = (dAbs) => {
-        const N = 16;
-        let acc = 0;
-        for (let j = 0; j < N; j++) {
-          const t = thC + Math.sign(sTan || 1) * dAbs * ((j + 0.5) / N);
-          acc += Math.hypot(aE * Math.sin(t), bE * Math.cos(t));
-        }
-        return (acc * dAbs) / N;
-      };
-      let lo = 0, hi = Math.PI;
-      const target = Math.abs(sTan);
-      for (let it = 0; it < 24; it++) {
-        const mid = (lo + hi) / 2;
-        if (arcTo(mid) < target) lo = mid; else hi = mid;
-      }
-      const th = thC + Math.sign(sTan) * ((lo + hi) / 2);
-      const cT = Math.cos(th), sT = Math.sin(th);
-      let nnx = cT / aE, nnz = sT / bE;
-      const nl = Math.hypot(nnx, nnz) || 1;
-      nnx /= nl; nnz /= nl;
-      q = [cxE + aE * cT + nnx * off, v.y, S.cz + bE * sT + nnz * off];
-    } else {
-      q = snapToSurface([v.x, v.y, v.z], S);
-    }
+    const q = snapToSurface([v.x, v.y, v.z], S);
     v.set(q[0], q[1], q[2]).applyMatrix4(inv);
     P.setXYZ(i, v.x, v.y, v.z);
     const dl = v.clone().sub(o);
